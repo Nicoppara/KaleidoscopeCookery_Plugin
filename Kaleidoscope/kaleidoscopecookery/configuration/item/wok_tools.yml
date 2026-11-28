@@ -1,0 +1,39 @@
+items:
+  kaleidoscopecookery:oil:
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.oil>
+    texture: kaleidoscopecookery:item/kitchen/oil
+  kaleidoscopecookery:kitchen_shovel_no_oil:
+    material: iron_shovel
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.kitchen_shovel_no_oil>
+      max_damage: 250
+      attribute_modifiers:
+      - type: minecraft:attack_damage
+        slot: mainhand
+        id: kaleidoscopecookery:kitchen_shovel_attack_damage
+        amount: 2
+        operation: add_value
+      - type: minecraft:attack_speed
+        slot: mainhand
+        id: kaleidoscopecookery:kitchen_shovel_attack_speed
+        amount: -2
+        operation: add_value
+    texture: kaleidoscopecookery:item/kitchen/kitchen_shovel_no_oil
+  kaleidoscopecookery:kitchen_shovel_has_oil:
+    material: iron_shovel
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.kitchen_shovel_has_oil>
+      max_damage: 250
+      attribute_modifiers:
+      - type: minecraft:attack_damage
+        slot: mainhand
+        id: kaleidoscopecookery:legacy_kitchen_shovel_attack_damage
+        amount: 2
+        operation: add_value
+      - type: minecraft:attack_speed
+        slot: mainhand
+        id: kaleidoscopecookery:legacy_kitchen_shovel_attack_speed
+        amount: -2
+        operation: add_value
+    texture: kaleidoscopecookery:item/kitchen/kitchen_shovel_has_oil

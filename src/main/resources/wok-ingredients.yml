@@ -1,0 +1,24 @@
+# stirs 是每一份食材需要的翻炒次数，各份累加
+ingredients:
+  minecraft:potato:
+    stirs: 1
+  minecraft:kelp:
+    stirs: 1
+  minecraft:chorus_fruit:
+    stirs: 1
+  minecraft:beef:
+    stirs: 1
+  minecraft:chicken:
+    stirs: 2
+  minecraft:cod:
+    stirs: 1
+  minecraft:salmon:
+    stirs: 1
+  minecraft:mutton:
+    stirs: 2
+  minecraft:porkchop:
+    stirs: 2
+  minecraft:rabbit:
+    stirs: 2
+  minecraft:sugar:
+    stirs: 1

@@ -1,0 +1,11 @@
+config_factory#wok_displays:
+  instances:
+  - {model: plain}
+  - {model: base}
+  - {model: oiled}
+  - {model: base_oiled}
+  blueprint:
+    items:
+      kaleidoscopecookery:display/wok/${model}:
+        material: paper
+        model: kaleidoscopecookery:block/kitchen/wok/${model}

@@ -1,154 +1,52 @@
 plugins {
     id 'java'
-    id("com.gradleup.shadow") version "9.2.2"
+    id 'com.gradleup.shadow' version '9.2.2'
 }
 
-def nmsVersions = [
-        nmsV121R1: [path: 'v1_21_R1', dependency: '1.21.1-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R2: [path: 'v1_21_R2', dependency: '1.21.3-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R3: [path: 'v1_21_R3', dependency: '1.21.4-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R4: [path: 'v1_21_R4', dependency: '1.21.5-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R5: [path: 'v1_21_R5', dependency: '1.21.8-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R6: [path: 'v1_21_R6', dependency: '1.21.10-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R7: [path: 'v1_21_R7', dependency: '1.21.11-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV261R1: [path: 'v26_1_R1', dependency: '26.1.2-R0.1-SNAPSHOT', javaVersion: 25],
-        nmsV262R1: [path: 'v26_2_R1', dependency: '26.2-R0.1-SNAPSHOT', javaVersion: 25],
-]
-
-def craftEngineVersion = providers.gradleProperty('craftEngineVersion').get()
+group = 'net.kaleidoscope'
+version = '2.0.0-wok.5'
 
 repositories {
-    // Spigot BuildTools installs the version-specific NMS dependencies here.
-    mavenLocal()
     mavenCentral()
-    maven {
-        name = "papermc-repo"
-        url = "https://repo.papermc.io/repository/maven-public/"
-    }
-    maven {
-        name = "codemc-nms"
-        url = "https://repo.codemc.io/repository/nms/"
-    }
-    maven {
-        name = "xenondevsReleases"
-        url = "https://repo.xenondevs.xyz/releases"
-    }
-    maven {
-        url = "https://repo.momirealms.net/releases/"
-    }
-    maven {
-        url = "https://repo.momirealms.net/snapshots/"
-    }
-    maven {
-        name = "placeholderapi"
-        url = "https://repo.extendedclip.com/releases/"
-    }
-    maven {
-        name = "ultimateAdvancementAPI"
-        url = "https://nexus.frengor.com/repository/public/"
-        content { includeGroup('com.frengor') }
-    }
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://repo.momirealms.net/releases/' }
+    maven { url = 'https://repo.momirealms.net/snapshots/' }
 }
 
-nmsVersions.each { sourceSetName, version ->
-    sourceSets.create(sourceSetName) {
-        java.srcDir("src/nms/${version.path}/java")
-        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
-        runtimeClasspath += output + compileClasspath
-    }
-}
-
+def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.10').get()
 dependencies {
-    // Optional runtime plugin: never bundle its API or implementation.
-    def ultimateApiJar = providers.gradleProperty('ultimateAdvancementApiJar').orNull
-    if (ultimateApiJar != null) {
-        compileOnly(files(ultimateApiJar))
-    } else {
-        compileOnly('com.frengor:ultimateadvancementapi:2.8.1') { transitive = false }
-    }
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    compileOnly("net.momirealms:craft-engine-bukkit:${craftEngineVersion}")
-    compileOnly("net.momirealms:craft-engine-core:${craftEngineVersion}")
-    // The published Core API includes CraftEngine's relocated Adventure classes.
-    compileOnly("net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}")
-    compileOnly("net.momirealms:craft-engine-nms-helper-mojmap:1.0.234")
-    compileOnly("net.momirealms:craft-engine-nms-helper:1.0.234")
-    compileOnly("io.netty:netty-all:4.1.100.Final")
-    compileOnly("com.mojang:datafixerupper:8.0.16")
-    compileOnly("net.momirealms:sparrow-util:0.112")
-    compileOnly("net.momirealms:sparrow-nbt:0.18.8")
-    compileOnly("net.momirealms:sparrow-nbt-legacy-codec:0.18.8")
-    compileOnly("net.momirealms:sparrow-nbt-codec:0.18.4")
-    compileOnly("net.momirealms:sparrow-nbt-adventure:0.18.4")
-    compileOnly("net.momirealms:sparrow-heart:0.69")
-    compileOnly("net.momirealms:sparrow-metadata:1.13")
-    compileOnly("net.momirealms:sparrow-reflection:0.31")
-    compileOnly("net.momirealms:sparrow-reflection-proxy-scanner:1.1")
-    compileOnly("me.clip:placeholderapi:2.11.6")
-    implementation("net.momirealms:antigrieflib:1.0.11")
-    implementation("org.bstats:bstats-bukkit:3.2.1")
-
-    nmsVersions.each { sourceSetName, version ->
-        def notation = "org.spigotmc:spigot:${version.dependency}"
-        if (version.classifier != null) {
-            notation += ":${version.classifier}"
-        }
-        add("${sourceSetName}CompileOnly", notation) {
-            transitive = false
-        }
-    }
-}
-
-shadowJar {
-    archiveClassifier.set('')
-    from(nmsVersions.keySet().collect { sourceSets.named(it).get().output })
-    relocate 'net.momirealms.antigrieflib', 'net.kaleidoscope.cookery.libs.antigrieflib'
-    relocate 'org.bstats', 'net.kaleidoscope.cookery.libs.bstats'
-}
-
-jar {
-    enabled = false
-}
-
-tasks.named('assemble') {
-    dependsOn(tasks.named('shadowJar'))
-    dependsOn('javadocJar')
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.167-beta'
+    compileOnly "net.momirealms:craft-engine-bukkit:$craftEngineVersion"
+    compileOnly "net.momirealms:craft-engine-core:$craftEngineVersion"
+    compileOnly "net.momirealms:craft-engine-bukkit-proxy:$craftEngineVersion"
+    compileOnly 'it.unimi.dsi:fastutil:8.5.18'
+    compileOnly 'org.joml:joml:1.10.8'
+    implementation 'net.momirealms:sparrow-reflection:0.34'
+    implementation 'net.momirealms:sparrow-ui:beta.38'
+    implementation 'org.ow2.asm:asm:9.10.1'
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-    withJavadocJar()
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release.set(21)
-}
-
-nmsVersions.each { sourceSetName, version ->
-    if (version.javaVersion != null) {
-        tasks.named(sourceSets[sourceSetName].compileJavaTaskName, JavaCompile) {
-            options.release.set(21)
-            javaCompiler.set(javaToolchains.compilerFor {
-                languageVersion = JavaLanguageVersion.of(version.javaVersion)
-            })
-        }
-    }
-}
-
-tasks.withType(Javadoc).configureEach {
-    options.encoding = 'UTF-8'
-    options.charSet = 'UTF-8'
-    options.addBooleanOption('Xdoclint:none', true)
+    options.release = 25
 }
 
 processResources {
-    def props = [version: version]
-    inputs.properties props
-    filteringCharset 'UTF-8'
-    filesMatching('plugin.yml') {
-        expand props
-    }
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') { expand(version: project.version) }
 }
+
+shadowJar {
+    archiveClassifier = ''
+    relocate 'net.momirealms.sparrow.ui', 'net.kaleidoscope.cookery.libs.ui'
+    mergeServiceFiles()
+    relocate 'net.momirealms.sparrow.reflection', 'net.kaleidoscope.cookery.libs.reflection'
+    relocate 'org.objectweb.asm', 'net.kaleidoscope.cookery.libs.asm'
+}
+
+jar { enabled = false }
+assemble.dependsOn shadowJar

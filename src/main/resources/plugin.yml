@@ -1,22 +1,13 @@
 name: KaleidoscopeCookeryPlugin
-version: '${version}'
-main: net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin
-api-version: '1.21'
-folia-supported: true
-
-commands:
-  kcrecipe:
-    description: 打开食谱菜单，带 edit 参数进入编辑模式
-    usage: /kcrecipe [edit]
-    aliases: [kcfood]
-
-permissions:
-  kaleidoscopecookery.recipe.browse:
-    description: 允许玩家用 /kcrecipe 浏览全部食谱
-    default: op
-  kaleidoscopecookery.recipe.edit:
-    description: 允许用 /kcrecipe edit 编辑食谱
-    default: op
-
+version: '2.0.0-wok.5'
+main: net.kaleidoscope.cookery.wok.CookeryPlugin
+api-version: '26.3'
 depend: [CraftEngine]
-softdepend: [Dominion, PlaceholderAPI, UltimateAdvancementAPI]
+commands:
+  kcwok:
+    description: 领取炒锅测试材料
+    usage: /kcwok
+    permission: kaleidoscopecookery.wok.test
+permissions:
+  kaleidoscopecookery.wok.test:
+    default: op

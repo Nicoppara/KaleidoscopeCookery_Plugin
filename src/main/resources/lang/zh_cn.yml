@@ -1,0 +1,9 @@
+menu-busy: 这口锅正在翻炒，出锅后才能换菜谱
+menu-finished: 锅里还有成品，先把菜盛出来
+menu-protected: 你没有使用这口锅的权限
+menu-missing: 这口锅已经不可用
+menu-too-far: 走近炒锅后再打开食谱
+menu-open-failed: 食谱打开失败，请再试一次
+menu-stale: 这口锅的菜谱已变化，请重新打开
+menu-selected: 菜谱已选中
+menu-cleared: 已切回自由烹饪

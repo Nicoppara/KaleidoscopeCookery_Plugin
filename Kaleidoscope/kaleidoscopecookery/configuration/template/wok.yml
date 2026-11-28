@@ -1,0 +1,7 @@
+templates:
+  kaleidoscopecookery:wok/appearance:
+    state: iron_trapdoor[open=false, half=bottom, powered=true]
+    transparent: true
+    entity_renderer:
+      item: kaleidoscopecookery:display/wok/${model}
+      yaw: ${yaw}

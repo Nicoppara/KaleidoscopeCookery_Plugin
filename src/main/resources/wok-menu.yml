@@ -1,0 +1,52 @@
+# 位置从 [0, 0] 开始，可写 slot、slots 或 from/to
+rows: 5
+title: '<dark_gray>炒锅食谱'
+recipes:
+  from: [0, 0]
+  to: [4, 3]
+  name: '<favorite><gold><name>'
+  lore:
+    - '<gray>翻炒 <stirs> 次'
+    - '<gray>左键预览'
+result:
+  slot: [7, 0]
+  name: '<gold><name>'
+ingredients:
+  from: [6, 1]
+  to: [8, 3]
+  name: '<white><name> <gold>×<amount>'
+  lore: []
+controls:
+  previous:
+    slot: [0, 4]
+    item: minecraft:arrow
+    name: '<white>上一页'
+    lore: ['<gray>第 <page> / <pages> 页']
+  next:
+    slot: [4, 4]
+    item: minecraft:arrow
+    name: '<white>下一页'
+    lore: ['<gray>第 <page> / <pages> 页']
+  clear:
+    slot: [6, 4]
+    item: minecraft:flint
+    name: '<gray>取消选中'
+    lore: ['<dark_gray>切回自由烹饪，保留锅中食材']
+  confirm:
+    slot: [7, 4]
+    item: minecraft:lime_dye
+    name: '<green>选定菜谱'
+    lore: ['<gray>多余或不符的食材会弹出锅外']
+widgets:
+  divider:
+    from: [5, 0]
+    to: [5, 4]
+    item: minecraft:brown_stained_glass_pane
+    name: ' '
+  help:
+    slot: [8, 4]
+    item: minecraft:book
+    name: '<gold>使用说明'
+    lore:
+      - '<gray>选菜后，锅上方会提示缺多少食材'
+      - '<gray>自由烹饪配方不符时会炒出谜之菜'

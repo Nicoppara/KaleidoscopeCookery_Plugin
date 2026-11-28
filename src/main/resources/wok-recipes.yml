@@ -1,0 +1,69 @@
+# 食材必须全部相同且数量完全相等。minecraft:air 表示空手出锅
+recipes:
+  simple_baked_potato:
+    ingredients:
+      minecraft:potato: 1
+    result:
+      item: minecraft:baked_potato
+      carrier: minecraft:air
+  simple_dried_kelp:
+    ingredients:
+      minecraft:kelp: 1
+    result:
+      item: minecraft:dried_kelp
+      carrier: minecraft:air
+  simple_popped_chorus_fruit:
+    ingredients:
+      minecraft:chorus_fruit: 1
+    result:
+      item: minecraft:popped_chorus_fruit
+      carrier: minecraft:air
+  simple_cooked_beef:
+    ingredients:
+      minecraft:beef: 1
+    result:
+      item: minecraft:cooked_beef
+      carrier: minecraft:air
+  simple_cooked_chicken:
+    ingredients:
+      minecraft:chicken: 1
+    result:
+      item: minecraft:cooked_chicken
+      carrier: minecraft:air
+  simple_cooked_cod:
+    ingredients:
+      minecraft:cod: 1
+    result:
+      item: minecraft:cooked_cod
+      carrier: minecraft:air
+  simple_cooked_salmon:
+    ingredients:
+      minecraft:salmon: 1
+    result:
+      item: minecraft:cooked_salmon
+      carrier: minecraft:air
+  simple_cooked_mutton:
+    ingredients:
+      minecraft:mutton: 1
+    result:
+      item: minecraft:cooked_mutton
+      carrier: minecraft:air
+  simple_cooked_porkchop:
+    ingredients:
+      minecraft:porkchop: 1
+    result:
+      item: minecraft:cooked_porkchop
+      carrier: minecraft:air
+  simple_cooked_rabbit:
+    ingredients:
+      minecraft:rabbit: 1
+    result:
+      item: minecraft:cooked_rabbit
+      carrier: minecraft:air
+  sweet_and_sour_pork:
+    ingredients:
+      minecraft:porkchop: 3
+      minecraft:sugar: 3
+    result:
+      item: kaleidoscopecookery:sweet_and_sour_pork
+      carrier: minecraft:bowl

@@ -1,0 +1,303 @@
+package net.kaleidoscope.cookery.wok;
+
+import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
+import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
+import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
+import net.momirealms.craftengine.bukkit.util.ComponentUtils;
+import net.momirealms.craftengine.core.entity.player.Player;
+import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.core.util.Direction;
+import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.core.world.WorldPosition;
+import net.momirealms.craftengine.libraries.adventure.text.Component;
+import net.momirealms.craftengine.libraries.adventure.text.format.NamedTextColor;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.scheduler.BukkitTask;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import java.util.Map;
+
+final class IngredientHints {
+    private static final int LIGHT = (15 << 4) | (15 << 20);
+    private static final int DARK = 0;
+
+    record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
+        static Style load(ConfigurationSection config) {
+            return new Style(config.getDouble("pot.hints.height", 1.0),
+                    config.getDouble("pot.hints.spacing", .24),
+                    (float) config.getDouble("pot.hints.item-scale", .27),
+                    (float) config.getDouble("pot.hints.quantity-scale", .30),
+                    config.getString("pot.hints.font", "minecraft:default"),
+                    Math.max(1, config.getInt("pot.hints.fade-ticks", 4)));
+        }
+    }
+
+    record Labels(Object[] ordinary, Object[] dark) {}
+
+    private final PotController pot;
+    private final HintAudience audience;
+    private final Style style;
+    private final Labels labels;
+    private ItemDisplaySet display;
+    private Map<Key, Integer> shown = Map.of();
+    private Key[] keys = new Key[0];
+    private Item[] icons = new Item[0];
+    private boolean[] complete = new boolean[0];
+    private Quaternionf rotation;
+    private World activeWorld;
+    private BukkitTask fadeTask;
+    private Object zero;
+    private Object grow;
+    private Object shrink;
+    private boolean enterAnimation;
+    private final Set<UUID> growing = new HashSet<>();
+
+    IngredientHints(PotController pot, HintAudience audience, Style style, Labels labels) {
+        this.pot = pot;
+        this.audience = audience;
+        this.style = style;
+        this.labels = labels;
+    }
+
+    static Labels labels(Style style) {
+        Object[] ordinary = new Object[PotController.MAX_INGREDIENTS + 1];
+        Object[] dark = new Object[ordinary.length];
+        var font = net.momirealms.craftengine.libraries.adventure.key.Key.key(style.font());
+        for (int i = 1; i < ordinary.length; i++) {
+            String number = Integer.toString(i);
+            ordinary[i] = ComponentUtils.adventureToMinecraft(Component.text(number, NamedTextColor.WHITE).font(font));
+            dark[i] = ComponentUtils.adventureToMinecraft(Component.text(number, NamedTextColor.BLACK).font(font));
+        }
+        return new Labels(ordinary, dark);
+    }
+
+    World world() { return activeWorld; }
+    int chunkX() { return pot.blockEntity().pos.x() >> 4; }
+    int chunkZ() { return pot.blockEntity().pos.z() >> 4; }
+
+    private void registerIfLoaded() {
+        if (activeWorld == null && pot.blockEntity().world != null) {
+            activeWorld = pot.location().getWorld();
+            audience.add(this);
+        }
+    }
+
+    private void unregister() {
+        if (activeWorld != null) {
+            audience.remove(this);
+            activeWorld = null;
+        }
+    }
+
+    private boolean near(Player player) {
+        return HintAudience.adjacent(chunkX(), chunkZ(), ((int) Math.floor(player.x())) >> 4,
+                ((int) Math.floor(player.z())) >> 4);
+    }
+
+    void enter(Player player) {
+        if (!shown.isEmpty() && display != null && !display.hasViewer(player)) {
+            var chunk = pot.blockEntity().world.getChunkAtIfLoaded(chunkX(), chunkZ());
+            if (chunk != null && chunk.getTrackedBy().contains(player)) {
+                display.show(player);
+            }
+        }
+    }
+
+    boolean refresh() {
+        Map<Key, Integer> wanted = pot.neededIngredients();
+        if (wanted == shown) {
+            if (!shown.isEmpty()) {
+                registerIfLoaded();
+            }
+            return updateQuantities();
+        }
+        if (wanted.isEmpty()) {
+            shown = wanted;
+            unregister();
+            fadeOut();
+            return false;
+        }
+        cancelFade();
+        if (display != null) {
+            clearSlots();
+        } else {
+            display = new ItemDisplaySet(PotController.MAX_INGREDIENTS * 2);
+        }
+        shown = wanted;
+        keys = wanted.keySet().toArray(Key[]::new);
+        icons = new Item[keys.length];
+        complete = new boolean[keys.length];
+        var state = pot.blockEntity().blockState;
+        var facingProperty = state.<Direction>getProperty("facing");
+        Direction facing = facingProperty == null ? Direction.NORTH : state.get(facingProperty);
+        rotation = new Quaternionf().rotateY((float) Math.atan2(facing.stepX(), facing.stepZ()));
+        var pos = pot.blockEntity().pos;
+        for (int index = 0; index < keys.length; index++) {
+            int row = index / 5;
+            int width = Math.min(5, keys.length - row * 5);
+            double offset = (index % 5 - (width - 1) * .5) * style.spacing();
+            double x = pos.x() + .5 - facing.stepZ() * offset;
+            double y = pos.y() + style.height() + row * .29;
+            double z = pos.z() + .5 + facing.stepX() * offset;
+            int iconSlot = index * 2;
+            int textSlot = iconSlot + 1;
+            icons[index] = Item.byId(keys[index]);
+            complete[index] = pot.loadedCount(keys[index]) >= wanted.get(keys[index]);
+            if (icons[index] != null && !icons[index].isEmpty()) {
+                var location = new WorldPosition(null, x, y, z);
+                var packet = icon(index);
+                display.setPackets(iconSlot, ItemDisplayPackets.spawn(location, display.id(iconSlot),
+                        display.uuid(iconSlot), EntityTypesProxy.ITEM_DISPLAY), packet);
+            }
+            // 数字固定在图标右下，沿锅面前移一点防止深度冲突
+            var location = new WorldPosition(null, x - facing.stepZ() * .07 + facing.stepX() * .018,
+                    y - .082, z + facing.stepX() * .07 + facing.stepZ() * .018);
+            display.setPackets(textSlot, ItemDisplayPackets.spawn(location, display.id(textSlot),
+                    display.uuid(textSlot), EntityTypesProxy.TEXT_DISPLAY), text(index));
+        }
+        zero = grow = shrink = null;
+        enterAnimation = true;
+        registerIfLoaded();
+        return true;
+    }
+
+    private boolean updateQuantities() {
+        if (shown.isEmpty()) {
+            return false;
+        }
+        boolean changed = false;
+        for (int i = 0; i < keys.length; i++) {
+            boolean next = pot.loadedCount(keys[i]) >= shown.get(keys[i]);
+            if (next == complete[i]) {
+                continue;
+            }
+            complete[i] = next;
+            int slot = i * 2;
+            if (display.spawn(slot) != null) {
+                display.setPackets(slot, display.spawn(slot), icon(i));
+            }
+            display.setPackets(slot + 1, display.spawn(slot + 1), text(i));
+            changed = true;
+        }
+        return changed;
+    }
+
+    private Object icon(int i) {
+        return ItemDisplayPackets.builder().item(icons[i]).scale(style.itemScale()).leftRotation(rotation)
+                .itemTransform((byte) 8).brightness(complete[i] ? DARK : LIGHT).meta(display.id(i * 2));
+    }
+
+    private Object text(int i) {
+        List<Object> metadata = new ArrayList<>(6);
+        int count = shown.get(keys[i]);
+        DisplayData.TextDisplayData.Text.addEntityData((complete[i] ? labels.dark() : labels.ordinary())[count], metadata);
+        DisplayData.LeftRotation.addEntityData(rotation, metadata);
+        DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);
+        DisplayData.Scale.addEntityData(new Vector3f(style.textScale()), metadata);
+        DisplayData.TextDisplayData.BackgroundColor.addEntityData(0, metadata);
+        DisplayData.TextDisplayData.Flags.addEntityData((byte) 0, metadata);
+        return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(i * 2 + 1), metadata);
+    }
+
+    void show(Player player) {
+        if (!shown.isEmpty() && near(player) && !display.hasViewer(player)) {
+            display.show(player);
+        }
+    }
+
+    void update(Player player) {
+        if (shown.isEmpty() || !near(player)) {
+            return;
+        }
+        display.update(player);
+        if (enterAnimation && growing.add(player.uuid())) {
+            if (zero == null) {
+                zero = scale(false, 0);
+                grow = scale(true, style.fadeTicks());
+            }
+            player.sendPacket(zero, false);
+            if (fadeTask == null) {
+                fadeTask = Bukkit.getScheduler().runTaskLater(pot.plugin(), () -> {
+                    fadeTask = null;
+                    enterAnimation = false;
+                    TrackedPlayers.forEach(pot.blockEntity(), viewer -> {
+                        if (growing.contains(viewer.uuid()) && near(viewer) && display.hasViewer(viewer)) {
+                            viewer.sendPacket(grow, false);
+                        }
+                    });
+                }, 1);
+            }
+        }
+    }
+
+    void hide(Player player) {
+        if (display != null) {
+            display.hide(player);
+        }
+    }
+
+    private void fadeOut() {
+        cancelFade();
+        enterAnimation = false;
+        if (display == null || !display.hasViewers() || pot.blockEntity().world == null) {
+            clearSlots();
+            return;
+        }
+        shrink = scale(false, style.fadeTicks());
+        TrackedPlayers.forEach(pot.blockEntity(), viewer -> {
+            if (display.hasViewer(viewer)) {
+                viewer.sendPacket(shrink, false);
+            }
+        });
+        fadeTask = Bukkit.getScheduler().runTaskLater(pot.plugin(), () -> {
+            fadeTask = null;
+            TrackedPlayers.forEach(pot.blockEntity(), this::hide);
+            clearSlots();
+        }, style.fadeTicks() + 1L);
+    }
+
+    private Object scale(boolean fullSize, int duration) {
+        List<Object> packets = new ArrayList<>(keys.length * 2);
+        for (int slot = 0; slot < keys.length * 2; slot++) {
+            if (display.spawn(slot) != null) {
+                float size = slot % 2 == 0 ? style.itemScale() : style.textScale();
+                packets.add(ItemDisplayPackets.builder().scale(fullSize ? size : 0)
+                        .interpolation(duration, 0).meta(display.id(slot)));
+            }
+        }
+        return ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
+    }
+
+    private void clearSlots() {
+        for (int i = 0; display != null && i < keys.length * 2; i++) {
+            display.clear(i);
+        }
+        keys = new Key[0];
+    }
+
+    private void cancelFade() {
+        growing.clear();
+        if (fadeTask != null) {
+            fadeTask.cancel();
+            fadeTask = null;
+        }
+    }
+
+    void deactivate() {
+        unregister();
+        cancelFade();
+        enterAnimation = false;
+    }
+}

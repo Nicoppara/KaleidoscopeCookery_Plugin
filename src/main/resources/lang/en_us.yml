@@ -1,0 +1,9 @@
+menu-busy: This wok is cooking. Finish the batch before changing the recipe.
+menu-finished: Serve the dish before changing the recipe.
+menu-protected: You cannot use this wok.
+menu-missing: This wok is no longer available.
+menu-too-far: Move closer to the wok and try again.
+menu-open-failed: Could not open the recipe menu. Try again.
+menu-stale: The wok recipe changed. Reopen the menu.
+menu-selected: Recipe selected.
+menu-cleared: Free cooking enabled.

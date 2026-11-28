@@ -1,0 +1,37 @@
+items:
+  kaleidoscopecookery:dark_cuisine:
+    material: paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.dark_cuisine>
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.5
+        minecraft:consumable: {}
+        minecraft:use_remainder:
+          id: minecraft:bowl
+    texture: kaleidoscopecookery:item/dish/dark_cuisine
+  kaleidoscopecookery:sweet_and_sour_pork:
+    material: paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.sweet_and_sour_pork>
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 3.0
+        minecraft:consumable: {}
+        minecraft:use_remainder:
+          id: minecraft:bowl
+    texture: kaleidoscopecookery:item/dish/sweet_and_sour_pork
+  kaleidoscopecookery:suspicious_stir_fry:
+    material: paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.suspicious_stir_fry>
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.5
+        minecraft:consumable: {}
+        minecraft:use_remainder:
+          id: minecraft:bowl
+    texture: kaleidoscopecookery:item/dish/suspicious_stir_fry
