@@ -7,6 +7,7 @@ import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.sparrow.reflection.SReflection;
 import net.kaleidoscope.cookery.api.CookeryCatalog;
 import net.kaleidoscope.cookery.stockpot.StockpotBehavior;
+import net.kaleidoscope.cookery.stockpot.StockpotTargets;
 import net.kyori.adventure.text.Component;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.momirealms.sparrow.ui.SparrowUI;
@@ -41,6 +42,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private RecipeMenu recipeMenu;
     private IngredientHints.Style hintStyle;
     private IngredientHints.Labels hintLabels;
+    private final StockpotTargets stockpotTargets = new StockpotTargets();
     private final HintAudience hintAudience = new HintAudience();
     private final IngredientRotation ingredientRotation = new IngredientRotation(this);
 
@@ -60,7 +62,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
         BlockBehaviors.register(Key.of(NAMESPACE, "cooking_pot"),
                 (block, section) -> new PotBehavior(this, block, section.path(), rules));
-        BlockBehaviors.register(Key.of(NAMESPACE, "stockpot"), StockpotBehavior.factory(this));
+        BlockBehaviors.register(Key.of(NAMESPACE, "stockpot"), StockpotBehavior.factory(this, stockpotTargets));
     }
 
     @Override
@@ -70,6 +72,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         getServer().getServicesManager().register(CookeryCatalog.class, new WokCatalog(rules), this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(hintAudience, this);
+        getServer().getPluginManager().registerEvents(stockpotTargets, this);
     }
 
     @Override
@@ -80,6 +83,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         getServer().getServicesManager().unregisterAll(this);
         ingredientRotation.clear();
         hintAudience.clear();
+        stockpotTargets.clear();
         ItemDisplaySet.clearAll();
     }
 

@@ -102,6 +102,10 @@ items:
     material: paper
     model: kaleidoscopecookery:block/kitchen/stockpot/closed_with_base
 
+  kaleidoscopecookery:display/stockpot/lid:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/lid
+
   kaleidoscopecookery:display/stockpot/water:
     material: paper
     model:
