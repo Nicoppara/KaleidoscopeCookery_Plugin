@@ -1,0 +1,74 @@
+templates:
+  kaleidoscopecookery:stockpot/appearance:
+    state: iron_trapdoor[open=false, half=bottom, powered=true]
+    transparent: true
+    entity_renderer:
+      item: kaleidoscopecookery:display/stockpot/body
+      yaw: ${yaw}
+
+items:
+  kaleidoscopecookery:stockpot:
+    material: nether_brick
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.stockpot>
+    model: kaleidoscopecookery:block/kitchen/stockpot/body
+    behavior:
+      type: block_item
+      block:
+        loot:
+          pools:
+            - rolls: 1
+              conditions:
+                - type: survives_explosion
+              entries:
+                - type: item
+                  item: kaleidoscopecookery:stockpot
+        settings:
+          hardness: 1.0
+          resistance: 1.0
+          replaceable: false
+          is_redstone_conductor: false
+          is_suffocating: false
+          instrument: basedrum
+          map_color: 15
+          tags: [minecraft:mineable/pickaxe]
+          sounds:
+            break: minecraft:block.metal.break
+            step: minecraft:block.metal.step
+            place: minecraft:block.metal.place
+            hit: minecraft:block.metal.hit
+            fall: minecraft:block.metal.fall
+        behaviors:
+          - type: kaleidoscopecookery:stockpot
+        states:
+          properties:
+            facing:
+              type: 4-direction
+              default: north
+          appearances:
+            north: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180}}
+            south: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0}}
+            east: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90}}
+            west: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90}}
+          variants:
+            facing=north: {appearance: north}
+            facing=south: {appearance: south}
+            facing=east: {appearance: east}
+            facing=west: {appearance: west}
+
+  kaleidoscopecookery:display/stockpot/body:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/body
+
+  kaleidoscopecookery:display/stockpot/water:
+    material: paper
+    model:
+      type: minecraft:model
+      path: kaleidoscopecookery:block/kitchen/stockpot/water
+      tints:
+        - type: minecraft:constant
+          value: 4159204
+
+  kaleidoscopecookery:display/stockpot/lava:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/lava

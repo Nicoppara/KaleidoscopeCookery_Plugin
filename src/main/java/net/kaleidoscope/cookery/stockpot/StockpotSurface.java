@@ -1,0 +1,142 @@
+package net.kaleidoscope.cookery.stockpot;
+
+import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
+import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
+import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.momirealms.craftengine.core.block.entity.BlockEntity;
+import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
+import net.momirealms.craftengine.core.entity.player.Player;
+import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.core.world.WorldPosition;
+
+final class StockpotSurface implements BlockEntityElement {
+    // 锅底厚 2 像素，内壁到 6 像素，液面两端各留一点余量
+    private static final float BOTTOM = 2.1f / 16;
+    private static final float DEPTH = 3.7f / 16;
+    private static final int INTERPOLATION = 5;
+    private static final int SPAWN_DELAY = 2;
+
+    private final BlockEntity entity;
+    private final WorldPosition center;
+    private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private StockpotController.Liquid liquid;
+    private Item model;
+    private int ticks;
+
+    StockpotSurface(BlockEntity entity) {
+        this.entity = entity;
+        var pos = entity.pos;
+        center = new WorldPosition(null, pos.x() + .5, pos.y() + .5, pos.z() + .5);
+    }
+
+    void restore(StockpotController.Liquid restored) {
+        liquid = restored;
+        if (restored == null) {
+            view.clear(0);
+            model = null;
+        } else {
+            loadModel(restored);
+            setSpawn(1);
+        }
+    }
+
+    void change(StockpotController.Liquid next) {
+        liquid = next;
+        if (next == null) {
+            if (!view.hasViewers()) {
+                view.clear(0);
+                model = null;
+                return;
+            }
+            setHeight(0);
+            flush();
+            ticks = INTERPOLATION + 1;
+            return;
+        }
+        loadModel(next);
+        setSpawn(0);
+        flush();
+        setHeight(1);
+        // 客户端先收到贴底的首帧，再用插值补包升到满液面
+        ticks = SPAWN_DELAY + INTERPOLATION;
+    }
+
+    boolean animating() {
+        return ticks > 0;
+    }
+
+    boolean advance() {
+        if (ticks == 0) {
+            return true;
+        }
+        ticks--;
+        if (liquid != null && ticks == INTERPOLATION) {
+            flush();
+        } else if (liquid == null && ticks == 0) {
+            view.clear(0);
+            model = null;
+            flush();
+        }
+        return ticks == 0;
+    }
+
+    private void loadModel(StockpotController.Liquid current) {
+        model = Item.byId(current.model);
+    }
+
+    private void setSpawn(float level) {
+        if (model.isEmpty()) {
+            return;
+        }
+        var packets = ItemDisplayPackets.at(center);
+        view.setPackets(0, packets.spawn(view.id(0), view.uuid(0)), full(level));
+    }
+
+    private void setHeight(float level) {
+        if (view.spawn(0) != null) {
+            var delta = shape(ItemDisplayPackets.builder(), level).interpolation(INTERPOLATION, 0).meta(view.id(0));
+            view.updateMetadata(0, full(level), delta);
+        }
+    }
+
+    private Object full(float level) {
+        return shape(ItemDisplayPackets.builder(), level).item(model).meta(view.id(0));
+    }
+
+    // 展示模型以中心为轴缩放，同步平移半个高度才能让底面固定
+    private static ItemDisplayPackets shape(ItemDisplayPackets packets, float level) {
+        float height = DEPTH * level;
+        return packets.scale(1, height, 1).translation(0, BOTTOM - .5f + height / 2, 0);
+    }
+
+    private void flush() {
+        TrackedPlayers.forEach(entity, view::update);
+    }
+
+    @Override
+    public void show(Player player) {
+        if (liquid != null) {
+            view.show(player);
+        }
+    }
+
+    @Override
+    public void update(Player player) {
+        if (liquid != null) {
+            view.update(player);
+        }
+    }
+
+    @Override
+    public void hide(Player player) {
+        view.hide(player);
+    }
+
+    @Override
+    public void deactivate() {
+        if (ticks > 0 && liquid == null) {
+            view.clear(0);
+        }
+        ticks = 0;
+    }
+}

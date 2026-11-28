@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscopecookery:block/kitchen/stockpot/liquid",
+  "textures": {
+    "liquid": "minecraft:block/water_still",
+    "particle": "minecraft:block/water_still"
+  }
+}

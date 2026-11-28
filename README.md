@@ -11,6 +11,8 @@
 
 有测试权限时执行 `/kcwok` 领取炒锅、锅铲和食材。在岩浆块上放锅，倒油，再 Shift＋右键打开食谱。
 
+用 `/ce item give <玩家名> kaleidoscopecookery:stockpot` 领取汤锅。水桶和岩浆桶可倒入，空桶可舀回。液面在锅内平滑升降，目前可测试液面和桶交互。
+
 ## 配置
 
 - [工位与语言](src/main/resources/config.yml) 管共享冷却、语言和锅顶展示。

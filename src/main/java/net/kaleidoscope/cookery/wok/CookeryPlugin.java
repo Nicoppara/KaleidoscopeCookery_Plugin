@@ -6,6 +6,7 @@ import net.momirealms.craftengine.libraries.yaml.YamlDocument;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.sparrow.reflection.SReflection;
 import net.kaleidoscope.cookery.api.CookeryCatalog;
+import net.kaleidoscope.cookery.stockpot.StockpotBehavior;
 import net.kyori.adventure.text.Component;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.momirealms.sparrow.ui.SparrowUI;
@@ -59,6 +60,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
         BlockBehaviors.register(Key.of(NAMESPACE, "cooking_pot"),
                 (block, section) -> new PotBehavior(this, block, section.path(), rules));
+        BlockBehaviors.register(Key.of(NAMESPACE, "stockpot"), StockpotBehavior.factory(this));
     }
 
     @Override
