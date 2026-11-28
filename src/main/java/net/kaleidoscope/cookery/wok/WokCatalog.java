@@ -1,5 +1,7 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
+
 import net.kaleidoscope.cookery.api.CookeryCatalog;
 
 import java.util.Collections;
@@ -36,7 +38,7 @@ record WokCatalog(Map<String, Food> wokFoods, Map<String, Recipe> wokRecipes,
         return Collections.unmodifiableMap(result);
     }
 
-    private static Dish dish(WokRecipes.Dish dish) {
+    private static Dish dish(CookingRecipe.Dish dish) {
         return new Dish(dish.item().asString(), dish.carrier().asString());
     }
 }

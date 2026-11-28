@@ -19,30 +19,38 @@ import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.SupportTypeProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
-import org.bukkit.plugin.Plugin;
+import net.kaleidoscope.cookery.wok.CookeryPlugin;
+import org.bukkit.entity.Player;
 
 public final class StockpotBehavior extends BukkitBlockBehavior implements EntityBlock {
     // 26.3 的 updateShape 参数携带下方位置与邻居状态
     private static final int NEIGHBOR_POS = 5;
 
-    private final Plugin plugin;
+    private final CookeryPlugin plugin;
+    private final StockpotRecipes rules;
     private final StockpotTargets targets;
     private final Property<Direction> facing;
     private final Property<Boolean> lid;
     private final Property<Boolean> base;
     private int controllerId;
 
-    private StockpotBehavior(Plugin plugin, StockpotTargets targets, BlockDefinition block, String path) {
+    private StockpotBehavior(CookeryPlugin plugin, StockpotTargets targets, StockpotRecipes rules, BlockDefinition block, String path) {
         super(block);
         this.plugin = plugin;
         this.targets = targets;
+        this.rules = rules;
         facing = BlockBehaviorFactory.getProperty(path, block, "facing", Direction.class);
         lid = BlockBehaviorFactory.getProperty(path, block, "has_lid", Boolean.class);
         base = BlockBehaviorFactory.getProperty(path, block, "has_base", Boolean.class);
     }
 
-    public static BlockBehaviorFactory<StockpotBehavior> factory(Plugin plugin, StockpotTargets targets) {
-        return (block, section) -> new StockpotBehavior(plugin, targets, block, section.path());
+    public static BlockBehaviorFactory<StockpotBehavior> factory(CookeryPlugin plugin, StockpotTargets targets, StockpotRecipes rules) {
+        return (block, section) -> new StockpotBehavior(plugin, targets, rules, block, section.path());
+    }
+
+    @Override
+    public boolean canUseOnBlockIfSecondaryUseActive(UseOnContext context, ImmutableBlockState state) {
+        return true;
     }
 
     @Override
@@ -53,6 +61,15 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         }
         var entity = context.getLevel().storageWorld().getBlockEntityAtIfLoaded(context.getClickedPos());
         var pot = entity == null ? null : entity.controller.get(StockpotController.class, controllerId);
+        if (context.isSecondaryUseActive()) {
+            Player viewer = (Player) player.platformPlayer();
+            if (pot == null) {
+                plugin.menuNotice(viewer, "menu-missing");
+            } else {
+                pot.openMenu(viewer);
+            }
+            return InteractionResult.SUCCESS_AND_CANCEL;
+        }
         if (pot == null) {
             return InteractionResult.PASS;
         }
@@ -92,6 +109,6 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new StockpotController(entity, targets, lid, entity.blockState.get(facing));
+        return new StockpotController(entity, plugin, targets, rules, lid, entity.blockState.get(facing));
     }
 }

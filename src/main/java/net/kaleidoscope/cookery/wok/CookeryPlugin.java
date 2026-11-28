@@ -8,6 +8,7 @@ import net.momirealms.sparrow.reflection.SReflection;
 import net.kaleidoscope.cookery.api.CookeryCatalog;
 import net.kaleidoscope.cookery.stockpot.StockpotBehavior;
 import net.kaleidoscope.cookery.stockpot.StockpotTargets;
+import net.kaleidoscope.cookery.stockpot.StockpotRecipes;
 import net.kyori.adventure.text.Component;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.momirealms.sparrow.ui.SparrowUI;
@@ -40,6 +41,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private String languageMode;
     private WokMenuLayout menuLayout;
     private RecipeMenu recipeMenu;
+    private RecipeMenu stockpotMenu;
+    private StockpotRecipes stockpotRules;
+    private WokMenuLayout stockpotLayout;
     private IngredientHints.Style hintStyle;
     private IngredientHints.Labels hintLabels;
     private final StockpotTargets stockpotTargets = new StockpotTargets(this);
@@ -57,18 +61,21 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         languageMode = config.getStringOrDefault("zh_cn", Route.from("language"));
         rules = WokRecipes.load(config, loadSetting("wok-ingredients.yml"), loadSetting("wok-recipes.yml"));
         menuLayout = WokMenuLayout.load(loadSetting("wok-menu.yml"));
+        stockpotRules = StockpotRecipes.load(loadSetting("stockpot-recipes.yml"));
+        stockpotLayout = WokMenuLayout.load(loadSetting("stockpot-menu.yml"), true);
         hintStyle = IngredientHints.Style.load(config);
         hintLabels = IngredientHints.labels(hintStyle);
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
         BlockBehaviors.register(Key.of(NAMESPACE, "cooking_pot"),
                 (block, section) -> new PotBehavior(this, block, section.path(), rules));
-        BlockBehaviors.register(Key.of(NAMESPACE, "stockpot"), StockpotBehavior.factory(this, stockpotTargets));
+        BlockBehaviors.register(Key.of(NAMESPACE, "stockpot"), StockpotBehavior.factory(this, stockpotTargets, stockpotRules));
     }
 
     @Override
     public void onEnable() {
         SparrowUI.getInstance().setUp(this);
-        recipeMenu = new RecipeMenu(this, rules, menuLayout, ingredientRotation);
+        recipeMenu = new RecipeMenu(this, rules.catalog(), menuLayout, ingredientRotation, "wok");
+        stockpotMenu = new RecipeMenu(this, stockpotRules.catalog(), stockpotLayout, ingredientRotation, "stockpot");
         getServer().getServicesManager().register(CookeryCatalog.class, new WokCatalog(rules), this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(hintAudience, this);
@@ -79,6 +86,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     public void onDisable() {
         if (recipeMenu != null) {
             recipeMenu.close();
+        }
+        if (stockpotMenu != null) {
+            stockpotMenu.close();
         }
         getServer().getServicesManager().unregisterAll(this);
         ingredientRotation.clear();
@@ -96,11 +106,15 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         recipeMenu.open(player, pot);
     }
 
-    IngredientHints createHints(PotController pot) {
-        return new IngredientHints(pot, hintAudience, hintStyle, hintLabels, ingredientRotation);
+    public void openStockpotMenu(Player player, RecipeStation pot) {
+        stockpotMenu.open(player, pot);
     }
 
-    void menuNotice(Player player, String key) {
+    public IngredientHints createHints(RecipeStation pot) {
+        return new IngredientHints(this, pot, hintAudience, hintStyle, hintLabels, ingredientRotation);
+    }
+
+    public void menuNotice(Player player, String key) {
         player.sendActionBar(Component.text(message(player, key)));
     }
 

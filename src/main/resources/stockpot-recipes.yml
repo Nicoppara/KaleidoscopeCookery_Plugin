@@ -1,0 +1,34 @@
+# 液体用桶物品 ID，所有食材份数必须精确匹配
+failed:
+  cook-ticks: 100
+  result:
+    item: minecraft:suspicious_stew
+    carrier: minecraft:bowl
+recipes:
+  mushroom_stew:
+    liquid: minecraft:water_bucket
+    cook-ticks: 100
+    ingredients:
+      minecraft:brown_mushroom: 1
+      minecraft:red_mushroom: 1
+    result:
+      item: minecraft:mushroom_stew
+      carrier: minecraft:bowl
+  rabbit_stew:
+    liquid: minecraft:water_bucket
+    cook-ticks: 160
+    ingredients:
+      - {amount: 1, accepts: [minecraft:rabbit]}
+      - {amount: 1, accepts: [minecraft:carrot, minecraft:potato]}
+      - {amount: 1, accepts: [minecraft:brown_mushroom, minecraft:red_mushroom]}
+    result:
+      item: minecraft:rabbit_stew
+      carrier: minecraft:bowl
+  lava_baked_potato:
+    liquid: minecraft:lava_bucket
+    cook-ticks: 80
+    ingredients:
+      minecraft:potato: 1
+    result:
+      item: minecraft:baked_potato
+      carrier: minecraft:air

@@ -88,6 +88,10 @@ public final class StockpotTargets implements Listener {
         if (event.getHand() != EquipmentSlot.HAND || event.getPlayer().getGameMode() == GameMode.SPECTATOR) {
             return;
         }
+        if (event.getPlayer().isSneaking()) {
+            target.pot.openMenu(event.getPlayer());
+            return;
+        }
         var player = BukkitAdaptor.adapt(event.getPlayer());
         if (player != null) {
             target.pot.useTarget(player, target.lid);

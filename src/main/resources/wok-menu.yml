@@ -11,6 +11,10 @@ recipes:
 result:
   slot: [7, 0]
   name: '<gold><name>'
+carrier:
+  slot: [6, 0]
+  name: '<white><name>'
+  lore: ['<dark_gray>出锅容器']
 ingredients:
   from: [6, 1]
   to: [8, 3]

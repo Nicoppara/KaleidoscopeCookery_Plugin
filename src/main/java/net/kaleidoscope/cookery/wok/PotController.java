@@ -1,7 +1,8 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
+
 import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
-import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
@@ -20,7 +21,6 @@ import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
-import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import net.momirealms.craftengine.libraries.nbt.ListTag;
 import net.momirealms.craftengine.libraries.nbt.Tag;
@@ -36,8 +36,8 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
-final class PotController extends BlockEntityController {
-    static final int MAX_INGREDIENTS = 9;
+final class PotController extends BlockEntityController implements RecipeStation {
+    static final int MAX_INGREDIENTS = CookingRecipe.MAX_PORTIONS;
     private static final String DATA_KEY = "kaleidoscopecookery:cooking_pot";
     private static final Key AIR = Key.of("minecraft:air");
     private static final Key CHARCOAL = Key.of("minecraft:charcoal");
@@ -57,8 +57,8 @@ final class PotController extends BlockEntityController {
     private boolean heated;
     private int stirs;
     private int requiredStirs;
-    private WokRecipes.Dish recipe;
-    private WokRecipes.MenuRecipe selected;
+    private CookingRecipe.Dish recipe;
+    private CookingRecipe selected;
     private int[] selectedCounts;
     private final Map<Key, Integer> quantities = new HashMap<>();
     private int selectionRevision;
@@ -121,10 +121,8 @@ final class PotController extends BlockEntityController {
         if (tool.equals(CookeryPlugin.SHOVEL) && !ingredients.isEmpty()) {
             return stir(player, hand, held);
         }
-        if (stage != PotStage.IDLE) {
-            return true;
-        }
         if (main.isEmpty() && !ingredients.isEmpty()) {
+            resumePreparation();
             Item extracted = ingredients.removeLast();
             Key id = extracted.id();
             requiredStirs -= rules.effort(id);
@@ -149,6 +147,7 @@ final class PotController extends BlockEntityController {
             return true;
         }
         if (ingredients.size() < MAX_INGREDIENTS) {
+            resumePreparation();
             ingredients.add(main.copyWithCount(1));
             quantities.merge(mainId, 1, Integer::sum);
             if (slot >= 0) {
@@ -321,7 +320,7 @@ final class PotController extends BlockEntityController {
         }
     }
 
-    private boolean setDish(WokRecipes.Dish dish, PotStage next, int ticks) {
+    private boolean setDish(CookingRecipe.Dish dish, PotStage next, int ticks) {
         Item built = Item.byId(dish.item());
         if (built == null || built.isEmpty()) {
             plugin.getLogger().warning("Cannot build wok item " + dish.item() + " at " + blockEntity.pos);
@@ -335,6 +334,17 @@ final class PotController extends BlockEntityController {
         setOil(false);
         syncDisplay();
         return true;
+    }
+
+    private void resumePreparation() {
+        if (stage == PotStage.COOKING) {
+            stage = PotStage.IDLE;
+            stirs = 0;
+            recipe = null;
+            cook = null;
+            selectionRevision++;
+            ticker.sleep();
+        }
     }
 
     private void reset() {
@@ -376,40 +386,38 @@ final class PotController extends BlockEntityController {
         }
     }
 
-    WokRecipes.MenuRecipe selectedRecipe() {
+    @Override
+    public CookingRecipe selectedRecipe() {
         return selected;
     }
 
     // 排队的菜单点击必须仍指向当前加载的同一口锅
-    String menuBlockReason(org.bukkit.entity.Player viewer) {
-        if (blockEntity.world.getBlockEntityAtIfLoaded(blockEntity.pos) != blockEntity || !viewer.isOnline()) {
-            return "menu-missing";
+    @Override
+    public String menuBlockReason(org.bukkit.entity.Player viewer) {
+        String blocked = RecipeStation.super.menuBlockReason(viewer);
+        if (blocked != null) {
+            return blocked;
         }
-        Location location = location();
-        if (viewer.getWorld() != location.getWorld()
-                || viewer.getLocation().distanceSquared(location.clone().add(.5, .5, .5)) > 36) {
-            return "menu-too-far";
-        }
-        if (!BukkitCraftEngine.instance().antiGriefProvider().test(viewer, Flag.INTERACT, location)) {
-            return "menu-protected";
-        }
-        if (stage == PotStage.COOKING) {
+        if (stirringTicks > 0) {
             return "menu-busy";
         }
-        return stage == PotStage.IDLE ? null : "menu-finished";
+        return stage == PotStage.DONE || stage == PotStage.BURNT ? "menu-finished" : null;
     }
 
-    int selectionRevision() {
+    @Override
+    public int selectionRevision() {
         return selectionRevision;
     }
 
-    boolean choose(org.bukkit.entity.Player viewer, int revision, WokRecipes.MenuRecipe next) {
+    @Override
+    public boolean choose(org.bukkit.entity.Player viewer, int revision, CookingRecipe next) {
         if (selectionRevision != revision || menuBlockReason(viewer) != null) {
             return false;
         }
         if (selected == next) {
             return true;
         }
+        resumePreparation();
         selected = next;
         selectedCounts = next == null ? null : new int[next.ingredients().size()];
         selectionRevision++;
@@ -435,15 +443,18 @@ final class PotController extends BlockEntityController {
         return true;
     }
 
-    WokRecipes.MenuRecipe hintRecipe() {
+    @Override
+    public CookingRecipe hintRecipe() {
         return stage == PotStage.IDLE ? selected : null;
     }
 
-    int selectedCount(int slot) {
+    @Override
+    public int selectedCount(int slot) {
         return selectedCounts[slot];
     }
 
-    Key latestIngredientIn(int slot) {
+    @Override
+    public Key latestIngredientIn(int slot) {
         for (int i = ingredients.size() - 1; i >= 0; i--) {
             Key item = ingredients.get(i).id();
             if (selected.slot(item) == slot) {
@@ -494,7 +505,8 @@ final class PotController extends BlockEntityController {
         }
     }
 
-    Location location() {
+    @Override
+    public Location location() {
         return new Location((World) blockEntity.world.world().platformWorld(),
                 blockEntity.pos.x(), blockEntity.pos.y(), blockEntity.pos.z());
     }
@@ -615,7 +627,7 @@ final class PotController extends BlockEntityController {
         stirringTicks = data.getInt("stir_animation_ticks", 0);
         if (stage == PotStage.COOKING) {
             String resultId = data.getString("recipe_result", null);
-            recipe = resultId == null ? rules.match(quantities, ingredients.size()) : new WokRecipes.Dish(
+            recipe = resultId == null ? rules.match(quantities, ingredients.size()) : new CookingRecipe.Dish(
                     Key.of(resultId), Key.of(data.getString("recipe_carrier", AIR.asString())));
             if (recipe == null || (requiredStirs == 0 && resultId == null)) {
                 stage = PotStage.IDLE;

@@ -50,11 +50,11 @@ public final class HeatSource {
 
     private static final Object LIT = Properties.INSTANCE.lit();
 
-    static Object belowPosition(BlockPos pos) {
+    public static Object belowPosition(BlockPos pos) {
         return LocationUtils.below(LocationUtils.toBlockPos(pos));
     }
 
-    static boolean isHot(World world, Object below) {
+    public static boolean isHot(World world, Object below) {
         Object state = BlockGetterProxy.INSTANCE.getBlockState(world.minecraftWorld(), below);
         if (State.INSTANCE.read(state, LIT, Boolean.FALSE) == Boolean.TRUE) {
             return true;

@@ -10,12 +10,12 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-final class WokDrops {
+public final class WokDrops {
     private static final double ITEM_HALF_HEIGHT = EntityTypeProxy.INSTANCE.getHeight(EntityTypesProxy.ITEM) * .5;
 
     private WokDrops() {}
 
-    static void spawn(Object world, double x, double y, double z, Item item) {
+    public static void spawn(Object world, double x, double y, double z, Item item) {
         var random = ThreadLocalRandom.current();
         var entities = ItemEntityProxy.INSTANCE;
         // 保留自然掉落的散布、初速度、拾取延迟和 Paper 的生成事件

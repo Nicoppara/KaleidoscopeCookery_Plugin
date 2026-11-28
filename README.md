@@ -11,14 +11,15 @@
 
 有测试权限时执行 `/kcwok` 领取炒锅、锅铲和食材。在岩浆块上放锅，倒油，再 Shift＋右键打开食谱。
 
-用 `/ce item give <玩家名> kaleidoscopecookery:stockpot` 领取汤锅，放到点燃的营火上可看到原支架。锅默认合盖。右键锅身翻盖，打开后对着锅口倒入水或岩浆，空桶可舀回。右键翘起的盖板合盖。 用镐瞄准锅身可拆锅。
+用 `/ce item give <玩家名> kaleidoscopecookery:stockpot` 领取汤锅，放在点燃的营火上。Shift＋右键打开食谱。右键锅身开盖，倒入食谱要求的液体并加齐食材，再右键盖板合盖炖煮。开盖后用食谱标注的容器盛出成品。用镐瞄准锅身可拆锅。
 
 ## 配置
 
 - [工位与语言](src/main/resources/config.yml) 管共享冷却、语言和锅顶展示。
 - [食材](src/main/resources/wok-ingredients.yml) 管每份食材需要的翻炒次数。
 - [菜谱](src/main/resources/wok-recipes.yml) 管精确数量、成品和盛装容器。
-- [默认食谱菜单](src/main/resources/wok-menu.yml) 包含位置、分界线、翻页、文案和命令示例。
+- [炒锅菜单](src/main/resources/wok-menu.yml) 和[汤锅菜单](src/main/resources/stockpot-menu.yml) 可配置物品位置、翻页、文案和命令。
+- [汤锅菜谱](src/main/resources/stockpot-recipes.yml) 管所需液体、炖煮时间、精确食材和盛装容器。
 - [配置和 API 说明](docs/CONFIGURATION.zh-CN.md) 说明菜单变量、收藏接入和展示范围。
 
 ## 重构前后炒锅性能

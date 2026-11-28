@@ -1,19 +1,20 @@
-# 炒锅配置与扩展
+# 炒锅与汤锅配置
 
 插件初次启动后在 `plugins/KaleidoscopeCookeryPlugin/` 生成默认配置。菜单默认中文。`config.yml` 的 `language` 可填 `zh_cn`、`en_us` 或 `auto`。炒锅交互和菜谱菜单提示由 `lang/zh_cn.yml` 和 `lang/en_us.yml` 提供。旧版 `messages.yml` 的中文自定义提示仍可读取，`lang/zh_cn.yml` 中显式配置的同名项优先。
 
 ## 食谱窗口
 
-[完整默认配置](../src/main/resources/wok-menu.yml) 包含五行九列的实际布局。左侧二十格放菜谱，底部两端翻页。中间一列棕色玻璃板分开左右。右侧顶部是成品，下面是九格食材，底行是取消选中、选定菜谱和帮助。
+[炒锅菜单](../src/main/resources/wok-menu.yml) 和[汤锅菜单](../src/main/resources/stockpot-menu.yml) 使用五行九列。左侧二十格放菜谱，底部两端翻页。中间用棕色玻璃板分隔。右列顶部中间为成品，左侧为出锅容器，汤锅成品右侧为所需液体。顶部下方是九格食材，底行为取消选中、选定菜谱和帮助。标注为空手盛出的配方会显示灰色染料图标。
 
 手持炒锅时，物品说明会提示 Shift + 右键打开已放置炒锅的食谱。当前测试版可用 `/kcwok` 领取油脂，手持油脂右键给锅加油。原资源包的菜刀掉落和石磨榨油属于各自的工位玩法。
 
-坐标从 `[0, 0]` 开始。用 `slot` 放一格，`slots` 按顺序指定多格，`from/to` 指定矩形。成品在矩形中间取一格。各个区域不能重叠。
+坐标从 `[0, 0]` 开始。用 `slot` 放一格，`slots` 按顺序指定多格，`from/to` 指定矩形。成品在矩形中间取一格。`carrier` 和 `liquid` 各用一格，可配置 `name`、`lore` 和可选的 `item` 覆盖图标。各区不能重叠。升级时如未指定容器位置，优先使用成品左侧的空格。若旧布局占用该格，则将容器名称附在成品说明里。
 
 | 变量 | 含义 |
 | --- | --- |
 | `<page>`、`<pages>` | 当前页和总页数 |
 | `<name>`、`<amount>`、`<stirs>`、`<recipe>` | 图标名称、份数、翻炒次数或范围、菜谱 ID |
+| `<seconds>` | 汤锅菜谱的炖煮秒数 |
 | `<favorite>`、`<favorite_count>` | 默认菜单中当前玩家的收藏星号和数量 |
 | `<button:next:material>`、`<button:next:name>`、`<button:next:lore>` | 指定控制按钮的配置值 |
 
@@ -41,9 +42,17 @@ ingredients:
 
 自建 UI 可以用 `CookeryCatalog.Ingredient.acceptedItemIds()` 读取替换项。用途是显示可替换物品和共用份数。菜谱的 `stirs()` 与 `maxStirs()` 提供翻炒次数范围。
 
+## 汤锅菜谱
+
+`stockpot-recipes.yml` 与炒锅共用固定食材和可替换食材的写法，另填 `liquid` 和 `cook-ticks`。默认液体 ID 为 `minecraft:water_bucket` 或 `minecraft:lava_bucket`。选定菜谱后，液体类型和食材份数都满足才可炖煮。自由烹饪时，匹配不到精确菜谱会使用 `failed` 的成品。配方可设 `result.carrier: minecraft:air` 空手盛出。
+
+汤锅合盖后在热源上炖煮。未熟开盖时暂停，食材和菜谱有改动会重新计时。改变液体也会重新计时。
+
 ## 锅顶提示
 
 锅顶每排最多三个图标。数字在右下，使用原版 TextDisplay 的透视标记，可越过图标模型渲染。数量始终显示菜谱所需份数，放齐时图标降到固定光照 7、数字变灰。替换项在食谱和锅顶每秒轮播一次。放齐后，两处都定格在该食材位最后放入的物品，菜单中的对应名称变灰。取出材料未达份数时恢复轮播。
+
+炒锅从第一铲开始收起提示。两铲之间不显示，取出或加入食材、换成另一份菜谱时重新显示，并重置这一锅的翻炒次数。汤锅合盖时收起提示，未熟时开盖恢复。自由烹饪没有菜谱提示。
 
 选菜和清除菜谱用原版变换插值，`pot.hints.fade-ticks` 调整持续时间。`pot.hints.height` 从锅所在方块底部量起，默认为 `0.6` 格。提示贴近锅后沿，间距和大小也在 `pot.hints` 配置。
 

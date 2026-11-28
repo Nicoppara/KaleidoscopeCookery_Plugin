@@ -1,5 +1,7 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
+
 import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
@@ -32,7 +34,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
-final class IngredientHints {
+public final class IngredientHints implements net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement {
     private static final int LIGHT = (15 << 4) | (15 << 20);
     private static final int COMPLETE_LIGHT = (7 << 4) | (7 << 20);
     private static final double REAR_OFFSET = .44;
@@ -64,14 +66,15 @@ final class IngredientHints {
         }
     }
 
-    private final PotController pot;
+    private final CookeryPlugin plugin;
+    private final RecipeStation pot;
     private final HintAudience audience;
     private final Style style;
     private final Labels labels;
     private final IngredientRotation ticker;
     private final BooleanSupplier rotationPulse = this::rotateIcons;
     private ItemDisplaySet display;
-    private WokRecipes.MenuRecipe shown;
+    private CookingRecipe shown;
     private Key[] keys = new Key[0];
     private Item[] icons = new Item[0];
     private boolean[] complete = new boolean[0];
@@ -85,7 +88,8 @@ final class IngredientHints {
     private boolean enterAnimation;
     private final Set<UUID> growing = new HashSet<>();
 
-    IngredientHints(PotController pot, HintAudience audience, Style style, Labels labels, IngredientRotation ticker) {
+    IngredientHints(CookeryPlugin plugin, RecipeStation pot, HintAudience audience, Style style, Labels labels, IngredientRotation ticker) {
+        this.plugin = plugin;
         this.pot = pot;
         this.audience = audience;
         this.style = style;
@@ -94,7 +98,7 @@ final class IngredientHints {
     }
 
     static Labels labels(Style style) {
-        Object[] ordinary = new Object[PotController.MAX_INGREDIENTS + 1];
+        Object[] ordinary = new Object[CookingRecipe.MAX_PORTIONS + 1];
         Object[] complete = new Object[ordinary.length];
         var font = net.momirealms.craftengine.libraries.adventure.key.Key.key(style.font());
         var completeColor = TextColor.color(0x999999);
@@ -112,7 +116,7 @@ final class IngredientHints {
 
     private void registerIfLoaded() {
         if (activeWorld == null && pot.blockEntity().world != null) {
-            activeWorld = pot.location().getWorld();
+            activeWorld = (World) pot.blockEntity().world.world().platformWorld();
             audience.add(this);
         }
     }
@@ -139,8 +143,8 @@ final class IngredientHints {
         }
     }
 
-    boolean refresh() {
-        WokRecipes.MenuRecipe wanted = pot.hintRecipe();
+    public boolean refresh() {
+        CookingRecipe wanted = pot.hintRecipe();
         if (wanted == shown) {
             if (shown == null) {
                 return false;
@@ -163,7 +167,7 @@ final class IngredientHints {
         if (display != null) {
             clearSlots();
         } else {
-            display = new ItemDisplaySet(PotController.MAX_INGREDIENTS * 2);
+            display = new ItemDisplaySet(CookingRecipe.MAX_PORTIONS * 2);
         }
         shown = wanted;
         keys = new Key[wanted.ingredients().size()];
@@ -343,14 +347,16 @@ final class IngredientHints {
         return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(i * 2 + 1), metadata);
     }
 
-    void show(Player player) {
+    @Override
+    public void show(Player player) {
         if (shown != null && near(player) && !display.hasViewer(player)) {
             display.show(player);
             syncRotation();
         }
     }
 
-    void update(Player player) {
+    @Override
+    public void update(Player player) {
         if (shown == null || !near(player)) {
             return;
         }
@@ -366,7 +372,7 @@ final class IngredientHints {
             }
             player.sendPacket(zero, false);
             if (fadeTask == null) {
-                fadeTask = Bukkit.getScheduler().runTaskLater(pot.plugin(), () -> {
+                fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
                     fadeTask = null;
                     enterAnimation = false;
                     TrackedPlayers.forEach(pot.blockEntity(), viewer -> {
@@ -379,7 +385,8 @@ final class IngredientHints {
         }
     }
 
-    void hide(Player player) {
+    @Override
+    public void hide(Player player) {
         if (display != null) {
             display.hide(player);
             syncRotation();
@@ -399,7 +406,7 @@ final class IngredientHints {
                 viewer.sendPacket(shrink, false);
             }
         });
-        fadeTask = Bukkit.getScheduler().runTaskLater(pot.plugin(), () -> {
+        fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             fadeTask = null;
             TrackedPlayers.forEach(pot.blockEntity(), this::hide);
             clearSlots();
@@ -434,7 +441,13 @@ final class IngredientHints {
         }
     }
 
-    void deactivate() {
+    @Override
+    public void activate() {
+        refresh();
+    }
+
+    @Override
+    public void deactivate() {
         ticker.stop(rotationPulse);
         unregister();
         cancelFade();

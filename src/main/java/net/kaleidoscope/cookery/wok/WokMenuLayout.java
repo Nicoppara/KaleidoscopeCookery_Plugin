@@ -14,13 +14,18 @@ import java.util.Set;
 
 record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer> ingredients,
                      int resultSlot, Style recipeStyle, Style ingredientStyle, Style resultStyle,
-                     Map<String, Widget> controls, List<Widget> extras) {
+                     Map<String, Widget> controls, List<Widget> extras, Detail carrier, Detail liquid) {
     enum Sender { PLAYER, OP, CONSOLE }
     record Action(Sender sender, String command) {}
     record Style(Key item, String name, List<String> lore, boolean hideTooltip, List<Action> commands) {}
     record Widget(List<Integer> slots, Style style) {}
+    record Detail(int slot, Style style) {}
 
     static WokMenuLayout load(SectionNode yaml) {
+        return load(yaml, false);
+    }
+
+    static WokMenuLayout load(SectionNode yaml, boolean hasLiquid) {
         Object configuredRows = yaml.getValue(Route.from("rows"));
         int rows = configuredRows instanceof Number number ? number.intValue() : 0;
         if (rows < 1 || rows > 6) {
@@ -65,8 +70,24 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
                 extras.add(widget);
             }
         }
+        Detail carrier = detail(yaml, "carrier", rows, used, center % 9 > 0 ? center - 1 : -1);
+        Detail liquid = hasLiquid ? detail(yaml, "liquid", rows, used, center % 9 < 8 ? center + 1 : -1) : null;
         return new WokMenuLayout(rows, yaml.getStringOrDefault("炒锅食谱", Route.from("title")), recipeSlots, ingredientSlots,
-                center, style(recipes), style(ingredients), style(result), Map.copyOf(controls), List.copyOf(extras));
+                center, style(recipes), style(ingredients), style(result), Map.copyOf(controls), List.copyOf(extras), carrier, liquid);
+    }
+
+    private static Detail detail(SectionNode yaml, String name, int rows, Set<Integer> used, int fallback) {
+        var section = yaml.getSectionOrNull(Route.from(name));
+        if (section == null) {
+            return fallback >= 0 && used.add(fallback)
+                    ? new Detail(fallback, new Style(null, "<white><name>", null, false, List.of())) : null;
+        }
+        List<Integer> slots = slots(section, rows);
+        if (slots.size() != 1) {
+            throw invalid(section.route().toString(), "expected a single slot");
+        }
+        reserve(used, slots, section);
+        return new Detail(slots.getFirst(), style(section));
     }
 
     private static Widget widget(SectionNode section, int rows) {

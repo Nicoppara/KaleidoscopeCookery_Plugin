@@ -77,7 +77,16 @@ final class StockpotLid implements BlockEntityElement {
         Object delta = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
                 .interpolation(FRAME_TICKS, 0).meta(view.id(0));
         view.updateMetadata(0, full(), delta);
-        TrackedPlayers.forEach(entity, view::update);
+        if (view.hasViewers()) {
+            if (index == target) {
+                TrackedPlayers.forEach(entity, view::update);
+            } else {
+                var viewers = TrackedPlayers.snapshotInRange(entity, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
+                for (int i = 0; i < viewers.size(); i++) {
+                    view.update(viewers.get(i));
+                }
+            }
+        }
         ticks = FRAME_TICKS;
     }
 
