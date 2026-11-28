@@ -73,17 +73,17 @@ public final class PotElement implements BlockEntityElement {
         hints.update(player);
     }
 
-    // 烧焦时降低亮度
-    void updateBrightness(int brightness) {
-        List<Object> packets = new ArrayList<>();
-        for (int i = 0; i < SLOTS; i++) {
-            if (display.spawn(i) != null) {
-                packets.add(ItemDisplayPackets.builder().brightness(brightness).meta(display.id(i)));
-            }
+    // 烧焦阶段只有一个成品，保留最新亮度供后进入区块的玩家读取
+    void updateBurntBrightness(int brightness) {
+        if (display.spawn(0) == null) {
+            return;
         }
-        if (!packets.isEmpty()) {
-            Object bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
-            TrackedPlayers.forEach(controller.blockEntity(), player -> player.sendPacket(bundle, false));
+        int id = display.id(0);
+        Object full = itemPose(0, rendered[0]).brightness(brightness).meta(id);
+        Object delta = ItemDisplayPackets.builder().brightness(brightness).meta(id);
+        display.updateMetadata(0, full, delta);
+        if (display.hasViewers()) {
+            TrackedPlayers.forEach(controller.blockEntity(), display::update);
         }
     }
 
@@ -98,19 +98,23 @@ public final class PotElement implements BlockEntityElement {
         }
 
         Random random = new Random(controller.seed() + index);
-        float stackHeight = index * 0.025f;
         float angle = (float) Math.toRadians(index * 45 + random.nextFloat() * 90);
         this.randomAngles[index] = angle;
 
-        ItemDisplayPackets packets = ItemDisplayPackets.at(basePos)
+        ItemDisplayPackets packets = itemPose(index, item);
+        if (controller.stage() == PotStage.BURNT) {
+            packets.brightness(burntBrightness(controller.currentTick(), controller.burntToCharcoalTime()));
+        }
+        display.setPackets(index, packets.spawn(display.id(index), display.uuid(index)), packets.meta(display.id(index)));
+    }
+
+    private ItemDisplayPackets itemPose(int index, Item item) {
+        return ItemDisplayPackets.at(basePos)
                 .item(item)
                 .scale(0.5f)
-                .translation(0, stackHeight, 0)
-                .rotation(angle)
+                .translation(0, index * 0.025f, 0)
+                .rotation(randomAngles[index])
                 .itemTransform((byte) 8);
-
-        if (controller.stage() == PotStage.BURNT) packets.brightness(burntBrightness(controller.currentTick(), controller.burntToCharcoalTime()));
-        display.setPackets(index, packets.spawn(display.id(index), display.uuid(index)), packets.meta(display.id(index)));
     }
 
     public void refreshPackets() {

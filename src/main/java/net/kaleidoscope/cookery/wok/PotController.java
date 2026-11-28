@@ -7,6 +7,7 @@ import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
+import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.entity.EquipmentSlot;
@@ -51,6 +52,8 @@ final class PotController extends BlockEntityController {
     private final Property<Boolean> oilProperty;
     private final PotElement element;
     private final Object belowPos;
+    private final SleepingBlockEntityTicker<PotController> ticker =
+            new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.tick());
     private final List<Item> ingredients = new ArrayList<>(MAX_INGREDIENTS);
     private PotStage stage = PotStage.IDLE;
     private Item result = Item.empty();
@@ -80,6 +83,7 @@ final class PotController extends BlockEntityController {
         this.belowPos = HeatSource.belowPosition(entity.pos);
         this.element = new PotElement(this, new WorldPosition(null,
                 entity.pos.x() + 0.5, entity.pos.y() + 0.1, entity.pos.z() + 0.5));
+        ticker.sleep();
     }
 
     boolean interact(Player player) {
@@ -210,6 +214,7 @@ final class PotController extends BlockEntityController {
         }
         stirs++;
         stirringTicks = STIR_TICKS;
+        ticker.wakeUp();
         cook = player;
         changed();
         element.playStirFryAnimation();
@@ -269,6 +274,8 @@ final class PotController extends BlockEntityController {
             if (stirringTicks > 0 && --stirringTicks == 0) {
                 if (stirs >= requiredStirs) {
                     finish();
+                } else {
+                    ticker.sleep();
                 }
                 cook = null;
                 changed();
@@ -293,7 +300,7 @@ final class PotController extends BlockEntityController {
             }
         } else if (stage == PotStage.BURNT && currentTick % 26 == 0) {
             int brightness = PotElement.burntBrightness(currentTick, rules.burnTicks());
-            element.updateBrightness(brightness);
+            element.updateBurntBrightness(brightness);
         }
         changed();
     }
@@ -302,6 +309,8 @@ final class PotController extends BlockEntityController {
         if (!setDish(recipe, PotStage.DONE, rules.serveTicks())) {
             stage = PotStage.IDLE;
             stirs = 0;
+            ticker.sleep();
+            refreshHints();
             if (cook != null) {
                 tell(cook, "unavailable");
             }
@@ -342,6 +351,7 @@ final class PotController extends BlockEntityController {
         requiredStirs = 0;
         recipe = null;
         currentTick = 0;
+        ticker.sleep();
         syncDisplay();
     }
 
@@ -503,7 +513,7 @@ final class PotController extends BlockEntityController {
 
     @Override
     public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world, ImmutableBlockState state) {
-        return createTickerHelper((w, pos, s, controller) -> tick());
+        return createTickerHelper(ticker);
     }
 
     @Override
@@ -618,6 +628,12 @@ final class PotController extends BlockEntityController {
                     stirringTicks = 1;
                 }
             }
+        }
+        // 只在翻炒动画和出锅倒计时需要推进时进入 CE 的活跃 tick 列表
+        if (stage == PotStage.DONE || stage == PotStage.BURNT || (stage == PotStage.COOKING && stirringTicks > 0)) {
+            ticker.wakeUp();
+        } else {
+            ticker.sleep();
         }
         element.refreshPackets();
         element.refreshHints();
