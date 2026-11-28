@@ -30,6 +30,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
@@ -60,6 +61,7 @@ final class PotController extends BlockEntityController {
     private int requiredStirs;
     private WokRecipes.Dish recipe;
     private WokRecipes.MenuRecipe selected;
+    private int[] selectedCounts;
     private final Map<Key, Integer> quantities = new HashMap<>();
     private int selectionRevision;
     private int stirringTicks;
@@ -127,6 +129,7 @@ final class PotController extends BlockEntityController {
             Item extracted = ingredients.removeLast();
             Key id = extracted.id();
             requiredStirs -= rules.effort(id);
+            adjustSelectedCount(id, -1);
             int remaining = quantities.get(id) - 1;
             if (remaining == 0) {
                 quantities.remove(id);
@@ -141,13 +144,17 @@ final class PotController extends BlockEntityController {
         if (effort == 0) {
             return false;
         }
-        if (selected != null && quantities.getOrDefault(mainId, 0) >= selected.ingredients().getOrDefault(mainId, 0)) {
+        int slot = selected == null ? -1 : selected.slot(mainId);
+        if (selected != null && (slot < 0 || selectedCounts[slot] >= selected.ingredients().get(slot).amount())) {
             tell(player, "ingredient-not-needed");
             return true;
         }
         if (ingredients.size() < MAX_INGREDIENTS) {
             ingredients.add(main.copyWithCount(1));
             quantities.merge(mainId, 1, Integer::sum);
+            if (slot >= 0) {
+                selectedCounts[slot]++;
+            }
             requiredStirs += effort;
             takeOne(player, InteractionHand.MAIN_HAND, main);
             syncDisplay();
@@ -186,9 +193,12 @@ final class PotController extends BlockEntityController {
         }
         if (stage == PotStage.IDLE) {
             if (selected == null) {
-                recipe = rules.recipes().getOrDefault(quantities, rules.failed());
+                recipe = rules.match(quantities, ingredients.size());
+                if (recipe == null) {
+                    recipe = rules.failed();
+                }
             } else {
-                if (!selected.ingredients().equals(quantities)) {
+                if (!selectedComplete()) {
                     tell(player, "ingredient-missing");
                     return true;
                 }
@@ -322,6 +332,9 @@ final class PotController extends BlockEntityController {
     private void reset() {
         ingredients.clear();
         quantities.clear();
+        if (selectedCounts != null) {
+            Arrays.fill(selectedCounts, 0);
+        }
         result = Item.empty();
         carrier = AIR;
         stage = PotStage.IDLE;
@@ -389,6 +402,7 @@ final class PotController extends BlockEntityController {
             return true;
         }
         selected = next;
+        selectedCounts = next == null ? null : new int[next.ingredients().size()];
         selectionRevision++;
         if (next != null) {
             quantities.clear();
@@ -397,12 +411,13 @@ final class PotController extends BlockEntityController {
             while (iterator.hasNext()) {
                 Item item = iterator.next();
                 Key id = item.id();
-                int kept = quantities.getOrDefault(id, 0);
-                if (kept >= next.ingredients().getOrDefault(id, 0)) {
+                int slot = next.slot(id);
+                if (slot < 0 || selectedCounts[slot] >= next.ingredients().get(slot).amount()) {
                     iterator.remove();
                     drop(item);
                 } else {
-                    quantities.put(id, kept + 1);
+                    quantities.merge(id, 1, Integer::sum);
+                    selectedCounts[slot]++;
                     requiredStirs += rules.effort(id);
                 }
             }
@@ -411,8 +426,33 @@ final class PotController extends BlockEntityController {
         return true;
     }
 
-    Map<Key, Integer> neededIngredients() {
-        return stage == PotStage.IDLE && selected != null ? selected.ingredients() : Map.of();
+    WokRecipes.MenuRecipe hintRecipe() {
+        return stage == PotStage.IDLE ? selected : null;
+    }
+
+    int selectedCount(int slot) {
+        return selectedCounts[slot];
+    }
+
+    private boolean selectedComplete() {
+        if (selected.portions() != ingredients.size()) {
+            return false;
+        }
+        for (int slot = 0; slot < selectedCounts.length; slot++) {
+            if (selectedCounts[slot] != selected.ingredients().get(slot).amount()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void adjustSelectedCount(Key item, int delta) {
+        if (selected != null) {
+            int slot = selected.slot(item);
+            if (slot >= 0) {
+                selectedCounts[slot] += delta;
+            }
+        }
     }
 
     int loadedCount(Key id) {
@@ -532,6 +572,7 @@ final class PotController extends BlockEntityController {
         ingredients.clear();
         quantities.clear();
         selected = rules.catalog().get(data.getString("selected_recipe", ""));
+        selectedCounts = selected == null ? null : new int[selected.ingredients().size()];
         requiredStirs = 0;
         recipe = null;
         ListTag storedIngredients = data.getList("ingredients");
@@ -542,6 +583,7 @@ final class PotController extends BlockEntityController {
                     ingredients.add(item);
                     Key id = item.id();
                     quantities.merge(id, 1, Integer::sum);
+                    adjustSelectedCount(id, 1);
                     requiredStirs += rules.effort(id);
                 }
             }
@@ -558,7 +600,7 @@ final class PotController extends BlockEntityController {
         stirringTicks = data.getInt("stir_animation_ticks", 0);
         if (stage == PotStage.COOKING) {
             String resultId = data.getString("recipe_result", null);
-            recipe = resultId == null ? rules.match(ingredients) : new WokRecipes.Dish(
+            recipe = resultId == null ? rules.match(quantities, ingredients.size()) : new WokRecipes.Dish(
                     Key.of(resultId), Key.of(data.getString("recipe_carrier", AIR.asString())));
             if (recipe == null || (requiredStirs == 0 && resultId == null)) {
                 stage = PotStage.IDLE;

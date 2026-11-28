@@ -153,11 +153,11 @@ final class RecipeMenu {
             if (preview != null) {
                 put(layout.resultSlot(), layout.resultStyle(), icon(preview.dish().item()), preview, 1, null);
                 int index = 0;
-                for (var ingredient : preview.ingredients().entrySet()) {
-                    ItemStack icon = icon(ingredient.getKey());
+                for (var ingredient : preview.ingredients()) {
+                    ItemStack icon = ingredientIcon(ingredient);
                     if (!icon.isEmpty()) {
-                        icon.setAmount(Math.min(ingredient.getValue(), icon.getMaxStackSize()));
-                        put(layout.ingredients().get(index), layout.ingredientStyle(), icon, preview, ingredient.getValue(), null);
+                        icon.setAmount(Math.min(ingredient.amount(), icon.getMaxStackSize()));
+                        put(layout.ingredients().get(index), layout.ingredientStyle(), icon, preview, ingredient.amount(), null);
                     }
                     index++;
                 }
@@ -181,6 +181,23 @@ final class RecipeMenu {
             for (int index = 0; index < frame.length; index++) {
                 pane.setItem(index, frame[index]);
             }
+        }
+
+        private ItemStack ingredientIcon(WokRecipes.Ingredient ingredient) {
+            var options = ingredient.accepts();
+            ItemStack icon = icon(options.getFirst());
+            if (icon.isEmpty() || options.size() == 1) {
+                return icon;
+            }
+            var name = Component.text().append(icon.effectiveName());
+            for (int i = 1; i < options.size(); i++) {
+                ItemStack alternative = icon(options.get(i));
+                if (!alternative.isEmpty()) {
+                    name.append(Component.text(" / ")).append(alternative.effectiveName());
+                }
+            }
+            icon.editMeta(meta -> meta.itemName(name.build()));
+            return icon;
         }
 
         private void widget(WokMenuLayout.Widget widget, boolean enabled, Runnable action) {
@@ -242,10 +259,18 @@ final class RecipeMenu {
                             ? Component.text("★ ", net.kyori.adventure.text.format.NamedTextColor.GOLD) : Component.empty()),
                     Placeholder.unparsed("favorite_count", Integer.toString(favorites.size())),
                     Placeholder.unparsed("amount", Integer.toString(amount)),
-                    Placeholder.unparsed("stirs", recipe == null ? "" : Integer.toString(recipe.stirs())),
+                    Placeholder.unparsed("stirs", stirText(recipe)),
                     Placeholder.unparsed("page", Integer.toString(page + 1)),
                     Placeholder.unparsed("pages", Integer.toString(pages())),
                     Placeholder.unparsed("recipe", recipe == null ? "" : recipe.id()));
+        }
+
+        private String stirText(WokRecipes.MenuRecipe recipe) {
+            if (recipe == null) {
+                return "";
+            }
+            return recipe.stirs() == recipe.maxStirs() ? Integer.toString(recipe.stirs())
+                    : recipe.stirs() + "–" + recipe.maxStirs();
         }
 
         private TagResolver vars(WokRecipes.MenuRecipe recipe, Component name, int amount) {

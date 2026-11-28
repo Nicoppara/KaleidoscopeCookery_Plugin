@@ -21,9 +21,9 @@ record WokCatalog(Map<String, Food> wokFoods, Map<String, Recipe> wokRecipes,
     private static Map<String, Recipe> recipes(WokRecipes rules) {
         Map<String, Recipe> result = new LinkedHashMap<>();
         for (var recipe : rules.catalog().values()) {
-            var ingredients = recipe.ingredients().entrySet().stream()
-                    .map(entry -> new Ingredient(entry.getKey().asString(), entry.getValue())).toList();
-            result.put(recipe.id(), new Recipe(recipe.id(), dish(recipe.dish()), recipe.stirs(), ingredients));
+            var ingredients = recipe.ingredients().stream().map(group -> new Ingredient(group.accepts().getFirst().asString(),
+                    group.amount(), group.accepts().stream().map(key -> key.asString()).toList())).toList();
+            result.put(recipe.id(), new Recipe(recipe.id(), dish(recipe.dish()), recipe.stirs(), ingredients, recipe.maxStirs()));
         }
         return Collections.unmodifiableMap(result);
     }

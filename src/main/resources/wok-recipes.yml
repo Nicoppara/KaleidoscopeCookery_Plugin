@@ -1,4 +1,4 @@
-# 食材必须全部相同且数量完全相等。minecraft:air 表示空手出锅
+# 每个食材位的份数必须完全相等。minecraft:air 表示空手出锅
 recipes:
   simple_baked_potato:
     ingredients:
@@ -66,4 +66,18 @@ recipes:
       minecraft:sugar: 3
     result:
       item: kaleidoscopecookery:sweet_and_sour_pork
+      carrier: minecraft:bowl
+  nine_ingredient_stew:
+    ingredients:
+      - {amount: 1, accepts: [minecraft:rabbit]}
+      - {amount: 1, accepts: [minecraft:beef]}
+      - {amount: 1, accepts: [minecraft:brown_mushroom]}
+      - {amount: 1, accepts: [minecraft:beetroot]}
+      - {amount: 1, accepts: [minecraft:kelp]}
+      - {amount: 1, accepts: [minecraft:wheat]}
+      - {amount: 1, accepts: [minecraft:pumpkin]}
+      - {amount: 1, accepts: [minecraft:sugar]}
+      - {amount: 1, accepts: [minecraft:carrot, minecraft:potato]}
+    result:
+      item: minecraft:rabbit_stew
       carrier: minecraft:bowl

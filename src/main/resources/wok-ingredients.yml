@@ -22,3 +22,13 @@ ingredients:
     stirs: 2
   minecraft:sugar:
     stirs: 1
+  minecraft:carrot:
+    stirs: 2
+  minecraft:brown_mushroom:
+    stirs: 1
+  minecraft:beetroot:
+    stirs: 1
+  minecraft:wheat:
+    stirs: 1
+  minecraft:pumpkin:
+    stirs: 1

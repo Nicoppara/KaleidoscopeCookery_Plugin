@@ -28,11 +28,10 @@ import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-import java.util.Map;
 
 final class IngredientHints {
     private static final int LIGHT = (15 << 4) | (15 << 20);
-    private static final int COMPLETE_LIGHT = (12 << 4) | (12 << 20);
+    private static final int COMPLETE_LIGHT = (7 << 4) | (7 << 20);
     private static final double REAR_OFFSET = .44;
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
@@ -53,7 +52,7 @@ final class IngredientHints {
     private final Style style;
     private final Labels labels;
     private ItemDisplaySet display;
-    private Map<Key, Integer> shown = Map.of();
+    private WokRecipes.MenuRecipe shown;
     private Key[] keys = new Key[0];
     private Item[] icons = new Item[0];
     private boolean[] complete = new boolean[0];
@@ -77,7 +76,7 @@ final class IngredientHints {
         Object[] ordinary = new Object[PotController.MAX_INGREDIENTS + 1];
         Object[] complete = new Object[ordinary.length];
         var font = net.momirealms.craftengine.libraries.adventure.key.Key.key(style.font());
-        var completeColor = TextColor.color(0xbfbfbf);
+        var completeColor = TextColor.color(0x999999);
         for (int i = 1; i < ordinary.length; i++) {
             String number = Integer.toString(i);
             ordinary[i] = ComponentUtils.adventureToMinecraft(Component.text(number, NamedTextColor.WHITE).font(font));
@@ -110,7 +109,7 @@ final class IngredientHints {
     }
 
     void enter(Player player) {
-        if (!shown.isEmpty() && display != null && !display.hasViewer(player)) {
+        if (shown != null && display != null && !display.hasViewer(player)) {
             var chunk = pot.blockEntity().world.getChunkAtIfLoaded(chunkX(), chunkZ());
             if (chunk != null && chunk.getTrackedBy().contains(player)) {
                 display.show(player);
@@ -119,15 +118,16 @@ final class IngredientHints {
     }
 
     boolean refresh() {
-        Map<Key, Integer> wanted = pot.neededIngredients();
+        WokRecipes.MenuRecipe wanted = pot.hintRecipe();
         if (wanted == shown) {
-            if (!shown.isEmpty()) {
-                registerIfLoaded();
+            if (shown == null) {
+                return false;
             }
+            registerIfLoaded();
             return updateQuantities();
         }
-        if (wanted.isEmpty()) {
-            shown = wanted;
+        if (wanted == null) {
+            shown = null;
             unregister();
             fadeOut();
             return false;
@@ -139,7 +139,7 @@ final class IngredientHints {
             display = new ItemDisplaySet(PotController.MAX_INGREDIENTS * 2);
         }
         shown = wanted;
-        keys = wanted.keySet().toArray(Key[]::new);
+        keys = new Key[wanted.ingredients().size()];
         icons = new Item[keys.length];
         complete = new boolean[keys.length];
         var state = pot.blockEntity().blockState;
@@ -160,8 +160,11 @@ final class IngredientHints {
             double z = rearZ + facing.stepX() * offset;
             int iconSlot = index * 2;
             int textSlot = iconSlot + 1;
+            var ingredient = wanted.ingredients().get(index);
+            int loaded = pot.selectedCount(index);
+            keys[index] = visibleItem(ingredient, loaded, null);
             icons[index] = Item.byId(keys[index]);
-            complete[index] = pot.loadedCount(keys[index]) >= wanted.get(keys[index]);
+            complete[index] = loaded >= ingredient.amount();
             if (icons[index] != null && !icons[index].isEmpty()) {
                 var location = new WorldPosition(null, x, y, z);
                 var packet = icon(index);
@@ -181,25 +184,56 @@ final class IngredientHints {
     }
 
     private boolean updateQuantities() {
-        if (shown.isEmpty()) {
-            return false;
-        }
         boolean changed = false;
         for (int i = 0; i < keys.length; i++) {
-            boolean next = pot.loadedCount(keys[i]) >= shown.get(keys[i]);
-            if (next == complete[i]) {
+            var ingredient = shown.ingredients().get(i);
+            int loaded = pot.selectedCount(i);
+            boolean next = loaded >= ingredient.amount();
+            boolean changedBrightness = next != complete[i];
+            Key key = visibleItem(ingredient, loaded, keys[i]);
+            boolean changedIcon = !keys[i].equals(key);
+            if (!changedBrightness && !changedIcon) {
                 continue;
             }
             complete[i] = next;
-            int slot = i * 2;
-            if (display.spawn(slot) != null) {
-                display.updateMetadata(slot, icon(i),
-                        ItemDisplayPackets.builder().brightness(brightness(i)).meta(display.id(slot)));
+            if (changedIcon) {
+                keys[i] = key;
+                icons[i] = Item.byId(key);
             }
-            display.updateMetadata(slot + 1, text(i), text(i, false));
+            int slot = i * 2;
+            if (display.spawn(slot) != null && icons[i] != null && !icons[i].isEmpty()) {
+                var delta = ItemDisplayPackets.builder();
+                if (changedIcon) {
+                    delta.item(icons[i]);
+                }
+                if (changedBrightness) {
+                    delta.brightness(brightness(i));
+                }
+                display.updateMetadata(slot, icon(i), delta.meta(display.id(slot)));
+            }
+            if (changedBrightness) {
+                display.updateMetadata(slot + 1, text(i), text(i, false));
+            }
             changed = true;
         }
         return changed;
+    }
+
+    private Key visibleItem(WokRecipes.Ingredient ingredient, int loaded, Key previous) {
+        var accepts = ingredient.accepts();
+        if (loaded == 0 || accepts.size() == 1) {
+            return accepts.getFirst();
+        }
+        // 收到替换食材时更新一次图标，混合投料时保留仍在锅里的图标
+        if (previous != null && pot.loadedCount(previous) > 0) {
+            return previous;
+        }
+        for (int i = 0; i < accepts.size(); i++) {
+            if (pot.loadedCount(accepts.get(i)) > 0) {
+                return accepts.get(i);
+            }
+        }
+        return accepts.getFirst();
     }
 
     private Object icon(int i) {
@@ -217,7 +251,7 @@ final class IngredientHints {
 
     private Object text(int i, boolean full) {
         List<Object> metadata = new ArrayList<>(full ? 6 : 1);
-        int count = shown.get(keys[i]);
+        int count = shown.ingredients().get(i).amount();
         DisplayData.TextDisplayData.Text.addEntityData((complete[i] ? labels.complete() : labels.ordinary())[count], metadata);
         if (full) {
             DisplayData.LeftRotation.addEntityData(rotation, metadata);
@@ -230,13 +264,13 @@ final class IngredientHints {
     }
 
     void show(Player player) {
-        if (!shown.isEmpty() && near(player) && !display.hasViewer(player)) {
+        if (shown != null && near(player) && !display.hasViewer(player)) {
             display.show(player);
         }
     }
 
     void update(Player player) {
-        if (shown.isEmpty() || !near(player)) {
+        if (shown == null || !near(player)) {
             return;
         }
         display.update(player);

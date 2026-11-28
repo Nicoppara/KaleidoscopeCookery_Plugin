@@ -13,7 +13,7 @@
 | 变量 | 含义 |
 | --- | --- |
 | `<page>`、`<pages>` | 当前页和总页数 |
-| `<name>`、`<amount>`、`<stirs>`、`<recipe>` | 图标名称、份数、翻炒次数和菜谱 ID |
+| `<name>`、`<amount>`、`<stirs>`、`<recipe>` | 图标名称、份数、翻炒次数或范围、菜谱 ID |
 | `<favorite>`、`<favorite_count>` | 默认菜单中当前玩家的收藏星号和数量 |
 | `<button:next:material>`、`<button:next:name>`、`<button:next:lore>` | 指定控制按钮的配置值 |
 
@@ -27,8 +27,22 @@
 
 `Bukkit.getServicesManager().load(CookeryCatalog.class)` 取得只读的食材、菜谱和成品目录。自建窗口可用菜谱 ID 自行实现收藏的交互、排序和存储。
 
+## 可替换食材
+
+`wok-recipes.yml` 支持原来的「物品 ID → 份数」映射，也可以给每个食材位配置 `amount` 和 `accepts`。
+
+```yaml
+ingredients:
+  - {amount: 1, accepts: [minecraft:rabbit]}
+  - {amount: 1, accepts: [minecraft:carrot, minecraft:potato]}
+```
+
+同一食材位的替换项合计须达到指定份数，同一物品 ID 在一道菜里只能出现在一个食材位。九味兔肉煲用八种固定食材和一份胡萝卜或土豆。放土豆需翻炒 10 次，放胡萝卜需 11 次。自由烹饪时先匹配固定配方，再按总份数查询有替换项的菜谱。同份数的可替换配方按配置顺序匹配。
+
+自建 UI 可以用 `CookeryCatalog.Ingredient.acceptedItemIds()` 读取替换项。用途是显示可替换物品和共用份数。菜谱的 `stirs()` 与 `maxStirs()` 提供翻炒次数范围。
+
 ## 锅顶提示
 
-图标和数字是虚拟 ItemDisplay 与 TextDisplay。数字固定在锅朝向的图标右下。数量始终显示菜谱所需份数，放齐时图标降低亮度、数字变浅灰。选菜和清除菜谱用原版变换插值，`pot.hints.fade-ticks` 调整持续时间。`pot.hints.height` 从锅所在方块底部量起，默认为 `0.6` 格。提示贴近锅后沿，间距和大小也在 `pot.hints` 配置。
+图标和数字是虚拟 ItemDisplay 与 TextDisplay。数字固定在锅朝向的图标右下。数量始终显示菜谱所需份数，放齐时图标降到固定光照 7、数字变灰。有替换项的食材位先显示第一项，投料后显示锅里的实际食材。选菜和清除菜谱用原版变换插值，`pot.hints.fade-ticks` 调整持续时间。`pot.hints.height` 从锅所在方块底部量起，默认为 `0.6` 格。提示贴近锅后沿，间距和大小也在 `pot.hints` 配置。
 
 提示只在锅所在区块和周围一圈区块中显示。范围内同区块移动不会重发，进入边界补发一次当前状态，离开移除一次。锅体和锅中真实烹饪内容继续跟随 CraftEngine 区块追踪，翻炒动画有自己的观众范围。
