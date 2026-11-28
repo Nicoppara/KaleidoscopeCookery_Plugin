@@ -110,3 +110,7 @@ items:
   kaleidoscopecookery:display/stockpot/lava:
     material: paper
     model: kaleidoscopecookery:block/kitchen/stockpot/lava
+
+  kaleidoscopecookery:display/stockpot/finished:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/finished

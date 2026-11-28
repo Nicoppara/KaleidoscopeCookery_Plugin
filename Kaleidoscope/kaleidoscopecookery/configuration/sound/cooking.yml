@@ -1,0 +1,11 @@
+sounds:
+  kaleidoscopecookery:block.stockpot:
+    subtitle: subtitles.kaleidoscopecookery.block.stockpot
+    sounds:
+      - kaleidoscopecookery:block/stockpot/stockpot_0
+      - kaleidoscopecookery:block/stockpot/stockpot_1
+      - kaleidoscopecookery:block/stockpot/stockpot_2
+      - kaleidoscopecookery:block/stockpot/stockpot_3
+      - kaleidoscopecookery:block/stockpot/stockpot_4
+      - kaleidoscopecookery:block/stockpot/stockpot_5
+      - kaleidoscopecookery:block/stockpot/stockpot_6

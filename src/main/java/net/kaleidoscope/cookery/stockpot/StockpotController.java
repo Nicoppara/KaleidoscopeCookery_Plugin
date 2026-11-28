@@ -2,6 +2,7 @@ package net.kaleidoscope.cookery.stockpot;
 
 import net.kaleidoscope.cookery.recipe.CookingRecipe;
 import net.kaleidoscope.cookery.recipe.CookingRecipe.Dish;
+import net.kaleidoscope.cookery.render.CookeryEffects;
 import net.kaleidoscope.cookery.wok.CookeryPlugin;
 import net.kaleidoscope.cookery.wok.HeatSource;
 import net.kaleidoscope.cookery.wok.IngredientHints;
@@ -70,6 +71,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private final CookeryPlugin plugin;
     private final StockpotRecipes rules;
     private final StockpotSurface surface;
+    private final StockpotIngredients food;
     private final StockpotLid lid;
     private final IngredientHints hints;
     private final StockpotTargets targets;
@@ -88,6 +90,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private int remaining;
     private Dish simmering;
     private int untilHeatCheck;
+    private int untilSimmerEffect;
     private boolean heated;
     private Item result = Item.empty();
     private Key carrier = AIR;
@@ -101,6 +104,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         this.lidProperty = lidProperty;
         belowPos = HeatSource.belowPosition(entity.pos);
         surface = new StockpotSurface(entity);
+        food = new StockpotIngredients(entity, facing);
         lid = new StockpotLid(entity, facing);
         hints = plugin.createHints(this);
         closed = entity.blockState.get(lidProperty);
@@ -150,6 +154,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             selectionRevision++;
             if (!closed) {
                 simmering = null;
+                food.reveal(ingredients);
+                CookeryEffects.LID_OPEN.play(blockEntity);
             }
             removeLidTarget();
             lid.move(closed);
@@ -179,9 +185,12 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 player.giveItem(replacement, false);
             }
         }
+        CookeryEffects effect = taking ? liquid == Liquid.LAVA ? CookeryEffects.LAVA_OUT : CookeryEffects.WATER_OUT
+                : filling == Liquid.LAVA ? CookeryEffects.LAVA_IN : CookeryEffects.WATER_IN;
         liquid = filling;
         remaining = 0;
         updateSurface();
+        effect.play(blockEntity);
         player.swingHand(HAND);
     }
 
@@ -190,6 +199,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             Item extracted = ingredients.removeLast();
             counts.compute(extracted.id(), (key, amount) -> amount == 1 ? null : amount - 1);
             player.giveItem(extracted, false);
+            food.refresh(ingredients);
         } else {
             if (liquid == null) {
                 tell(player, "stockpot-need-liquid");
@@ -201,8 +211,12 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 tell(player, "ingredient-not-needed");
                 return;
             }
-            ingredients.add(held.copyWithCount(1));
+            Item added = held.copyWithCount(1);
+            int slotIndex = ingredients.size();
+            ingredients.add(added);
             counts.merge(id, 1, Integer::sum);
+            food.add(slotIndex, added);
+            ticker.wakeUp();
             if (!player.canInstabuild()) {
                 held.shrink(1);
             }
@@ -223,6 +237,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         liquid = null;
         refreshHints();
         updateSurface();
+        CookeryEffects.SERVE.play(blockEntity);
         player.swingHand(HAND);
     }
 
@@ -249,6 +264,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             remaining = recipe == null ? rules.failedTicks() : recipe.cookTicks();
         }
         untilHeatCheck = 0;
+        untilSimmerEffect = 1;
         ticker.wakeUp();
     }
 
@@ -256,9 +272,14 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (surface.animating()) {
             surface.advance();
         }
+        if (food.active() && food.advance()) {
+            (liquid == Liquid.LAVA ? CookeryEffects.FOOD_LAVA : CookeryEffects.FOOD_WATER).play(blockEntity);
+        }
         if (lid.advance()) {
             bodyHit.setInteractionHeight(bodyTargetHeight());
             if (closed) {
+                food.conceal();
+                CookeryEffects.LID_CLOSE.play(blockEntity);
                 startSimmer();
             } else {
                 addLidTarget();
@@ -268,7 +289,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (simmering != null) {
             tickSimmer();
         }
-        if (!surface.animating() && !lid.moving() && simmering == null) {
+        if (!surface.animating() && !lid.moving() && !food.active() && simmering == null) {
             ticker.sleep();
         }
     }
@@ -282,7 +303,10 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 changed();
             }
         }
-        if (heated && --remaining == 0) {
+        if (!heated) {
+            return;
+        }
+        if (--remaining == 0) {
             Item cooked = Item.byId(simmering.item());
             if (cooked == null || cooked.isEmpty()) {
                 plugin.getLogger().warning("Cannot build stockpot item " + simmering.item() + " at " + blockEntity.pos);
@@ -291,9 +315,14 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 carrier = simmering.carrier();
                 ingredients.clear();
                 counts.clear();
+                surface.finish();
+                CookeryEffects.READY.play(blockEntity);
             }
             simmering = null;
             changed();
+        } else if (--untilSimmerEffect == 0) {
+            untilSimmerEffect = 24;
+            CookeryEffects.SIMMER.play(blockEntity);
         }
     }
 
@@ -361,6 +390,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         }
         selectionRevision++;
         remaining = 0;
+        food.refresh(ingredients);
         refreshHints();
         if (closed) {
             startSimmer();
@@ -424,6 +454,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     public void gatherElements(Consumer<BlockEntityElement> elements) {
         elements.accept(surface);
         elements.accept(lid);
+        elements.accept(food);
         elements.accept(hints);
     }
 
@@ -434,6 +465,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (closed) {
             startSimmer();
         } else {
+            food.reveal(ingredients);
             addLidTarget();
             refreshHints();
         }
@@ -469,6 +501,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         hints.deactivate();
         surface.deactivate();
         lid.restore(closed);
+        food.conceal();
         removeTargets();
         super.onUnload();
     }
@@ -478,6 +511,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         ticker.sleep();
         hints.deactivate();
         surface.deactivate();
+        food.conceal();
         removeTargets();
         if (result.isEmpty()) {
             ingredients.forEach(this::drop);
@@ -538,7 +572,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         Tag storedResult = tag.get("stockpot_result");
         result = storedResult == null ? Item.empty() : readItem(storedResult, version);
         carrier = Key.of(tag.getString("stockpot_carrier", AIR.asString()));
-        surface.restore(liquid);
+        surface.restore(liquid, !result.isEmpty());
         lid.restore(closed);
     }
 

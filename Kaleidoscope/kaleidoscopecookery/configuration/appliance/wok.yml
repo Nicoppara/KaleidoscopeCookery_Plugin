@@ -47,36 +47,25 @@ items:
               type: boolean
               default: false
           appearances:
-            north_plain: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: plain, yaw: 180}}
-            south_plain: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: plain, yaw: 0}}
-            east_plain: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: plain, yaw: -90}}
-            west_plain: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: plain, yaw: 90}}
-            north_base: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base, yaw: 180}}
-            south_base: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base, yaw: 0}}
-            east_base: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base, yaw: -90}}
-            west_base: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base, yaw: 90}}
-            north_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: oiled, yaw: 180}}
-            south_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: oiled, yaw: 0}}
-            east_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: oiled, yaw: -90}}
-            west_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: oiled, yaw: 90}}
-            north_base_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base_oiled, yaw: 180}}
-            south_base_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base_oiled, yaw: 0}}
-            east_base_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base_oiled, yaw: -90}}
-            west_base_oil: {template: 'kaleidoscopecookery:wok/appearance', arguments: {model: base_oiled, yaw: 90}}
+            plain: {template: 'kaleidoscopecookery:wok/appearance'}
+            north_support: {template: 'kaleidoscopecookery:wok/support', arguments: {yaw: 180}}
+            south_support: {template: 'kaleidoscopecookery:wok/support', arguments: {yaw: 0}}
+            east_support: {template: 'kaleidoscopecookery:wok/support', arguments: {yaw: -90}}
+            west_support: {template: 'kaleidoscopecookery:wok/support', arguments: {yaw: 90}}
           variants:
-            facing=north,has_base=false,has_oil=false: {appearance: north_plain}
-            facing=south,has_base=false,has_oil=false: {appearance: south_plain}
-            facing=east,has_base=false,has_oil=false: {appearance: east_plain}
-            facing=west,has_base=false,has_oil=false: {appearance: west_plain}
-            facing=north,has_base=true,has_oil=false: {appearance: north_base}
-            facing=south,has_base=true,has_oil=false: {appearance: south_base}
-            facing=east,has_base=true,has_oil=false: {appearance: east_base}
-            facing=west,has_base=true,has_oil=false: {appearance: west_base}
-            facing=north,has_base=false,has_oil=true: {appearance: north_oil}
-            facing=south,has_base=false,has_oil=true: {appearance: south_oil}
-            facing=east,has_base=false,has_oil=true: {appearance: east_oil}
-            facing=west,has_base=false,has_oil=true: {appearance: west_oil}
-            facing=north,has_base=true,has_oil=true: {appearance: north_base_oil}
-            facing=south,has_base=true,has_oil=true: {appearance: south_base_oil}
-            facing=east,has_base=true,has_oil=true: {appearance: east_base_oil}
-            facing=west,has_base=true,has_oil=true: {appearance: west_base_oil}
+            facing=north,has_base=false,has_oil=false: {appearance: plain}
+            facing=south,has_base=false,has_oil=false: {appearance: plain}
+            facing=east,has_base=false,has_oil=false: {appearance: plain}
+            facing=west,has_base=false,has_oil=false: {appearance: plain}
+            facing=north,has_base=true,has_oil=false: {appearance: north_support}
+            facing=south,has_base=true,has_oil=false: {appearance: south_support}
+            facing=east,has_base=true,has_oil=false: {appearance: east_support}
+            facing=west,has_base=true,has_oil=false: {appearance: west_support}
+            facing=north,has_base=false,has_oil=true: {appearance: plain}
+            facing=south,has_base=false,has_oil=true: {appearance: plain}
+            facing=east,has_base=false,has_oil=true: {appearance: plain}
+            facing=west,has_base=false,has_oil=true: {appearance: plain}
+            facing=north,has_base=true,has_oil=true: {appearance: north_support}
+            facing=south,has_base=true,has_oil=true: {appearance: south_support}
+            facing=east,has_base=true,has_oil=true: {appearance: east_support}
+            facing=west,has_base=true,has_oil=true: {appearance: west_support}

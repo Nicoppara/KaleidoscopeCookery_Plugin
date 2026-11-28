@@ -4,6 +4,7 @@ config_factory#wok_displays:
   - {model: base}
   - {model: oiled}
   - {model: base_oiled}
+  - {model: support}
   blueprint:
     items:
       kaleidoscopecookery:display/wok/${model}:

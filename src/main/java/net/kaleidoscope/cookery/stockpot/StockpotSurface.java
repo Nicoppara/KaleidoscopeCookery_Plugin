@@ -7,6 +7,7 @@ import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.WorldPosition;
 
 final class StockpotSurface implements BlockEntityElement {
@@ -15,6 +16,7 @@ final class StockpotSurface implements BlockEntityElement {
     private static final float DEPTH = 4.45f / 16;
     private static final int INTERPOLATION = 5;
     private static final int SPAWN_DELAY = 2;
+    private static final Key FINISHED = Key.of("kaleidoscopecookery", "display/stockpot/finished");
 
     private final BlockEntity entity;
     private final WorldPosition center;
@@ -29,13 +31,13 @@ final class StockpotSurface implements BlockEntityElement {
         center = new WorldPosition(null, pos.x() + .5, pos.y() + .5, pos.z() + .5);
     }
 
-    void restore(StockpotController.Liquid restored) {
+    void restore(StockpotController.Liquid restored, boolean cooked) {
         liquid = restored;
         if (restored == null) {
             view.clear(0);
             model = null;
         } else {
-            loadModel(restored);
+            model = Item.byId(cooked ? FINISHED : restored.model);
             setSpawn(1);
         }
     }
@@ -53,7 +55,7 @@ final class StockpotSurface implements BlockEntityElement {
             ticks = INTERPOLATION + 1;
             return;
         }
-        loadModel(next);
+        model = Item.byId(next.model);
         setSpawn(0);
         flush();
         setHeight(1);
@@ -80,12 +82,23 @@ final class StockpotSurface implements BlockEntityElement {
         return ticks == 0;
     }
 
-    private void loadModel(StockpotController.Liquid current) {
-        model = Item.byId(current.model);
+    void finish() {
+        Item cooked = Item.byId(FINISHED);
+        if (cooked == null || cooked.isEmpty()) {
+            return;
+        }
+        model = cooked;
+        if (view.spawn(0) == null) {
+            setSpawn(1);
+        } else {
+            var delta = ItemDisplayPackets.builder().item(model).meta(view.id(0));
+            view.updateMetadata(0, full(1), delta);
+        }
+        flush();
     }
 
     private void setSpawn(float level) {
-        if (model.isEmpty()) {
+        if (model == null || model.isEmpty()) {
             return;
         }
         var packets = ItemDisplayPackets.at(center);

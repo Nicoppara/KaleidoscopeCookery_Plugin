@@ -44,7 +44,6 @@ final class PotController extends BlockEntityController implements RecipeStation
 
     private final CookeryPlugin plugin;
     private final WokRecipes rules;
-    private final Property<Boolean> oilProperty;
     private final PotElement element;
     private final Object belowPos;
     private final SleepingBlockEntityTicker<PotController> ticker =
@@ -74,7 +73,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         super(entity);
         this.plugin = plugin;
         this.rules = rules;
-        this.oilProperty = oilProperty;
+        this.oiled = entity.blockState.get(oilProperty);
         this.belowPos = HeatSource.belowPosition(entity.pos);
         this.element = new PotElement(this, new WorldPosition(null,
                 entity.pos.x() + 0.5, entity.pos.y() + 0.1, entity.pos.z() + 0.5));
@@ -216,7 +215,8 @@ final class PotController extends BlockEntityController implements RecipeStation
                 ThreadLocalRandom.current().nextDouble() < rules.damageChance()) {
             shovel.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }
-        action(player, hand, WokSound.STIR);
+        markAction();
+        player.swingHand(hand);
         return true;
     }
 
@@ -369,8 +369,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             return;
         }
         oiled = value;
-        BlockStates.sync(blockEntity, BlockStates.with(blockEntity.blockState, oilProperty, value));
-        blockEntity.updateConstantRenderers();
+        element.refreshPan();
     }
 
     private void syncDisplay() {
@@ -517,6 +516,7 @@ final class PotController extends BlockEntityController implements RecipeStation
     int currentTick() { return currentTick; }
     int burntToCharcoalTime() { return rules.burnTicks(); }
     long seed() { return seed; }
+    boolean oiled() { return oiled; }
 
     List<Item> displayItems() {
         return result.isEmpty() ? ingredients : List.of(result);
@@ -619,7 +619,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         result = storedResults == null || storedResults.isEmpty()
                 ? Item.empty() : readItem(storedResults.iterator().next(), version);
         carrier = Key.of(data.getString("carrier", AIR.asString()));
-        oiled = data.getBoolean("has_oil", false);
+        oiled = data.getBoolean("has_oil", oiled);
         seed = data.getLong("seed", seed);
         stirs = data.getInt("stir_fry_count", 0);
         stage = PotStage.fromSaveId(data.getInt("cooking_status", 0));

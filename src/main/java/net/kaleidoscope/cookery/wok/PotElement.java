@@ -1,5 +1,6 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.render.CookeryEffects;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
@@ -18,24 +19,30 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class PotElement implements BlockEntityElement {
     private static final int SLOTS = PotController.MAX_INGREDIENTS;
-    private static final int FRAME_TICKS = 3;
-    private static final int FRAME_COUNT = 8;
-    static final int STIR_TICKS = FRAME_TICKS * FRAME_COUNT;
+    private static final int[] START = {0, 4, 5, 7, 10, 13, 16, 20};
+    private static final int[] DURATION = {4, 1, 2, 3, 3, 3, 4, 4};
+    private static final float[] HEIGHT = {0, 0, .22f, .68f, 1, .65f, .055f, 0};
+    private static final float[] TRAVEL = {.12f, .12f, -.20f, -.23f, -.11f, .035f, .022f, 0};
+    private static final int[] SPIN = {5, 5, -34, -97, -191, -251, -340, -360};
+    static final int STIR_TICKS = 24;
 
     private record StirAnimation(float[] peaks, List<Player> recipients) {}
 
     private final PotController controller;
     private final WorldPosition basePos;
     private final IngredientHints hints;
+    private final WokPan pan;
     private final ItemDisplaySet display = new ItemDisplaySet(SLOTS);
     private final Item[] rendered = new Item[SLOTS];
     private final float[] randomAngles = new float[SLOTS];
     private StirAnimation animation;
+    private int nextFrame;
 
     public PotElement(@NotNull PotController controller, @NotNull WorldPosition position) {
         this.controller = controller;
         this.basePos = position;
         this.hints = controller.plugin().createHints(controller);
+        this.pan = new WokPan(controller.blockEntity(), DURATION);
     }
 
     @Override
@@ -52,18 +59,21 @@ public final class PotElement implements BlockEntityElement {
 
     @Override
     public void update(@NotNull Player player) {
+        pan.update(player);
         display.update(player);
         hints.update(player);
     }
 
     @Override
     public void show(@NotNull Player player) {
+        pan.show(player);
         display.show(player);
         hints.show(player);
     }
 
     @Override
     public void hide(@NotNull Player player) {
+        pan.hide(player);
         display.hide(player);
         hints.hide(player);
     }
@@ -120,7 +130,14 @@ public final class PotElement implements BlockEntityElement {
                 .itemTransform((byte) 8);
     }
 
+    void refreshPan() {
+        if (pan.refresh(controller.oiled())) {
+            TrackedPlayers.forEach(controller.blockEntity(), pan::update);
+        }
+    }
+
     public void refreshPackets() {
+        pan.refresh(controller.oiled());
         List<Item> items = controller.displayItems();
         for (int i = 0; i < SLOTS; i++) {
             refreshSlotPacket(i, i < items.size() ? items.get(i) : null);
@@ -137,61 +154,64 @@ public final class PotElement implements BlockEntityElement {
         if (ingredientCount == 0) {
             return;
         }
-        // 一铲只取一次范围内观众，后续的帧由炒锅的 CE ticker 推进
+        // 一铲只取一次观众，空闲时不建立动画数据
         List<Player> recipients = TrackedPlayers.snapshotInRange(controller.blockEntity(), controller.animChunkRadius());
         if (recipients.isEmpty()) {
             return;
         }
-
         ThreadLocalRandom random = ThreadLocalRandom.current();
         float[] peaks = new float[ingredientCount];
         for (int i = 0; i < ingredientCount; i++) {
-            peaks[i] = (i * 0.025f) + (0.3f + random.nextFloat() * 0.6f);
+            peaks[i] = .27f + random.nextFloat() * .29f;
         }
         animation = new StirAnimation(peaks, recipients);
-        sendStirFrame(animation, 1);
+        nextFrame = 1;
+        sendStirFrame(animation, 0);
     }
 
     void advanceStirAnimation(int remaining) {
         StirAnimation current = animation;
-        if (current == null || remaining % FRAME_TICKS != 0) {
+        if (current == null || STIR_TICKS - remaining != START[nextFrame]) {
             return;
         }
-        int step = FRAME_COUNT + 1 - remaining / FRAME_TICKS;
-        sendStirFrame(current, step);
-        if (step == FRAME_COUNT) {
+        int step = nextFrame++;
+        // 后撤后停一拍，沿用客户端上一帧，无需发送重复的变换
+        if (step != 1) {
+            sendStirFrame(current, step);
+        }
+        if (nextFrame == START.length) {
             animation = null;
         }
     }
 
     private void sendStirFrame(StirAnimation current, int step) {
         float[] peaks = current.peaks();
-        List<Object> packets = new ArrayList<>(peaks.length);
-        float xRot = (float) Math.toRadians(step == FRAME_COUNT ? -90 : -90 - (90 * step));
+        List<Object> packets = new ArrayList<>(peaks.length + 3);
+        Object body = pan.frame(step);
+        if (body != null) {
+            packets.add(body);
+        }
+        float moveX = pan.forwardX * TRAVEL[step];
+        float moveZ = pan.forwardZ * TRAVEL[step];
+        float pitch = (float) Math.toRadians(-90 + SPIN[step]);
         for (int i = 0; i < peaks.length; i++) {
-            float stackHeight = i * 0.025f;
-            float y = getParabolaHeightForStep(step, stackHeight, peaks[i], peaks[i] - stackHeight);
-            packets.add(ItemDisplayPackets.builder()
-                    .translation(0, y, 0)
-                    .leftRotation(new Quaternionf().rotateY(randomAngles[i]).rotateX(xRot))
-                    .interpolation(FRAME_TICKS, 0)
-                    .meta(display.id(i)));
+            float y = i * .025f + peaks[i] * HEIGHT[step];
+            packets.add(ItemDisplayPackets.builder().translation(moveX, y, moveZ)
+                    .leftRotation(new Quaternionf().rotateY(randomAngles[i]).rotateX(pitch))
+                    .interpolation(DURATION[step], 0).meta(display.id(i)));
+        }
+        if (step == 2) {
+            CookeryEffects.WOK_FLICK.append(controller.blockEntity(), packets, moveX, moveZ);
+        } else if (step == 7) {
+            CookeryEffects.WOK_LAND.append(controller.blockEntity(), packets, moveX, moveZ);
         }
         Object bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
         List<Player> recipients = current.recipients();
         for (int i = 0; i < recipients.size(); i++) {
-            recipients.get(i).sendPacket(bundle, false);
+            Player player = recipients.get(i);
+            if (pan.visibleTo(player)) {
+                player.sendPacket(bundle, false);
+            }
         }
     }
-
-    private float getParabolaHeightForStep(int step, float baseH, float topH, float range) {
-        return switch (step) {
-            case 1, 7 -> baseH + range * 0.4375f;
-            case 2, 6 -> baseH + range * 0.7500f;
-            case 3, 5 -> baseH + range * 0.9375f;
-            case 4 -> topH;
-            default -> baseH;
-        };
-    }
-
 }
