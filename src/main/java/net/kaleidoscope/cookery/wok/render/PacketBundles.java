@@ -15,6 +15,6 @@ public final class PacketBundles {
 
     public static void send(Player player, List<Object> packets) {
         if (packets == null || packets.isEmpty()) return;
-        player.sendPacket(ClientboundBundlePacketProxy.INSTANCE.newInstance(packets), false);
+        player.sendPacket(packets.size() == 1 ? packets.getFirst() : of(packets), false);
     }
 }

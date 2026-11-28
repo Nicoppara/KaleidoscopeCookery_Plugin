@@ -52,7 +52,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         }
     }
 
-    record Labels(Object[] ordinary, Object[] complete) {}
+    record Labels(Object[] ordinary, Object complete) {}
     private record IconFrame(Key key, Item item, Object full, Object delta) {}
 
     private static final class IconCycle {
@@ -77,7 +77,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     private CookingRecipe shown;
     private Key[] keys = new Key[0];
     private Item[] icons = new Item[0];
-    private boolean[] complete = new boolean[0];
+    private int[] missing = new int[0];
     private List<IconCycle> cycles = List.of();
     private Quaternionf rotation;
     private World activeWorld;
@@ -99,15 +99,13 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     static Labels labels(Style style) {
         Object[] ordinary = new Object[CookingRecipe.MAX_PORTIONS + 1];
-        Object[] complete = new Object[ordinary.length];
         var font = net.momirealms.craftengine.libraries.adventure.key.Key.key(style.font());
-        var completeColor = TextColor.color(0x999999);
         for (int i = 1; i < ordinary.length; i++) {
             String number = Integer.toString(i);
             ordinary[i] = ComponentUtils.adventureToMinecraft(Component.text(number, NamedTextColor.WHITE).font(font));
-            complete[i] = ComponentUtils.adventureToMinecraft(Component.text(number, completeColor).font(font));
         }
-        return new Labels(ordinary, complete);
+        var complete = Component.text("0", TextColor.color(0x999999)).font(font);
+        return new Labels(ordinary, ComponentUtils.adventureToMinecraft(complete));
     }
 
     World world() { return activeWorld; }
@@ -172,7 +170,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         shown = wanted;
         keys = new Key[wanted.ingredients().size()];
         icons = new Item[keys.length];
-        complete = new boolean[keys.length];
+        missing = new int[keys.length];
         List<IconCycle> preparedCycles = new ArrayList<>();
         var state = pot.blockEntity().blockState;
         var facingProperty = state.<Direction>getProperty("facing");
@@ -193,8 +191,8 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
             int iconSlot = index * 2;
             int textSlot = iconSlot + 1;
             var ingredient = wanted.ingredients().get(index);
-            complete[index] = pot.selectedCount(index) >= ingredient.amount();
-            keys[index] = complete[index] && ingredient.accepts().size() > 1
+            missing[index] = Math.max(0, ingredient.amount() - pot.selectedCount(index));
+            keys[index] = missing[index] == 0 && ingredient.accepts().size() > 1
                     ? pot.latestIngredientIn(index) : ingredient.accepts().getFirst();
             icons[index] = Item.byId(keys[index]);
             if (icons[index] != null && !icons[index].isEmpty()) {
@@ -227,30 +225,33 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         boolean changed = false;
         for (int i = 0; i < keys.length; i++) {
             var ingredient = shown.ingredients().get(i);
-            boolean next = pot.selectedCount(i) >= ingredient.amount();
-            if (next == complete[i]) {
+            int next = Math.max(0, ingredient.amount() - pot.selectedCount(i));
+            int previous = missing[i];
+            if (next == previous) {
                 continue;
             }
-            Key key = next && ingredient.accepts().size() > 1 ? pot.latestIngredientIn(i) : keys[i];
-            boolean changedIcon = !keys[i].equals(key);
-            complete[i] = next;
-            if (changedIcon) {
-                keys[i] = key;
-                icons[i] = Item.byId(key);
-            }
+            missing[i] = next;
             int slot = i * 2;
-            if (display.spawn(slot) != null && icons[i] != null && !icons[i].isEmpty()) {
-                var delta = ItemDisplayPackets.builder();
-                if (changedIcon) {
-                    delta.item(icons[i]);
-                }
-                delta.brightness(brightness(i));
-                display.updateMetadata(slot, icon(i), delta.meta(display.id(slot)));
+            if ((previous == 0 || next == 0) && display.spawn(slot) != null) {
+                updateCompletionIcon(i, slot, next == 0, ingredient.accepts().size() > 1);
             }
             display.updateMetadata(slot + 1, text(i), text(i, false));
             changed = true;
         }
         return changed;
+    }
+
+    private void updateCompletionIcon(int index, int slot, boolean complete, boolean hasAlternatives) {
+        var delta = ItemDisplayPackets.builder().brightness(brightness(index));
+        if (complete && hasAlternatives) {
+            Key key = pot.latestIngredientIn(index);
+            if (!keys[index].equals(key)) {
+                keys[index] = key;
+                icons[index] = Item.byId(key);
+                delta.item(icons[index]);
+            }
+        }
+        display.updateMetadata(slot, icon(index), delta.meta(display.id(slot)));
     }
 
     private IconCycle prepareCycle(int index, List<Key> accepts) {
@@ -275,7 +276,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     private void syncRotation() {
         if (shown != null && display.hasViewers()) {
             for (int i = 0; i < cycles.size(); i++) {
-                if (!complete[cycles.get(i).index]) {
+                if (missing[cycles.get(i).index] != 0) {
                     ticker.start(rotationPulse);
                     return;
                 }
@@ -293,7 +294,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         for (int i = 0; i < cycles.size(); i++) {
             IconCycle cycle = cycles.get(i);
             int index = cycle.index;
-            if (complete[index]) {
+            if (missing[index] == 0) {
                 continue;
             }
             pending = true;
@@ -326,7 +327,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     }
 
     private int brightness(int i) {
-        return complete[i] ? COMPLETE_LIGHT : LIGHT;
+        return missing[i] == 0 ? COMPLETE_LIGHT : LIGHT;
     }
 
     private Object text(int i) {
@@ -335,8 +336,9 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     private Object text(int i, boolean full) {
         List<Object> metadata = new ArrayList<>(full ? 6 : 1);
-        int count = shown.ingredients().get(i).amount();
-        DisplayData.TextDisplayData.Text.addEntityData((complete[i] ? labels.complete() : labels.ordinary())[count], metadata);
+        int count = missing[i];
+        Object label = count == 0 ? labels.complete() : labels.ordinary()[count];
+        DisplayData.TextDisplayData.Text.addEntityData(label, metadata);
         if (full) {
             DisplayData.LeftRotation.addEntityData(rotation, metadata);
             DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);

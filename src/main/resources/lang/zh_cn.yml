@@ -21,4 +21,4 @@ menu-empty-hand: 空手盛出
 stockpot-menu-busy: 汤锅正在开合或炖煮，请开盖后再换菜谱
 stockpot-need-liquid: 先向汤锅倒入液体
 stockpot-wrong-liquid: 选中的菜谱需要另一种液体
-stockpot-need-carrier: 请用菜谱中标注的容器盛汤
+stockpot-need-carrier: '用 {carrier} 盛出汤品'

@@ -12,10 +12,11 @@ import net.momirealms.craftengine.core.world.WorldPosition;
 
 final class StockpotSurface implements BlockEntityElement {
     // 锅底 2 像素、锅沿 7 像素，液体填到锅沿下 0.45 像素
-    private static final float BOTTOM = 2.1f / 16;
+    static final float BOTTOM = 2.1f / 16;
     private static final float DEPTH = 4.45f / 16;
-    private static final int INTERPOLATION = 5;
-    private static final int SPAWN_DELAY = 2;
+    static final float FILLED_HEIGHT = BOTTOM + DEPTH;
+    static final int INTERPOLATION = 5;
+    static final int SPAWN_DELAY = 2;
     private static final Key FINISHED = Key.of("kaleidoscopecookery", "display/stockpot/finished");
 
     private final BlockEntity entity;

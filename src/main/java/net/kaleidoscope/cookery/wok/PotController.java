@@ -20,7 +20,6 @@ import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.util.VersionHelper;
-import net.momirealms.craftengine.libraries.adventure.text.Component;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import net.momirealms.craftengine.libraries.nbt.ListTag;
 import net.momirealms.craftengine.libraries.nbt.Tag;
@@ -109,8 +108,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             if (carrier.equals(AIR)) {
                 tell(player, "ready");
             } else {
-                player.sendActionBar(Component.text(plugin.message((org.bukkit.entity.Player) player.platformPlayer(),
-                        "need-carrier").replace("{carrier}", carrier.asString())));
+                plugin.carrierNotice(player, "need-carrier", carrier);
             }
             return true;
         }

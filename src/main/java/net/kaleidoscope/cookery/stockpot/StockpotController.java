@@ -104,7 +104,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         this.lidProperty = lidProperty;
         belowPos = HeatSource.belowPosition(entity.pos);
         surface = new StockpotSurface(entity);
-        food = new StockpotIngredients(entity, facing);
+        food = new StockpotIngredients(plugin, entity, facing);
         lid = new StockpotLid(entity, facing);
         hints = plugin.createHints(this);
         closed = entity.blockState.get(lidProperty);
@@ -129,7 +129,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                         serve(player, held);
                         return true;
                     } else if (id.equals(AIR)) {
-                        tell(player, "stockpot-need-carrier");
+                        plugin.carrierNotice(player, "stockpot-need-carrier", carrier);
                     }
                 }
                 return id.equals(AIR) || carrier.equals(id) || id.equals(BUCKET) || Liquid.fromBucket(id) != null;
@@ -243,6 +243,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
 
     private void updateSurface() {
         surface.change(liquid);
+        food.setWet(liquid != null);
         changed();
         if (surface.animating()) {
             ticker.wakeUp();
@@ -315,6 +316,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 carrier = simmering.carrier();
                 ingredients.clear();
                 counts.clear();
+                food.refresh(ingredients);
                 surface.finish();
                 CookeryEffects.READY.play(blockEntity);
             }
@@ -461,6 +463,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     @Override
     public void onLoad() {
         super.onLoad();
+        food.setWet(liquid != null);
         bodyHit = targets.add(location().add(.5, 0, .5), this, false, BODY_TARGET_WIDTH, bodyTargetHeight());
         if (closed) {
             startSimmer();

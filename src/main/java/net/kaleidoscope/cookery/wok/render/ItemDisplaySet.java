@@ -124,6 +124,17 @@ public final class ItemDisplaySet {
         setPackets(index, null, null);
     }
 
+    public void clearThrough(int count) {
+        Slot[] current = frame;
+        Slot[] next = current.clone();
+        for (int index = 0; index < count; index++) {
+            if (current[index].spawn() != null) {
+                next[index] = current[index].next(null, null, null);
+            }
+        }
+        frame = next;
+    }
+
     public void removeAll(Player player) {
         player.sendPacket(removeAllPacket, false);
     }
@@ -162,19 +173,29 @@ public final class ItemDisplaySet {
             return;
         }
         List<Object> packets = null;
+        int firstRemoved = -1;
+        IntArrayList removed = null;
         for (int index = 0; index < current.length; index++) {
             Slot slot = current[index];
             int previous = seen[index];
             if (slot.spawn() == null ? previous == 0 : previous == slot.version()) {
                 continue;
             }
-            if (packets == null) {
-                packets = new ArrayList<>();
-            }
             if (slot.spawn() == null) {
-                packets.add(removePackets[index]);
+                if (firstRemoved < 0) {
+                    firstRemoved = index;
+                } else {
+                    if (removed == null) {
+                        removed = new IntArrayList(4);
+                        removed.add(entityIds[firstRemoved]);
+                    }
+                    removed.add(entityIds[index]);
+                }
                 seen[index] = 0;
                 continue;
+            }
+            if (packets == null) {
+                packets = new ArrayList<>();
             }
             boolean newSpawn = previous < slot.spawnedAt();
             if (newSpawn) {
@@ -187,6 +208,15 @@ public final class ItemDisplaySet {
             packets.add(!newSpawn && previous == slot.version() - 1 && slot.delta() != null
                     ? slot.delta() : slot.meta());
             seen[index] = slot.version();
+        }
+        if (firstRemoved >= 0) {
+            Object removal = removed == null ? removePackets[firstRemoved]
+                    : ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed);
+            if (packets == null) {
+                player.sendPacket(removal, false);
+                return;
+            }
+            packets.add(removal);
         }
         if (packets != null) {
             PacketBundles.send(player, packets);

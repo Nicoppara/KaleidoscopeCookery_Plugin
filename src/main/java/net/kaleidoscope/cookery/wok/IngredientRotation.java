@@ -9,7 +9,6 @@ import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 final class IngredientRotation {
-    private static final int PERIOD = 20;
     private final CookeryPlugin plugin;
     private final Set<BooleanSupplier> active = new HashSet<>();
     private BukkitTask task;
@@ -21,7 +20,8 @@ final class IngredientRotation {
     void start(BooleanSupplier layer) {
         active.add(layer);
         if (task == null) {
-            task = Bukkit.getScheduler().runTaskTimer(plugin, this::pulse, PERIOD, PERIOD);
+            long period = CookeryPlugin.INGREDIENT_MOTION_TICKS;
+            task = Bukkit.getScheduler().runTaskTimer(plugin, this::pulse, period, period);
         }
     }
 

@@ -21,4 +21,4 @@ menu-empty-hand: Empty hand
 stockpot-menu-busy: The stockpot is moving or cooking. Open the lid to change recipes.
 stockpot-need-liquid: Add liquid to the stockpot first.
 stockpot-wrong-liquid: The selected recipe needs a different liquid.
-stockpot-need-carrier: Use the serving container shown in the recipe.
+stockpot-need-carrier: 'Serve the soup with {carrier}.'

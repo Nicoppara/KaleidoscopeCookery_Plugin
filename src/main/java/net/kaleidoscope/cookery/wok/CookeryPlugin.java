@@ -9,6 +9,7 @@ import net.kaleidoscope.cookery.api.CookeryCatalog;
 import net.kaleidoscope.cookery.stockpot.StockpotBehavior;
 import net.kaleidoscope.cookery.stockpot.StockpotTargets;
 import net.kaleidoscope.cookery.stockpot.StockpotRecipes;
+import net.kaleidoscope.cookery.render.CarrierNotice;
 import net.kyori.adventure.text.Component;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.momirealms.sparrow.ui.SparrowUI;
@@ -28,8 +29,10 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 public final class CookeryPlugin extends JavaPlugin implements Listener {
+    public static final int INGREDIENT_MOTION_TICKS = 20;
     static final String NAMESPACE = "kaleidoscopecookery";
     static final Key POT = Key.of(NAMESPACE, "pot");
     static final Key OIL = Key.of(NAMESPACE, "oil");
@@ -112,6 +115,18 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
 
     public IngredientHints createHints(RecipeStation pot) {
         return new IngredientHints(this, pot, hintAudience, hintStyle, hintLabels, ingredientRotation);
+    }
+
+    public void startIngredientMotion(BooleanSupplier motion) {
+        ingredientRotation.start(motion);
+    }
+
+    public void stopIngredientMotion(BooleanSupplier motion) {
+        ingredientRotation.stop(motion);
+    }
+
+    public void carrierNotice(net.momirealms.craftengine.core.entity.player.Player player, String key, Key carrier) {
+        CarrierNotice.send(player, message((Player) player.platformPlayer(), key), carrier);
     }
 
     public void menuNotice(Player player, String key) {
