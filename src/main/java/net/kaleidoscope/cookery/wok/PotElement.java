@@ -35,6 +35,7 @@ public final class PotElement implements BlockEntityElement {
     private final ItemDisplaySet display = new ItemDisplaySet(SLOTS);
     private final Item[] rendered = new Item[SLOTS];
     private final float[] randomAngles = new float[SLOTS];
+    private final Quaternionf[][] stirRotations = new Quaternionf[SLOTS][];
     private StirAnimation animation;
     private int nextFrame;
 
@@ -112,7 +113,10 @@ public final class PotElement implements BlockEntityElement {
 
         Random random = new Random(controller.seed() + index);
         float angle = (float) Math.toRadians(index * 45 + random.nextFloat() * 90);
-        this.randomAngles[index] = angle;
+        if (randomAngles[index] != angle) {
+            randomAngles[index] = angle;
+            stirRotations[index] = null;
+        }
 
         ItemDisplayPackets packets = itemPose(index, item);
         if (controller.stage() == PotStage.BURNT) {
@@ -164,6 +168,18 @@ public final class PotElement implements BlockEntityElement {
         for (int i = 0; i < ingredientCount; i++) {
             peaks[i] = .27f + random.nextFloat() * .29f;
         }
+        for (int i = 0; i < ingredientCount; i++) {
+            if (stirRotations[i] == null) {
+                var rotations = new Quaternionf[SPIN.length];
+                for (int step = 0; step < rotations.length; step++) {
+                    if (step != 1) {
+                        rotations[step] = new Quaternionf().rotateY(randomAngles[i])
+                                .rotateX((float) Math.toRadians(-90 + SPIN[step]));
+                    }
+                }
+                stirRotations[i] = rotations;
+            }
+        }
         animation = new StirAnimation(peaks, recipients);
         nextFrame = 1;
         sendStirFrame(animation, 0);
@@ -193,11 +209,10 @@ public final class PotElement implements BlockEntityElement {
         }
         float moveX = pan.forwardX * TRAVEL[step];
         float moveZ = pan.forwardZ * TRAVEL[step];
-        float pitch = (float) Math.toRadians(-90 + SPIN[step]);
         for (int i = 0; i < peaks.length; i++) {
             float y = i * .025f + peaks[i] * HEIGHT[step];
             packets.add(ItemDisplayPackets.builder().translation(moveX, y, moveZ)
-                    .leftRotation(new Quaternionf().rotateY(randomAngles[i]).rotateX(pitch))
+                    .leftRotation(stirRotations[i][step])
                     .interpolation(DURATION[step], 0).meta(display.id(i)));
         }
         if (step == 2) {

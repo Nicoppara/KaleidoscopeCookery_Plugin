@@ -32,6 +32,8 @@ final class StockpotLid implements BlockEntityElement {
     private final Pose pose;
     private final Object spawn;
     private final Item model;
+    private final Object[] fullFrames = new Object[LIFT.length];
+    private final Object[] rotationFrames = new Object[LIFT.length];
     private int index;
     private int target;
     private int ticks;
@@ -74,8 +76,12 @@ final class StockpotLid implements BlockEntityElement {
 
     private void nextFrame() {
         index += Integer.compare(target, index);
-        Object delta = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
-                .interpolation(FRAME_TICKS, 0).meta(view.id(0));
+        Object delta = rotationFrames[index];
+        if (delta == null) {
+            delta = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
+                    .interpolation(FRAME_TICKS, 0).meta(view.id(0));
+            rotationFrames[index] = delta;
+        }
         view.updateMetadata(0, full(), delta);
         if (view.hasViewers()) {
             if (index == target) {
@@ -91,8 +97,13 @@ final class StockpotLid implements BlockEntityElement {
     }
 
     private Object full() {
-        return ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
-                .scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
+        Object packet = fullFrames[index];
+        if (packet == null) {
+            packet = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
+                    .scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
+            fullFrames[index] = packet;
+        }
+        return packet;
     }
 
     Location targetLocation() {
