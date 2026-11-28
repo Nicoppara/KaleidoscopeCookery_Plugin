@@ -427,6 +427,30 @@ public final class FoodRecipeRegistry {
         }
     }
 
+    /**
+     * Builds a plan from a recipe supplied through {@link net.kaleidoscope.cookery.api.event.StockpotMatchRecipeEvent}.
+     * The event decides the servings; the recipe keeps its own processing time.
+     *
+     * @param type the appliance the recipe is planned for
+     * @param recipe the listener-supplied recipe, or null for an invalid plan
+     * @param portions servings to produce, at least 1
+     * @param defaultWork processing time used when the recipe declares none
+     * @return a matched plan, or an invalid plan when the recipe cannot be used
+     */
+    public CookingPlan planExplicit(ApplianceType type, FlexFoodRecipe recipe, int portions, int defaultWork) {
+        if (recipe == null || portions < 1) {
+            return CookingPlan.invalid();
+        }
+        try {
+            int configured = type == ApplianceType.POT ? recipe.stirFryCount() : recipe.cookingTime();
+            return new CookingPlan(true, true, recipe.id(), configured > 0 ? configured : Math.max(1, defaultWork),
+                    1, recipe.carrier(), List.of(new CookingPlan.Output(recipe.result(), portions, List.of(), null)),
+                    List.of());
+        } catch (RuntimeException malformedRecipe) {
+            return CookingPlan.invalid();
+        }
+    }
+
     public CookingPlan planTeapot(Key fluid, Key input) {
         try {
             TeapotRecipe recipe = findTeapot(fluid, input);
