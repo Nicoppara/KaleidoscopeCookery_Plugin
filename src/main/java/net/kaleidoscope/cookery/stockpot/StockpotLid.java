@@ -20,17 +20,18 @@ import java.util.Map;
 final class StockpotLid implements BlockEntityElement {
     private static final Key MODEL = Key.of("kaleidoscopecookery", "display/stockpot/lid");
     private static final int FRAME_TICKS = 2;
-    private static final int[] ANGLES = {0, 12, 31, 55, 78, 96, 106};
-    private static final int OPEN = ANGLES.length - 1;
+    private static final int[] LIFT = {0, 11, 32, 58, 79, 91, 93};
+    private static final int[] TURN = {0, 0, -3, -9, -16, -19, -20};
+    private static final int OPEN = LIFT.length - 1;
     private static final Map<Direction, Pose> POSES = Map.of(
-            Direction.SOUTH, new Pose(0, 1, 0), Direction.NORTH, new Pose(180, -1, 0),
-            Direction.EAST, new Pose(90, 0, -1), Direction.WEST, new Pose(-90, 0, 1));
+            Direction.SOUTH, new Pose(0), Direction.NORTH, new Pose(180),
+            Direction.EAST, new Pose(90), Direction.WEST, new Pose(-90));
 
     private final BlockEntity entity;
     private final ItemDisplaySet view = new ItemDisplaySet(1);
     private final Pose pose;
-    private final WorldPosition center;
-    private Item model;
+    private final Object spawn;
+    private final Item model;
     private int index;
     private int target;
     private int ticks;
@@ -39,29 +40,20 @@ final class StockpotLid implements BlockEntityElement {
         this.entity = entity;
         pose = POSES.get(facing);
         var pos = entity.pos;
-        center = new WorldPosition(null, pos.x() + .5, pos.y() + .5, pos.z() + .5);
+        Vector3f hinge = pose.hinge;
+        var pivot = new WorldPosition(null, pos.x() + .5 + hinge.x, pos.y() + .5 + hinge.y, pos.z() + .5 + hinge.z);
+        spawn = ItemDisplayPackets.at(pivot).spawn(view.id(0), view.uuid(0));
+        model = Item.byId(MODEL);
     }
 
     void restore(boolean closed) {
+        index = closed ? 0 : OPEN;
         ticks = 0;
-        if (closed) {
-            index = 0;
-            view.clear(0);
-            model = null;
-        } else {
-            showAt(OPEN);
-        }
+        view.setPackets(0, spawn, full());
     }
 
-    void open() {
-        showAt(0);
-        flush();
-        target = OPEN;
-        ticks = FRAME_TICKS;
-    }
-
-    void close() {
-        target = 0;
+    void move(boolean closed) {
+        target = closed ? 0 : OPEN;
         nextFrame();
     }
 
@@ -80,45 +72,25 @@ final class StockpotLid implements BlockEntityElement {
         return false;
     }
 
-    void finishClose() {
-        restore(true);
-        flush();
-    }
-
-    private void showAt(int index) {
-        this.index = index;
-        model = Item.byId(MODEL);
-        Object spawn = ItemDisplayPackets.at(center).spawn(view.id(0), view.uuid(0));
-        view.setPackets(0, spawn, full());
-    }
-
     private void nextFrame() {
         index += Integer.compare(target, index);
-        Object delta = transform().interpolation(FRAME_TICKS, 0).meta(view.id(0));
+        Object delta = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
+                .interpolation(FRAME_TICKS, 0).meta(view.id(0));
         view.updateMetadata(0, full(), delta);
-        flush();
+        TrackedPlayers.forEach(entity, view::update);
         ticks = FRAME_TICKS;
     }
 
-    private void flush() {
-        TrackedPlayers.forEach(entity, view::update);
-    }
-
-    private ItemDisplayPackets transform() {
-        Frame frame = pose.frames[index];
-        Vector3f offset = frame.offset;
-        return ItemDisplayPackets.builder().leftRotation(frame.rotation).translation(offset.x, offset.y, offset.z);
-    }
-
     private Object full() {
-        return transform().scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
+        return ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
+                .scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
     }
 
-    Location targetLocation(boolean lid) {
+    Location targetLocation(boolean back) {
         var pos = entity.pos;
         World world = (World) entity.world.world().platformWorld();
-        return lid ? new Location(world, pos.x() + .5 + pose.x * .499, pos.y() + .44, pos.z() + .5 + pose.z * .499)
-                : new Location(world, pos.x() + .5, pos.y() + .43, pos.z() + .5);
+        Vector3f offset = back ? pose.backHit : pose.frontHit;
+        return new Location(world, pos.x() + .5 + offset.x, pos.y() + .51, pos.z() + .5 + offset.z);
     }
 
     @Override
@@ -136,24 +108,23 @@ final class StockpotLid implements BlockEntityElement {
         view.hide(player);
     }
 
-    private record Frame(Quaternionf rotation, Vector3f offset) {}
+    private static final class Pose {
+        private final Quaternionf[] rotations = new Quaternionf[LIFT.length];
+        private final Vector3f hinge;
+        private final Vector3f frontHit;
+        private final Vector3f backHit;
 
-    private record Pose(int x, int z, Frame[] frames) {
-        Pose(int yaw, int x, int z) {
-            this(x, z, frames(yaw));
-        }
-
-        private static Frame[] frames(int yaw) {
+        private Pose(int yaw) {
             Quaternionf facing = new Quaternionf().rotateY((float) Math.toRadians(yaw));
-            // ItemDisplayRenderer 会绕 Y 轴转半圈，铰链取渲染坐标的右侧锅沿
-            Vector3f hinge = new Vector3f(6f / 16, -1f / 16, 0);
-            Frame[] result = new Frame[ANGLES.length];
-            for (int i = 0; i < result.length; i++) {
-                Quaternionf tilt = new Quaternionf().rotateZ((float) Math.toRadians(-ANGLES[i]));
-                Vector3f offset = facing.transform(new Vector3f(hinge).sub(tilt.transform(new Vector3f(hinge))));
-                result[i] = new Frame(new Quaternionf(facing).mul(tilt), offset);
+            frontHit = facing.transform(new Vector3f(.46f, 0, .055f));
+            backHit = facing.transform(new Vector3f(.43f, 0, -.45f));
+            // lid.json 的模型中心已经移到盖板右后角，物品渲染时会绕 Y 轴转半圈
+            hinge = facing.transform(new Vector3f(6f / 16, -.98f / 16, -6f / 16));
+            Vector3f liftAxis = new Vector3f(-.44f, 0, -.898f).normalize();
+            for (int i = 0; i < rotations.length; i++) {
+                rotations[i] = new Quaternionf(facing).rotateY((float) Math.toRadians(TURN[i]))
+                        .rotateAxis((float) Math.toRadians(LIFT[i]), liftAxis.x, liftAxis.y, liftAxis.z);
             }
-            return result;
         }
     }
 }

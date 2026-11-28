@@ -1,6 +1,5 @@
 package net.kaleidoscope.cookery.stockpot;
 
-import net.kaleidoscope.cookery.wok.BlockStates;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
@@ -25,6 +24,11 @@ import java.util.function.Consumer;
 
 final class StockpotController extends BlockEntityController {
     private static final Key BUCKET = Key.minecraft("bucket");
+    private static final String LID_OPEN = "stockpot_lid_open";
+    private static final double BODY_TARGET_Y = .065;
+    private static final float BODY_TARGET_WIDTH = 1.02f;
+    private static final float CLOSED_TARGET_HEIGHT = .575f;
+    private static final float OPEN_TARGET_HEIGHT = .43f;
 
     enum Liquid {
         WATER("water"), LAVA("lava");
@@ -47,9 +51,10 @@ final class StockpotController extends BlockEntityController {
     private final SleepingBlockEntityTicker<StockpotController> ticker =
             new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.tick());
     private Liquid liquid;
-    private Interaction mouthHit;
-    private Interaction lidHit;
-    private boolean closing;
+    private Interaction bodyHit;
+    private Interaction lidFrontHit;
+    private Interaction lidBackHit;
+    private boolean closed;
 
     StockpotController(BlockEntity entity, StockpotTargets targets, Property<Boolean> lidProperty, Direction facing) {
         super(entity);
@@ -57,7 +62,8 @@ final class StockpotController extends BlockEntityController {
         this.lidProperty = lidProperty;
         surface = new StockpotSurface(entity);
         lid = new StockpotLid(entity, facing);
-        lid.restore(closed());
+        closed = entity.blockState.get(lidProperty);
+        lid.restore(closed);
         ticker.sleep();
     }
 
@@ -65,34 +71,19 @@ final class StockpotController extends BlockEntityController {
         if (!blockEntity.isValid() || lid.moving()) {
             return true;
         }
-        boolean closed = closed();
         if (!hittingLid && !closed) {
             Item held = player.getItemInHand(InteractionHand.MAIN_HAND);
             return !held.isEmpty() && useBucket(player, held);
         }
         if (!surface.animating() && canInteract((org.bukkit.entity.Player) player.platformPlayer())) {
-            if (closed) {
-                lid.open();
-                setClosed(false);
-            } else {
-                removeLidTarget();
-                closing = true;
-                lid.close();
-            }
+            closed = !closed;
+            removeLidTargets();
+            lid.move(closed);
+            blockEntity.world.blockEntityChanged(blockEntity.pos);
             ticker.wakeUp();
             player.swingHand(InteractionHand.MAIN_HAND);
         }
         return true;
-    }
-
-    private boolean closed() {
-        return blockEntity.blockState.get(lidProperty);
-    }
-
-    private void setClosed(boolean closed) {
-        BlockStates.sync(blockEntity, BlockStates.with(blockEntity.blockState, lidProperty, closed));
-        blockEntity.updateConstantRenderers();
-        blockEntity.world.blockEntityChanged(blockEntity.pos);
     }
 
     private boolean useBucket(Player player, Item held) {
@@ -133,12 +124,9 @@ final class StockpotController extends BlockEntityController {
             surface.advance();
         }
         if (lid.advance()) {
-            if (closing) {
-                closing = false;
-                setClosed(true);
-                lid.finishClose();
-            } else {
-                lidHit = targets.add(lid.targetLocation(true), this, true);
+            bodyHit.setInteractionHeight(bodyTargetHeight());
+            if (!closed) {
+                addLidTargets();
             }
         }
         if (!surface.animating() && !lid.moving()) {
@@ -174,24 +162,37 @@ final class StockpotController extends BlockEntityController {
     @Override
     public void onLoad() {
         super.onLoad();
-        mouthHit = targets.add(lid.targetLocation(false), this, false);
-        if (!closed()) {
-            lidHit = targets.add(lid.targetLocation(true), this, true);
+        // 交互箱略宽于原版载体，保留锅底的一条方块选择区域供挖掘
+        bodyHit = targets.add(location().add(.5, BODY_TARGET_Y, .5), this, false, BODY_TARGET_WIDTH, bodyTargetHeight());
+        if (!closed) {
+            addLidTargets();
         }
     }
 
-    private void removeLidTarget() {
-        if (lidHit != null) {
-            targets.remove(lidHit);
-            lidHit = null;
+    private float bodyTargetHeight() {
+        return closed ? CLOSED_TARGET_HEIGHT : OPEN_TARGET_HEIGHT;
+    }
+
+    private void addLidTargets() {
+        // 原版 Interaction 的水平截面是正方形，用两段贴住斜放的盖板
+        lidFrontHit = targets.add(lid.targetLocation(false), this, true, .50f, .96f);
+        lidBackHit = targets.add(lid.targetLocation(true), this, true, .51f, .89f);
+    }
+
+    private void removeLidTargets() {
+        if (lidFrontHit != null) {
+            targets.remove(lidFrontHit);
+            targets.remove(lidBackHit);
+            lidFrontHit = null;
+            lidBackHit = null;
         }
     }
 
     void removeTargets() {
-        removeLidTarget();
-        if (mouthHit != null) {
-            targets.remove(mouthHit);
-            mouthHit = null;
+        removeLidTargets();
+        if (bodyHit != null) {
+            targets.remove(bodyHit);
+            bodyHit = null;
         }
     }
 
@@ -199,8 +200,7 @@ final class StockpotController extends BlockEntityController {
     public void onUnload() {
         ticker.sleep();
         surface.deactivate();
-        closing = false;
-        lid.restore(closed());
+        lid.restore(closed);
         removeTargets();
         super.onUnload();
     }
@@ -215,6 +215,7 @@ final class StockpotController extends BlockEntityController {
 
     @Override
     public void saveCustomData(CompoundTag tag) {
+        tag.putBoolean(LID_OPEN, !closed);
         if (liquid != null) {
             tag.putString("stockpot_liquid", liquid.name);
         }
@@ -222,6 +223,8 @@ final class StockpotController extends BlockEntityController {
 
     @Override
     public void loadCustomData(CompoundTag tag) {
+        // 旧存档的开合状态存于 CE 方块属性
+        closed = !tag.getBoolean(LID_OPEN, !blockEntity.blockState.get(lidProperty));
         liquid = switch (tag.getString("stockpot_liquid", "")) {
             case "water" -> Liquid.WATER;
             case "lava" -> Liquid.LAVA;
@@ -229,6 +232,6 @@ final class StockpotController extends BlockEntityController {
         };
         // CE 恢复区块时可能先建立展示，再调用控制器的 onLoad
         surface.restore(liquid);
-        lid.restore(closed());
+        lid.restore(closed);
     }
 }

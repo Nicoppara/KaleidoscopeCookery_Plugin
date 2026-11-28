@@ -16,10 +16,10 @@ import java.util.Map;
 public final class StockpotTargets implements Listener {
     private final Map<Integer, Target> targets = new HashMap<>();
 
-    Interaction add(Location location, StockpotController pot, boolean lid) {
+    Interaction add(Location location, StockpotController pot, boolean lid, float width, float height) {
         Interaction hit = location.getWorld().spawn(location, Interaction.class, entity -> {
-            entity.setInteractionWidth(lid ? .58f : .90f);
-            entity.setInteractionHeight(lid ? .75f : .23f);
+            entity.setInteractionWidth(width);
+            entity.setInteractionHeight(height);
             // 原版客户端将命中的右键交给实体，水桶不再执行方块放置预测
             entity.setResponsive(true);
             entity.setPersistent(false);
