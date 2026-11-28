@@ -41,6 +41,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private IngredientHints.Style hintStyle;
     private IngredientHints.Labels hintLabels;
     private final HintAudience hintAudience = new HintAudience();
+    private final IngredientRotation ingredientRotation = new IngredientRotation(this);
 
     @Override
     public void onLoad() {
@@ -65,7 +66,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         SparrowUI.getInstance().setUp(this);
-        recipeMenu = new RecipeMenu(this, rules, menuLayout);
+        recipeMenu = new RecipeMenu(this, rules, menuLayout, ingredientRotation);
         getServer().getServicesManager().register(CookeryCatalog.class, new WokCatalog(rules), this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(hintAudience, this);
@@ -77,6 +78,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
             recipeMenu.close();
         }
         getServer().getServicesManager().unregisterAll(this);
+        ingredientRotation.clear();
         hintAudience.clear();
         ItemDisplaySet.clearAll();
     }
@@ -91,7 +93,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     }
 
     IngredientHints createHints(PotController pot) {
-        return new IngredientHints(pot, hintAudience, hintStyle, hintLabels);
+        return new IngredientHints(pot, hintAudience, hintStyle, hintLabels, ingredientRotation);
     }
 
     void menuNotice(Player player, String key) {

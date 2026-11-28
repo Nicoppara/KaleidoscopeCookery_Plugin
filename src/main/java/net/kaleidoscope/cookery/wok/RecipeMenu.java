@@ -2,6 +2,7 @@ package net.kaleidoscope.cookery.wok;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.momirealms.craftengine.core.util.Key;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -26,6 +27,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 
 final class RecipeMenu {
@@ -34,13 +36,15 @@ final class RecipeMenu {
     private final WokRecipes rules;
     private final WokMenuLayout layout;
     private final NamespacedKey favoritesKey;
+    private final IngredientRotation ticker;
     private final List<WokRecipes.MenuRecipe> catalog;
     private final Map<UUID, Session> sessions = new HashMap<>();
 
-    RecipeMenu(CookeryPlugin plugin, WokRecipes rules, WokMenuLayout layout) {
+    RecipeMenu(CookeryPlugin plugin, WokRecipes rules, WokMenuLayout layout, IngredientRotation ticker) {
         this.plugin = plugin;
         this.rules = rules;
         this.layout = layout;
+        this.ticker = ticker;
         this.favoritesKey = new NamespacedKey(plugin, "wok_favorites");
         catalog = List.copyOf(rules.catalog().values());
     }
@@ -59,6 +63,9 @@ final class RecipeMenu {
         session.render();
         session.window.open().whenComplete((status, error) -> {
             if (error == null && (status == Window.OpenResult.OPENED || status == Window.OpenResult.ALREADY_OPEN)) {
+                if (!session.ingredientFrames.isEmpty() && plugin.isEnabled()) {
+                    Bukkit.getScheduler().runTask(plugin, session::syncRotation);
+                }
                 return;
             }
             if (plugin.isEnabled()) {
@@ -77,8 +84,13 @@ final class RecipeMenu {
     void close() {
         List<Session> open = List.copyOf(sessions.values());
         sessions.clear();
-        open.forEach(session -> session.window.close());
+        open.forEach(session -> {
+            session.remove();
+            session.window.close();
+        });
     }
+
+    private record IngredientFrames(int index, int slot, List<Key> choices, Item[] ordinary, Item[] complete) {}
 
     private final class Session {
         private final Player player;
@@ -87,6 +99,9 @@ final class RecipeMenu {
         private final NormalPane pane = Pane.empty(9, layout.rows());
         private final NormalWindow window;
         private final Item[] frame = new Item[9 * layout.rows()];
+        private final List<IngredientFrames> ingredientFrames = new ArrayList<>();
+        private final BooleanSupplier rotationPulse = this::rotateIngredients;
+        private int phase;
         private int generation;
         private int page;
         private WokRecipes.MenuRecipe preview;
@@ -111,6 +126,7 @@ final class RecipeMenu {
 
         void remove() {
             sessions.remove(player.getUniqueId(), this);
+            ticker.stop(rotationPulse);
         }
 
         private boolean active() {
@@ -138,6 +154,7 @@ final class RecipeMenu {
         void render() {
             generation++;
             java.util.Arrays.fill(frame, Item.empty());
+            ingredientFrames.clear();
             int size = layout.recipes().size();
             int start = page * size;
             for (int index = 0; index < size && start + index < ordered.size(); index++) {
@@ -154,11 +171,7 @@ final class RecipeMenu {
                 put(layout.resultSlot(), layout.resultStyle(), icon(preview.dish().item()), preview, 1, null);
                 int index = 0;
                 for (var ingredient : preview.ingredients()) {
-                    ItemStack icon = ingredientIcon(ingredient);
-                    if (!icon.isEmpty()) {
-                        icon.setAmount(Math.min(ingredient.amount(), icon.getMaxStackSize()));
-                        put(layout.ingredients().get(index), layout.ingredientStyle(), icon, preview, ingredient.amount(), null);
-                    }
+                    renderIngredient(index, ingredient);
                     index++;
                 }
             }
@@ -181,23 +194,81 @@ final class RecipeMenu {
             for (int index = 0; index < frame.length; index++) {
                 pane.setItem(index, frame[index]);
             }
+            syncRotation();
         }
 
-        private ItemStack ingredientIcon(WokRecipes.Ingredient ingredient) {
-            var options = ingredient.accepts();
-            ItemStack icon = icon(options.getFirst());
-            if (icon.isEmpty() || options.size() == 1) {
-                return icon;
+        private void renderIngredient(int index, WokRecipes.Ingredient ingredient) {
+            int slot = layout.ingredients().get(index);
+            List<Key> choices = ingredient.accepts();
+            if (choices.size() == 1) {
+                frame[slot] = ingredientFrame(choices.getFirst(), ingredient.amount(), null, false);
+                return;
             }
-            var name = Component.text().append(icon.effectiveName());
-            for (int i = 1; i < options.size(); i++) {
-                ItemStack alternative = icon(options.get(i));
-                if (!alternative.isEmpty()) {
-                    name.append(Component.text(" / ")).append(alternative.effectiveName());
+            List<Component> names = new ArrayList<>(choices.size());
+            for (Key key : choices) {
+                ItemStack option = icon(key);
+                if (!option.isEmpty()) {
+                    names.add(option.effectiveName());
                 }
             }
-            icon.editMeta(meta -> meta.itemName(name.build()));
-            return icon;
+            Component name = Component.join(JoinConfiguration.separator(Component.text(" / ")), names);
+            Item[] ordinary = new Item[choices.size()];
+            Item[] complete = new Item[choices.size()];
+            for (int i = 0; i < choices.size(); i++) {
+                ordinary[i] = ingredientFrame(choices.get(i), ingredient.amount(), name, false);
+                complete[i] = ingredientFrame(choices.get(i), ingredient.amount(), null, true);
+            }
+            var frames = new IngredientFrames(index, slot, choices, ordinary, complete);
+            ingredientFrames.add(frames);
+            frame[slot] = chooseFrame(frames);
+        }
+
+        private Item ingredientFrame(Key key, int amount, Component name, boolean complete) {
+            ItemStack icon = icon(key);
+            if (icon.isEmpty()) {
+                return Item.empty();
+            }
+            if (name != null) {
+                icon.editMeta(meta -> meta.itemName(name));
+            }
+            icon.setAmount(Math.min(amount, icon.getMaxStackSize()));
+            return styledItem(layout.ingredientStyle(), icon, preview, amount, null, null, true, complete);
+        }
+
+        private Item chooseFrame(IngredientFrames frames) {
+            int index = frames.index();
+            if (preview == pot.selectedRecipe() && pot.selectedCount(index) >= preview.ingredients().get(index).amount()) {
+                int chosen = frames.choices().indexOf(pot.latestIngredientIn(index));
+                if (chosen >= 0) {
+                    return frames.complete()[chosen];
+                }
+            }
+            return frames.ordinary()[phase % frames.ordinary().length];
+        }
+
+        private void syncRotation() {
+            if (!ingredientFrames.isEmpty() && active()) {
+                ticker.start(rotationPulse);
+            } else {
+                ticker.stop(rotationPulse);
+            }
+        }
+
+        private boolean rotateIngredients() {
+            if (ingredientFrames.isEmpty() || !active()) {
+                return false;
+            }
+            phase = (phase + 1) & Integer.MAX_VALUE;
+            for (int i = 0; i < ingredientFrames.size(); i++) {
+                IngredientFrames frames = ingredientFrames.get(i);
+                int slot = frames.slot();
+                Item next = chooseFrame(frames);
+                if (frame[slot] != next) {
+                    frame[slot] = next;
+                    pane.setItem(slot, next);
+                }
+            }
+            return true;
         }
 
         private void widget(WokMenuLayout.Widget widget, boolean enabled, Runnable action) {
@@ -218,21 +289,29 @@ final class RecipeMenu {
 
         private void put(int slot, WokMenuLayout.Style style, ItemStack icon, WokRecipes.MenuRecipe recipe,
                          int amount, Runnable action, Runnable rightClick, boolean enabled) {
+            frame[slot] = styledItem(style, icon, recipe, amount, action, rightClick, enabled, false);
+        }
+
+        private Item styledItem(WokMenuLayout.Style style, ItemStack icon, WokRecipes.MenuRecipe recipe,
+                                int amount, Runnable action, Runnable rightClick, boolean enabled, boolean complete) {
             if (icon.isEmpty()) {
-                return;
+                return Item.empty();
             }
             Component name = icon.effectiveName();
             if (style.item() != null && !style.item().asString().equals("minecraft:air") && !icon.isEmpty()
                     && (style == layout.resultStyle() || style == layout.ingredientStyle() || style == layout.recipeStyle())) {
                 icon = icon(style.item());
                 if (icon.isEmpty()) {
-                    return;
+                    return Item.empty();
                 }
             }
             TagResolver vars = vars(recipe, name, amount);
             icon.editMeta(meta -> {
                 if (style.name() != null) {
-                    meta.itemName(TEXT.deserialize(style.name(), vars).decoration(TextDecoration.ITALIC, false));
+                    Component rendered = TEXT.deserialize(style.name(), vars).decoration(TextDecoration.ITALIC, false);
+                    meta.itemName(complete ? gray(rendered) : rendered);
+                } else if (complete) {
+                    meta.itemName(gray(name).decoration(TextDecoration.ITALIC, false));
                 }
                 if (style.lore() != null) {
                     meta.lore(style.lore().stream().map(line -> TEXT.deserialize(line, vars)
@@ -243,7 +322,7 @@ final class RecipeMenu {
                 }
             });
             List<WokMenuLayout.Action> commands = enabled ? style.commands() : List.of();
-            frame[slot] = button(icon, action == null && commands.isEmpty() ? null : () -> {
+            return button(icon, action == null && commands.isEmpty() ? null : () -> {
                 if (action != null) {
                     action.run();
                 }
@@ -384,5 +463,9 @@ final class RecipeMenu {
             remove();
             window.close();
         }
+    }
+
+    private static Component gray(Component text) {
+        return text.color(NamedTextColor.GRAY).children(text.children().stream().map(RecipeMenu::gray).toList());
     }
 }

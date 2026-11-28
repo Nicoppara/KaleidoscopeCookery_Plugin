@@ -28,16 +28,19 @@ import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 
 final class IngredientHints {
     private static final int LIGHT = (15 << 4) | (15 << 20);
     private static final int COMPLETE_LIGHT = (7 << 4) | (7 << 20);
     private static final double REAR_OFFSET = .44;
+    private static final int COLUMNS = 3;
+    private static final byte TEXT_SEE_THROUGH = 2;
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
         static Style load(ConfigurationSection config) {
             return new Style(config.getDouble("pot.hints.height", .6),
-                    config.getDouble("pot.hints.spacing", .24),
+                    config.getDouble("pot.hints.spacing", .28),
                     (float) config.getDouble("pot.hints.item-scale", .27),
                     (float) config.getDouble("pot.hints.quantity-scale", .30),
                     config.getString("pot.hints.font", "minecraft:default"),
@@ -46,16 +49,31 @@ final class IngredientHints {
     }
 
     record Labels(Object[] ordinary, Object[] complete) {}
+    private record IconFrame(Key key, Item item, Object full, Object delta) {}
+
+    private static final class IconCycle {
+        final int index;
+        final List<IconFrame> frames;
+        int phase;
+
+        IconCycle(int index, List<IconFrame> frames) {
+            this.index = index;
+            this.frames = frames;
+        }
+    }
 
     private final PotController pot;
     private final HintAudience audience;
     private final Style style;
     private final Labels labels;
+    private final IngredientRotation ticker;
+    private final BooleanSupplier rotationPulse = this::rotateIcons;
     private ItemDisplaySet display;
     private WokRecipes.MenuRecipe shown;
     private Key[] keys = new Key[0];
     private Item[] icons = new Item[0];
     private boolean[] complete = new boolean[0];
+    private List<IconCycle> cycles = List.of();
     private Quaternionf rotation;
     private World activeWorld;
     private BukkitTask fadeTask;
@@ -65,11 +83,12 @@ final class IngredientHints {
     private boolean enterAnimation;
     private final Set<UUID> growing = new HashSet<>();
 
-    IngredientHints(PotController pot, HintAudience audience, Style style, Labels labels) {
+    IngredientHints(PotController pot, HintAudience audience, Style style, Labels labels, IngredientRotation ticker) {
         this.pot = pot;
         this.audience = audience;
         this.style = style;
         this.labels = labels;
+        this.ticker = ticker;
     }
 
     static Labels labels(Style style) {
@@ -113,6 +132,7 @@ final class IngredientHints {
             var chunk = pot.blockEntity().world.getChunkAtIfLoaded(chunkX(), chunkZ());
             if (chunk != null && chunk.getTrackedBy().contains(player)) {
                 display.show(player);
+                syncRotation();
             }
         }
     }
@@ -124,10 +144,15 @@ final class IngredientHints {
                 return false;
             }
             registerIfLoaded();
-            return updateQuantities();
+            boolean changed = updateQuantities();
+            if (changed) {
+                syncRotation();
+            }
+            return changed;
         }
         if (wanted == null) {
             shown = null;
+            ticker.stop(rotationPulse);
             unregister();
             fadeOut();
             return false;
@@ -142,6 +167,7 @@ final class IngredientHints {
         keys = new Key[wanted.ingredients().size()];
         icons = new Item[keys.length];
         complete = new boolean[keys.length];
+        List<IconCycle> preparedCycles = new ArrayList<>();
         var state = pot.blockEntity().blockState;
         var facingProperty = state.<Direction>getProperty("facing");
         Direction facing = facingProperty == null ? Direction.NORTH : state.get(facingProperty);
@@ -150,26 +176,32 @@ final class IngredientHints {
         double rearX = pos.x() + .5 - facing.stepX() * REAR_OFFSET;
         double rearZ = pos.z() + .5 - facing.stepZ() * REAR_OFFSET;
         for (int index = 0; index < keys.length; index++) {
-            int row = index / 5;
-            int width = Math.min(5, keys.length - row * 5);
+            int row = index / COLUMNS;
+            int width = Math.min(COLUMNS, keys.length - row * COLUMNS);
             // 给两端的图标留出宽度，整排不越过锅的左右边线
             double spacing = Math.min(style.spacing(), (.94 - style.itemScale()) / Math.max(1, width - 1));
-            double offset = (index % 5 - (width - 1) * .5) * spacing;
+            double offset = (index % COLUMNS - (width - 1) * .5) * spacing;
             double x = rearX - facing.stepZ() * offset;
             double y = pos.y() + style.height() + row * .29;
             double z = rearZ + facing.stepX() * offset;
             int iconSlot = index * 2;
             int textSlot = iconSlot + 1;
             var ingredient = wanted.ingredients().get(index);
-            int loaded = pot.selectedCount(index);
-            keys[index] = visibleItem(ingredient, loaded, null);
+            complete[index] = pot.selectedCount(index) >= ingredient.amount();
+            keys[index] = complete[index] && ingredient.accepts().size() > 1
+                    ? pot.latestIngredientIn(index) : ingredient.accepts().getFirst();
             icons[index] = Item.byId(keys[index]);
-            complete[index] = loaded >= ingredient.amount();
             if (icons[index] != null && !icons[index].isEmpty()) {
                 var location = new WorldPosition(null, x, y, z);
                 var packet = icon(index);
                 display.setPackets(iconSlot, ItemDisplayPackets.spawn(location, display.id(iconSlot),
                         display.uuid(iconSlot), EntityTypesProxy.ITEM_DISPLAY), packet);
+                if (ingredient.accepts().size() > 1) {
+                    IconCycle cycle = prepareCycle(index, ingredient.accepts());
+                    if (cycle.frames.size() > 1) {
+                        preparedCycles.add(cycle);
+                    }
+                }
             }
             // 数字固定在图标右下，沿锅面前移一点防止深度冲突
             var location = new WorldPosition(null, x + facing.stepZ() * .07 + facing.stepX() * .018,
@@ -177,9 +209,11 @@ final class IngredientHints {
             display.setPackets(textSlot, ItemDisplayPackets.spawn(location, display.id(textSlot),
                     display.uuid(textSlot), EntityTypesProxy.TEXT_DISPLAY), text(index));
         }
+        cycles = preparedCycles;
         zero = grow = shrink = null;
         enterAnimation = true;
         registerIfLoaded();
+        syncRotation();
         return true;
     }
 
@@ -187,14 +221,12 @@ final class IngredientHints {
         boolean changed = false;
         for (int i = 0; i < keys.length; i++) {
             var ingredient = shown.ingredients().get(i);
-            int loaded = pot.selectedCount(i);
-            boolean next = loaded >= ingredient.amount();
-            boolean changedBrightness = next != complete[i];
-            Key key = visibleItem(ingredient, loaded, keys[i]);
-            boolean changedIcon = !keys[i].equals(key);
-            if (!changedBrightness && !changedIcon) {
+            boolean next = pot.selectedCount(i) >= ingredient.amount();
+            if (next == complete[i]) {
                 continue;
             }
+            Key key = next && ingredient.accepts().size() > 1 ? pot.latestIngredientIn(i) : keys[i];
+            boolean changedIcon = !keys[i].equals(key);
             complete[i] = next;
             if (changedIcon) {
                 keys[i] = key;
@@ -206,39 +238,85 @@ final class IngredientHints {
                 if (changedIcon) {
                     delta.item(icons[i]);
                 }
-                if (changedBrightness) {
-                    delta.brightness(brightness(i));
-                }
+                delta.brightness(brightness(i));
                 display.updateMetadata(slot, icon(i), delta.meta(display.id(slot)));
             }
-            if (changedBrightness) {
-                display.updateMetadata(slot + 1, text(i), text(i, false));
-            }
+            display.updateMetadata(slot + 1, text(i), text(i, false));
             changed = true;
         }
         return changed;
     }
 
-    private Key visibleItem(WokRecipes.Ingredient ingredient, int loaded, Key previous) {
-        var accepts = ingredient.accepts();
-        if (loaded == 0 || accepts.size() == 1) {
-            return accepts.getFirst();
-        }
-        // 收到替换食材时更新一次图标，混合投料时保留仍在锅里的图标
-        if (previous != null && pot.loadedCount(previous) > 0) {
-            return previous;
-        }
-        for (int i = 0; i < accepts.size(); i++) {
-            if (pot.loadedCount(accepts.get(i)) > 0) {
-                return accepts.get(i);
+    private IconCycle prepareCycle(int index, List<Key> accepts) {
+        List<IconFrame> frames = new ArrayList<>(accepts.size());
+        int phase = 0;
+        for (Key key : accepts) {
+            Item item = Item.byId(key);
+            if (item != null && !item.isEmpty()) {
+                if (key.equals(keys[index])) {
+                    phase = frames.size();
+                }
+                int id = display.id(index * 2);
+                frames.add(new IconFrame(key, item, icon(item, LIGHT).meta(id),
+                        ItemDisplayPackets.builder().item(item).meta(id)));
             }
         }
-        return accepts.getFirst();
+        IconCycle cycle = new IconCycle(index, frames);
+        cycle.phase = phase;
+        return cycle;
+    }
+
+    private void syncRotation() {
+        if (shown != null && display.hasViewers()) {
+            for (int i = 0; i < cycles.size(); i++) {
+                if (!complete[cycles.get(i).index]) {
+                    ticker.start(rotationPulse);
+                    return;
+                }
+            }
+        }
+        ticker.stop(rotationPulse);
+    }
+
+    private boolean rotateIcons() {
+        if (shown == null || !display.hasViewers()) {
+            return false;
+        }
+        boolean pending = false;
+        boolean changed = false;
+        for (int i = 0; i < cycles.size(); i++) {
+            IconCycle cycle = cycles.get(i);
+            int index = cycle.index;
+            if (complete[index]) {
+                continue;
+            }
+            pending = true;
+            cycle.phase = (cycle.phase + 1) % cycle.frames.size();
+            IconFrame frame = cycle.frames.get(cycle.phase);
+            if (!keys[index].equals(frame.key())) {
+                keys[index] = frame.key();
+                icons[index] = frame.item();
+                display.updateMetadata(index * 2, frame.full(), frame.delta());
+                changed = true;
+            }
+        }
+        if (changed) {
+            TrackedPlayers.forEach(pot.blockEntity(), player -> {
+                if (near(player) && display.hasViewer(player)) {
+                    display.update(player);
+                }
+            });
+        }
+        return pending;
     }
 
     private Object icon(int i) {
-        return ItemDisplayPackets.builder().item(icons[i]).scale(style.itemScale()).leftRotation(rotation)
-                .itemTransform((byte) 8).brightness(brightness(i)).meta(display.id(i * 2));
+        return icon(icons[i], brightness(i)).meta(display.id(i * 2));
+    }
+
+    private ItemDisplayPackets icon(Item item, int brightness) {
+        return ItemDisplayPackets.builder().item(item).scale(style.itemScale()).leftRotation(rotation)
+                .itemTransform((byte) 8).brightness(brightness);
     }
 
     private int brightness(int i) {
@@ -258,7 +336,7 @@ final class IngredientHints {
             DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);
             DisplayData.Scale.addEntityData(new Vector3f(style.textScale()), metadata);
             DisplayData.TextDisplayData.BackgroundColor.addEntityData(0, metadata);
-            DisplayData.TextDisplayData.Flags.addEntityData((byte) 0, metadata);
+            DisplayData.TextDisplayData.Flags.addEntityData(TEXT_SEE_THROUGH, metadata);
         }
         return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(i * 2 + 1), metadata);
     }
@@ -266,6 +344,7 @@ final class IngredientHints {
     void show(Player player) {
         if (shown != null && near(player) && !display.hasViewer(player)) {
             display.show(player);
+            syncRotation();
         }
     }
 
@@ -273,7 +352,11 @@ final class IngredientHints {
         if (shown == null || !near(player)) {
             return;
         }
+        boolean firstView = !display.hasViewer(player);
         display.update(player);
+        if (firstView) {
+            syncRotation();
+        }
         if (enterAnimation && growing.add(player.uuid())) {
             if (zero == null) {
                 zero = scale(false, 0);
@@ -297,6 +380,7 @@ final class IngredientHints {
     void hide(Player player) {
         if (display != null) {
             display.hide(player);
+            syncRotation();
         }
     }
 
@@ -337,6 +421,7 @@ final class IngredientHints {
             display.clear(i);
         }
         keys = new Key[0];
+        cycles = List.of();
     }
 
     private void cancelFade() {
@@ -348,6 +433,7 @@ final class IngredientHints {
     }
 
     void deactivate() {
+        ticker.stop(rotationPulse);
         unregister();
         cancelFade();
         enterAnimation = false;

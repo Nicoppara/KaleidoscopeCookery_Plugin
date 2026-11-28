@@ -12,7 +12,7 @@ pot:
   failed-carrier: minecraft:bowl
   hints:
     height: 0.6
-    spacing: 0.24
+    spacing: 0.28
     item-scale: 0.27
     quantity-scale: 0.30
     font: minecraft:default

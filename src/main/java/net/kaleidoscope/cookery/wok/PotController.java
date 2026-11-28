@@ -434,6 +434,16 @@ final class PotController extends BlockEntityController {
         return selectedCounts[slot];
     }
 
+    Key latestIngredientIn(int slot) {
+        for (int i = ingredients.size() - 1; i >= 0; i--) {
+            Key item = ingredients.get(i).id();
+            if (selected.slot(item) == slot) {
+                return item;
+            }
+        }
+        return selected.ingredients().get(slot).accepts().getFirst();
+    }
+
     private boolean selectedComplete() {
         if (selected.portions() != ingredients.size()) {
             return false;
@@ -453,10 +463,6 @@ final class PotController extends BlockEntityController {
                 selectedCounts[slot] += delta;
             }
         }
-    }
-
-    int loadedCount(Key id) {
-        return quantities.getOrDefault(id, 0);
     }
 
     private void changed() {
