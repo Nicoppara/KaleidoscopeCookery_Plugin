@@ -11,7 +11,7 @@ items:
     material: nether_brick
     data:
       item_name: <!i><lang:item.kaleidoscopecookery.stockpot>
-    model: kaleidoscopecookery:block/kitchen/stockpot/body
+    model: kaleidoscopecookery:block/kitchen/stockpot/closed
     behavior:
       type: block_item
       block:
@@ -48,24 +48,43 @@ items:
             has_base:
               type: boolean
               default: false
+            has_lid:
+              type: boolean
+              default: true
           appearances:
             north_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: body}}
+            north_closed: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: closed}}
             north_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: base}}
+            north_closed_with_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: closed_with_base}}
             south_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0, model: body}}
+            south_closed: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0, model: closed}}
             south_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0, model: base}}
+            south_closed_with_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0, model: closed_with_base}}
             east_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90, model: body}}
+            east_closed: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90, model: closed}}
             east_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90, model: base}}
+            east_closed_with_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90, model: closed_with_base}}
             west_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: body}}
+            west_closed: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: closed}}
             west_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: base}}
+            west_closed_with_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: closed_with_base}}
           variants:
-            facing=north,has_base=false: {appearance: north_body}
-            facing=north,has_base=true: {appearance: north_base}
-            facing=south,has_base=false: {appearance: south_body}
-            facing=south,has_base=true: {appearance: south_base}
-            facing=east,has_base=false: {appearance: east_body}
-            facing=east,has_base=true: {appearance: east_base}
-            facing=west,has_base=false: {appearance: west_body}
-            facing=west,has_base=true: {appearance: west_base}
+            facing=north,has_base=false,has_lid=false: {appearance: north_body}
+            facing=north,has_base=false,has_lid=true: {appearance: north_closed}
+            facing=north,has_base=true,has_lid=false: {appearance: north_base}
+            facing=north,has_base=true,has_lid=true: {appearance: north_closed_with_base}
+            facing=south,has_base=false,has_lid=false: {appearance: south_body}
+            facing=south,has_base=false,has_lid=true: {appearance: south_closed}
+            facing=south,has_base=true,has_lid=false: {appearance: south_base}
+            facing=south,has_base=true,has_lid=true: {appearance: south_closed_with_base}
+            facing=east,has_base=false,has_lid=false: {appearance: east_body}
+            facing=east,has_base=false,has_lid=true: {appearance: east_closed}
+            facing=east,has_base=true,has_lid=false: {appearance: east_base}
+            facing=east,has_base=true,has_lid=true: {appearance: east_closed_with_base}
+            facing=west,has_base=false,has_lid=false: {appearance: west_body}
+            facing=west,has_base=false,has_lid=true: {appearance: west_closed}
+            facing=west,has_base=true,has_lid=false: {appearance: west_base}
+            facing=west,has_base=true,has_lid=true: {appearance: west_closed_with_base}
 
   kaleidoscopecookery:display/stockpot/body:
     material: paper
@@ -75,9 +94,13 @@ items:
     material: paper
     model: kaleidoscopecookery:block/kitchen/stockpot/base
 
-  kaleidoscopecookery:display/stockpot/lid:
+  kaleidoscopecookery:display/stockpot/closed:
     material: paper
-    model: kaleidoscopecookery:block/kitchen/stockpot/lid
+    model: kaleidoscopecookery:block/kitchen/stockpot/closed
+
+  kaleidoscopecookery:display/stockpot/closed_with_base:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/closed_with_base
 
   kaleidoscopecookery:display/stockpot/water:
     material: paper

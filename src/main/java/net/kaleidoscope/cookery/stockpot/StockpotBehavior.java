@@ -12,7 +12,6 @@ import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.block.property.Property;
-import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
@@ -26,21 +25,19 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     private static final int NEIGHBOR_POS = 5;
 
     private final Plugin plugin;
-    private final StockpotLidHits lids;
-    private final Property<Direction> facing;
+    private final Property<Boolean> lid;
     private final Property<Boolean> base;
     private int controllerId;
 
-    private StockpotBehavior(Plugin plugin, StockpotLidHits lids, BlockDefinition block, String path) {
+    private StockpotBehavior(Plugin plugin, BlockDefinition block, String path) {
         super(block);
         this.plugin = plugin;
-        this.lids = lids;
-        facing = BlockBehaviorFactory.getProperty(path, block, "facing", Direction.class);
+        lid = BlockBehaviorFactory.getProperty(path, block, "has_lid", Boolean.class);
         base = BlockBehaviorFactory.getProperty(path, block, "has_base", Boolean.class);
     }
 
-    public static BlockBehaviorFactory<StockpotBehavior> factory(Plugin plugin, StockpotLidHits lids) {
-        return (block, section) -> new StockpotBehavior(plugin, lids, block, section.path());
+    public static BlockBehaviorFactory<StockpotBehavior> factory(Plugin plugin) {
+        return (block, section) -> new StockpotBehavior(plugin, block, section.path());
     }
 
     @Override
@@ -54,7 +51,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         if (pot == null) {
             return InteractionResult.PASS;
         }
-        return pot.useBlock(player) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
+        return pot.useBlock(player, lid, state.get(lid)) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
     }
 
     @Override
@@ -90,6 +87,6 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new StockpotController(entity, lids, entity.blockState.get(facing));
+        return new StockpotController(entity);
     }
 }

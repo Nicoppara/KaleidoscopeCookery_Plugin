@@ -1,5 +1,6 @@
 package net.kaleidoscope.cookery.stockpot;
 
+import net.kaleidoscope.cookery.wok.BlockStates;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
@@ -10,14 +11,13 @@ import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTick
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
-import net.momirealms.craftengine.core.util.Direction;
+import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.Interaction;
 
 import java.util.function.Consumer;
 
@@ -39,59 +39,32 @@ final class StockpotController extends BlockEntityController {
     }
 
     private final StockpotSurface surface;
-    private final StockpotLid lid;
-    private final StockpotLidHits hits;
     private final SleepingBlockEntityTicker<StockpotController> ticker =
             new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.tick());
     private Liquid liquid;
-    private boolean open;
-    private Interaction lidHit;
 
-    StockpotController(BlockEntity entity, StockpotLidHits hits, Direction facing) {
+    StockpotController(BlockEntity entity) {
         super(entity);
-        this.hits = hits;
         surface = new StockpotSurface(entity);
-        lid = new StockpotLid(entity, facing);
-        lid.restore(false);
         ticker.sleep();
     }
 
-    boolean useBlock(Player player) {
-        if (lid.moving()) {
-            return true;
+    boolean useBlock(Player player, Property<Boolean> lid, boolean closed) {
+        Item held = player.getItemInHand(InteractionHand.MAIN_HAND);
+        if (!closed && !held.isEmpty()) {
+            return useBucket(player, held);
         }
-        if (open) {
-            return useBucket(player);
-        }
-        if (canInteract((org.bukkit.entity.Player) player.platformPlayer())) {
-            moveLid(true);
+        if (!surface.animating() && canInteract((org.bukkit.entity.Player) player.platformPlayer())) {
+            BlockStates.sync(blockEntity, BlockStates.with(blockEntity.blockState, lid, !closed));
+            blockEntity.updateConstantRenderers();
+            blockEntity.world.blockEntityChanged(blockEntity.pos);
             player.swingHand(InteractionHand.MAIN_HAND);
         }
         return true;
     }
 
-    boolean closeLid(org.bukkit.entity.Player player) {
-        if (!open || !blockEntity.isValid() || lid.moving() || surface.animating() || !canInteract(player)) {
-            return false;
-        }
-        removeLidHit();
-        moveLid(false);
-        return true;
-    }
-
-    private void moveLid(boolean open) {
-        this.open = open;
-        blockEntity.world.blockEntityChanged(blockEntity.pos);
-        lid.start(open);
-        ticker.wakeUp();
-    }
-
-    private boolean useBucket(Player player) {
+    private boolean useBucket(Player player, Item held) {
         var hand = InteractionHand.MAIN_HAND;
-        Item held = player.getItemInHand(hand);
-        if (held.isEmpty()) {
-            return false;
-        }
         Key item = held.id();
         boolean taking = BUCKET.equals(item);
         Liquid filling = Liquid.WATER.bucket.equals(item) ? Liquid.WATER : Liquid.LAVA.bucket.equals(item) ? Liquid.LAVA : null;
@@ -124,26 +97,13 @@ final class StockpotController extends BlockEntityController {
     }
 
     private void tick() {
-        if (surface.animating()) {
-            surface.advance();
-        }
-        if (lid.advance() && open) {
-            lidHit = hits.add(lid.hitLocation(), this);
-        }
-        if (!surface.animating() && !lid.moving()) {
+        if (surface.advance()) {
             ticker.sleep();
         }
     }
 
     private boolean canInteract(org.bukkit.entity.Player player) {
         return BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, location());
-    }
-
-    void removeLidHit() {
-        if (lidHit != null) {
-            hits.remove(lidHit);
-            lidHit = null;
-        }
     }
 
     private Location location() {
@@ -164,25 +124,12 @@ final class StockpotController extends BlockEntityController {
     @Override
     public void gatherElements(Consumer<BlockEntityElement> elements) {
         elements.accept(surface);
-        elements.accept(lid);
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (open && lidHit == null) {
-            lidHit = hits.add(lid.hitLocation(), this);
-        }
     }
 
     @Override
     public void onUnload() {
         ticker.sleep();
         surface.deactivate();
-        if (lid.moving()) {
-            lid.restore(open);
-        }
-        removeLidHit();
         super.onUnload();
     }
 
@@ -190,13 +137,11 @@ final class StockpotController extends BlockEntityController {
     public void onRemove() {
         ticker.sleep();
         surface.deactivate();
-        removeLidHit();
         super.onRemove();
     }
 
     @Override
     public void saveCustomData(CompoundTag tag) {
-        tag.putBoolean("stockpot_lid_open", open);
         if (liquid != null) {
             tag.putString("stockpot_liquid", liquid.name);
         }
@@ -211,7 +156,5 @@ final class StockpotController extends BlockEntityController {
         };
         // CE 恢复区块时可能先建立展示，再调用控制器的 onLoad
         surface.restore(liquid);
-        open = tag.getBoolean("stockpot_lid_open", false);
-        lid.restore(open);
     }
 }
