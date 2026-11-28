@@ -1,9 +1,9 @@
 templates:
   kaleidoscopecookery:stockpot/appearance:
-    state: iron_trapdoor[open=false, half=bottom, powered=true]
+    state: soul_campfire[lit=false, signal_fire=true, facing=east]
     transparent: true
     entity_renderer:
-      item: kaleidoscopecookery:display/stockpot/body
+      item: kaleidoscopecookery:display/stockpot/${model}
       yaw: ${yaw}
 
 items:
@@ -45,20 +45,39 @@ items:
             facing:
               type: 4-direction
               default: north
+            has_base:
+              type: boolean
+              default: false
           appearances:
-            north: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180}}
-            south: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0}}
-            east: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90}}
-            west: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90}}
+            north_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: body}}
+            north_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: base}}
+            south_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0, model: body}}
+            south_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 0, model: base}}
+            east_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90, model: body}}
+            east_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: -90, model: base}}
+            west_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: body}}
+            west_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: base}}
           variants:
-            facing=north: {appearance: north}
-            facing=south: {appearance: south}
-            facing=east: {appearance: east}
-            facing=west: {appearance: west}
+            facing=north,has_base=false: {appearance: north_body}
+            facing=north,has_base=true: {appearance: north_base}
+            facing=south,has_base=false: {appearance: south_body}
+            facing=south,has_base=true: {appearance: south_base}
+            facing=east,has_base=false: {appearance: east_body}
+            facing=east,has_base=true: {appearance: east_base}
+            facing=west,has_base=false: {appearance: west_body}
+            facing=west,has_base=true: {appearance: west_base}
 
   kaleidoscopecookery:display/stockpot/body:
     material: paper
     model: kaleidoscopecookery:block/kitchen/stockpot/body
+
+  kaleidoscopecookery:display/stockpot/base:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/base
+
+  kaleidoscopecookery:display/stockpot/lid:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/stockpot/lid
 
   kaleidoscopecookery:display/stockpot/water:
     material: paper

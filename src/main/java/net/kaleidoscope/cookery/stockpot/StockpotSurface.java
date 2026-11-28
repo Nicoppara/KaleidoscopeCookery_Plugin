@@ -10,9 +10,9 @@ import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.world.WorldPosition;
 
 final class StockpotSurface implements BlockEntityElement {
-    // 锅底厚 2 像素，内壁到 6 像素，液面两端各留一点余量
+    // 锅底 2 像素、锅沿 7 像素，液体填到锅沿下 0.45 像素
     private static final float BOTTOM = 2.1f / 16;
-    private static final float DEPTH = 3.7f / 16;
+    private static final float DEPTH = 4.45f / 16;
     private static final int INTERPOLATION = 5;
     private static final int SPAWN_DELAY = 2;
 

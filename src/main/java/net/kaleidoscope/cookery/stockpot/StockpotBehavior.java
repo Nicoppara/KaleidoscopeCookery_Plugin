@@ -1,6 +1,8 @@
 package net.kaleidoscope.cookery.stockpot;
 
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
+import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
+import net.momirealms.craftengine.bukkit.util.LocationUtils;
 import net.momirealms.craftengine.core.block.BlockDefinition;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.behavior.BlockBehaviorFactory;
@@ -9,20 +11,36 @@ import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
+import net.momirealms.craftengine.core.block.property.Property;
+import net.momirealms.craftengine.core.util.Direction;
+import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
+import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.block.SupportTypeProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import org.bukkit.plugin.Plugin;
 
 public final class StockpotBehavior extends BukkitBlockBehavior implements EntityBlock {
+    // 26.3 的 updateShape 参数携带下方位置与邻居状态
+    private static final int NEIGHBOR_POS = 5;
+
     private final Plugin plugin;
+    private final StockpotLidHits lids;
+    private final Property<Direction> facing;
+    private final Property<Boolean> base;
     private int controllerId;
 
-    private StockpotBehavior(Plugin plugin, BlockDefinition block) {
+    private StockpotBehavior(Plugin plugin, StockpotLidHits lids, BlockDefinition block, String path) {
         super(block);
         this.plugin = plugin;
+        this.lids = lids;
+        facing = BlockBehaviorFactory.getProperty(path, block, "facing", Direction.class);
+        base = BlockBehaviorFactory.getProperty(path, block, "has_base", Boolean.class);
     }
 
-    public static BlockBehaviorFactory<StockpotBehavior> factory(Plugin plugin) {
-        return (block, section) -> new StockpotBehavior(plugin, block);
+    public static BlockBehaviorFactory<StockpotBehavior> factory(Plugin plugin, StockpotLidHits lids) {
+        return (block, section) -> new StockpotBehavior(plugin, lids, block, section.path());
     }
 
     @Override
@@ -36,7 +54,33 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         if (pot == null) {
             return InteractionResult.PASS;
         }
-        return pot.useBucket(player) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
+        return pot.useBlock(player) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
+    }
+
+    @Override
+    public Object updateShape(Object block, Object[] args) {
+        Object state = args[0];
+        if (args[updateShape$direction] != DirectionProxy.DOWN) {
+            return state;
+        }
+        var custom = BlockStateUtils.getNullableCustomBlockState(state);
+        if (custom == null || custom.isEmpty()) {
+            return state;
+        }
+        boolean needsBase = needsBase(args[updateShape$level], args[NEIGHBOR_POS], args[updateShape$neighborState]);
+        return custom.get(base) == needsBase ? state : custom.with(base, needsBase).customBlockState().minecraftState();
+    }
+
+    @Override
+    public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
+        Object level = context.getLevel().minecraftWorld();
+        Object below = LocationUtils.below(LocationUtils.toBlockPos(context.getClickedPos()));
+        return state.with(base, needsBase(level, below, BlockGetterProxy.INSTANCE.getBlockState(level, below)));
+    }
+
+    private static boolean needsBase(Object level, Object below, Object state) {
+        return !BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isFaceSturdy(
+                state, level, below, DirectionProxy.UP, SupportTypeProxy.FULL);
     }
 
     @Override
@@ -46,6 +90,6 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new StockpotController(entity);
+        return new StockpotController(entity, lids, entity.blockState.get(facing));
     }
 }
