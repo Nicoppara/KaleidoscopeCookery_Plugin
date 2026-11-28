@@ -20,8 +20,8 @@ import java.util.Map;
 final class StockpotLid implements BlockEntityElement {
     private static final Key MODEL = Key.of("kaleidoscopecookery", "display/stockpot/lid");
     private static final int FRAME_TICKS = 2;
-    private static final int[] LIFT = {0, 11, 32, 58, 79, 91, 93};
-    private static final int[] TURN = {0, 0, -3, -9, -16, -19, -20};
+    private static final int[] LIFT = {0, 6, 10, 10, 10, 8, 3, 0};
+    private static final int[] TURN = {0, 0, 0, 15, 39, 65, 85, 92};
     private static final int OPEN = LIFT.length - 1;
     private static final Map<Direction, Pose> POSES = Map.of(
             Direction.SOUTH, new Pose(0), Direction.NORTH, new Pose(180),
@@ -86,11 +86,11 @@ final class StockpotLid implements BlockEntityElement {
                 .scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
     }
 
-    Location targetLocation(boolean back) {
+    Location targetLocation() {
         var pos = entity.pos;
         World world = (World) entity.world.world().platformWorld();
-        Vector3f offset = back ? pose.backHit : pose.frontHit;
-        return new Location(world, pos.x() + .5 + offset.x, pos.y() + .51, pos.z() + .5 + offset.z);
+        Vector3f offset = pose.openHit;
+        return new Location(world, pos.x() + .5 + offset.x, pos.y() + .43, pos.z() + .5 + offset.z);
     }
 
     @Override
@@ -111,19 +111,17 @@ final class StockpotLid implements BlockEntityElement {
     private static final class Pose {
         private final Quaternionf[] rotations = new Quaternionf[LIFT.length];
         private final Vector3f hinge;
-        private final Vector3f frontHit;
-        private final Vector3f backHit;
+        private final Vector3f openHit;
 
         private Pose(int yaw) {
             Quaternionf facing = new Quaternionf().rotateY((float) Math.toRadians(yaw));
-            frontHit = facing.transform(new Vector3f(.46f, 0, .055f));
-            backHit = facing.transform(new Vector3f(.43f, 0, -.45f));
+            // 盖板落在锅沿外，选区从方块边界外开始
+            openHit = facing.transform(new Vector3f(.862f, 0, -.01f));
             // lid.json 的模型中心已经移到盖板右后角，物品渲染时会绕 Y 轴转半圈
             hinge = facing.transform(new Vector3f(6f / 16, -.98f / 16, -6f / 16));
-            Vector3f liftAxis = new Vector3f(-.44f, 0, -.898f).normalize();
             for (int i = 0; i < rotations.length; i++) {
                 rotations[i] = new Quaternionf(facing).rotateY((float) Math.toRadians(TURN[i]))
-                        .rotateAxis((float) Math.toRadians(LIFT[i]), liftAxis.x, liftAxis.y, liftAxis.z);
+                        .rotateZ((float) Math.toRadians(-LIFT[i]));
             }
         }
     }

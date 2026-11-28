@@ -1,35 +1,77 @@
 package net.kaleidoscope.cookery.stockpot;
 
+import io.papermc.paper.event.packet.PlayerChunkLoadEvent;
+import io.papermc.paper.event.packet.PlayerChunkUnloadEvent;
+import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import org.bukkit.Chunk;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.entity.Interaction;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public final class StockpotTargets implements Listener {
+    private final Plugin plugin;
     private final Map<Integer, Target> targets = new HashMap<>();
+    private final Map<World, Long2ObjectOpenHashMap<Set<Interaction>>> bodies = new HashMap<>();
+
+    public StockpotTargets(Plugin plugin) {
+        this.plugin = plugin;
+    }
 
     Interaction add(Location location, StockpotController pot, boolean lid, float width, float height) {
         Interaction hit = location.getWorld().spawn(location, Interaction.class, entity -> {
             entity.setInteractionWidth(width);
             entity.setInteractionHeight(height);
-            // 原版客户端将命中的右键交给实体，水桶不再执行方块放置预测
             entity.setResponsive(true);
             entity.setPersistent(false);
+            // 锅身只给持桶者启用实体选区，其他玩家照常瞄准方块
+            entity.setVisibleByDefault(lid);
         });
-        targets.put(hit.getEntityId(), new Target(pot, lid));
+        long key = Chunk.getChunkKey(location);
+        targets.put(hit.getEntityId(), new Target(pot, lid, key));
+        if (!lid) {
+            var chunks = bodies.computeIfAbsent(hit.getWorld(), world -> new Long2ObjectOpenHashMap<>());
+            chunks.computeIfAbsent(key, k -> new HashSet<>()).add(hit);
+            for (Player player : location.getChunk().getPlayersSeeingChunk()) {
+                if (bucket(player.getInventory().getItemInMainHand())) {
+                    player.showEntity(plugin, hit);
+                }
+            }
+        }
         return hit;
     }
 
     void remove(Interaction hit) {
-        targets.remove(hit.getEntityId());
+        Target target = targets.remove(hit.getEntityId());
+        if (!target.lid) {
+            var chunks = bodies.get(hit.getWorld());
+            var hits = chunks.get(target.chunk);
+            hits.remove(hit);
+            if (hits.isEmpty()) {
+                chunks.remove(target.chunk);
+                if (chunks.isEmpty()) {
+                    bodies.remove(hit.getWorld());
+                }
+            }
+        }
         hit.remove();
     }
 
@@ -52,11 +94,82 @@ public final class StockpotTargets implements Listener {
         }
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHeldSlot(PlayerItemHeldEvent event) {
+        Player player = event.getPlayer();
+        var inventory = player.getInventory();
+        if (bodies.containsKey(player.getWorld())) {
+            updateHeldBucket(player, bucket(inventory.getItem(event.getPreviousSlot())), bucket(inventory.getItem(event.getNewSlot())));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onHeldContent(PlayerInventorySlotChangeEvent event) {
+        Player player = event.getPlayer();
+        if (event.getSlot() == player.getInventory().getHeldItemSlot()) {
+            updateHeldBucket(player, bucket(event.getOldItemStack()), bucket(event.getNewItemStack()));
+        }
+    }
+
+    private void updateHeldBucket(Player player, boolean wasBucket, boolean hasBucket) {
+        if (wasBucket == hasBucket) {
+            return;
+        }
+        var chunks = bodies.get(player.getWorld());
+        if (chunks != null) {
+            // 登录时背包先同步，isChunkSent 在区块追踪器初始化前返回 false
+            for (var entry : Long2ObjectMaps.fastIterable(chunks)) {
+                if (player.isChunkSent(entry.getLongKey())) {
+                    setVisible(player, entry.getValue(), hasBucket);
+                }
+            }
+        }
+    }
+
+    @EventHandler
+    public void onChunkSent(PlayerChunkLoadEvent event) {
+        var hits = bodiesAt(event.getChunk());
+        if (hits != null && bucket(event.getPlayer().getInventory().getItemInMainHand())) {
+            setVisible(event.getPlayer(), hits, true);
+        }
+    }
+
+    @EventHandler
+    public void onChunkForgotten(PlayerChunkUnloadEvent event) {
+        setVisible(event.getPlayer(), bodiesAt(event.getChunk()), false);
+    }
+
+    private Set<Interaction> bodiesAt(Chunk chunk) {
+        var chunks = bodies.get(chunk.getWorld());
+        return chunks == null ? null : chunks.get(chunk.getChunkKey());
+    }
+
+    private void setVisible(Player player, Set<Interaction> hits, boolean visible) {
+        if (hits == null) {
+            return;
+        }
+        for (Interaction hit : hits) {
+            if (visible && !player.canSee(hit)) {
+                player.showEntity(plugin, hit);
+            } else if (!visible && player.canSee(hit)) {
+                player.hideEntity(plugin, hit);
+            }
+        }
+    }
+
+    private static boolean bucket(ItemStack item) {
+        if (item == null) {
+            return false;
+        }
+        Material type = item.getType();
+        return type == Material.BUCKET || type == Material.WATER_BUCKET || type == Material.LAVA_BUCKET;
+    }
+
     public void clear() {
         for (Target target : targets.values().toArray(Target[]::new)) {
             target.pot.removeTargets();
         }
     }
 
-    private record Target(StockpotController pot, boolean lid) {}
+    private record Target(StockpotController pot, boolean lid, long chunk) {}
 }

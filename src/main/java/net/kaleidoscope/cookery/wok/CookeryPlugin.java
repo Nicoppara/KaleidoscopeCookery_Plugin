@@ -42,7 +42,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private RecipeMenu recipeMenu;
     private IngredientHints.Style hintStyle;
     private IngredientHints.Labels hintLabels;
-    private final StockpotTargets stockpotTargets = new StockpotTargets();
+    private final StockpotTargets stockpotTargets = new StockpotTargets(this);
     private final HintAudience hintAudience = new HintAudience();
     private final IngredientRotation ingredientRotation = new IngredientRotation(this);
 

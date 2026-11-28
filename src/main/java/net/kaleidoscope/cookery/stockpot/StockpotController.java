@@ -25,10 +25,9 @@ import java.util.function.Consumer;
 final class StockpotController extends BlockEntityController {
     private static final Key BUCKET = Key.minecraft("bucket");
     private static final String LID_OPEN = "stockpot_lid_open";
-    private static final double BODY_TARGET_Y = .065;
     private static final float BODY_TARGET_WIDTH = 1.02f;
-    private static final float CLOSED_TARGET_HEIGHT = .575f;
-    private static final float OPEN_TARGET_HEIGHT = .43f;
+    private static final float CLOSED_TARGET_HEIGHT = .64f;
+    private static final float OPEN_TARGET_HEIGHT = .495f;
 
     enum Liquid {
         WATER("water"), LAVA("lava");
@@ -52,8 +51,7 @@ final class StockpotController extends BlockEntityController {
             new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.tick());
     private Liquid liquid;
     private Interaction bodyHit;
-    private Interaction lidFrontHit;
-    private Interaction lidBackHit;
+    private Interaction lidHit;
     private boolean closed;
 
     StockpotController(BlockEntity entity, StockpotTargets targets, Property<Boolean> lidProperty, Direction facing) {
@@ -77,7 +75,7 @@ final class StockpotController extends BlockEntityController {
         }
         if (!surface.animating() && canInteract((org.bukkit.entity.Player) player.platformPlayer())) {
             closed = !closed;
-            removeLidTargets();
+            removeLidTarget();
             lid.move(closed);
             blockEntity.world.blockEntityChanged(blockEntity.pos);
             ticker.wakeUp();
@@ -126,7 +124,7 @@ final class StockpotController extends BlockEntityController {
         if (lid.advance()) {
             bodyHit.setInteractionHeight(bodyTargetHeight());
             if (!closed) {
-                addLidTargets();
+                addLidTarget();
             }
         }
         if (!surface.animating() && !lid.moving()) {
@@ -162,10 +160,9 @@ final class StockpotController extends BlockEntityController {
     @Override
     public void onLoad() {
         super.onLoad();
-        // 交互箱略宽于原版载体，保留锅底的一条方块选择区域供挖掘
-        bodyHit = targets.add(location().add(.5, BODY_TARGET_Y, .5), this, false, BODY_TARGET_WIDTH, bodyTargetHeight());
+        bodyHit = targets.add(location().add(.5, 0, .5), this, false, BODY_TARGET_WIDTH, bodyTargetHeight());
         if (!closed) {
-            addLidTargets();
+            addLidTarget();
         }
     }
 
@@ -173,23 +170,19 @@ final class StockpotController extends BlockEntityController {
         return closed ? CLOSED_TARGET_HEIGHT : OPEN_TARGET_HEIGHT;
     }
 
-    private void addLidTargets() {
-        // 原版 Interaction 的水平截面是正方形，用两段贴住斜放的盖板
-        lidFrontHit = targets.add(lid.targetLocation(false), this, true, .50f, .96f);
-        lidBackHit = targets.add(lid.targetLocation(true), this, true, .51f, .89f);
+    private void addLidTarget() {
+        lidHit = targets.add(lid.targetLocation(), this, true, .70f, .22f);
     }
 
-    private void removeLidTargets() {
-        if (lidFrontHit != null) {
-            targets.remove(lidFrontHit);
-            targets.remove(lidBackHit);
-            lidFrontHit = null;
-            lidBackHit = null;
+    private void removeLidTarget() {
+        if (lidHit != null) {
+            targets.remove(lidHit);
+            lidHit = null;
         }
     }
 
     void removeTargets() {
-        removeLidTargets();
+        removeLidTarget();
         if (bodyHit != null) {
             targets.remove(bodyHit);
             bodyHit = null;
