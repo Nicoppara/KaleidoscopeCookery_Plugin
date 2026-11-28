@@ -1,7 +1,6 @@
 package net.kaleidoscope.cookery.wok;
 
 import net.kyori.adventure.text.Component;
-import net.kaleidoscope.cookery.api.WokRecipeFavorites;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.momirealms.craftengine.core.util.Key;
@@ -15,10 +14,11 @@ import net.momirealms.sparrow.ui.pane.Pane;
 import net.momirealms.sparrow.ui.window.NormalWindow;
 import net.momirealms.sparrow.ui.window.Window;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,6 +33,7 @@ final class RecipeMenu {
     private final CookeryPlugin plugin;
     private final WokRecipes rules;
     private final WokMenuLayout layout;
+    private final NamespacedKey favoritesKey;
     private final List<WokRecipes.MenuRecipe> catalog;
     private final Map<UUID, Session> sessions = new HashMap<>();
 
@@ -40,6 +41,7 @@ final class RecipeMenu {
         this.plugin = plugin;
         this.rules = rules;
         this.layout = layout;
+        this.favoritesKey = new NamespacedKey(plugin, "wok_favorites");
         catalog = List.copyOf(rules.catalog().values());
     }
 
@@ -98,8 +100,8 @@ final class RecipeMenu {
             this.pot = pot;
             revision = pot.selectionRevision();
             preview = pot.selectedRecipe();
-            WokRecipeFavorites source = Bukkit.getServicesManager().load(WokRecipeFavorites.class);
-            favorites = new LinkedHashSet<>(source == null ? List.of() : source.recipeIds(player));
+            favorites = new LinkedHashSet<>(player.getPersistentDataContainer()
+                    .getOrDefault(favoritesKey, PersistentDataType.LIST.strings(), List.of()));
             favorites.retainAll(rules.catalog().keySet());
             rebuildOrder();
             window = NormalWindow.builder().setTitle(Component.empty())
@@ -144,7 +146,8 @@ final class RecipeMenu {
                 if (!icon.isEmpty()) {
                     icon.editMeta(meta -> meta.setEnchantmentGlintOverride(recipe == preview));
                     int slot = layout.recipes().get(index);
-                    put(slot, layout.recipeStyle(), icon, recipe, 1, () -> preview(recipe));
+                    put(slot, layout.recipeStyle(), icon, recipe, 1, () -> preview(recipe),
+                            () -> toggleFavorite(recipe), true);
                 }
             }
             if (preview != null) {
@@ -187,17 +190,17 @@ final class RecipeMenu {
                 if (!enabled) {
                     icon = ItemStack.of(org.bukkit.Material.GRAY_STAINED_GLASS_PANE);
                 }
-                put(index, style, icon, preview, 1, enabled ? action : null, enabled);
+                put(index, style, icon, preview, 1, enabled ? action : null, null, enabled);
             }
         }
 
         private void put(int slot, WokMenuLayout.Style style, ItemStack icon, WokRecipes.MenuRecipe recipe,
                          int amount, Runnable action) {
-            put(slot, style, icon, recipe, amount, action, true);
+            put(slot, style, icon, recipe, amount, action, null, true);
         }
 
         private void put(int slot, WokMenuLayout.Style style, ItemStack icon, WokRecipes.MenuRecipe recipe,
-                         int amount, Runnable action, boolean enabled) {
+                         int amount, Runnable action, Runnable rightClick, boolean enabled) {
             if (icon.isEmpty()) {
                 return;
             }
@@ -218,6 +221,9 @@ final class RecipeMenu {
                     meta.lore(style.lore().stream().map(line -> TEXT.deserialize(line, vars)
                             .decoration(TextDecoration.ITALIC, false)).toList());
                 }
+                if (style.hideTooltip()) {
+                    meta.setHideTooltip(true);
+                }
             });
             List<WokMenuLayout.Action> commands = enabled ? style.commands() : List.of();
             frame[slot] = button(icon, action == null && commands.isEmpty() ? null : () -> {
@@ -227,7 +233,7 @@ final class RecipeMenu {
                 for (WokMenuLayout.Action command : commands) {
                     execute(command);
                 }
-            });
+            }, rightClick);
         }
 
         private TagResolver baseVars(WokRecipes.MenuRecipe recipe, Component name, int amount) {
@@ -275,13 +281,18 @@ final class RecipeMenu {
             }
         }
 
-        private Item button(ItemStack icon, Runnable action) {
-            if (action == null) {
+        private Item button(ItemStack icon, Runnable leftClick, Runnable rightClick) {
+            if (leftClick == null && rightClick == null) {
                 return Item.simple(icon);
             }
             int viewGeneration = generation;
             return Item.builder().setItemProviderConstant(icon).addClickHandler(click -> {
-                if (click.clickType() != ClickType.LEFT) {
+                Runnable action = switch (click.clickType()) {
+                    case LEFT -> leftClick;
+                    case RIGHT -> rightClick;
+                    default -> null;
+                };
+                if (action == null) {
                     return;
                 }
                 Bukkit.getScheduler().runTask(plugin, () -> {
@@ -301,6 +312,15 @@ final class RecipeMenu {
                     action.run();
                 });
             }).build();
+        }
+
+        private void toggleFavorite(WokRecipes.MenuRecipe recipe) {
+            if (!favorites.remove(recipe.id())) {
+                favorites.add(recipe.id());
+            }
+            player.getPersistentDataContainer().set(favoritesKey, PersistentDataType.LIST.strings(), List.copyOf(favorites));
+            rebuildOrder();
+            render();
         }
 
         private int pages() {

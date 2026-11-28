@@ -7,3 +7,13 @@ menu-open-failed: Could not open the recipe menu. Try again.
 menu-stale: The wok recipe changed. Reopen the menu.
 menu-selected: Recipe selected.
 menu-cleared: Free cooking enabled.
+busy: Cooking in progress.
+need-heat: The wok needs a heat source underneath.
+need-oil: Add oil to the wok first.
+need-carrier: 'Serve the dish with {carrier}.'
+ready: The dish is ready to serve.
+ingredient-missing: Add the remaining ingredients for this recipe.
+ingredient-not-needed: This recipe does not need any more of that ingredient.
+unavailable: This dish is currently unavailable.
+kit: Received a wok, spatula, oil, and test ingredients.
+kit-unavailable: The CraftEngine wok pack has not loaded.

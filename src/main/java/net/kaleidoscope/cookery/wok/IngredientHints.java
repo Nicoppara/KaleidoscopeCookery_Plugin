@@ -35,7 +35,7 @@ final class IngredientHints {
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
         static Style load(ConfigurationSection config) {
-            return new Style(config.getDouble("pot.hints.height", 1.0),
+            return new Style(config.getDouble("pot.hints.height", .5),
                     config.getDouble("pot.hints.spacing", .24),
                     (float) config.getDouble("pot.hints.item-scale", .27),
                     (float) config.getDouble("pot.hints.quantity-scale", .30),
@@ -162,8 +162,8 @@ final class IngredientHints {
                         display.uuid(iconSlot), EntityTypesProxy.ITEM_DISPLAY), packet);
             }
             // 数字固定在图标右下，沿锅面前移一点防止深度冲突
-            var location = new WorldPosition(null, x - facing.stepZ() * .07 + facing.stepX() * .018,
-                    y - .082, z + facing.stepX() * .07 + facing.stepZ() * .018);
+            var location = new WorldPosition(null, x + facing.stepZ() * .07 + facing.stepX() * .018,
+                    y - .082, z - facing.stepX() * .07 + facing.stepZ() * .018);
             display.setPackets(textSlot, ItemDisplayPackets.spawn(location, display.id(textSlot),
                     display.uuid(textSlot), EntityTypesProxy.TEXT_DISPLAY), text(index));
         }
@@ -186,9 +186,10 @@ final class IngredientHints {
             complete[i] = next;
             int slot = i * 2;
             if (display.spawn(slot) != null) {
-                display.setPackets(slot, display.spawn(slot), icon(i));
+                display.updateMetadata(slot, icon(i),
+                        ItemDisplayPackets.builder().brightness(next ? DARK : LIGHT).meta(display.id(slot)));
             }
-            display.setPackets(slot + 1, display.spawn(slot + 1), text(i));
+            display.updateMetadata(slot + 1, text(i), text(i, false));
             changed = true;
         }
         return changed;
@@ -200,14 +201,20 @@ final class IngredientHints {
     }
 
     private Object text(int i) {
-        List<Object> metadata = new ArrayList<>(6);
+        return text(i, true);
+    }
+
+    private Object text(int i, boolean full) {
+        List<Object> metadata = new ArrayList<>(full ? 6 : 1);
         int count = shown.get(keys[i]);
         DisplayData.TextDisplayData.Text.addEntityData((complete[i] ? labels.dark() : labels.ordinary())[count], metadata);
-        DisplayData.LeftRotation.addEntityData(rotation, metadata);
-        DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);
-        DisplayData.Scale.addEntityData(new Vector3f(style.textScale()), metadata);
-        DisplayData.TextDisplayData.BackgroundColor.addEntityData(0, metadata);
-        DisplayData.TextDisplayData.Flags.addEntityData((byte) 0, metadata);
+        if (full) {
+            DisplayData.LeftRotation.addEntityData(rotation, metadata);
+            DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);
+            DisplayData.Scale.addEntityData(new Vector3f(style.textScale()), metadata);
+            DisplayData.TextDisplayData.BackgroundColor.addEntityData(0, metadata);
+            DisplayData.TextDisplayData.Flags.addEntityData((byte) 0, metadata);
+        }
         return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(i * 2 + 1), metadata);
     }
 

@@ -58,13 +58,13 @@ public final class ItemDisplaySet {
     }
 
     // 帧号从 1 起 让 0 专门表示没发过
-    private record Slot(Object spawn, Object meta, int version, int spawnedAt) {
-        private static final Slot EMPTY = new Slot(null, null, 1, 0);
+    private record Slot(Object spawn, Object meta, Object delta, int version, int spawnedAt) {
+        private static final Slot EMPTY = new Slot(null, null, null, 1, 0);
 
-        Slot next(Object spawnPacket, Object metaPacket) {
+        Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket) {
             int nextVersion = this.version + 1;
             int generation = this.spawn == null && spawnPacket != null ? nextVersion : spawnedAt;
-            return new Slot(spawnPacket, metaPacket, nextVersion, generation);
+            return new Slot(spawnPacket, metaPacket, deltaPacket, nextVersion, generation);
         }
     }
 
@@ -99,12 +99,20 @@ public final class ItemDisplaySet {
     }
 
     public void setPackets(int index, Object spawnPacket, Object metaPacket) {
+        setPackets(index, spawnPacket, metaPacket, null);
+    }
+
+    public void updateMetadata(int index, Object fullPacket, Object deltaPacket) {
+        setPackets(index, frame[index].spawn(), fullPacket, deltaPacket);
+    }
+
+    private void setPackets(int index, Object spawnPacket, Object metaPacket, Object deltaPacket) {
         Slot[] current = frame;
         if (spawnPacket == null && current[index].spawn() == null) {
             return;
         }
         Slot[] next = current.clone();
-        next[index] = current[index].next(spawnPacket, metaPacket);
+        next[index] = current[index].next(spawnPacket, metaPacket, deltaPacket);
         this.frame = next;
     }
 
@@ -168,13 +176,16 @@ public final class ItemDisplaySet {
                 seen[index] = 0;
                 continue;
             }
-            if (previous < slot.spawnedAt()) {
+            boolean newSpawn = previous < slot.spawnedAt();
+            if (newSpawn) {
                 if (previous != 0) {
                     packets.add(removePackets[index]);
                 }
                 packets.add(slot.spawn());
             }
-            packets.add(slot.meta());
+            // 增量只适用于已收到同一实体上一帧的观众
+            packets.add(!newSpawn && previous == slot.version() - 1 && slot.delta() != null
+                    ? slot.delta() : slot.meta());
             seen[index] = slot.version();
         }
         if (packets != null) {

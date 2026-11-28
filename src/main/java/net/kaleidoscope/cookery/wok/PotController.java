@@ -109,7 +109,8 @@ final class PotController extends BlockEntityController {
             if (carrier.equals(AIR)) {
                 tell(player, "ready");
             } else {
-                player.sendActionBar(Component.text(plugin.message("need-carrier").replace("{carrier}", carrier.asString())));
+                player.sendActionBar(Component.text(plugin.message((org.bukkit.entity.Player) player.platformPlayer(),
+                        "need-carrier").replace("{carrier}", carrier.asString())));
             }
             return true;
         }
@@ -427,12 +428,14 @@ final class PotController extends BlockEntityController {
     }
 
     private void tell(Player player, String key) {
-        player.sendActionBar(Component.text(plugin.message(key)));
+        plugin.menuNotice((org.bukkit.entity.Player) player.platformPlayer(), key);
     }
 
     private void drop(Item item) {
         if (item != null && !item.isEmpty()) {
-            blockEntity.world.world().dropItemNaturally(Vec3d.atCenterOf(blockEntity.pos), item);
+            var pos = blockEntity.pos;
+            WokDrops.spawn(blockEntity.world.world().minecraftWorld(),
+                    pos.x() + .5, pos.y() + .5, pos.z() + .5, item);
         }
     }
 

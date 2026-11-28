@@ -7,3 +7,13 @@ menu-open-failed: 食谱打开失败，请再试一次
 menu-stale: 这口锅的菜谱已变化，请重新打开
 menu-selected: 菜谱已选中
 menu-cleared: 已切回自由烹饪
+busy: 翻炒中
+need-heat: 锅底需要火源
+need-oil: 先往锅里加油
+need-carrier: '用 {carrier} 盛出菜品'
+ready: 菜可以出锅了
+ingredient-missing: 这道菜的食材还没放齐
+ingredient-not-needed: 这道菜不需要再放这种食材
+unavailable: 此锅的成品暂时不可用
+kit: 已领取炒锅、锅铲、油和测试食材
+kit-unavailable: CraftEngine 炒锅资源包尚未加载

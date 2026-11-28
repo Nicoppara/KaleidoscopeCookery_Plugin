@@ -47,11 +47,8 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         saveDefaultConfig();
         saveMissing("wok-ingredients.yml");
         saveMissing("wok-recipes.yml");
-        saveMissing("messages.yml");
         saveMissing("wok-menu.yml");
         messages = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "messages.yml"));
-        messages.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(
-                Objects.requireNonNull(getResource("messages.yml")), StandardCharsets.UTF_8)));
         chinese = loadLang("lang/zh_cn.yml");
         english = loadLang("lang/en_us.yml");
         languageMode = getConfig().getString("language", "zh_cn");
@@ -98,12 +95,19 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     }
 
     void menuNotice(Player player, String key) {
+        player.sendActionBar(Component.text(message(player, key)));
+    }
+
+    String message(Player player, String key) {
         YamlConfiguration language = switch (languageMode) {
             case "en_us" -> english;
             case "auto" -> player.locale().getLanguage().equals("zh") ? chinese : english;
             default -> chinese;
         };
-        player.sendActionBar(Component.text(language.getString(key, chinese.getString(key, key))));
+        if (language == chinese && !chinese.isSet(key) && messages.isSet(key)) {
+            return messages.getString(key);
+        }
+        return Objects.requireNonNullElse(language.getString(key), chinese.getString(key));
     }
 
     private YamlConfiguration loadLang(String path) {
@@ -120,10 +124,6 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    String message(String key) {
-        return messages.getString(key, key);
-    }
-
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length != 0 || !(sender instanceof Player player)) {
@@ -134,11 +134,11 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
                 new ItemStack(Material.POTATO, 8), new ItemStack(Material.BOWL, 8),
                 new ItemStack(Material.MAGMA_BLOCK, 1), new ItemStack(Material.SUGAR, 8));
         if (kit.stream().anyMatch(ItemStack::isEmpty)) {
-            player.sendMessage("CraftEngine 炒锅资源包尚未加载");
+            player.sendMessage(message(player, "kit-unavailable"));
             return true;
         }
         kit.forEach(stack -> WokItems.give(player, stack));
-        player.sendMessage(message("kit"));
+        player.sendMessage(message(player, "kit"));
         return true;
     }
 }

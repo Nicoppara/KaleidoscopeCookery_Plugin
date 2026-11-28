@@ -1,0 +1,28 @@
+package net.kaleidoscope.cookery.wok;
+
+import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypeProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.item.ItemEntityProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.item.ItemStackProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.LevelWriterProxy;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+
+import java.util.concurrent.ThreadLocalRandom;
+
+final class WokDrops {
+    private static final double ITEM_HALF_HEIGHT = EntityTypeProxy.INSTANCE.getHeight(EntityTypesProxy.ITEM) * .5;
+
+    private WokDrops() {}
+
+    static void spawn(Object world, double x, double y, double z, Item item) {
+        var random = ThreadLocalRandom.current();
+        var entities = ItemEntityProxy.INSTANCE;
+        // 保留自然掉落的散布、初速度、拾取延迟和 Paper 的生成事件
+        Object entity = entities.newInstance(world, x + random.nextDouble(-.25, .25),
+                y + random.nextDouble(-.25, .25) - ITEM_HALF_HEIGHT, z + random.nextDouble(-.25, .25),
+                ItemStackProxy.INSTANCE.copy(item.minecraftItem()));
+        entities.setDefaultPickUpDelay(entity);
+        LevelWriterProxy.INSTANCE.addFreshEntity(world, entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
+    }
+}

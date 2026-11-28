@@ -20,7 +20,7 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
                      Map<String, Widget> controls, List<Widget> extras) {
     enum Sender { PLAYER, OP, CONSOLE }
     record Action(Sender sender, String command) {}
-    record Style(Key item, String name, List<String> lore, List<Action> commands) {}
+    record Style(Key item, String name, List<String> lore, boolean hideTooltip, List<Action> commands) {}
     record Widget(List<Integer> slots, Style style) {}
 
     static WokMenuLayout load(File file) {
@@ -97,7 +97,8 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
                     line.startsWith("/") ? line.substring(1) : line));
         }
         return new Style(item == null ? null : Key.of(item), section.getString("name"),
-                section.isList("lore") ? List.copyOf(section.getStringList("lore")) : null, List.copyOf(commands));
+                section.isList("lore") ? List.copyOf(section.getStringList("lore")) : null,
+                section.getBoolean("hide-tooltip", "widgets.divider".equals(section.getCurrentPath())), List.copyOf(commands));
     }
 
     private static List<Integer> slots(ConfigurationSection section, int rows) {

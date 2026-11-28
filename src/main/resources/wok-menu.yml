@@ -7,7 +7,7 @@ recipes:
   name: '<favorite><gold><name>'
   lore:
     - '<gray>翻炒 <stirs> 次'
-    - '<gray>左键预览'
+    - '<gray>左键预览 · 右键收藏'
 result:
   slot: [7, 0]
   name: '<gold><name>'
@@ -42,7 +42,7 @@ widgets:
     from: [5, 0]
     to: [5, 4]
     item: minecraft:brown_stained_glass_pane
-    name: ' '
+    hide-tooltip: true
   help:
     slot: [8, 4]
     item: minecraft:book
