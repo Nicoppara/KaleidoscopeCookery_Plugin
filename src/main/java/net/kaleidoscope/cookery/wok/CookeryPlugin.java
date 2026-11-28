@@ -2,6 +2,8 @@ package net.kaleidoscope.cookery.wok;
 
 import net.momirealms.craftengine.core.block.behavior.BlockBehaviors;
 import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.libraries.yaml.YamlDocument;
+import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.sparrow.reflection.SReflection;
 import net.kaleidoscope.cookery.api.CookeryCatalog;
 import net.kyori.adventure.text.Component;
@@ -11,7 +13,6 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -19,11 +20,11 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.util.Objects;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class CookeryPlugin extends JavaPlugin implements Listener {
     static final String NAMESPACE = "kaleidoscopecookery";
@@ -31,10 +32,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     static final Key OIL = Key.of(NAMESPACE, "oil");
     static final Key SHOVEL = Key.of(NAMESPACE, "kitchen_shovel_no_oil");
     static final Key OILED_SHOVEL = Key.of(NAMESPACE, "kitchen_shovel_has_oil");
-    private YamlConfiguration messages;
     private WokRecipes rules;
-    private YamlConfiguration chinese;
-    private YamlConfiguration english;
+    private Map<String, String> chinese;
+    private Map<String, String> english;
     private String languageMode;
     private WokMenuLayout menuLayout;
     private RecipeMenu recipeMenu;
@@ -45,18 +45,16 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onLoad() {
-        saveDefaultConfig();
-        saveMissing("wok-ingredients.yml");
-        saveMissing("wok-recipes.yml");
-        saveMissing("wok-menu.yml");
-        messages = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "messages.yml"));
-        chinese = loadLang("lang/zh_cn.yml");
-        english = loadLang("lang/en_us.yml");
-        languageMode = getConfig().getString("language", "zh_cn");
-        rules = WokRecipes.load(getConfig(), new File(getDataFolder(), "wok-ingredients.yml"),
-                new File(getDataFolder(), "wok-recipes.yml"));
-        menuLayout = WokMenuLayout.load(new File(getDataFolder(), "wok-menu.yml"));
-        hintStyle = IngredientHints.Style.load(getConfig());
+        var config = CookeryYaml.withDefaults(loadSetting("config.yml"), CookeryYaml.resource("config.yml"));
+        Path legacy = dataPath("messages.yml");
+        var legacyMessages = Files.notExists(legacy) ? Map.<String, String>of()
+                : CookeryYaml.messages(CookeryYaml.load(legacy));
+        chinese = loadLang("lang/zh_cn.yml", legacyMessages);
+        english = loadLang("lang/en_us.yml", Map.of());
+        languageMode = config.getStringOrDefault("zh_cn", Route.from("language"));
+        rules = WokRecipes.load(config, loadSetting("wok-ingredients.yml"), loadSetting("wok-recipes.yml"));
+        menuLayout = WokMenuLayout.load(loadSetting("wok-menu.yml"));
+        hintStyle = IngredientHints.Style.load(config);
         hintLabels = IngredientHints.labels(hintStyle);
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
         BlockBehaviors.register(Key.of(NAMESPACE, "cooking_pot"),
@@ -101,29 +99,32 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     }
 
     String message(Player player, String key) {
-        YamlConfiguration language = switch (languageMode) {
+        Map<String, String> language = switch (languageMode) {
             case "en_us" -> english;
             case "auto" -> player.locale().getLanguage().equals("zh") ? chinese : english;
             default -> chinese;
         };
-        if (language == chinese && !chinese.isSet(key) && messages.isSet(key)) {
-            return messages.getString(key);
-        }
-        return Objects.requireNonNullElse(language.getString(key), chinese.getString(key));
+        String message = language.get(key);
+        return message == null ? chinese.get(key) : message;
     }
 
-    private YamlConfiguration loadLang(String path) {
-        saveMissing(path);
-        var file = YamlConfiguration.loadConfiguration(new File(getDataFolder(), path));
-        file.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(
-                Objects.requireNonNull(getResource(path)), StandardCharsets.UTF_8)));
-        return file;
+    private Map<String, String> loadLang(String path, Map<String, String> legacy) {
+        var messages = new HashMap<>(CookeryYaml.messages(CookeryYaml.resource(path)));
+        messages.putAll(legacy);
+        messages.putAll(CookeryYaml.messages(loadSetting(path)));
+        return Map.copyOf(messages);
     }
 
-    private void saveMissing(String name) {
-        if (!new File(getDataFolder(), name).isFile()) {
+    private YamlDocument loadSetting(String name) {
+        Path path = dataPath(name);
+        if (Files.notExists(path)) {
             saveResource(name, false);
         }
+        return CookeryYaml.load(path);
+    }
+
+    private Path dataPath(String name) {
+        return getDataFolder().toPath().resolve(name);
     }
 
     @Override

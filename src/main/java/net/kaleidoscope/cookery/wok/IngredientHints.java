@@ -16,9 +16,11 @@ import net.momirealms.craftengine.libraries.adventure.text.format.TextColor;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
+import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
+import net.momirealms.craftengine.libraries.yaml.route.Route;
+
 import org.bukkit.Bukkit;
 import org.bukkit.World;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.scheduler.BukkitTask;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -38,13 +40,13 @@ final class IngredientHints {
     private static final byte TEXT_SEE_THROUGH = 2;
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
-        static Style load(ConfigurationSection config) {
-            return new Style(config.getDouble("pot.hints.height", .6),
-                    config.getDouble("pot.hints.spacing", .28),
-                    (float) config.getDouble("pot.hints.item-scale", .27),
-                    (float) config.getDouble("pot.hints.quantity-scale", .30),
-                    config.getString("pot.hints.font", "minecraft:default"),
-                    Math.max(1, config.getInt("pot.hints.fade-ticks", 4)));
+        static Style load(SectionNode config) {
+            return new Style(config.getDoubleOrDefault(.6, Route.from("pot", "hints", "height")),
+                    config.getDoubleOrDefault(.28, Route.from("pot", "hints", "spacing")),
+                    (float) config.getDoubleOrDefault(.27, Route.from("pot", "hints", "item-scale")),
+                    (float) config.getDoubleOrDefault(.30, Route.from("pot", "hints", "quantity-scale")),
+                    config.getStringOrDefault("minecraft:default", Route.from("pot", "hints", "font")),
+                    Math.max(1, config.getIntOrDefault(4, Route.from("pot", "hints", "fade-ticks"))));
         }
     }
 

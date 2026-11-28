@@ -1,12 +1,9 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
+import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.craftengine.core.util.Key;
-import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.InvalidConfigurationException;
-import org.bukkit.configuration.file.YamlConfiguration;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -23,14 +20,9 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
     record Style(Key item, String name, List<String> lore, boolean hideTooltip, List<Action> commands) {}
     record Widget(List<Integer> slots, Style style) {}
 
-    static WokMenuLayout load(File file) {
-        YamlConfiguration yaml = new YamlConfiguration();
-        try {
-            yaml.load(file);
-        } catch (IOException | InvalidConfigurationException error) {
-            throw new IllegalArgumentException("Cannot read " + file, error);
-        }
-        int rows = yaml.getInt("rows");
+    static WokMenuLayout load(SectionNode yaml) {
+        Object configuredRows = yaml.getValue(Route.from("rows"));
+        int rows = configuredRows instanceof Number number ? number.intValue() : 0;
         if (rows < 1 || rows > 6) {
             throw invalid("rows", "expected 1–6");
         }
@@ -41,11 +33,11 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
         List<Integer> ingredientSlots = slots(ingredients, rows);
         List<Integer> resultArea = slots(result, rows);
         if (ingredientSlots.size() < 9) {
-            throw invalid(ingredients.getCurrentPath(), "provide 9 ingredient slots");
+            throw invalid(ingredients.route().toString(), "provide 9 ingredient slots");
         }
         int first = resultArea.getFirst();
         int last = resultArea.getLast();
-        int center = resultArea.size() == 1 || result.isList("slots") ? first
+        int center = resultArea.size() == 1 || result.getSequenceOrNull(Route.from("slots")) != null ? first
                 : ((first / 9 + last / 9) / 2) * 9 + (first % 9 + last % 9) / 2;
         Set<Integer> used = new HashSet<>();
         reserve(used, recipeSlots, recipes);
@@ -54,7 +46,7 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
         Map<String, Widget> controls = new LinkedHashMap<>();
         var controlsSection = section(yaml, "controls");
         for (String key : List.of("previous", "next", "page", "confirm", "clear")) {
-            if (key.equals("page") && !controlsSection.contains(key)) {
+            if (key.equals("page") && !controlsSection.contains(Route.from(key))) {
                 continue;
             }
             var button = section(controlsSection, key);
@@ -63,61 +55,63 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
             controls.put(key, widget);
         }
         List<Widget> extras = new ArrayList<>();
-        ConfigurationSection extraSection = yaml.getConfigurationSection("widgets");
+        SectionNode extraSection = yaml.getSectionOrNull(Route.from("widgets"));
         if (extraSection != null) {
-            for (String key : extraSection.getKeys(false)) {
+            for (Object rawKey : extraSection.value().keySet()) {
+                String key = rawKey.toString();
                 var entry = section(extraSection, key);
                 var widget = widget(entry, rows);
                 reserve(used, widget.slots(), entry);
                 extras.add(widget);
             }
         }
-        return new WokMenuLayout(rows, yaml.getString("title", "炒锅食谱"), recipeSlots, ingredientSlots,
+        return new WokMenuLayout(rows, yaml.getStringOrDefault("炒锅食谱", Route.from("title")), recipeSlots, ingredientSlots,
                 center, style(recipes), style(ingredients), style(result), Map.copyOf(controls), List.copyOf(extras));
     }
 
-    private static Widget widget(ConfigurationSection section, int rows) {
+    private static Widget widget(SectionNode section, int rows) {
         Style style = style(section);
         if (style.item() == null) {
-            throw invalid(section.getCurrentPath(), "item is required");
+            throw invalid(section.route().toString(), "item is required");
         }
         return new Widget(slots(section, rows), style);
     }
 
-    private static Style style(ConfigurationSection section) {
-        String item = section.getString("item");
+    private static Style style(SectionNode section) {
+        String item = section.getString(Route.from("item"));
         List<Action> commands = new ArrayList<>();
-        for (Map<?, ?> command : section.getMapList("commands")) {
+        for (Map<?, ?> command : section.getMapList(Route.from("commands"))) {
             Object value = command.get("command");
             if (!(value instanceof String line) || line.isBlank() || line.indexOf('\n') >= 0 || line.indexOf('\r') >= 0) {
-                throw invalid(section.getCurrentPath(), "invalid command");
+                throw invalid(section.route().toString(), "invalid command");
             }
             Object sender = command.get("as");
             commands.add(new Action(sender == null ? Sender.PLAYER : Sender.valueOf(sender.toString().toUpperCase(Locale.ROOT)),
                     line.startsWith("/") ? line.substring(1) : line));
         }
-        return new Style(item == null ? null : Key.of(item), section.getString("name"),
-                section.isList("lore") ? List.copyOf(section.getStringList("lore")) : null,
-                section.getBoolean("hide-tooltip", "widgets.divider".equals(section.getCurrentPath())), List.copyOf(commands));
+        return new Style(item == null ? null : Key.of(item), section.getString(Route.from("name")),
+                section.getSequenceOrNull(Route.from("lore")) != null ? List.copyOf(section.getStringList(Route.from("lore"))) : null,
+                section.getBooleanOrDefault(section.route().equals(Route.from("widgets", "divider")), Route.from("hide-tooltip")), List.copyOf(commands));
     }
 
-    private static List<Integer> slots(ConfigurationSection section, int rows) {
-        if (section.isList("slot")) {
-            return List.of(point(section.getList("slot"), rows, section));
+    private static List<Integer> slots(SectionNode section, int rows) {
+        if (section.getSequenceOrNull(Route.from("slot")) != null) {
+            return List.of(point(section.getValue(Route.from("slot")), rows, section));
         }
-        if (section.isList("slots")) {
+        var explicitSlots = section.getSequenceOrNull(Route.from("slots"));
+        if (explicitSlots != null) {
             List<Integer> result = new ArrayList<>();
-            for (Object value : section.getList("slots")) {
+            for (Object value : explicitSlots.getValues()) {
                 result.add(point(value, rows, section));
             }
             if (!result.isEmpty()) {
                 return List.copyOf(result);
             }
         }
-        int first = point(section.getList("from"), rows, section);
-        int last = point(section.getList("to"), rows, section);
+        int first = point(section.getValue(Route.from("from")), rows, section);
+        int last = point(section.getValue(Route.from("to")), rows, section);
         if (first % 9 > last % 9 || first / 9 > last / 9) {
-            throw invalid(section.getCurrentPath(), "from must be above and left of to");
+            throw invalid(section.route().toString(), "from must be above and left of to");
         }
         List<Integer> result = new ArrayList<>();
         for (int y = first / 9; y <= last / 9; y++) {
@@ -128,26 +122,26 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
         return List.copyOf(result);
     }
 
-    private static int point(Object input, int rows, ConfigurationSection section) {
+    private static int point(Object input, int rows, SectionNode section) {
         if (input instanceof List<?> point && point.size() == 2 && point.get(0) instanceof Integer x
                 && point.get(1) instanceof Integer y && x >= 0 && x < 9 && y >= 0 && y < rows) {
             return y * 9 + x;
         }
-        throw invalid(section.getCurrentPath(), "expected [x, y] inside the menu");
+        throw invalid(section.route().toString(), "expected [x, y] inside the menu");
     }
 
-    private static void reserve(Set<Integer> used, List<Integer> slots, ConfigurationSection section) {
+    private static void reserve(Set<Integer> used, List<Integer> slots, SectionNode section) {
         for (int slot : slots) {
             if (!used.add(slot)) {
-                throw invalid(section.getCurrentPath(), "overlapping slot [" + slot % 9 + ", " + slot / 9 + "]");
+                throw invalid(section.route().toString(), "overlapping slot [" + slot % 9 + ", " + slot / 9 + "]");
             }
         }
     }
 
-    private static ConfigurationSection section(ConfigurationSection parent, String key) {
-        var section = parent.getConfigurationSection(key);
+    private static SectionNode section(SectionNode parent, String key) {
+        var section = parent.getSectionOrNull(Route.from(key));
         if (section == null) {
-            throw invalid(parent.getCurrentPath() + "/" + key, "missing mapping");
+            throw invalid(parent.route().add(key).toString(), "missing mapping");
         }
         return section;
     }
