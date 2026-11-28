@@ -15,10 +15,8 @@ import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.plugin.config.Config;
-import net.momirealms.craftengine.core.sound.SoundSource;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.CEWorld;
-import net.momirealms.craftengine.core.world.Vec3d;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
@@ -40,12 +38,9 @@ import java.util.function.Consumer;
 
 final class PotController extends BlockEntityController {
     static final int MAX_INGREDIENTS = 9;
-    private static final int STIR_TICKS = 24;
     private static final String DATA_KEY = "kaleidoscopecookery:cooking_pot";
     private static final Key AIR = Key.of("minecraft:air");
     private static final Key CHARCOAL = Key.of("minecraft:charcoal");
-    private static final Key STIR_SOUND = Key.of("minecraft:block.lava.extinguish");
-    private static final Key ITEM_SOUND = Key.of("minecraft:block.lantern.place");
 
     private final CookeryPlugin plugin;
     private final WokRecipes rules;
@@ -142,7 +137,7 @@ final class PotController extends BlockEntityController {
             }
             player.giveItem(extracted, false);
             syncDisplay();
-            action(player, InteractionHand.MAIN_HAND, ITEM_SOUND);
+            action(player, InteractionHand.MAIN_HAND, WokSound.ITEM);
             return true;
         }
         if (effort == 0) {
@@ -162,7 +157,7 @@ final class PotController extends BlockEntityController {
             requiredStirs += effort;
             takeOne(player, InteractionHand.MAIN_HAND, main);
             syncDisplay();
-            action(player, InteractionHand.MAIN_HAND, ITEM_SOUND);
+            action(player, InteractionHand.MAIN_HAND, WokSound.ITEM);
         }
         return true;
     }
@@ -182,7 +177,7 @@ final class PotController extends BlockEntityController {
         }
         setOil(true);
         changed();
-        action(player, hand, STIR_SOUND);
+        action(player, hand, WokSound.STIR);
         return true;
     }
 
@@ -213,16 +208,16 @@ final class PotController extends BlockEntityController {
             refreshHints();
         }
         stirs++;
-        stirringTicks = STIR_TICKS;
+        stirringTicks = PotElement.STIR_TICKS;
         ticker.wakeUp();
         cook = player;
         changed();
-        element.playStirFryAnimation();
+        element.startStirAnimation();
         if (rules.damageChance() > 0 && !player.canInstabuild() &&
                 ThreadLocalRandom.current().nextDouble() < rules.damageChance()) {
             shovel.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }
-        action(player, hand, STIR_SOUND);
+        action(player, hand, WokSound.STIR);
         return true;
     }
 
@@ -237,7 +232,7 @@ final class PotController extends BlockEntityController {
             result.count(result.count() - 1);
             changed();
         }
-        action(player, InteractionHand.MAIN_HAND, ITEM_SOUND);
+        action(player, InteractionHand.MAIN_HAND, WokSound.ITEM);
     }
 
     private static void takeOne(Player player, InteractionHand hand, Item item) {
@@ -251,10 +246,10 @@ final class PotController extends BlockEntityController {
         }
     }
 
-    private void action(Player player, InteractionHand hand, Key sound) {
+    private void action(Player player, InteractionHand hand, WokSound sound) {
         markAction();
         player.swingHand(hand);
-        blockEntity.world.world().playSound(Vec3d.atCenterOf(blockEntity.pos), sound, 1f, 1f, SoundSource.BLOCK);
+        sound.play(blockEntity.world.world().minecraftWorld(), blockEntity.pos);
     }
 
     private void markAction() {
@@ -271,14 +266,18 @@ final class PotController extends BlockEntityController {
             return;
         }
         if (stage == PotStage.COOKING) {
-            if (stirringTicks > 0 && --stirringTicks == 0) {
-                if (stirs >= requiredStirs) {
-                    finish();
+            if (stirringTicks > 0) {
+                if (--stirringTicks == 0) {
+                    if (stirs >= requiredStirs) {
+                        finish();
+                    } else {
+                        ticker.sleep();
+                    }
+                    cook = null;
+                    changed();
                 } else {
-                    ticker.sleep();
+                    element.advanceStirAnimation(stirringTicks);
                 }
-                cook = null;
-                changed();
             }
             return;
         }

@@ -1,6 +1,4 @@
 package net.kaleidoscope.cookery.wok;
-import org.bukkit.Bukkit;
-import org.bukkit.scheduler.BukkitTask;
 
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -20,6 +18,11 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class PotElement implements BlockEntityElement {
     private static final int SLOTS = PotController.MAX_INGREDIENTS;
+    private static final int FRAME_TICKS = 3;
+    private static final int FRAME_COUNT = 8;
+    static final int STIR_TICKS = FRAME_TICKS * FRAME_COUNT;
+
+    private record StirAnimation(float[] peaks, List<Player> recipients) {}
 
     private final PotController controller;
     private final WorldPosition basePos;
@@ -27,7 +30,7 @@ public final class PotElement implements BlockEntityElement {
     private final ItemDisplaySet display = new ItemDisplaySet(SLOTS);
     private final Item[] rendered = new Item[SLOTS];
     private final float[] randomAngles = new float[SLOTS];
-    private final List<BukkitTask> animationTasks = new ArrayList<>();
+    private StirAnimation animation;
 
     public PotElement(@NotNull PotController controller, @NotNull WorldPosition position) {
         this.controller = controller;
@@ -44,7 +47,7 @@ public final class PotElement implements BlockEntityElement {
     @Override
     public void deactivate() {
         hints.deactivate();
-        cancelAnimationTasks();
+        animation = null;
     }
 
     @Override
@@ -129,46 +132,56 @@ public final class PotElement implements BlockEntityElement {
         return (brightness << 4) | (brightness << 20);
     }
 
-    public void playStirFryAnimation() {
+    void startStirAnimation() {
         int ingredientCount = controller.displayItems().size();
         if (ingredientCount == 0) {
             return;
         }
-        cancelAnimationTasks();
-
-        // 动画开始时快照一次接收者 整段 8 帧复用 远处玩家不渲染动画就不发
+        // 一铲只取一次范围内观众，后续的帧由炒锅的 CE ticker 推进
         List<Player> recipients = TrackedPlayers.snapshotInRange(controller.blockEntity(), controller.animChunkRadius());
-
-        if (recipients.isEmpty()) return;
+        if (recipients.isEmpty()) {
+            return;
+        }
 
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        float[] jumpH = new float[ingredientCount];
-        for (int i = 0; i < ingredientCount; i++) jumpH[i] = (i * 0.025f) + (0.3f + random.nextFloat() * 0.6f);
-        int stepDuration = 3;
-
-        for (int step = 1; step <= 8; step++) {
-            final int currentStep = step;
-            long delay = step == 1 ? 0 : stepDuration * (step - 1L);
-            Runnable phaseRunnable = () -> {
-                List<Object> packetList = new ArrayList<>();
-                for (int i = 0; i < ingredientCount; i++) {
-                    float stackHeight = i * 0.025f;
-                    float h = getParabolaHeightForStep(currentStep, stackHeight, jumpH[i], jumpH[i] - stackHeight);
-                    float xRot = currentStep == 8 ? -90 : -90 - (90 * currentStep);
-                    Object metaPacket = ItemDisplayPackets.builder()
-                            .translation(0, h, 0)
-                            .leftRotation(new Quaternionf().rotateY(this.randomAngles[i]).rotateX((float) Math.toRadians(xRot)))
-                            .interpolation(stepDuration, 0)
-                            .meta(display.id(i));
-                    packetList.add(metaPacket);
-                }
-                Object bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packetList);
-                recipients.forEach(p -> p.sendPacket(bundle, false));
-            };
-            if (delay == 0) phaseRunnable.run();
-            else animationTasks.add(Bukkit.getScheduler().runTaskLater(controller.plugin(), phaseRunnable, delay));
+        float[] peaks = new float[ingredientCount];
+        for (int i = 0; i < ingredientCount; i++) {
+            peaks[i] = (i * 0.025f) + (0.3f + random.nextFloat() * 0.6f);
         }
-        animationTasks.add(Bukkit.getScheduler().runTaskLater(controller.plugin(), animationTasks::clear, stepDuration * 8L));
+        animation = new StirAnimation(peaks, recipients);
+        sendStirFrame(animation, 1);
+    }
+
+    void advanceStirAnimation(int remaining) {
+        StirAnimation current = animation;
+        if (current == null || remaining % FRAME_TICKS != 0) {
+            return;
+        }
+        int step = FRAME_COUNT + 1 - remaining / FRAME_TICKS;
+        sendStirFrame(current, step);
+        if (step == FRAME_COUNT) {
+            animation = null;
+        }
+    }
+
+    private void sendStirFrame(StirAnimation current, int step) {
+        float[] peaks = current.peaks();
+        List<Object> packets = new ArrayList<>(peaks.length);
+        float xRot = (float) Math.toRadians(step == FRAME_COUNT ? -90 : -90 - (90 * step));
+        for (int i = 0; i < peaks.length; i++) {
+            float stackHeight = i * 0.025f;
+            float y = getParabolaHeightForStep(step, stackHeight, peaks[i], peaks[i] - stackHeight);
+            packets.add(ItemDisplayPackets.builder()
+                    .translation(0, y, 0)
+                    .leftRotation(new Quaternionf().rotateY(randomAngles[i]).rotateX(xRot))
+                    .interpolation(FRAME_TICKS, 0)
+                    .meta(display.id(i)));
+        }
+        Object bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
+        List<Player> recipients = current.recipients();
+        for (int i = 0; i < recipients.size(); i++) {
+            recipients.get(i).sendPacket(bundle, false);
+        }
     }
 
     private float getParabolaHeightForStep(int step, float baseH, float topH, float range) {
@@ -181,10 +194,4 @@ public final class PotElement implements BlockEntityElement {
         };
     }
 
-    private void cancelAnimationTasks() {
-        animationTasks.forEach(task -> {
-            if (task != null && !task.isCancelled()) task.cancel();
-        });
-        animationTasks.clear();
-    }
 }
