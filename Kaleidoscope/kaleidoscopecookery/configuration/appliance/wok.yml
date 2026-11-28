@@ -3,6 +3,8 @@ items:
     material: nether_brick
     data:
       item_name: <!i><lang:item.kaleidoscopecookery.pot>
+      lore:
+        - '<!i><dark_gray>Shift + 右键打开食谱'
     model: kaleidoscopecookery:block/kitchen/wok/plain
     behavior:
       type: block_item

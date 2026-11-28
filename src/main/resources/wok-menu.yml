@@ -48,5 +48,6 @@ widgets:
     item: minecraft:book
     name: '<gold>使用说明'
     lore:
-      - '<gray>选菜后，锅上方会提示缺多少食材'
+      - '<gray>测试服用 /kcwok 领取油脂，拿油脂右键炒锅'
+      - '<gray>选菜后，锅上方显示所需食材和份数，放齐后会变暗'
       - '<gray>自由烹饪配方不符时会炒出谜之菜'

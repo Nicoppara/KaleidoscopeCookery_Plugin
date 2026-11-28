@@ -12,6 +12,7 @@ import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
 import net.momirealms.craftengine.libraries.adventure.text.format.NamedTextColor;
+import net.momirealms.craftengine.libraries.adventure.text.format.TextColor;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
@@ -31,11 +32,12 @@ import java.util.Map;
 
 final class IngredientHints {
     private static final int LIGHT = (15 << 4) | (15 << 20);
-    private static final int DARK = 0;
+    private static final int COMPLETE_LIGHT = (12 << 4) | (12 << 20);
+    private static final double REAR_OFFSET = .44;
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
         static Style load(ConfigurationSection config) {
-            return new Style(config.getDouble("pot.hints.height", .5),
+            return new Style(config.getDouble("pot.hints.height", .6),
                     config.getDouble("pot.hints.spacing", .24),
                     (float) config.getDouble("pot.hints.item-scale", .27),
                     (float) config.getDouble("pot.hints.quantity-scale", .30),
@@ -44,7 +46,7 @@ final class IngredientHints {
         }
     }
 
-    record Labels(Object[] ordinary, Object[] dark) {}
+    record Labels(Object[] ordinary, Object[] complete) {}
 
     private final PotController pot;
     private final HintAudience audience;
@@ -73,14 +75,15 @@ final class IngredientHints {
 
     static Labels labels(Style style) {
         Object[] ordinary = new Object[PotController.MAX_INGREDIENTS + 1];
-        Object[] dark = new Object[ordinary.length];
+        Object[] complete = new Object[ordinary.length];
         var font = net.momirealms.craftengine.libraries.adventure.key.Key.key(style.font());
+        var completeColor = TextColor.color(0xbfbfbf);
         for (int i = 1; i < ordinary.length; i++) {
             String number = Integer.toString(i);
             ordinary[i] = ComponentUtils.adventureToMinecraft(Component.text(number, NamedTextColor.WHITE).font(font));
-            dark[i] = ComponentUtils.adventureToMinecraft(Component.text(number, NamedTextColor.BLACK).font(font));
+            complete[i] = ComponentUtils.adventureToMinecraft(Component.text(number, completeColor).font(font));
         }
-        return new Labels(ordinary, dark);
+        return new Labels(ordinary, complete);
     }
 
     World world() { return activeWorld; }
@@ -144,13 +147,17 @@ final class IngredientHints {
         Direction facing = facingProperty == null ? Direction.NORTH : state.get(facingProperty);
         rotation = new Quaternionf().rotateY((float) Math.atan2(facing.stepX(), facing.stepZ()));
         var pos = pot.blockEntity().pos;
+        double rearX = pos.x() + .5 - facing.stepX() * REAR_OFFSET;
+        double rearZ = pos.z() + .5 - facing.stepZ() * REAR_OFFSET;
         for (int index = 0; index < keys.length; index++) {
             int row = index / 5;
             int width = Math.min(5, keys.length - row * 5);
-            double offset = (index % 5 - (width - 1) * .5) * style.spacing();
-            double x = pos.x() + .5 - facing.stepZ() * offset;
+            // 给两端的图标留出宽度，整排不越过锅的左右边线
+            double spacing = Math.min(style.spacing(), (.94 - style.itemScale()) / Math.max(1, width - 1));
+            double offset = (index % 5 - (width - 1) * .5) * spacing;
+            double x = rearX - facing.stepZ() * offset;
             double y = pos.y() + style.height() + row * .29;
-            double z = pos.z() + .5 + facing.stepX() * offset;
+            double z = rearZ + facing.stepX() * offset;
             int iconSlot = index * 2;
             int textSlot = iconSlot + 1;
             icons[index] = Item.byId(keys[index]);
@@ -187,7 +194,7 @@ final class IngredientHints {
             int slot = i * 2;
             if (display.spawn(slot) != null) {
                 display.updateMetadata(slot, icon(i),
-                        ItemDisplayPackets.builder().brightness(next ? DARK : LIGHT).meta(display.id(slot)));
+                        ItemDisplayPackets.builder().brightness(brightness(i)).meta(display.id(slot)));
             }
             display.updateMetadata(slot + 1, text(i), text(i, false));
             changed = true;
@@ -197,7 +204,11 @@ final class IngredientHints {
 
     private Object icon(int i) {
         return ItemDisplayPackets.builder().item(icons[i]).scale(style.itemScale()).leftRotation(rotation)
-                .itemTransform((byte) 8).brightness(complete[i] ? DARK : LIGHT).meta(display.id(i * 2));
+                .itemTransform((byte) 8).brightness(brightness(i)).meta(display.id(i * 2));
+    }
+
+    private int brightness(int i) {
+        return complete[i] ? COMPLETE_LIGHT : LIGHT;
     }
 
     private Object text(int i) {
@@ -207,7 +218,7 @@ final class IngredientHints {
     private Object text(int i, boolean full) {
         List<Object> metadata = new ArrayList<>(full ? 6 : 1);
         int count = shown.get(keys[i]);
-        DisplayData.TextDisplayData.Text.addEntityData((complete[i] ? labels.dark() : labels.ordinary())[count], metadata);
+        DisplayData.TextDisplayData.Text.addEntityData((complete[i] ? labels.complete() : labels.ordinary())[count], metadata);
         if (full) {
             DisplayData.LeftRotation.addEntityData(rotation, metadata);
             DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);

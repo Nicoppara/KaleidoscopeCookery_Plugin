@@ -11,7 +11,7 @@ pot:
   failed-result: kaleidoscopecookery:suspicious_stir_fry
   failed-carrier: minecraft:bowl
   hints:
-    height: 0.5
+    height: 0.6
     spacing: 0.24
     item-scale: 0.27
     quantity-scale: 0.30
