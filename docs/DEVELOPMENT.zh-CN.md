@@ -53,6 +53,8 @@ Windows 使用 `gradlew.bat build`。构建会编译正式插件源码和所有�
 | `PotStirFryEvent`             | 玩家翻炒炒锅一次（`count` = 累计翻炒次数）            | ✅（取消则本次翻炒无效）     |
 | `PotExtractDishEvent`         | 玩家从炒锅盛出成品（可改写 `dish`）                   | ✅                           |
 | `StockpotExtractDishEvent`    | 玩家从高汤锅盛出成品（可改写 `dish`）                 | ✅                           |
+| `StockpotMatchRecipeEvent.Pre` | 高汤锅开始匹配自家配方前（可替换匹配结果）           | —                           |
+| `StockpotMatchRecipeEvent.Post` | 高汤锅匹配自家配方后（`rawOutput` 为空表示未匹配，可补匹配结果） | —              |
 | `ShawarmaExtractEvent`        | 玩家从沙威玛烤架取出成品（可改写 `product`）          | ✅                           |
 | `SteamerBreakFullEvent`       | 玩家打破装满成品的蒸笼（`products` = 即将掉落的成品） | ✅（取消则跳过成品特殊掉落） |
 | `MillstoneGrindCompleteEvent` | 石磨磨完一批产出成品（`player` 为空表示生物拉磨）     | ✅                           |
@@ -62,6 +64,20 @@ Windows 使用 `gradlew.bat build`。构建会编译正式插件源码和所有�
 public void onExtract(PotExtractDishEvent event) {
     event.setDish(event.dish());  // 可改写成品
     // event.setCancelled(true);  // 或阻止盛出
+}
+```
+
+高汤锅没有匹配到自家配方时，可以在这两个事件里补一个配方。KC 自家的配方始终优先，`Post.rawOutput()` 非空时直接返回即可；`setOutput` 接受 `FlexFoodRecipe`（可用 `FlexFoodRecipe.of(...)` 构造）和份数：
+
+```java
+@EventHandler
+public void onStockpotMatch(StockpotMatchRecipeEvent.Post event) {
+    if (event.rawOutput() != null) {
+        return;  // KC 自家配方优先
+    }
+    // 按 event.ingredients() 和 event.soupBase() 匹配自己的配方
+    event.setOutput(FlexFoodRecipe.of(recipeId, resultId, ApplianceType.STOCKPOT,
+            Map.of(inputId, 1), List.of(waterBucketId), carrierId), 1);
 }
 ```
 

@@ -32,10 +32,13 @@ import net.kaleidoscope.cookery.recipe.ApplianceType;
 import net.kaleidoscope.cookery.recipe.FoodRecipeRegistry;
 import net.kaleidoscope.cookery.recipe.FoodRecipeResult;
 import net.kaleidoscope.cookery.recipe.CookingPlan;
+import net.kaleidoscope.cookery.api.event.StockpotMatchRecipeEvent;
+import net.kaleidoscope.cookery.util.EventUtils;
 import net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin;
 import net.kaleidoscope.cookery.util.HeatSourceUtils;
 import net.kaleidoscope.cookery.item.ItemKeys;
 import org.bukkit.Particle;
+import org.bukkit.Location;
 import org.bukkit.World;
 
 import java.util.ArrayList;
@@ -180,8 +183,7 @@ public class StockpotController extends BlockEntityController {
 
     public void tick() {
         if (stage == StockpotStage.COOKING && cookingPlan == null) {
-            cookingPlan = FoodRecipeRegistry.instance()
-                    .planFlex(ApplianceType.STOCKPOT, ingredientIds(), this.soupBaseId, behavior.cookingTime)
+            cookingPlan = matchCookingPlan(behavior.cookingTime)
                     .withWorkRequired(Math.max(1, currentTick));
             super.blockEntity.world.blockEntityChanged(super.blockEntity.pos);
         }
@@ -257,8 +259,7 @@ public class StockpotController extends BlockEntityController {
         }
 
         if (stage == StockpotStage.PUT_INGREDIENT && !ingredients.isEmpty() && Math.floorMod(gameTime + posStagger(), 5) == 0) {
-            cookingPlan = FoodRecipeRegistry.instance()
-                    .planFlex(ApplianceType.STOCKPOT, ingredientIds(), this.soupBaseId, behavior.cookingTime);
+            cookingPlan = matchCookingPlan(behavior.cookingTime);
             stage = StockpotStage.COOKING;
             currentTick = cookingPlan.workRequired();
             completionBlocked = false;
@@ -335,6 +336,41 @@ public class StockpotController extends BlockEntityController {
         List<Key> ids = new ArrayList<>(ingredients.size());
         for (Item item : ingredients) ids.add(item.id());
         return ids;
+    }
+
+    // A listener may replace KC's registry match with a recipe of its own. KC recipes stay the default: the
+    // events are only constructed when something listens, and Post exposes whether the registry matched.
+    private CookingPlan matchCookingPlan(int defaultWork) {
+        List<Key> ids = ingredientIds();
+        boolean preListeners = EventUtils.hasListeners(StockpotMatchRecipeEvent.Pre.getHandlerList());
+        boolean postListeners = EventUtils.hasListeners(StockpotMatchRecipeEvent.Post.getHandlerList());
+        if (!preListeners && !postListeners) {
+            return FoodRecipeRegistry.instance()
+                    .planFlex(ApplianceType.STOCKPOT, ids, this.soupBaseId, defaultWork);
+        }
+        Location location = new Location((World) super.blockEntity.world.world().platformWorld(),
+                super.blockEntity.pos.x(), super.blockEntity.pos.y(), super.blockEntity.pos.z());
+        CookingPlan plan;
+        if (preListeners) {
+            StockpotMatchRecipeEvent.Pre event = new StockpotMatchRecipeEvent.Pre(location, ids, this.soupBaseId);
+            EventUtils.fire(event);
+            plan = event.output() != null
+                    ? FoodRecipeRegistry.instance().planExplicit(ApplianceType.STOCKPOT, event.output(),
+                    event.portions(), defaultWork)
+                    : FoodRecipeRegistry.instance().planFlex(ApplianceType.STOCKPOT, ids, this.soupBaseId, defaultWork);
+        } else {
+            plan = FoodRecipeRegistry.instance().planFlex(ApplianceType.STOCKPOT, ids, this.soupBaseId, defaultWork);
+        }
+        if (postListeners) {
+            StockpotMatchRecipeEvent.Post event = new StockpotMatchRecipeEvent.Post(location, ids, this.soupBaseId,
+                    plan.matched() ? plan.recipeId() : null);
+            EventUtils.fire(event);
+            if (event.output() != null) {
+                plan = FoodRecipeRegistry.instance().planExplicit(ApplianceType.STOCKPOT, event.output(),
+                        event.portions(), defaultWork);
+            }
+        }
+        return plan;
     }
 
     private boolean hasHeatSource() {
