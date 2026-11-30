@@ -1,5 +1,6 @@
 package net.kaleidoscope.cookery.util;
 
+import net.kaleidoscope.cookery.api.HeatSourceRegistry;
 import net.kaleidoscope.cookery.nms.NmsBridgeProvider;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
@@ -33,6 +34,12 @@ public final class HeatSourceUtils {
             return false;
         }
 
+        Key blockId = BlockStateUtils.getBlockOwnerIdFromState(blockState);
+        HeatSourceRegistry.Rule rule = HeatSourceRegistry.instance().rule(blockId);
+        if (rule != null) {
+            return matchesRegisteredRule(blockState, rule);
+        }
+
         if (StateHolderProxy.INSTANCE.hasProperty(blockState, LIT_PROPERTY)) {
             Object litValue = StateHolderProxy.INSTANCE.getValue(blockState, LIT_PROPERTY);
             if (litValue instanceof Boolean && (Boolean) litValue) {
@@ -40,7 +47,6 @@ public final class HeatSourceUtils {
             }
         }
 
-        Key blockId = BlockStateUtils.getBlockOwnerIdFromState(blockState);
         if (isHeatSourceBlockId(blockId)) {
             if (blockId.equals(CAMPFIRE) || blockId.equals(SOUL_CAMPFIRE)) {
                 if (StateHolderProxy.INSTANCE.hasProperty(blockState, LIT_PROPERTY)) {
@@ -61,6 +67,27 @@ public final class HeatSourceUtils {
                 || blockId.equals(LAVA)
                 || blockId.equals(CAMPFIRE)
                 || blockId.equals(SOUL_CAMPFIRE);
+    }
+
+    private static boolean matchesRegisteredRule(Object blockState, HeatSourceRegistry.Rule rule) {
+        if (rule.property() == null) {
+            return true;
+        }
+        try {
+            var optionalCustomState = BlockStateUtils.getOptionalCustomBlockState(blockState);
+            if (optionalCustomState.isEmpty()) {
+                return false;
+            }
+            ImmutableBlockState state = optionalCustomState.get();
+            var property = state.owner().value().getProperty(rule.property());
+            if (property == null) {
+                return false;
+            }
+            Object value = state.get(property);
+            return value instanceof Boolean bool && bool == rule.expected();
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     private static boolean isCustomHeatSource(Object blockState) {
