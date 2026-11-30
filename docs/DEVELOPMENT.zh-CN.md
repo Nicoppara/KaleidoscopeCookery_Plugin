@@ -133,6 +133,11 @@ KaleidoscopeCookeryAPI.itemTags().add(
 KaleidoscopeCookeryAPI.foodGroups().put(
         Key.of("kaleidoscopecookery:my_proteins"),
         net.kaleidoscope.cookery.recipe.FoodGroups.Kind.EQUIVALENT);
+
+// 大批量食材一次登记：比逐条 register 少很多次白名单状态复制
+KaleidoscopeCookeryAPI.applianceFoods().registerAll(
+        net.kaleidoscope.cookery.recipe.ApplianceType.STOCKPOT,
+        java.util.List.of(Key.of("minecraft:beef"), Key.of("myplugin:steak")));
 ```
 
 实体状态条件使用本插件命名空间，未写命名空间的 flag 按 `minecraft` 处理：
@@ -150,6 +155,8 @@ KaleidoscopeCookeryAPI.foodGroups().put(
 > `itemTags()` 与配置文件里的 `item_tags` 段共用同一个注册表。执行 `/ce reload all` 会先清空再按配置重建，**代码里注册的内容会被冲掉**——所以要在重载后重新注册，或干脆写进 `configuration/tag/` 的 yml 里。
 >
 > `heatSources()` 注册的规则会覆盖该方块的内置检测（原版热源与 `lit` 属性），未注册的方块保持原行为。`foodGroups()` 与 `configuration/tag/food_groups.yml` 共用分组表；重载内容后同样需要重新注册代码添加的分组。
+>
+> `applianceFoods()` 的 `registerAll` / `unregisterAll` 把一批食材合并成一次原子更新；白名单很大时优先用批量方法，避免逐条复制配方状态。
 
 <a id="recipe-menu"></a>
 
