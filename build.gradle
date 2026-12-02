@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'net.kaleidoscope'
-version = '2.0.0-chopping.2'
+version = '2.0.0-chopping.3'
 
 repositories {
     mavenCentral()
