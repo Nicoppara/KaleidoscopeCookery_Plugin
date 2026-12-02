@@ -482,6 +482,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (closed) {
             startSimmer();
         } else {
+            lid.restoreOpen();
             food.reveal(ingredients);
             addLidTarget();
             refreshHints();
@@ -493,7 +494,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     }
 
     private void addLidTarget() {
-        lidHit = targets.add(lid.targetLocation(), this, true, .70f, .22f);
+        lidHit = targets.add(lid.targetLocation(), this, true, .70f, lid.targetHeight());
     }
 
     private void removeLidTarget() {

@@ -1,5 +1,6 @@
 package net.kaleidoscope.cookery.stockpot;
 
+import net.kaleidoscope.cookery.render.LidSpace;
 import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
@@ -22,7 +23,11 @@ final class StockpotLid implements BlockEntityElement {
     private static final int FRAME_TICKS = 2;
     private static final int[] LIFT = {0, 6, 10, 10, 10, 8, 3, 0};
     private static final int[] TURN = {0, 0, 0, 15, 39, 65, 85, 92};
+    private static final int[] RAISE = {0, 5, 12, 24, 38, 50, 57, 60};
     private static final int OPEN = LIFT.length - 1;
+    private enum Route { RIGHT, LEFT, UP }
+    private record Frame(Quaternionf rotation, Vector3f translation) {}
+
     private static final Map<Direction, Pose> POSES = Map.of(
             Direction.SOUTH, new Pose(0), Direction.NORTH, new Pose(180),
             Direction.EAST, new Pose(90), Direction.WEST, new Pose(-90));
@@ -30,10 +35,13 @@ final class StockpotLid implements BlockEntityElement {
     private final BlockEntity entity;
     private final ItemDisplaySet view = new ItemDisplaySet(1);
     private final Pose pose;
+    private final int rightX;
+    private final int rightZ;
     private final Object spawn;
     private final Item model;
-    private final Object[] fullFrames = new Object[LIFT.length];
-    private final Object[] rotationFrames = new Object[LIFT.length];
+    private final Object[][] fullFrames = new Object[Route.values().length][];
+    private final Object[][] motionFrames = new Object[Route.values().length][];
+    private Route route = Route.RIGHT;
     private int index;
     private int target;
     private int ticks;
@@ -41,6 +49,8 @@ final class StockpotLid implements BlockEntityElement {
     StockpotLid(BlockEntity entity, Direction facing) {
         this.entity = entity;
         pose = POSES.get(facing);
+        rightX = facing.stepZ();
+        rightZ = -facing.stepX();
         var pos = entity.pos;
         Vector3f hinge = pose.hinge;
         var pivot = new WorldPosition(null, pos.x() + .5 + hinge.x, pos.y() + .5 + hinge.y, pos.z() + .5 + hinge.z);
@@ -49,14 +59,35 @@ final class StockpotLid implements BlockEntityElement {
     }
 
     void restore(boolean closed) {
-        index = closed ? 0 : OPEN;
+        index = target = closed ? 0 : OPEN;
         ticks = 0;
         view.setPackets(0, spawn, full());
     }
 
+    void restoreOpen() {
+        Route selected = openRoute();
+        if (route != selected) {
+            route = selected;
+            restore(false);
+            if (view.hasViewers()) {
+                TrackedPlayers.forEach(entity, view::update);
+            }
+        }
+    }
+
     void move(boolean closed) {
+        if (!closed) {
+            route = openRoute();
+        }
         target = closed ? 0 : OPEN;
         nextFrame();
+    }
+
+    private Route openRoute() {
+        if (LidSpace.sideClear(entity, rightX, rightZ)) {
+            return Route.RIGHT;
+        }
+        return LidSpace.sideClear(entity, -rightX, -rightZ) ? Route.LEFT : Route.UP;
     }
 
     boolean moving() {
@@ -76,20 +107,19 @@ final class StockpotLid implements BlockEntityElement {
 
     private void nextFrame() {
         index += Integer.compare(target, index);
-        Object delta = rotationFrames[index];
+        Object[] packets = packetsFor(motionFrames);
+        Object delta = packets[index];
         if (delta == null) {
-            delta = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
-                    .interpolation(FRAME_TICKS, 0).meta(view.id(0));
-            rotationFrames[index] = delta;
+            delta = transform().interpolation(FRAME_TICKS, 0).meta(view.id(0));
+            packets[index] = delta;
         }
         view.updateMetadata(0, full(), delta);
         if (view.hasViewers()) {
             if (index == target) {
                 TrackedPlayers.forEach(entity, view::update);
             } else {
-                var viewers = TrackedPlayers.snapshotInRange(entity, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
-                for (int i = 0; i < viewers.size(); i++) {
-                    view.update(viewers.get(i));
+                for (var viewer : TrackedPlayers.snapshotInRange(entity, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS)) {
+                    view.update(viewer);
                 }
             }
         }
@@ -97,20 +127,41 @@ final class StockpotLid implements BlockEntityElement {
     }
 
     private Object full() {
-        Object packet = fullFrames[index];
+        Object[] packets = packetsFor(fullFrames);
+        Object packet = packets[index];
         if (packet == null) {
-            packet = ItemDisplayPackets.builder().leftRotation(pose.rotations[index])
-                    .scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
-            fullFrames[index] = packet;
+            packet = transform().scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
+            packets[index] = packet;
         }
         return packet;
+    }
+
+    private Object[] packetsFor(Object[][] routes) {
+        int slot = route.ordinal();
+        Object[] packets = routes[slot];
+        if (packets == null) {
+            packets = new Object[LIFT.length];
+            routes[slot] = packets;
+        }
+        return packets;
+    }
+
+    private ItemDisplayPackets transform() {
+        Frame frame = pose.frames[route.ordinal()][index];
+        var packets = ItemDisplayPackets.builder().leftRotation(frame.rotation());
+        var offset = frame.translation();
+        return offset == null ? packets : packets.translation(offset.x, offset.y, offset.z);
     }
 
     Location targetLocation() {
         var pos = entity.pos;
         World world = (World) entity.world.world().platformWorld();
-        Vector3f offset = pose.openHit;
-        return new Location(world, pos.x() + .5 + offset.x, pos.y() + .43, pos.z() + .5 + offset.z);
+        Vector3f offset = pose.hit[route.ordinal()];
+        return new Location(world, pos.x() + .5 + offset.x, pos.y() + offset.y, pos.z() + .5 + offset.z);
+    }
+
+    float targetHeight() {
+        return route == Route.UP ? .40f : .22f;
     }
 
     @Override
@@ -129,20 +180,32 @@ final class StockpotLid implements BlockEntityElement {
     }
 
     private static final class Pose {
-        private final Quaternionf[] rotations = new Quaternionf[LIFT.length];
+        private final Frame[][] frames = new Frame[Route.values().length][LIFT.length];
         private final Vector3f hinge;
-        private final Vector3f openHit;
+        private final Vector3f[] hit;
 
         private Pose(int yaw) {
-            Quaternionf facing = new Quaternionf().rotateY((float) Math.toRadians(yaw));
-            // 盖板落在锅沿外，选区从方块边界外开始
-            openHit = facing.transform(new Vector3f(.862f, 0, -.01f));
-            // lid.json 的模型中心已经移到盖板右后角，物品渲染时会绕 Y 轴转半圈
+            Quaternionf facing = new Quaternionf().rotateY(radians(yaw));
+            // 模型原点在右后角，左右转轴共用一个展示实体
             hinge = facing.transform(new Vector3f(6f / 16, -.98f / 16, -6f / 16));
-            for (int i = 0; i < rotations.length; i++) {
-                rotations[i] = new Quaternionf(facing).rotateY((float) Math.toRadians(TURN[i]))
-                        .rotateZ((float) Math.toRadians(-LIFT[i]));
+            hit = new Vector3f[]{facing.transform(new Vector3f(.862f, .43f, -.01f)),
+                    facing.transform(new Vector3f(-.862f, .43f, -.01f)),
+                    facing.transform(new Vector3f(0, .61f, -.18f))};
+            for (int i = 0; i < LIFT.length; i++) {
+                frames[Route.RIGHT.ordinal()][i] = new Frame(new Quaternionf(facing).rotateY(radians(TURN[i]))
+                        .rotateZ(radians(-LIFT[i])), null);
+                var left = new Quaternionf().rotateY(radians(-TURN[i])).rotateZ(radians(LIFT[i]));
+                // 平移补偿左后角的旋转位移，使轴点停在原地
+                var pivot = new Vector3f(-.75f, 0, 0);
+                var offset = new Vector3f(pivot).sub(left.transform(pivot));
+                frames[Route.LEFT.ordinal()][i] = new Frame(new Quaternionf(facing).mul(left), facing.transform(offset));
+                // 朝外的后沿为轴，前沿向上抬起
+                frames[Route.UP.ordinal()][i] = new Frame(new Quaternionf(facing).rotateX(radians(-RAISE[i])), null);
             }
+        }
+
+        private static float radians(int degrees) {
+            return (float) Math.toRadians(degrees);
         }
     }
 }
