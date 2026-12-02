@@ -1,6 +1,9 @@
 package net.kaleidoscope.cookery.millstone;
 
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
+import net.momirealms.craftengine.proxy.bukkit.craftbukkit.inventory.CraftInventoryProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.ContainerProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.item.ItemStackProxy;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import net.momirealms.craftengine.libraries.nbt.ListTag;
@@ -15,10 +18,12 @@ import java.util.List;
 final class MillstoneFeed implements InventoryHolder {
     private final MillstoneController owner;
     private final Inventory inventory;
+    private final Object container;
 
     MillstoneFeed(MillstoneController owner, String title) {
         this.owner = owner;
         inventory = Bukkit.createInventory(this, 9, Component.text(title == null ? "石磨供料箱" : title));
+        container = CraftInventoryProxy.INSTANCE.getInventory(inventory);
     }
 
     @Override
@@ -41,18 +46,17 @@ final class MillstoneFeed implements InventoryHolder {
         if (!inventory.getViewers().isEmpty()) {
             return false;
         }
+        var slots = ContainerProxy.INSTANCE;
+        var items = ItemStackProxy.INSTANCE;
         for (int slot = 0; slot < inventory.getSize(); slot++) {
-            var stack = inventory.getItem(slot);
-            if (stack == null || stack.isEmpty()) {
-                continue;
-            }
+            Object stack = slots.getItem(container, slot);
+            if (items.isEmpty(stack)) continue;
             int taken = owner.supply(ItemStackUtils.wrap(stack));
             if (taken > 0) {
-                if (taken == stack.getAmount()) {
-                    inventory.clear(slot);
-                } else {
-                    stack.subtract(taken);
-                    inventory.setItem(slot, stack);
+                if (taken == items.getCount(stack)) slots.setItem(container, slot, ItemStackProxy.EMPTY);
+                else {
+                    items.shrink(stack, taken);
+                    slots.setChanged(container);
                 }
                 return true;
             }
@@ -63,8 +67,8 @@ final class MillstoneFeed implements InventoryHolder {
     ListTag save() {
         var entries = new ListTag();
         for (int slot = 0; slot < inventory.getSize(); slot++) {
-            var stack = inventory.getItem(slot);
-            if (stack == null || stack.isEmpty()) {
+            Object stack = ContainerProxy.INSTANCE.getItem(container, slot);
+            if (ItemStackProxy.INSTANCE.isEmpty(stack)) {
                 continue;
             }
             var entry = new CompoundTag();
@@ -82,18 +86,19 @@ final class MillstoneFeed implements InventoryHolder {
                 int slot = entry.getInt("slot", -1);
                 Object stack = ItemStackUtils.parseMinecraftItem(entry.get("item"), version);
                 if (slot >= 0 && slot < inventory.getSize() && stack != null) {
-                    inventory.setItem(slot, ItemStackUtils.getBukkitStack(stack));
+                    ContainerProxy.INSTANCE.setItem(container, slot, stack);
                 }
             }
         }
     }
 
     void drain(java.util.function.Consumer<Item> destination) {
-        for (var stack : inventory.getContents()) {
-            if (stack != null && !stack.isEmpty()) {
-                destination.accept(ItemStackUtils.wrap(stack));
-            }
+        var slots = ContainerProxy.INSTANCE;
+        for (int slot = 0; slot < inventory.getSize(); slot++) {
+            Object stack = slots.getItem(container, slot);
+            if (ItemStackProxy.INSTANCE.isEmpty(stack)) continue;
+            slots.setItem(container, slot, ItemStackProxy.EMPTY);
+            destination.accept(ItemStackUtils.wrap(stack));
         }
-        inventory.clear();
     }
 }

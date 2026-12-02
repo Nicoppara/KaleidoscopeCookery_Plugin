@@ -1,9 +1,9 @@
 package net.kaleidoscope.cookery.millstone;
 
-import net.momirealms.craftengine.core.entity.furniture.Furniture;
-import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.world.WorldPosition;
+import net.momirealms.craftengine.proxy.minecraft.server.level.ServerPlayerProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.EntityGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
 
 import java.util.HashMap;
@@ -14,30 +14,39 @@ final class MillstoneHandPush {
     private static final double STEP = TAU / MillstoneTrack.STEPS;
     private static final double CONTACT_REACH = .30 + MillstoneArm.HALF_WIDTH + .035;
 
-    private final Map<Player, Contact> contacts = new HashMap<>();
+    private final Map<Object, Contact> contacts = new HashMap<>();
+    private final Object level, searchBounds;
+    private final WorldPosition center;
+
+    MillstoneHandPush(WorldPosition center) {
+        this.center = center;
+        level = center.world().minecraftWorld();
+        double reach = MillstoneArm.TIP_RADIUS + CONTACT_REACH;
+        double armY = center.y + MillstoneArm.JOINT_Y;
+        searchBounds = AABBProxy.INSTANCE.newInstance(center.x - reach, armY - MillstoneArm.HALF_WIDTH, center.z - reach,
+                center.x + reach, armY + MillstoneArm.HALF_WIDTH, center.z + reach);
+    }
     private int sample;
     private double credit;
 
-    int measure(Furniture furniture, WorldPosition center, float angle) {
+    int measure(float angle) {
         double advance = 0;
-        double sin = Math.sin(angle), cos = Math.cos(angle);
-        double armY = center.y + MillstoneArm.JOINT_Y;
+        var entities = EntityProxy.INSTANCE;
+        var players = EntityGetterProxy.INSTANCE.getEntitiesOfClass(level, ServerPlayerProxy.CLASS, searchBounds,
+                player -> !EntityProxy.INSTANCE.isSpectator(player));
         ++sample;
-        for (Player player : furniture.getTrackedBy()) {
-            double dx = player.x() - center.x, dz = player.z() - center.z;
+        if (players.isEmpty()) {
+            if (!contacts.isEmpty()) contacts.clear();
+            return 0;
+        }
+        double sin = Math.sin(angle), cos = Math.cos(angle);
+        for (Object player : players) {
+            double dx = entities.getX(player) - center.x, dz = entities.getZ(player) - center.z;
             double side = dx * sin + dz * cos;
             double along = -dx * cos + dz * sin;
             double end = along - Math.clamp(along, MillstoneArm.JOINT_RADIUS, MillstoneArm.TIP_RADIUS);
             // 身体要碰到杆身或杆端才计入切向移动
-            if (side * side + end * end > CONTACT_REACH * CONTACT_REACH || player.isSpectatorMode()) {
-                continue;
-            }
-            Object body = EntityProxy.INSTANCE.getBoundingBox(player.minecraftPlayer());
-            var bounds = AABBProxy.INSTANCE;
-            if (bounds.getMinY(body) >= armY + MillstoneArm.HALF_WIDTH
-                    || bounds.getMaxY(body) <= armY - MillstoneArm.HALF_WIDTH) {
-                continue;
-            }
+            if (side * side + end * end > CONTACT_REACH * CONTACT_REACH) continue;
             double bearing = Math.atan2(dz, -dx);
             var contact = contacts.computeIfAbsent(player, inactive -> new Contact());
             double step = wrap(bearing - contact.bearing);

@@ -32,3 +32,5 @@ millstone-feed-title: 石磨供料箱
 millstone-feed-attached: 供料箱已装好，空手右键打开
 millstone-push: 贴着磨杆沿转动方向走，就能推动石磨
 millstone-occupied: 石磨的位置已满，或这种原料的产物不可用
+millstone-output-collect: 磨好的产物还在石磨里，请先空手右键取出
+millstone-output-full: 背包放不下剩余产物，它们已留在石磨里

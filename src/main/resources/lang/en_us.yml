@@ -32,3 +32,5 @@ millstone-feed-title: Millstone Feed Chest
 millstone-feed-attached: Feed chest attached. Use the millstone with an empty hand to open it.
 millstone-push: Walk alongside the arm in its turning direction to push the millstone.
 millstone-occupied: All millstone positions are full or this material has no available result.
+millstone-output-collect: Collect the finished items with an empty hand before breaking the millstone.
+millstone-output-full: The remaining items are still in the millstone. Make space in your inventory.

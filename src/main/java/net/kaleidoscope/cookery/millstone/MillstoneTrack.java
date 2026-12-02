@@ -1,8 +1,13 @@
 package net.kaleidoscope.cookery.millstone;
 
+import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurnitureManager;
+import net.momirealms.craftengine.core.entity.furniture.Furniture;
 import net.momirealms.craftengine.core.world.WorldPosition;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.core.BlockPosProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.EntityGetterProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.LevelHeightAccessorProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.material.FluidStateProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
@@ -11,10 +16,10 @@ import net.momirealms.craftengine.proxy.minecraft.world.phys.shapes.VoxelShapePr
 import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
 import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
+import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 
-import java.util.HashMap;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 final class MillstoneTrack {
     static final int STEPS = 120;
@@ -27,27 +32,68 @@ final class MillstoneTrack {
     private static final double EPSILON = 1e-5;
     private static final Cell UNAVAILABLE = new Cell(true, List.of());
 
+    static final double CHANGE_RADIUS = 4;
+    private final Furniture furniture;
     private final WorldPosition center;
+    private final Object level;
     private final double baseAngle;
     private final Pose[] poses = new Pose[STEPS];
+    private Pose[] flatPoses;
 
-    MillstoneTrack(WorldPosition center) {
+    MillstoneTrack(Furniture furniture, WorldPosition center) {
+        this.furniture = furniture;
         this.center = center;
+        level = center.world().minecraftWorld();
         baseAngle = Math.toRadians(-center.yRot());
     }
 
     void refresh() {
-        var cells = new HashMap<CellPos, Cell>();
+        var height = LevelHeightAccessorProxy.INSTANCE;
+        int ceiling = height.getMaxY(level) + 1;
+        int minY = Math.max(height.getMinY(level), (int) Math.floor(center.y - REACH_Y) - 1);
+        int maxY = Math.min(ceiling - 1, (int) Math.floor(center.y + REACH_Y + HEIGHT));
+        if (minY > maxY) {
+            Arrays.fill(poses, null);
+            return;
+        }
+        var cells = new Cells(minY, maxY);
+        Object area = AABBProxy.INSTANCE.newInstance(center.x - CHANGE_RADIUS, minY, center.z - CHANGE_RADIUS,
+                center.x + CHANGE_RADIUS, maxY + 1d, center.z + CHANGE_RADIUS);
+        var blockers = EntityGetterProxy.INSTANCE.getEntities(level, null, area, this::isOtherCollider);
+        var bounds = AABBProxy.INSTANCE;
+        Object[] furnitureBoxes = new Object[blockers.size()];
+        for (int i = 0; i < blockers.size(); i++) furnitureBoxes[i] = EntityProxy.INSTANCE.getBoundingBox(blockers.get(i));
         for (int index = 0; index < STEPS; index++) {
             Pose flat = flat(index);
-            double floor = floorAt(cells, flat.x(), flat.z());
+            double floor = floorAt(cells, flat.x(), flat.z(), ceiling);
+            if (Double.isFinite(floor)) {
+                for (Object box : furnitureBoxes) {
+                    if (bounds.getMinY(box) < floor + HEIGHT && bounds.getMaxY(box) > floor + EPSILON
+                            && overlaps(box, 0, 0, flat.x(), flat.z(), WIDTH)) {
+                        floor = Double.NaN;
+                        break;
+                    }
+                }
+            }
             poses[index] = Double.isFinite(floor)
                     ? new Pose(flat.x(), floor, flat.z(), flat.angle(), flat.yaw(), MillstoneArm.tilt(floor - center.y))
                     : null;
         }
     }
 
+    private boolean isOtherCollider(Object entity) {
+        var owner = BukkitFurnitureManager.instance().loadedFurnitureByColliderEntityId(EntityProxy.INSTANCE.getId(entity));
+        return owner != null && owner != furniture && HardCollision.INSTANCE.canBeCollidedWith(entity, null);
+    }
+
     Pose flat(int step) {
+        if (flatPoses == null) flatPoses = new Pose[STEPS];
+        Pose pose = flatPoses[step];
+        if (pose == null) flatPoses[step] = pose = flatPose(step);
+        return pose;
+    }
+
+    private Pose flatPose(int step) {
         double angle = baseAngle + step * (Math.PI * 2 / STEPS);
         double sin = Math.sin(angle);
         double cos = Math.cos(angle);
@@ -66,16 +112,16 @@ final class MillstoneTrack {
         return to != null && Math.abs(from.y() - to.y()) <= STEP_HEIGHT;
     }
 
-    private double floorAt(Map<CellPos, Cell> cells, double x, double z) {
+    private double floorAt(Cells cells, double x, double z, int ceiling) {
         int x0 = (int) Math.floor(x - WIDTH), x1 = (int) Math.floor(x + WIDTH);
         int z0 = (int) Math.floor(z - WIDTH), z1 = (int) Math.floor(z + WIDTH);
-        int y0 = (int) Math.floor(center.y - REACH_Y) - 1;
-        int y1 = (int) Math.floor(center.y + REACH_Y + HEIGHT);
+        int y0 = cells.minY;
+        int y1 = cells.maxY;
         double floor = Double.NEGATIVE_INFINITY;
         for (int columnX = x0; columnX <= x1; columnX++) {
             for (int columnZ = z0; columnZ <= z1; columnZ++) {
                 for (int y = y0; y <= y1; y++) {
-                    Cell cell = cells.computeIfAbsent(new CellPos(columnX, y, columnZ), this::readCell);
+                    Cell cell = cells.at(columnX, y, columnZ);
                     if (cell == UNAVAILABLE) {
                         return Double.NaN;
                     }
@@ -88,13 +134,13 @@ final class MillstoneTrack {
                 }
             }
         }
-        if (floor < center.y - REACH_Y) {
+        if (floor < center.y - REACH_Y || floor + HEIGHT > ceiling) {
             return Double.NaN;
         }
         for (int columnX = x0; columnX <= x1; columnX++) {
             for (int columnZ = z0; columnZ <= z1; columnZ++) {
                 for (int y = (int) Math.floor(floor); y <= y1; y++) {
-                    Cell cell = cells.get(new CellPos(columnX, y, columnZ));
+                    Cell cell = cells.at(columnX, y, columnZ);
                     if (cell.fluid() && y < floor + HEIGHT && y + 1 > floor + EPSILON) {
                         return Double.NaN;
                     }
@@ -111,14 +157,8 @@ final class MillstoneTrack {
         return floor;
     }
 
-    private Cell readCell(CellPos cell) {
-        var world = center.world();
-        var cw = (org.bukkit.World) world.platformWorld();
-        if (cell.y() < cw.getMinHeight() || cell.y() >= cw.getMaxHeight()) {
-            return UNAVAILABLE;
-        }
-        Object level = world.minecraftWorld();
-        Object pos = BlockPosProxy.INSTANCE.newInstance(cell.x(), cell.y(), cell.z());
+    private Cell readCell(int x, int y, int z) {
+        Object pos = BlockPosProxy.INSTANCE.newInstance(x, y, z);
         Object state = BlockGetterProxy.INSTANCE.getBlockStateIfLoaded(level, pos);
         if (state == null) {
             return UNAVAILABLE;
@@ -136,7 +176,35 @@ final class MillstoneTrack {
     }
 
     record Pose(double x, double y, double z, float angle, float yaw, float tilt) {}
-    private record CellPos(int x, int y, int z) {}
+    private final class Cells {
+        private final int minX = (int) Math.floor(center.x - CHANGE_RADIUS);
+        private final int minZ = (int) Math.floor(center.z - CHANGE_RADIUS);
+        private final int depth = (int) Math.floor(center.z + CHANGE_RADIUS) - minZ + 1;
+        private final int minY, maxY, height;
+        private final Cell[] data;
+
+        private Cells(int minY, int maxY) {
+            this.minY = minY;
+            this.maxY = maxY;
+            height = maxY - minY + 1;
+            data = new Cell[((int) Math.floor(center.x + CHANGE_RADIUS) - minX + 1) * depth * height];
+        }
+
+        private Cell at(int x, int y, int z) {
+            int index = ((x - minX) * depth + z - minZ) * height + y - minY;
+            Cell cell = data[index];
+            if (cell == null) data[index] = cell = readCell(x, y, z);
+            return cell;
+        }
+    }
+
+    @ReflectionProxy(name = "net.minecraft.world.entity.Entity")
+    public interface HardCollision {
+        HardCollision INSTANCE = ASMProxyFactory.create(HardCollision.class);
+
+        @MethodInvoker(name = "canBeCollidedWith")
+        boolean canBeCollidedWith(Object entity, @Type(name = "net.minecraft.world.entity.Entity") Object other);
+    }
     private record Cell(boolean fluid, List<Object> boxes) {}
 
     @ReflectionProxy(name = "net.minecraft.world.phys.shapes.VoxelShape")

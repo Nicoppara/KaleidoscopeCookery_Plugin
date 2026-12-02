@@ -260,7 +260,7 @@ final class PotController extends BlockEntityController implements RecipeStation
     private void action(Player player, InteractionHand hand, WokSound sound) {
         markAction();
         player.swingHand(hand);
-        sound.play(blockEntity.world.world().minecraftWorld(), blockEntity.pos);
+        sound.play(blockEntity);
     }
 
     private void markAction() {

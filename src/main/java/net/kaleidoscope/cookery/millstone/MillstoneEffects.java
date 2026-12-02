@@ -1,7 +1,6 @@
 package net.kaleidoscope.cookery.millstone;
 
 import net.kaleidoscope.cookery.render.CookeryEffect;
-import net.momirealms.craftengine.bukkit.util.SoundUtils;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.WorldPosition;
@@ -27,7 +26,7 @@ final class MillstoneEffects {
     private MillstoneEffects() {}
 
     private static Object sound(String id) {
-        return SoundUtils.getOrCreateSoundHolder(Key.of(id));
+        return CookeryEffect.soundHolder(Key.of(id));
     }
 
     static Object soundPacket(WorldPosition center, Object sound, float pitch) {

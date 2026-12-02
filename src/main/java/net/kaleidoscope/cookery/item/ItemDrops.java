@@ -17,12 +17,21 @@ public final class ItemDrops {
     private ItemDrops() {}
 
     public static void spawn(Object world, double x, double y, double z, Item item) {
+        spawnStack(world, x, y, z, ItemStackProxy.INSTANCE.copy(item.minecraftItem()));
+    }
+
+    // 只接收调用方已经从容器中移出或新建的栈
+    public static void spawnOwned(Object world, double x, double y, double z, Item item) {
+        spawnStack(world, x, y, z, item.minecraftItem());
+    }
+
+    private static void spawnStack(Object world, double x, double y, double z, Object stack) {
         var random = ThreadLocalRandom.current();
         var entities = ItemEntityProxy.INSTANCE;
         // 保留自然掉落的散布、初速度、拾取延迟和 Paper 的生成事件
         Object entity = entities.newInstance(world, x + random.nextDouble(-.25, .25),
                 y + random.nextDouble(-.25, .25) - ITEM_HALF_HEIGHT, z + random.nextDouble(-.25, .25),
-                ItemStackProxy.INSTANCE.copy(item.minecraftItem()));
+                stack);
         entities.setDefaultPickUpDelay(entity);
         LevelWriterProxy.INSTANCE.addFreshEntity(world, entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
     }

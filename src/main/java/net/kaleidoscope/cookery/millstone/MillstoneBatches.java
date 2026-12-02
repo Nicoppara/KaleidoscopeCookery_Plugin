@@ -3,6 +3,7 @@ package net.kaleidoscope.cookery.millstone;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import net.momirealms.craftengine.libraries.nbt.ListTag;
+import net.momirealms.craftengine.libraries.nbt.Tag;
 
 import java.util.ArrayDeque;
 import java.util.Arrays;
@@ -81,9 +82,9 @@ final class MillstoneBatches {
         var list = new ListTag();
         for (Batch batch : batches) {
             var tag = new CompoundTag();
-            tag.put("input", batch.sample.toNBT());
+            tag.put("input", batch.inputTag());
             tag.putInt("count", batch.count);
-            tag.put("result", batch.result.toNBT());
+            tag.put("result", batch.outputTag());
             tag.putInt("units", batch.units);
             tag.putInt("steps", batch.steps);
             list.add(tag);
@@ -115,6 +116,18 @@ final class MillstoneBatches {
         final int steps;
         int count;
         Object particle;
+        private Tag inputTag, outputTag;
+
+        // 样品与成品模板均不会原地改动，保存进度时复用物品标签
+        private Tag inputTag() {
+            if (inputTag == null) inputTag = sample.toNBT();
+            return inputTag;
+        }
+
+        private Tag outputTag() {
+            if (outputTag == null) outputTag = result.toNBT();
+            return outputTag;
+        }
 
         private Batch(Item sample, int count, Item result, int units, int steps) {
             this.sample = sample;

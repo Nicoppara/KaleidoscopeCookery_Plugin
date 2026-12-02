@@ -97,7 +97,8 @@ final class MillstoneVisual implements FurnitureElement {
         Object common = null;
         Object distant = null;
         List<Object> effects = null;
-        boolean commonBuilt = false, distantBuilt = false;
+        boolean commonBuilt = false;
+        Frame distantFrom = null;
         for (Viewer viewer : viewers.values()) {
             boolean near = TrackedPlayers.withinChunkRange(viewer.player, chunkX, chunkZ, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
             if (moving && !near) continue;
@@ -107,16 +108,16 @@ final class MillstoneVisual implements FurnitureElement {
                 if (sound != null) effects.add(MillstoneEffects.soundPacket(center, sound, 1.05f));
             }
             Object packet;
-            if (viewer.frame.equals(previous)) {
-                if (near) {
-                    if (!commonBuilt) common = wire(delta(previous, next, FRAME_TICKS), effects);
-                    commonBuilt = true;
-                    packet = common;
-                } else {
-                    if (!distantBuilt) distant = wire(delta(previous, next, 0), null);
-                    distantBuilt = true;
-                    packet = distant;
-                }
+            if (near && viewer.frame.equals(previous)) {
+                if (!commonBuilt) common = wire(delta(previous, next, FRAME_TICKS), effects);
+                commonBuilt = true;
+                packet = common;
+            } else if (!near && distantFrom == null) {
+                distantFrom = viewer.frame;
+                distant = wire(delta(distantFrom, next, 0), null);
+                packet = distant;
+            } else if (!near && viewer.frame.equals(distantFrom)) {
+                packet = distant;
             } else {
                 packet = wire(delta(viewer.frame, next, near ? FRAME_TICKS : 0), near ? effects : null);
             }

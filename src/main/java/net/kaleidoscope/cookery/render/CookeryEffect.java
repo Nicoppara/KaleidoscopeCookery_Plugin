@@ -1,9 +1,12 @@
 package net.kaleidoscope.cookery.render;
 
 import net.kaleidoscope.cookery.render.packet.PacketBundles;
+import net.momirealms.craftengine.bukkit.util.KeyUtils;
 import net.momirealms.craftengine.bukkit.util.SoundUtils;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.proxy.minecraft.core.RegistryProxy;
+import net.momirealms.craftengine.proxy.minecraft.core.registries.BuiltInRegistriesProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSoundPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.sounds.SoundSourceProxy;
 import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
@@ -26,13 +29,18 @@ public final class CookeryEffect {
     private final double height;
 
     public CookeryEffect(String sound, float volume, float pitch, Object particle, int count, float spread, double height) {
-        this.sound = SoundUtils.getOrCreateSoundHolder(Key.of(sound));
+        this.sound = soundHolder(Key.of(sound));
         this.particle = particle;
         this.volume = volume;
         this.pitch = pitch;
         this.count = count;
         this.spread = spread;
         this.height = height;
+    }
+
+    public static Object soundHolder(Key sound) {
+        return RegistryProxy.INSTANCE.get$0(BuiltInRegistriesProxy.SOUND_EVENT, KeyUtils.toIdentifier(sound))
+                .orElseGet(() -> SoundUtils.getOrCreateSoundHolder(sound));
     }
 
     public void play(BlockEntity entity) {
