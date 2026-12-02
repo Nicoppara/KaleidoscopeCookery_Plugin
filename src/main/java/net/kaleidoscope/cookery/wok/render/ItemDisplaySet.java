@@ -2,7 +2,11 @@ package net.kaleidoscope.cookery.wok.render;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
+import net.momirealms.craftengine.core.entity.culling.Cullable;
+import net.momirealms.craftengine.core.entity.culling.CullingData;
 import net.momirealms.craftengine.core.entity.player.Player;
+import net.momirealms.craftengine.core.plugin.config.Config;
+import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
 
@@ -17,6 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 // 展示实体槽集合 管理一组假 ItemDisplay 的 entityId/uuid 与已构建的生成/元数据包
 public final class ItemDisplaySet {
     private final BlockEntity owner;
+    private final boolean cullSlots;
     private final int[] entityIds;
     private final UUID[] uuids;
     private final Object[] removePackets;
@@ -61,28 +66,70 @@ public final class ItemDisplaySet {
 
     private record Motion(Object impact, Object impactDelta, Object settle) {}
 
-    // 帧号 0 表示没发过。动画首帧与稳定姿态各占一个连续帧号
-    private record Slot(Object spawn, Object meta, Object delta, int version, int spawnedAt, Motion motion) {
-        private static final Slot EMPTY = new Slot(null, null, null, 1, 0, null);
+    private final class CulledSlot implements Cullable {
+        private final int index;
+        private final CullingData data;
+        private final Object opaqueFlags;
 
-        Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket) {
-            return next(spawnPacket, metaPacket, deltaPacket, null);
+        private CulledSlot(int index, AABB bounds, Object opaqueFlags) {
+            this.index = index;
+            this.data = new CullingData(bounds, Config.entityCullingViewDistance(), 0, true);
+            this.opaqueFlags = opaqueFlags;
         }
 
-        Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket, Motion motion) {
+        @Override
+        public CullingData cullingData() {
+            return data;
+        }
+
+        @Override
+        public void show(Player player) {
+            changed(player);
+        }
+
+        @Override
+        public void hide(Player player) {
+            changed(player);
+        }
+
+        private void changed(Player player) {
+            synchronized (ItemDisplaySet.this) {
+                var holder = player.getTrackedEntity(entityIds[index]);
+                if (holder != null && holder.cullable == this) {
+                    update(player);
+                }
+            }
+        }
+    }
+
+    // 帧号 0 表示没发过。动画首帧与稳定姿态各占一个连续帧号
+    private record Slot(Object spawn, Object meta, Object delta, int version, int spawnedAt, Motion motion,
+                        CulledSlot culling) {
+        private static final Slot EMPTY = new Slot(null, null, null, 1, 0, null, null);
+
+        Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket) {
+            return next(spawnPacket, metaPacket, deltaPacket, null, spawnPacket == null ? null : culling);
+        }
+
+        Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket, Motion motion, CulledSlot bounds) {
             int firstVersion = this.version + 1;
             int generation = this.spawn == null && spawnPacket != null ? firstVersion : spawnedAt;
             int stableVersion = firstVersion + (motion == null ? 0 : 1);
-            return new Slot(spawnPacket, metaPacket, deltaPacket, stableVersion, generation, motion);
+            return new Slot(spawnPacket, metaPacket, deltaPacket, stableVersion, generation, motion, bounds);
         }
 
         Slot settled() {
-            return new Slot(spawn, meta, motion.settle(), version, spawnedAt, null);
+            return new Slot(spawn, meta, motion.settle(), version, spawnedAt, null, culling);
         }
     }
 
     public ItemDisplaySet(BlockEntity owner, int size) {
+        this(owner, size, false);
+    }
+
+    public ItemDisplaySet(BlockEntity owner, int size, boolean cullSlots) {
         this.owner = owner;
+        this.cullSlots = cullSlots;
         this.entityIds = new int[size];
         this.uuids = new UUID[size];
         this.removePackets = new Object[size];
@@ -114,6 +161,12 @@ public final class ItemDisplaySet {
 
     public void setPackets(int index, Object spawnPacket, Object metaPacket) {
         setPackets(index, spawnPacket, metaPacket, null);
+    }
+
+    public void setCulledPackets(int index, Object spawn, Object meta, AABB bounds, Object opaqueFlags) {
+        Slot[] next = frame.clone();
+        next[index] = next[index].next(spawn, meta, null, null, new CulledSlot(index, bounds, opaqueFlags));
+        frame = next;
     }
 
     public void updateMetadata(int index, Object fullPacket, Object deltaPacket) {
@@ -148,7 +201,7 @@ public final class ItemDisplaySet {
 
         public void setMotion(int index, Object spawn, Object stable, Object stableDelta,
                               Object impact, Object impactDelta, Object settle) {
-            slots[index] = slots[index].next(spawn, stable, stableDelta, new Motion(impact, impactDelta, settle));
+            slots[index] = slots[index].next(spawn, stable, stableDelta, new Motion(impact, impactDelta, settle), null);
         }
 
         public void publish() {
@@ -202,27 +255,6 @@ public final class ItemDisplaySet {
         update(player);
     }
 
-    private void show(Player player, Slot[] current, int[] seen, List<Object> packets) {
-        for (int index = 0; index < current.length; index++) {
-            Slot slot = current[index];
-            if (slot.spawn() == null) {
-                continue;
-            }
-            if (packets == null) {
-                packets = new ArrayList<>();
-            }
-            if (seen == null) {
-                seen = seenOf(player);
-            }
-            packets.add(slot.spawn());
-            packets.add(slot.meta());
-            seen[index] = slot.version();
-        }
-        if (packets != null) {
-            PacketBundles.send(player, packets);
-        }
-    }
-
     // 按槽差异补包 已生成的只补元数据 重发 spawn 会让客户端重建实体丢插值
     // 帧号没变的槽一个包都不发 邻居更新会把整帧重建一遍 内容其实大多没动
     public void update(Player player) {
@@ -244,22 +276,21 @@ public final class ItemDisplaySet {
             packets = new ArrayList<>(leadingPackets.size() + current.length);
             packets.addAll(leadingPackets);
         }
-        if (seen == null) {
-            show(player, current, null, packets);
-            return false;
-        }
+        boolean firstView = seen == null;
+        boolean rayTracing = cullSlots && Config.entityCullingRayTracing() && player.enableEntityCulling();
         boolean animated = false;
         int firstRemoved = -1;
         IntArrayList removed = null;
         for (int index = 0; index < current.length; index++) {
             Slot slot = current[index];
-            int previous = seen[index];
+            int previous = seen == null ? 0 : seen[index];
+            boolean visible = cullSlots ? visible(player, index, slot, rayTracing) : slot.spawn() != null;
             Motion motion = slot.motion();
-            if (slot.spawn() == null ? previous == 0 : previous == slot.version()
+            if (!visible ? previous == 0 : previous == slot.version()
                     || motion != null && previous == slot.version() - 1) {
                 continue;
             }
-            if (slot.spawn() == null) {
+            if (!visible) {
                 if (firstRemoved < 0) {
                     firstRemoved = index;
                 } else {
@@ -275,6 +306,9 @@ public final class ItemDisplaySet {
             if (packets == null) {
                 packets = new ArrayList<>();
             }
+            if (seen == null) {
+                seen = seenOf(player);
+            }
             boolean newSpawn = previous < slot.spawnedAt();
             if (newSpawn) {
                 if (previous != 0) {
@@ -283,13 +317,20 @@ public final class ItemDisplaySet {
                 packets.add(slot.spawn());
             }
             // 首包可以直接跳到稳定姿态。只有收到动画首帧的观众才需要回落
-            boolean impact = animate && motion != null;
+            boolean impact = !firstView && animate && motion != null;
             animated |= impact;
             int delivered = impact ? slot.version() - 1 : slot.version();
             int baseline = slot.version() - (motion == null ? 1 : 2);
             Object full = impact ? motion.impact() : slot.meta();
             Object delta = impact ? motion.impactDelta() : slot.delta();
-            packets.add(!newSpawn && previous == baseline && delta != null ? delta : full);
+            if (!newSpawn && previous == baseline && delta != null) {
+                packets.add(delta);
+            } else {
+                packets.add(full);
+                if (slot.culling() != null && !rayTracing) {
+                    packets.add(slot.culling().opaqueFlags);
+                }
+            }
             seen[index] = delivered;
         }
         if (firstRemoved >= 0) {
@@ -313,6 +354,22 @@ public final class ItemDisplaySet {
         return animated;
     }
 
+    private boolean visible(Player player, int index, Slot slot, boolean rayTracing) {
+        var holder = player.getTrackedEntity(entityIds[index]);
+        CulledSlot culling = rayTracing ? slot.culling() : null;
+        if (holder != null && holder.cullable == culling) {
+            return holder.isShown;
+        }
+        if (holder != null) {
+            player.removeTrackedEntity(entityIds[index]);
+        }
+        if (culling != null) {
+            player.addTrackedEntity(entityIds[index], culling);
+            return false;
+        }
+        return slot.spawn() != null;
+    }
+
     public boolean hasViewer(Player player) {
         return sent.containsKey(player.uuid());
     }
@@ -322,6 +379,11 @@ public final class ItemDisplaySet {
     }
 
     public synchronized void hide(Player player) {
+        if (cullSlots) {
+            for (int id : entityIds) {
+                player.removeTrackedEntity(id);
+            }
+        }
         UUID playerId = player.uuid();
         if (this.sent.remove(playerId) != null) {
             removeAll(player);

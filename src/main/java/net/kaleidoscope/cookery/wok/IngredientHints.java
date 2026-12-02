@@ -11,7 +11,9 @@ import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.world.WorldPosition;
+import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
 import net.momirealms.craftengine.libraries.adventure.text.format.NamedTextColor;
 import net.momirealms.craftengine.libraries.adventure.text.format.TextColor;
@@ -37,7 +39,9 @@ import java.util.function.BooleanSupplier;
 public final class IngredientHints implements net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement {
     private static final int LIGHT = (15 << 4) | (15 << 20);
     private static final int COMPLETE_LIGHT = (7 << 4) | (7 << 20);
+    private static final double REAR_OFFSET = .44;
     private static final int COLUMNS = 3;
+    private static final byte TEXT_SEE_THROUGH = 2;
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
         static Style load(SectionNode config) {
@@ -163,7 +167,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         if (display != null) {
             clearSlots();
         } else {
-            display = new ItemDisplaySet(pot.blockEntity(), CookingRecipe.MAX_PORTIONS * 2);
+            display = new ItemDisplaySet(pot.blockEntity(), CookingRecipe.MAX_PORTIONS * 2, true);
         }
         shown = wanted;
         keys = new Key[wanted.ingredients().size()];
@@ -175,9 +179,8 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         Direction facing = facingProperty == null ? Direction.NORTH : state.get(facingProperty);
         rotation = new Quaternionf().rotateY((float) Math.atan2(facing.stepX(), facing.stepZ()));
         var pos = pot.blockEntity().pos;
-        double forward = pot.hintForwardOffset();
-        double centerX = pos.x() + .5 + facing.stepX() * forward;
-        double centerZ = pos.z() + .5 + facing.stepZ() * forward;
+        double centerX = pos.x() + .5 - facing.stepX() * REAR_OFFSET;
+        double centerZ = pos.z() + .5 - facing.stepZ() * REAR_OFFSET;
         for (int index = 0; index < keys.length; index++) {
             int row = index / COLUMNS;
             int width = Math.min(COLUMNS, keys.length - row * COLUMNS);
@@ -206,12 +209,24 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
                     }
                 }
             }
-            // 数字放在物品模型前沿，保留正常遮挡且避开南瓜等立体图标
-            double separation = style.itemScale() * .56;
-            var location = new WorldPosition(null, x + facing.stepZ() * .07 + facing.stepX() * separation,
-                    y - .082, z - facing.stepX() * .07 + facing.stepZ() * separation);
-            display.setPackets(textSlot, ItemDisplayPackets.spawn(location, display.id(textSlot),
-                    display.uuid(textSlot), EntityTypesProxy.TEXT_DISPLAY), text(index));
+            // 数字贴在图标右下，CE 只按字的范围检测方块遮挡
+            double textX = x + facing.stepZ() * .07 + facing.stepX() * .018;
+            double textY = y - .082;
+            double textZ = z - facing.stepX() * .07 + facing.stepZ() * .018;
+            var location = new WorldPosition(null, textX, textY, textZ);
+            Object spawn = ItemDisplayPackets.spawn(location, display.id(textSlot),
+                    display.uuid(textSlot), EntityTypesProxy.TEXT_DISPLAY);
+            if (Config.entityCullingRayTracing()) {
+                double half = style.textScale() * .10;
+                var bounds = new AABB(textX - half, textY, textZ - half, textX + half,
+                        textY + style.textScale() * .30, textZ + half);
+                List<Object> flags = new ArrayList<>(1);
+                DisplayData.TextDisplayData.Flags.addEntityData((byte) 0, flags);
+                display.setCulledPackets(textSlot, spawn, text(index), bounds,
+                        ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(textSlot), flags));
+            } else {
+                display.setPackets(textSlot, spawn, text(index));
+            }
         }
         cycles = preparedCycles;
         zero = grow = shrink = null;
@@ -335,7 +350,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     }
 
     private Object text(int i, boolean full) {
-        List<Object> metadata = new ArrayList<>(full ? 5 : 1);
+        List<Object> metadata = new ArrayList<>(full ? 6 : 1);
         int count = missing[i];
         Object label = count == 0 ? labels.complete() : labels.ordinary()[count];
         DisplayData.TextDisplayData.Text.addEntityData(label, metadata);
@@ -344,6 +359,9 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
             DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);
             DisplayData.Scale.addEntityData(new Vector3f(style.textScale()), metadata);
             DisplayData.TextDisplayData.BackgroundColor.addEntityData(0, metadata);
+            if (Config.entityCullingRayTracing()) {
+                DisplayData.TextDisplayData.Flags.addEntityData(TEXT_SEE_THROUGH, metadata);
+            }
         }
         return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(i * 2 + 1), metadata);
     }
