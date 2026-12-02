@@ -10,6 +10,7 @@ import net.momirealms.craftengine.core.entity.furniture.element.FurnitureElement
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundAddEntityPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacketProxy;
@@ -29,6 +30,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.SplittableRandom;
 import java.util.UUID;
 import java.util.function.IntConsumer;
 
@@ -228,18 +230,26 @@ final class MillstoneVisual implements FurnitureElement {
         if (spawn) {
             if (spawns[slot] == null) {
                 spawns[slot] = ItemDisplayPackets.at(center).spawn(displayIds[slot], UUID.randomUUID());
-                // 贴着外圈石面摆放，避开比外圈高一像素的中间磨台
-                float angle = (float) Math.toRadians(center.yRot() + index * 45);
-                float radius = (index & 1) == 0 ? .76f : .93f;
-                grainPoses[index] = ItemDisplayPackets.builder()
-                        .translation((float) Math.sin(angle) * radius, .96f, (float) Math.cos(angle) * radius)
-                        .leftRotation(new Quaternionf().rotateY(angle + .25f).rotateX(-1.52f))
-                        .scale(.61f).itemTransform((byte) 8);
+                grainPoses[index] = grainPose(index);
             }
             packets.add(spawns[slot]);
             meta.data().addAll(grainPoses[index].data());
         }
         packets.add(meta.item(grain).meta(displayIds[slot]));
+    }
+
+    private ItemDisplayPackets grainPose(int index) {
+        // 固定每处的随机角，换观众或重新加载也保持同一姿态
+        long block = BlockPos.asLong((int) Math.floor(center.x), (int) Math.floor(center.y), (int) Math.floor(center.z));
+        var random = new SplittableRandom(block + index);
+        float angle = (float) Math.toRadians(center.yRot() + index * 45 + random.nextInt(15) - 7);
+        float yaw = angle + (float) Math.toRadians(random.nextInt(20));
+        float pitch = (float) Math.toRadians(-80 - random.nextInt(20));
+        float radius = (index & 1) == 0 ? .76f : .93f;
+        return ItemDisplayPackets.builder()
+                .translation((float) Math.sin(angle) * radius, .97f, (float) Math.cos(angle) * radius)
+                .leftRotation(new Quaternionf().rotateY(yaw).rotateX(pitch))
+                .scale(.65f).itemTransform((byte) 8);
     }
 
     private static Quaternionf assemblyRotation(MillstoneTrack.Pose pose) {

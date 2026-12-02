@@ -40,15 +40,15 @@ public final class CookeryEffect {
     }
 
     public void play(BlockEntity entity, double xOffset, double zOffset) {
-        var players = TrackedPlayers.snapshotInRange(entity, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
-        if (players.isEmpty()) {
-            return;
-        }
-        List<Object> packets = new ArrayList<>(particle == null ? 1 : 2);
-        append(entity, packets, xOffset, zOffset);
-        Object packet = packets.size() == 1 ? packets.getFirst() : PacketBundles.of(packets);
-        for (int i = 0; i < players.size(); i++) {
-            players.get(i).sendPacket(packet, false);
+        Object packet = null;
+        for (var player : TrackedPlayers.snapshot(entity)) {
+            if (!TrackedPlayers.withinAnimationRange(entity, player)) continue;
+            if (packet == null) {
+                List<Object> packets = new ArrayList<>(particle == null ? 1 : 2);
+                append(entity, packets, xOffset, zOffset);
+                packet = packets.size() == 1 ? packets.getFirst() : PacketBundles.of(packets);
+            }
+            player.sendPacket(packet, false);
         }
     }
 
