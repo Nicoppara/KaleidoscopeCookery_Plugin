@@ -57,14 +57,25 @@ public final class ItemDisplaySet {
         return created;
     }
 
-    // 帧号从 1 起 让 0 专门表示没发过
-    private record Slot(Object spawn, Object meta, Object delta, int version, int spawnedAt) {
-        private static final Slot EMPTY = new Slot(null, null, null, 1, 0);
+    private record Motion(Object impact, Object impactDelta, Object settle) {}
+
+    // 帧号 0 表示没发过。动画首帧与稳定姿态各占一个连续帧号
+    private record Slot(Object spawn, Object meta, Object delta, int version, int spawnedAt, Motion motion) {
+        private static final Slot EMPTY = new Slot(null, null, null, 1, 0, null);
 
         Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket) {
-            int nextVersion = this.version + 1;
-            int generation = this.spawn == null && spawnPacket != null ? nextVersion : spawnedAt;
-            return new Slot(spawnPacket, metaPacket, deltaPacket, nextVersion, generation);
+            return next(spawnPacket, metaPacket, deltaPacket, null);
+        }
+
+        Slot next(Object spawnPacket, Object metaPacket, Object deltaPacket, Motion motion) {
+            int firstVersion = this.version + 1;
+            int generation = this.spawn == null && spawnPacket != null ? firstVersion : spawnedAt;
+            int stableVersion = firstVersion + (motion == null ? 0 : 1);
+            return new Slot(spawnPacket, metaPacket, deltaPacket, stableVersion, generation, motion);
+        }
+
+        Slot settled() {
+            return new Slot(spawn, meta, motion.settle(), version, spawnedAt, null);
         }
     }
 
@@ -132,13 +143,30 @@ public final class ItemDisplaySet {
             slots[index] = slots[index].next(spawnPacket, fullPacket, deltaPacket);
         }
 
-        public void updateMetadata(int index, Object fullPacket, Object deltaPacket) {
-            setPackets(index, slots[index].spawn(), fullPacket, deltaPacket);
+        public void setMotion(int index, Object spawn, Object stable, Object stableDelta,
+                              Object impact, Object impactDelta, Object settle) {
+            slots[index] = slots[index].next(spawn, stable, stableDelta, new Motion(impact, impactDelta, settle));
         }
 
         public void publish() {
             frame = slots;
             slots = null;
+        }
+    }
+
+    public void finishMotions() {
+        Slot[] current = frame;
+        Slot[] next = null;
+        for (int index = 0; index < current.length; index++) {
+            if (current[index].motion() != null) {
+                if (next == null) {
+                    next = current.clone();
+                }
+                next[index] = current[index].settled();
+            }
+        }
+        if (next != null) {
+            frame = next;
         }
     }
 
@@ -195,10 +223,10 @@ public final class ItemDisplaySet {
     // 按槽差异补包 已生成的只补元数据 重发 spawn 会让客户端重建实体丢插值
     // 帧号没变的槽一个包都不发 邻居更新会把整帧重建一遍 内容其实大多没动
     public void update(Player player) {
-        update(player, null);
+        update(player, null, false);
     }
 
-    public void update(Player player, List<Object> leadingPackets) {
+    public void update(Player player, List<Object> leadingPackets, boolean animate) {
         Slot[] current = this.frame;
         int[] seen = sent.get(player.uuid());
         List<Object> packets = null;
@@ -215,7 +243,9 @@ public final class ItemDisplaySet {
         for (int index = 0; index < current.length; index++) {
             Slot slot = current[index];
             int previous = seen[index];
-            if (slot.spawn() == null ? previous == 0 : previous == slot.version()) {
+            Motion motion = slot.motion();
+            if (slot.spawn() == null ? previous == 0 : previous == slot.version()
+                    || motion != null && previous == slot.version() - 1) {
                 continue;
             }
             if (slot.spawn() == null) {
@@ -241,10 +271,14 @@ public final class ItemDisplaySet {
                 }
                 packets.add(slot.spawn());
             }
-            // 增量只适用于已收到同一实体上一帧的观众
-            packets.add(!newSpawn && previous == slot.version() - 1 && slot.delta() != null
-                    ? slot.delta() : slot.meta());
-            seen[index] = slot.version();
+            // 首包可以直接跳到稳定姿态。只有收到动画首帧的观众才需要回落
+            boolean impact = animate && motion != null;
+            int delivered = impact ? slot.version() - 1 : slot.version();
+            int baseline = slot.version() - (motion == null ? 1 : 2);
+            Object full = impact ? motion.impact() : slot.meta();
+            Object delta = impact ? motion.impactDelta() : slot.delta();
+            packets.add(!newSpawn && previous == baseline && delta != null ? delta : full);
+            seen[index] = delivered;
         }
         if (firstRemoved >= 0) {
             Object removal;

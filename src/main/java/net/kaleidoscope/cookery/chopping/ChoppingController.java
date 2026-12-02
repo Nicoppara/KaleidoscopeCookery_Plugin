@@ -55,8 +55,6 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private final float rightX;
     private final float rightZ;
     private final Object[] spawn = new Object[PIECES];
-    private final Object[] resting = new Object[PIECES];
-    private final Object[] settling = new Object[PIECES];
     private final SleepingBlockEntityTicker<ChoppingController> ticker =
             new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.advanceMotion());
     private Item ingredient = Item.empty();
@@ -162,16 +160,21 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         float offset = food.pumpkin() ? separation : separation + slice.center * FLAT_SCALE;
         float width = food.pumpkin() ? PUMPKIN_SCALE : slice.width * FLAT_SCALE;
         int id = display.id(slot);
-        if (kick != 0 || lift != 0) {
-            resting[slot] = pose(item, offset, 0, width).leftRotation(rotation()).meta(id);
-            settling[slot] = ItemDisplayPackets.builder()
-                    .interpolation(SETTLE_TICKS, 0)
-                    .translation(rightX * offset, height(), rightZ * offset)
-                    .meta(id);
+        var stable = pose(item, offset, 0, width);
+        Object stableDelta = visibleBefore ? stable.snapshotMeta(id) : null;
+        Object stableFull = stable.leftRotation(rotation()).meta(id);
+        if (kick == 0 && lift == 0) {
+            frame.setPackets(slot, spawn(slot), stableFull, stableDelta);
+            return;
         }
-        var start = pose(item, offset + kick, lift, width);
-        Object delta = visibleBefore ? start.snapshotMeta(id) : null;
-        frame.setPackets(slot, spawn(slot), start.leftRotation(rotation()).meta(id), delta);
+        var impact = pose(item, offset + kick, lift, width);
+        Object impactDelta = visibleBefore ? impact.snapshotMeta(id) : null;
+        Object settle = ItemDisplayPackets.builder()
+                .interpolation(SETTLE_TICKS, 0)
+                .translation(rightX * offset, height(), rightZ * offset)
+                .meta(id);
+        frame.setMotion(slot, spawn(slot), stableFull, stableDelta,
+                impact.leftRotation(rotation()).meta(id), impactDelta, settle);
     }
 
     private Object spawn(int slot) {
@@ -206,20 +209,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private void finishMotion() {
         ticker.sleep();
         motionTicks = 0;
-        ItemDisplaySet.FrameUpdate frame = null;
-        for (int slot = 0; slot < PIECES; slot++) {
-            if (settling[slot] != null) {
-                if (frame == null) {
-                    frame = display.editFrame();
-                }
-                frame.updateMetadata(slot, resting[slot], settling[slot]);
-                resting[slot] = null;
-                settling[slot] = null;
-            }
-        }
-        if (frame != null) {
-            frame.publish();
-        }
+        display.finishMotions();
     }
 
     private float scale() {
@@ -241,7 +231,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
                     effects = new ArrayList<>(2);
                     CookeryEffects.CHOP.append(blockEntity, effects, rightX * seam, rightZ * seam);
                 }
-                display.update(viewer, effects);
+                display.update(viewer, effects, true);
             } else {
                 display.update(viewer);
             }
