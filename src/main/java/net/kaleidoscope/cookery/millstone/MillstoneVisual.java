@@ -228,10 +228,13 @@ final class MillstoneVisual implements FurnitureElement {
         if (spawn) {
             if (spawns[slot] == null) {
                 spawns[slot] = ItemDisplayPackets.at(center).spawn(displayIds[slot], UUID.randomUUID());
-                float angle = (float) Math.toRadians(center.yRot() + index * 45 + 12);
+                // 贴着外圈石面摆放，避开比外圈高一像素的中间磨台
+                float angle = (float) Math.toRadians(center.yRot() + index * 45);
+                float radius = (index & 1) == 0 ? .76f : .93f;
                 grainPoses[index] = ItemDisplayPackets.builder()
-                        .translation((float) Math.sin(angle) * .59f, .92f, (float) Math.cos(angle) * .59f)
-                        .rotation(angle).scale(.42f).itemTransform((byte) 8);
+                        .translation((float) Math.sin(angle) * radius, .96f, (float) Math.cos(angle) * radius)
+                        .leftRotation(new Quaternionf().rotateY(angle + .25f).rotateX(-1.52f))
+                        .scale(.61f).itemTransform((byte) 8);
             }
             packets.add(spawns[slot]);
             meta.data().addAll(grainPoses[index].data());
