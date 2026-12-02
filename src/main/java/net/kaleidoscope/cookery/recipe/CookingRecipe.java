@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static net.kaleidoscope.cookery.config.CookeryYaml.integer;
+import static net.kaleidoscope.cookery.config.CookeryYaml.key;
+
 public record CookingRecipe(String id, List<Ingredient> ingredients, Map<Key, Integer> slots, Dish dish,
                             int stirs, int maxStirs, int portions, Key liquid, int cookTicks) {
     public static final int MAX_PORTIONS = 9;
@@ -73,25 +76,4 @@ public record CookingRecipe(String id, List<Ingredient> ingredients, Map<Key, In
         return List.copyOf(ingredients);
     }
 
-    public static SectionNode section(SectionNode parent, String key) {
-        var section = parent.getSectionOrNull(Route.from(key));
-        if (section == null) {
-            throw new IllegalArgumentException("Missing mapping " + parent.route().add(key));
-        }
-        return section;
-    }
-
-    public static int integer(SectionNode config, String key, int minimum, int maximum) {
-        if (!(config.getValue(Route.from(key)) instanceof Integer value) || value < minimum || value > maximum) {
-            throw new IllegalArgumentException(config.route().add(key) + " must be an integer between " + minimum + " and " + maximum);
-        }
-        return value;
-    }
-
-    public static Key key(String raw) {
-        if (raw == null || !raw.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+")) {
-            throw new IllegalArgumentException("Invalid item ID " + raw);
-        }
-        return Key.of(raw);
-    }
 }

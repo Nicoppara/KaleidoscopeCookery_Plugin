@@ -1,28 +1,27 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.recipe.CookingRecipe.Dish;
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
+import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
-import net.momirealms.craftengine.core.util.Key;
 
-import java.util.Collections;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import net.kaleidoscope.cookery.recipe.CookingRecipe;
-import net.kaleidoscope.cookery.recipe.CookingRecipe.Dish;
-
+import static net.kaleidoscope.cookery.config.CookeryYaml.integer;
+import static net.kaleidoscope.cookery.config.CookeryYaml.key;
+import static net.kaleidoscope.cookery.config.CookeryYaml.section;
 import static net.kaleidoscope.cookery.recipe.CookingRecipe.ingredients;
-import static net.kaleidoscope.cookery.recipe.CookingRecipe.integer;
-import static net.kaleidoscope.cookery.recipe.CookingRecipe.key;
-import static net.kaleidoscope.cookery.recipe.CookingRecipe.section;
 
-record WokRecipes(int delay, int serveTicks, int burnTicks, double damageChance, int animationRadius,
+public record WokRecipes(int delay, int serveTicks, int burnTicks, double damageChance, int animationRadius,
                   Dish burnt, Dish failed, Map<Map<Key, Integer>, Dish> exactRecipes,
                   Map<Integer, List<CookingRecipe>> alternativeRecipes, Map<String, CookingRecipe> catalog, Map<Key, Integer> foods) {
-    static WokRecipes load(SectionNode config, SectionNode foodsConfig, SectionNode recipesConfig) {
+    public static WokRecipes load(SectionNode config, SectionNode foodsConfig, SectionNode recipesConfig) {
         var foodSection = section(foodsConfig, "ingredients");
         Map<Key, Integer> foods = new HashMap<>();
         for (Object rawId : foodSection.value().keySet()) {

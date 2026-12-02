@@ -1,10 +1,10 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.recipe;
 
-import net.kaleidoscope.cookery.recipe.CookingRecipe;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
+
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -13,9 +13,7 @@ public interface RecipeStation {
     Location location();
     CookingRecipe selectedRecipe();
     CookingRecipe hintRecipe();
-    default double hintRearOffset() {
-        return .44;
-    }
+    double hintRearOffset();
 
     int selectedCount(int slot);
     Key latestIngredientIn(int slot);

@@ -1,4 +1,4 @@
-package net.kaleidoscope.cookery.wok.render;
+package net.kaleidoscope.cookery.render;
 
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.player.Player;

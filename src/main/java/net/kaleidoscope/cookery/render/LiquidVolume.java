@@ -1,8 +1,7 @@
 package net.kaleidoscope.cookery.render;
 
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
 import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
@@ -10,6 +9,7 @@ import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
+
 import org.joml.Vector3f;
 
 import java.util.List;

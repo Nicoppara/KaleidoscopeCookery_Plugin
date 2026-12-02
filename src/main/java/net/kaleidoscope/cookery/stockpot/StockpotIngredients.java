@@ -1,18 +1,20 @@
 package net.kaleidoscope.cookery.stockpot;
 
 import net.kaleidoscope.cookery.recipe.CookingRecipe;
-import net.kaleidoscope.cookery.wok.CookeryPlugin;
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.PacketBundles;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.IngredientTicker;
+import net.kaleidoscope.cookery.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
+import net.kaleidoscope.cookery.render.packet.PacketBundles;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.world.WorldPosition;
+
 import org.bukkit.Bukkit;
+import org.bukkit.plugin.Plugin;
 import org.joml.Quaternionf;
 
 import java.util.ArrayList;
@@ -35,7 +37,8 @@ final class StockpotIngredients implements BlockEntityElement {
     private record Pose(float x, float y, float z, Quaternionf rotation, float amplitude, int phase) {}
     private record Portion(Item item, Pose pose, Object resting, Object landing) {}
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final IngredientTicker ticker;
     private final BlockEntity entity;
     private volatile ItemDisplaySet view;
     private final Portion[] portions = new Portion[SLOTS];
@@ -52,8 +55,9 @@ final class StockpotIngredients implements BlockEntityElement {
     private boolean visible;
     private boolean wet;
 
-    StockpotIngredients(CookeryPlugin plugin, BlockEntity entity, Direction facing) {
+    StockpotIngredients(Plugin plugin, IngredientTicker ticker, BlockEntity entity, Direction facing) {
         this.plugin = plugin;
+        this.ticker = ticker;
         this.entity = entity;
         fromX = facing.stepX() * .32f;
         fromZ = facing.stepZ() * .32f;
@@ -66,7 +70,7 @@ final class StockpotIngredients implements BlockEntityElement {
 
     void conceal() {
         visible = false;
-        plugin.stopIngredientMotion(floatPulse);
+        ticker.stop(floatPulse);
         if (shown != 0) {
             view.clearThrough(shown);
             shown = 0;
@@ -248,9 +252,9 @@ final class StockpotIngredients implements BlockEntityElement {
 
     private void syncMotion() {
         if (wet && shown != 0 && view.hasViewers()) {
-            plugin.startIngredientMotion(floatPulse);
+            ticker.start(floatPulse);
         } else {
-            plugin.stopIngredientMotion(floatPulse);
+            ticker.stop(floatPulse);
         }
     }
 
@@ -274,7 +278,7 @@ final class StockpotIngredients implements BlockEntityElement {
         for (int slot = 0; slot < shown; slot++) {
             Pose pose = portions[slot].pose;
             float y = pose.y + pose.amplitude * WAVE[(wave + pose.phase) % WAVE.length];
-            packets.add(motion(slot, pose, y, CookeryPlugin.INGREDIENT_MOTION_TICKS, 0));
+            packets.add(motion(slot, pose, y, IngredientTicker.PERIOD_TICKS, 0));
         }
         Object packet = packets.size() == 1 ? packets.getFirst() : PacketBundles.of(packets);
         for (int i = first; i < players.size(); i++) {

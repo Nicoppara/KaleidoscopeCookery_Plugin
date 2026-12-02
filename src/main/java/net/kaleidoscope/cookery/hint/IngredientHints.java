@@ -1,38 +1,40 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.hint;
 
 import net.kaleidoscope.cookery.recipe.CookingRecipe;
-
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.PacketBundles;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.recipe.RecipeStation;
+import net.kaleidoscope.cookery.render.IngredientTicker;
+import net.kaleidoscope.cookery.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
+import net.kaleidoscope.cookery.render.packet.PacketBundles;
 import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.bukkit.util.ComponentUtils;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
 import net.momirealms.craftengine.libraries.adventure.text.format.NamedTextColor;
 import net.momirealms.craftengine.libraries.adventure.text.format.TextColor;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
 
 import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 
@@ -44,12 +46,12 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     record Style(double height, double spacing, float itemScale, float textScale, String font, int fadeTicks) {
         static Style load(SectionNode config) {
-            return new Style(config.getDoubleOrDefault(.6, Route.from("pot", "hints", "height")),
-                    config.getDoubleOrDefault(.28, Route.from("pot", "hints", "spacing")),
-                    (float) config.getDoubleOrDefault(.27, Route.from("pot", "hints", "item-scale")),
-                    (float) config.getDoubleOrDefault(.30, Route.from("pot", "hints", "quantity-scale")),
-                    config.getStringOrDefault("minecraft:default", Route.from("pot", "hints", "font")),
-                    Math.max(1, config.getIntOrDefault(4, Route.from("pot", "hints", "fade-ticks"))));
+            return new Style(config.getDoubleOrDefault(.6, Route.from("height")),
+                    config.getDoubleOrDefault(.28, Route.from("spacing")),
+                    (float) config.getDoubleOrDefault(.27, Route.from("item-scale")),
+                    (float) config.getDoubleOrDefault(.30, Route.from("quantity-scale")),
+                    config.getStringOrDefault("minecraft:default", Route.from("font")),
+                    Math.max(1, config.getIntOrDefault(4, Route.from("fade-ticks"))));
         }
     }
 
@@ -67,13 +69,13 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         }
     }
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
     private final RecipeStation pot;
     private final HintAudience audience;
     private final HintFocus focus;
     private final Style style;
     private final Labels labels;
-    private final IngredientRotation ticker;
+    private final IngredientTicker ticker;
     private final BooleanSupplier rotationPulse = this::rotateIcons;
     private ItemDisplaySet display;
     private CookingRecipe shown;
@@ -90,7 +92,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     private boolean enterAnimation;
     private final Set<Player> growing = new HashSet<>();
 
-    IngredientHints(CookeryPlugin plugin, RecipeStation pot, HintAudience audience, HintFocus focus, Style style, Labels labels, IngredientRotation ticker) {
+    IngredientHints(Plugin plugin, RecipeStation pot, HintAudience audience, HintFocus focus, Style style, Labels labels, IngredientTicker ticker) {
         this.plugin = plugin;
         this.pot = pot;
         this.audience = audience;

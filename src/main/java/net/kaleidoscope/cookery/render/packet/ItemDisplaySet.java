@@ -1,6 +1,8 @@
-package net.kaleidoscope.cookery.wok.render;
+package net.kaleidoscope.cookery.render.packet;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
+
+import net.momirealms.craftengine.bukkit.util.EntityUtils;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.culling.Cullable;
 import net.momirealms.craftengine.core.entity.culling.CullingData;
@@ -9,7 +11,6 @@ import net.momirealms.craftengine.core.plugin.CraftEngine;
 import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
-import net.momirealms.craftengine.bukkit.util.EntityUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;

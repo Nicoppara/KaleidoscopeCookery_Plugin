@@ -1,4 +1,4 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.item;
 
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypeProxy;
@@ -6,14 +6,15 @@ import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.item.ItemEntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.item.ItemStackProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelWriterProxy;
+
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-public final class WokDrops {
+public final class ItemDrops {
     private static final double ITEM_HALF_HEIGHT = EntityTypeProxy.INSTANCE.getHeight(EntityTypesProxy.ITEM) * .5;
 
-    private WokDrops() {}
+    private ItemDrops() {}
 
     public static void spawn(Object world, double x, double y, double z, Item item) {
         var random = ThreadLocalRandom.current();

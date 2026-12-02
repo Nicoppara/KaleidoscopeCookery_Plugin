@@ -1,11 +1,11 @@
 package net.kaleidoscope.cookery.chopping;
 
 import net.kaleidoscope.cookery.chopping.ChoppingAssets.Slice;
-import net.kaleidoscope.cookery.render.CookeryEffects;
-import net.kaleidoscope.cookery.wok.WokDrops;
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.item.ItemDrops;
+import net.kaleidoscope.cookery.render.CookeryEffect;
+import net.kaleidoscope.cookery.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
@@ -22,6 +22,7 @@ import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -33,6 +34,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 final class ChoppingController extends BlockEntityController implements BlockEntityElement {
+    private static final CookeryEffect CHOP = new CookeryEffect("minecraft:block.wood.hit", .68f, 1.24f, CookeryEffect.Particles.INSTANCE.crit(), 2, .035f, .24);
     private static final int FINAL_CUT = 3;
     private static final int PIECES = 3;
     private static final int SETTLE_TICKS = 2;
@@ -238,7 +240,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
             if (TrackedPlayers.withinAnimationRange(blockEntity, viewer)) {
                 if (effects == null) {
                     effects = new ArrayList<>(2);
-                    CookeryEffects.CHOP.append(blockEntity, effects, rightX * seam, rightZ * seam);
+                    CHOP.append(blockEntity, effects, rightX * seam, rightZ * seam);
                 }
                 // 只有实际收到抬起帧的观众才需要两刻后的回落
                 if (display.update(viewer, effects, true)) {
@@ -301,7 +303,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     public void onRemove() {
         if (!ingredient.isEmpty()) {
             var pos = blockEntity.pos;
-            WokDrops.spawn(blockEntity.world.world().minecraftWorld(), pos.x() + .5, pos.y() + .21, pos.z() + .5, ingredient);
+            ItemDrops.spawn(blockEntity.world.world().minecraftWorld(), pos.x() + .5, pos.y() + .21, pos.z() + .5, ingredient);
             ingredient = Item.empty();
             clearDisplay();
             flush();

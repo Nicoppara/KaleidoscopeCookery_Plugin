@@ -1,14 +1,17 @@
 package net.kaleidoscope.cookery.stockpot;
 
-import net.kaleidoscope.cookery.recipe.CookingRecipe;
+import net.kaleidoscope.cookery.hint.HintService;
+import net.kaleidoscope.cookery.hint.IngredientHints;
+import net.kaleidoscope.cookery.item.ItemDrops;
+import net.kaleidoscope.cookery.menu.RecipeMenu;
+import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.kaleidoscope.cookery.recipe.CookingRecipe.Dish;
-import net.kaleidoscope.cookery.render.CookeryEffects;
-import net.kaleidoscope.cookery.wok.CookeryPlugin;
-import net.kaleidoscope.cookery.wok.HeatSource;
-import net.kaleidoscope.cookery.wok.IngredientHints;
-import net.kaleidoscope.cookery.wok.RecipeStation;
-import net.kaleidoscope.cookery.wok.WokDrops;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
+import net.kaleidoscope.cookery.recipe.RecipeStation;
+import net.kaleidoscope.cookery.render.CookeryEffect;
+import net.kaleidoscope.cookery.render.IngredientTicker;
+import net.kaleidoscope.cookery.render.TrackedPlayers;
+import net.kaleidoscope.cookery.world.HeatSource;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
@@ -30,9 +33,11 @@ import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import net.momirealms.craftengine.libraries.nbt.ListTag;
 import net.momirealms.craftengine.libraries.nbt.Tag;
+
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Interaction;
+import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -69,7 +74,9 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         }
     }
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
+    private final RecipeMenu menu;
     private final StockpotRecipes rules;
     private final StockpotSurface surface;
     private final StockpotIngredients food;
@@ -97,25 +104,28 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private Item result = Item.empty();
     private Key carrier = AIR;
 
-    StockpotController(BlockEntity entity, CookeryPlugin plugin, StockpotTargets targets,
+    StockpotController(BlockEntity entity, Plugin plugin, CookeryMessages messages, RecipeMenu menu,
+                       HintService hintService, IngredientTicker ingredients, StockpotTargets targets,
                        StockpotRecipes rules, Property<Boolean> lidProperty, Direction facing) {
         super(entity);
         this.plugin = plugin;
+        this.messages = messages;
+        this.menu = menu;
         this.targets = targets;
         this.rules = rules;
         this.lidProperty = lidProperty;
         belowPos = HeatSource.belowPosition(entity.pos);
         surface = new StockpotSurface(entity);
-        food = new StockpotIngredients(plugin, entity, facing);
+        food = new StockpotIngredients(plugin, ingredients, entity, facing);
         lid = new StockpotLid(entity, facing);
-        hints = plugin.createHints(this);
+        hints = hintService.create(this);
         closed = entity.blockState.get(lidProperty);
         lid.restore(closed);
         ticker.sleep();
     }
 
     void openMenu(org.bukkit.entity.Player player) {
-        plugin.openStockpotMenu(player, this);
+        menu.open(player, this);
     }
 
     boolean useTarget(Player player, boolean hittingLid, @Nullable Item contextItem) {
@@ -132,7 +142,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                         serve(player, held);
                         return true;
                     } else if (id.equals(AIR)) {
-                        plugin.carrierNotice(player, "stockpot-need-carrier", carrier);
+                        messages.carrier(player, "stockpot-need-carrier", carrier);
                     }
                 }
                 return id.equals(AIR) || carrier.equals(id) || id.equals(BUCKET) || Liquid.fromBucket(id) != null;
@@ -158,7 +168,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             if (!closed) {
                 simmering = false;
                 food.reveal(ingredients);
-                CookeryEffects.LID_OPEN.play(blockEntity);
+                StockpotEffects.LID_OPEN.play(blockEntity);
             }
             removeLidTarget();
             lid.move(closed);
@@ -188,8 +198,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 player.giveItem(replacement, false);
             }
         }
-        CookeryEffects effect = taking ? liquid == Liquid.LAVA ? CookeryEffects.LAVA_OUT : CookeryEffects.WATER_OUT
-                : filling == Liquid.LAVA ? CookeryEffects.LAVA_IN : CookeryEffects.WATER_IN;
+        CookeryEffect effect = taking ? liquid == Liquid.LAVA ? StockpotEffects.LAVA_OUT : StockpotEffects.WATER_OUT
+                : filling == Liquid.LAVA ? StockpotEffects.LAVA_IN : StockpotEffects.WATER_IN;
         liquid = filling;
         resetBatch();
         updateSurface();
@@ -240,7 +250,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         liquid = null;
         refreshHints();
         updateSurface();
-        CookeryEffects.SERVE.play(blockEntity);
+        StockpotEffects.SERVE.play(blockEntity);
         player.swingHand(HAND);
     }
 
@@ -288,13 +298,13 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             surface.advance();
         }
         if (food.active() && food.advance()) {
-            (liquid == Liquid.LAVA ? CookeryEffects.FOOD_LAVA : CookeryEffects.FOOD_WATER).play(blockEntity);
+            (liquid == Liquid.LAVA ? StockpotEffects.FOOD_LAVA : StockpotEffects.FOOD_WATER).play(blockEntity);
         }
         if (lid.advance()) {
             bodyHit.setInteractionHeight(bodyTargetHeight());
             if (closed) {
                 food.conceal();
-                CookeryEffects.LID_CLOSE.play(blockEntity);
+                StockpotEffects.LID_CLOSE.play(blockEntity);
                 startSimmer();
             } else {
                 addLidTarget();
@@ -332,13 +342,13 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 counts.clear();
                 food.refresh(ingredients);
                 surface.finish();
-                CookeryEffects.READY.play(blockEntity);
+                StockpotEffects.READY.play(blockEntity);
             }
             resetBatch();
             changed();
         } else if (--untilSimmerEffect == 0) {
             untilSimmerEffect = 24;
-            CookeryEffects.SIMMER.play(blockEntity);
+            StockpotEffects.SIMMER.play(blockEntity);
         }
     }
 
@@ -353,7 +363,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     }
 
     private void tell(Player player, String key) {
-        plugin.menuNotice((org.bukkit.entity.Player) player.platformPlayer(), key);
+        messages.actionBar((org.bukkit.entity.Player) player.platformPlayer(), key);
     }
 
     private void changed() {
@@ -458,7 +468,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
 
     private void drop(Item item) {
         var pos = blockEntity.pos;
-        WokDrops.spawn(blockEntity.world.world().minecraftWorld(), pos.x() + .5, pos.y() + .55, pos.z() + .5, item);
+        ItemDrops.spawn(blockEntity.world.world().minecraftWorld(), pos.x() + .5, pos.y() + .55, pos.z() + .5, item);
     }
 
     @Override

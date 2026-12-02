@@ -1,4 +1,4 @@
-package net.kaleidoscope.cookery.wok.render;
+package net.kaleidoscope.cookery.render.packet;
 
 import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.core.item.Item;
@@ -7,6 +7,7 @@ import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.Clientbo
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.Vec3Proxy;
+
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 

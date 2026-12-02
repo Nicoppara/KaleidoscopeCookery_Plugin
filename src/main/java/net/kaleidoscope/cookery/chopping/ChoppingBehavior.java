@@ -1,6 +1,5 @@
 package net.kaleidoscope.cookery.chopping;
 
-import net.kaleidoscope.cookery.wok.CookeryPlugin;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.BlockDefinition;
@@ -15,22 +14,24 @@ import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
+
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public final class ChoppingBehavior extends BukkitBlockBehavior implements EntityBlock {
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
     private final ChoppingAssets assets;
     private final Property<Direction> facing;
     private int controllerId;
 
-    private ChoppingBehavior(CookeryPlugin plugin, ChoppingAssets assets, BlockDefinition block, String path) {
+    private ChoppingBehavior(Plugin plugin, ChoppingAssets assets, BlockDefinition block, String path) {
         super(block);
         this.plugin = plugin;
         this.assets = assets;
         facing = BlockBehaviorFactory.getProperty(path, block, "facing", Direction.class);
     }
 
-    public static BlockBehaviorFactory<ChoppingBehavior> factory(CookeryPlugin plugin, ChoppingAssets assets) {
+    public static BlockBehaviorFactory<ChoppingBehavior> factory(Plugin plugin, ChoppingAssets assets) {
         return (block, config) -> new ChoppingBehavior(plugin, assets, block, config.path());
     }
 

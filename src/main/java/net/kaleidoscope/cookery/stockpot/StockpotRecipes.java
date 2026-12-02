@@ -1,7 +1,7 @@
 package net.kaleidoscope.cookery.stockpot;
 
-import net.kaleidoscope.cookery.recipe.CookingRecipe;
 import net.kaleidoscope.cookery.recipe.CookingRecipe.Dish;
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
@@ -16,9 +16,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static net.kaleidoscope.cookery.recipe.CookingRecipe.integer;
-import static net.kaleidoscope.cookery.recipe.CookingRecipe.key;
-import static net.kaleidoscope.cookery.recipe.CookingRecipe.section;
+import static net.kaleidoscope.cookery.config.CookeryYaml.integer;
+import static net.kaleidoscope.cookery.config.CookeryYaml.key;
+import static net.kaleidoscope.cookery.config.CookeryYaml.section;
 
 public final class StockpotRecipes {
     private record IngredientGroup(int amount, Set<Key> accepts) {}

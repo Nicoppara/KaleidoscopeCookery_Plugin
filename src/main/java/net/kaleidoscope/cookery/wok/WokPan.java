@@ -1,18 +1,19 @@
 package net.kaleidoscope.cookery.wok;
 
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.WorldPosition;
+
 import org.joml.Quaternionf;
 
 final class WokPan {
-    private static final Key PLAIN = Key.of(CookeryPlugin.NAMESPACE, "display/wok/plain");
-    private static final Key OILED = Key.of(CookeryPlugin.NAMESPACE, "display/wok/oiled");
+    private static final Key PLAIN = Key.of("kaleidoscopecookery:display/wok/plain");
+    private static final Key OILED = Key.of("kaleidoscopecookery:display/wok/oiled");
     private static final float[] TRAVEL = {.12f, .12f, -.22f, -.13f, .047f, -.027f, .011f, 0};
     private static final int[] PITCH = {8, 8, -16, -9, 5, -3, 1, 0};
     private static final float[] BOUNCE = {0, 0, .083f, .062f, .025f, .016f, .009f, 0};

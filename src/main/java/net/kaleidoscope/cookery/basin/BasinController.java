@@ -1,10 +1,10 @@
 package net.kaleidoscope.cookery.basin;
 
-import net.kaleidoscope.cookery.render.CookeryEffects;
-import net.kaleidoscope.cookery.render.LidSpace;
+import net.kaleidoscope.cookery.item.ItemDrops;
+import net.kaleidoscope.cookery.message.CookeryMessages;
+import net.kaleidoscope.cookery.render.CookeryEffect;
 import net.kaleidoscope.cookery.render.LiquidVolume;
-import net.kaleidoscope.cookery.wok.CookeryPlugin;
-import net.kaleidoscope.cookery.wok.WokDrops;
+import net.kaleidoscope.cookery.world.LidSpace;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
@@ -20,9 +20,11 @@ import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
+
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Interaction;
+import org.bukkit.plugin.Plugin;
 
 import java.util.function.Consumer;
 
@@ -34,7 +36,8 @@ final class BasinController extends BlockEntityController {
     private static final InteractionHand OFF = InteractionHand.OFF_HAND;
     private static final int LIQUID_TICKS = LiquidVolume.INTERPOLATION;
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
     private final BasinTargets targets;
     private final BasinLid lid;
     private final LiquidVolume volume;
@@ -51,10 +54,11 @@ final class BasinController extends BlockEntityController {
     private Interaction lidHit;
     private Item liquidModel;
 
-    BasinController(BlockEntity entity, CookeryPlugin plugin, BasinTargets targets, Direction facing,
+    BasinController(BlockEntity entity, Plugin plugin, CookeryMessages messages, BasinTargets targets, Direction facing,
                     int capacity, Key oil, Key shovel, Key oiledShovel) {
         super(entity);
         this.plugin = plugin;
+        this.messages = messages;
         this.targets = targets;
         this.capacity = capacity;
         this.oil = oil;
@@ -87,7 +91,7 @@ final class BasinController extends BlockEntityController {
         boolean wetShovel = oiledShovel.equals(id)
                 || plainShovel && held.itemModel().orElse("").equals(oiledShovel.asString());
         if (STICK.equals(id) || plainShovel && !wetShovel && sneaking) {
-            act(player, hand, CookeryEffects.BASIN_TAP);
+            act(player, hand, BasinEffects.TAP);
         } else if (closed) {
             toggle(player);
         } else if (oil.equals(id)) {
@@ -104,7 +108,7 @@ final class BasinController extends BlockEntityController {
                 }
             }
             oilChanged(added);
-            act(player, hand, CookeryEffects.BASIN_OIL_IN);
+            act(player, hand, BasinEffects.OIL_IN);
         } else if (plainShovel || wetShovel) {
             exchangeShovel(player, held, hand, !wetShovel);
         } else if (sneaking && main.isEmpty()) {
@@ -118,7 +122,7 @@ final class BasinController extends BlockEntityController {
             }
             player.giveItem(stack, false);
             oilChanged(-1);
-            act(player, MAIN, CookeryEffects.BASIN_OIL_OUT);
+            act(player, MAIN, BasinEffects.OIL_OUT);
         } else {
             toggle(player);
         }
@@ -137,7 +141,7 @@ final class BasinController extends BlockEntityController {
         // CraftEngine 合并原版组件，保留已有耐久和自定义名称
         player.setItemInHand(hand, held.mergeCopy(template));
         oilChanged(dipping ? -1 : 1);
-        act(player, hand, dipping ? CookeryEffects.BASIN_OIL_OUT : CookeryEffects.BASIN_OIL_IN);
+        act(player, hand, dipping ? BasinEffects.OIL_OUT : BasinEffects.OIL_IN);
     }
 
     void closeFromLid(Player player) {
@@ -156,7 +160,7 @@ final class BasinController extends BlockEntityController {
         lid.move(closed, side);
         ticker.wakeUp();
         changed();
-        act(player, MAIN, CookeryEffects.BASIN_TAP);
+        act(player, MAIN, BasinEffects.TAP);
     }
 
     private boolean hasLandingSpace() {
@@ -210,7 +214,7 @@ final class BasinController extends BlockEntityController {
             } else if (side) {
                 lidHit = targets.add(lid.targetLocation(), this);
             }
-            CookeryEffects.BASIN_REST.play(blockEntity);
+            BasinEffects.REST.play(blockEntity);
         }
         if (liquidTicks > 0 && --liquidTicks == 0) {
             if (oilCount == 0) {
@@ -232,13 +236,13 @@ final class BasinController extends BlockEntityController {
         }
     }
 
-    private void act(Player player, InteractionHand hand, CookeryEffects effect) {
+    private void act(Player player, InteractionHand hand, CookeryEffect effect) {
         effect.play(blockEntity);
         player.swingHand(hand);
     }
 
     private void tell(Player player, String key) {
-        plugin.menuNotice((org.bukkit.entity.Player) player.platformPlayer(), key);
+        messages.actionBar((org.bukkit.entity.Player) player.platformPlayer(), key);
     }
 
     private void changed() {
@@ -297,7 +301,7 @@ final class BasinController extends BlockEntityController {
                 while (remaining > 0) {
                     int amount = Math.min(remaining, limit);
                     stack.count(amount);
-                    WokDrops.spawn(world, pos.x() + .5, pos.y() + .2, pos.z() + .5, stack);
+                    ItemDrops.spawn(world, pos.x() + .5, pos.y() + .2, pos.z() + .5, stack);
                     remaining -= amount;
                 }
             }

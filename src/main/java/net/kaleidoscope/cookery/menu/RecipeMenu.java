@@ -1,27 +1,31 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.menu;
 
+import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.kaleidoscope.cookery.recipe.CookingRecipe;
-
+import net.kaleidoscope.cookery.recipe.RecipeStation;
+import net.kaleidoscope.cookery.render.IngredientTicker;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.minimessage.tag.Tag;
-import net.momirealms.craftengine.core.util.Key;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.sparrow.ui.item.Item;
 import net.momirealms.sparrow.ui.pane.NormalPane;
 import net.momirealms.sparrow.ui.pane.Pane;
 import net.momirealms.sparrow.ui.window.NormalWindow;
 import net.momirealms.sparrow.ui.window.Window;
+
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,20 +36,22 @@ import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 
-final class RecipeMenu {
+public final class RecipeMenu {
     private static final MiniMessage TEXT = MiniMessage.miniMessage();
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
     private static final Key EMPTY_HAND = Key.minecraft("air");
     private final Map<String, CookingRecipe> recipes;
-    private final WokMenuLayout layout;
+    private final RecipeMenuLayout layout;
     private final NamespacedKey favoritesKey;
-    private final IngredientRotation ticker;
+    private final IngredientTicker ticker;
     private final List<CookingRecipe> catalog;
     private final Map<UUID, Session> sessions = new HashMap<>();
 
-    RecipeMenu(CookeryPlugin plugin, Map<String, CookingRecipe> recipes, WokMenuLayout layout,
-               IngredientRotation ticker, String potType) {
+    public RecipeMenu(Plugin plugin, CookeryMessages messages, Map<String, CookingRecipe> recipes, RecipeMenuLayout layout,
+               IngredientTicker ticker, String potType) {
         this.plugin = plugin;
+        this.messages = messages;
         this.recipes = recipes;
         this.layout = layout;
         this.ticker = ticker;
@@ -53,10 +59,10 @@ final class RecipeMenu {
         catalog = List.copyOf(recipes.values());
     }
 
-    void open(Player viewer, RecipeStation pot) {
+    public void open(Player viewer, RecipeStation pot) {
         String blocked = pot.menuBlockReason(viewer);
         if (blocked != null) {
-            plugin.menuNotice(viewer, blocked);
+            messages.actionBar(viewer, blocked);
             return;
         }
         Session session = new Session(viewer, pot);
@@ -75,7 +81,7 @@ final class RecipeMenu {
             if (plugin.isEnabled()) {
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (sessions.remove(viewer.getUniqueId(), session) && viewer.isOnline()) {
-                        plugin.menuNotice(viewer, "menu-open-failed");
+                        messages.actionBar(viewer, "menu-open-failed");
                     }
                 });
             }
@@ -85,7 +91,7 @@ final class RecipeMenu {
         });
     }
 
-    void close() {
+    public void close() {
         List<Session> open = List.copyOf(sessions.values());
         sessions.clear();
         open.forEach(session -> {
@@ -152,7 +158,7 @@ final class RecipeMenu {
         }
 
         private ItemStack icon(Key id) {
-            return icons.computeIfAbsent(id, key -> WokItems.build(key, 1)).clone();
+            return icons.computeIfAbsent(id, key -> MenuItems.build(key, 1)).clone();
         }
 
         void render() {
@@ -176,7 +182,7 @@ final class RecipeMenu {
                 ItemStack carrier = preview.dish().carrier().equals(EMPTY_HAND)
                         ? icon(Key.minecraft("gray_dye")) : icon(preview.dish().carrier());
                 if (preview.dish().carrier().equals(EMPTY_HAND)) {
-                    carrier.editMeta(meta -> meta.itemName(Component.text(plugin.message(player, "menu-empty-hand"))));
+                    carrier.editMeta(meta -> meta.itemName(Component.text(messages.text(player, "menu-empty-hand"))));
                 }
                 ItemStack liquid = preview.liquid() == null ? null : icon(preview.liquid());
                 List<Component> details = new ArrayList<>(2);
@@ -194,7 +200,7 @@ final class RecipeMenu {
             }
             widget(layout.controls().get("previous"), page > 0, () -> page(page - 1));
             widget(layout.controls().get("next"), page + 1 < pages(), () -> page(page + 1));
-            WokMenuLayout.Widget pageWidget = layout.controls().get("page");
+            RecipeMenuLayout.Widget pageWidget = layout.controls().get("page");
             if (pageWidget != null) {
                 widget(pageWidget, true, null);
             }
@@ -214,7 +220,7 @@ final class RecipeMenu {
             syncRotation();
         }
 
-        private void detail(WokMenuLayout.Detail detail, ItemStack icon, List<Component> fallback) {
+        private void detail(RecipeMenuLayout.Detail detail, ItemStack icon, List<Component> fallback) {
             if (detail == null) {
                 if (!icon.isEmpty()) {
                     fallback.add(icon.effectiveName().color(NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
@@ -298,7 +304,7 @@ final class RecipeMenu {
             return true;
         }
 
-        private void widget(WokMenuLayout.Widget widget, boolean enabled, Runnable action) {
+        private void widget(RecipeMenuLayout.Widget widget, boolean enabled, Runnable action) {
             var style = widget.style();
             for (int index : widget.slots()) {
                 ItemStack icon = icon(style.item());
@@ -309,22 +315,22 @@ final class RecipeMenu {
             }
         }
 
-        private void put(int slot, WokMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
+        private void put(int slot, RecipeMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
                          int amount, Runnable action) {
             put(slot, style, icon, recipe, amount, action, null, true);
         }
 
-        private void put(int slot, WokMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
+        private void put(int slot, RecipeMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
                          int amount, Runnable action, Runnable rightClick, boolean enabled) {
             frame[slot] = styledItem(style, icon, recipe, amount, action, rightClick, enabled, false);
         }
 
-        private Item styledItem(WokMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
+        private Item styledItem(RecipeMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
                                 int amount, Runnable action, Runnable rightClick, boolean enabled, boolean complete) {
             return styledItem(style, icon, recipe, amount, action, rightClick, enabled, complete, List.of());
         }
 
-        private Item styledItem(WokMenuLayout.Style style, ItemStack icon, CookingRecipe recipe, int amount,
+        private Item styledItem(RecipeMenuLayout.Style style, ItemStack icon, CookingRecipe recipe, int amount,
                                 Runnable action, Runnable rightClick, boolean enabled, boolean complete,
                                 List<Component> extraLore) {
             if (icon.isEmpty()) {
@@ -361,12 +367,12 @@ final class RecipeMenu {
                     meta.setHideTooltip(true);
                 }
             });
-            List<WokMenuLayout.Action> commands = enabled ? style.commands() : List.of();
+            List<RecipeMenuLayout.Action> commands = enabled ? style.commands() : List.of();
             return button(icon, action == null && commands.isEmpty() ? null : () -> {
                 if (action != null) {
                     action.run();
                 }
-                for (WokMenuLayout.Action command : commands) {
+                for (RecipeMenuLayout.Action command : commands) {
                     execute(command);
                 }
             }, rightClick);
@@ -415,7 +421,7 @@ final class RecipeMenu {
             }));
         }
 
-        private void execute(WokMenuLayout.Action action) {
+        private void execute(RecipeMenuLayout.Action action) {
             String name = player.getName();
             String command = action.command().replace("{player}", name);
             switch (action.sender()) {
@@ -449,7 +455,7 @@ final class RecipeMenu {
                         blocked = "menu-stale";
                     }
                     if (blocked != null) {
-                        plugin.menuNotice(player, blocked);
+                        messages.actionBar(player, blocked);
                         remove();
                         window.close();
                         return;
@@ -500,7 +506,7 @@ final class RecipeMenu {
                 return;
             }
             boolean accepted = pot.choose(player, revision, recipe);
-            plugin.menuNotice(player, accepted ? (recipe == null ? "menu-cleared" : "menu-selected") : "menu-stale");
+            messages.actionBar(player, accepted ? (recipe == null ? "menu-cleared" : "menu-selected") : "menu-stale");
             remove();
             window.close();
         }

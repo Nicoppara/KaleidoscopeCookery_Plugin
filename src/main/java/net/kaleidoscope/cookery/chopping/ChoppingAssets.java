@@ -1,11 +1,13 @@
 package net.kaleidoscope.cookery.chopping;
 
 import com.google.gson.Gson;
-import net.kaleidoscope.cookery.recipe.CookingRecipe;
+
+import net.kaleidoscope.cookery.config.CookeryYaml;
 import net.momirealms.craftengine.bukkit.api.event.AsyncResourcePackCacheEvent;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
+
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -66,9 +68,9 @@ public final class ChoppingAssets implements Listener {
     public ChoppingAssets(SectionNode config, Path pack) throws IOException {
         this.pack = pack;
         Map<String, Key> textures = new TreeMap<>();
-        for (var entry : CookingRecipe.section(config, "ingredients").value().entrySet()) {
-            Key item = CookingRecipe.key(entry.getKey().toString());
-            Key texture = CookingRecipe.key(String.valueOf(entry.getValue().value()));
+        for (var entry : CookeryYaml.section(config, "ingredients").value().entrySet()) {
+            Key item = CookeryYaml.key(entry.getKey().toString());
+            Key texture = CookeryYaml.key(String.valueOf(entry.getValue().value()));
             textures.put(item.asString(), texture);
         }
         Map<Key, Food> entries = new LinkedHashMap<>();

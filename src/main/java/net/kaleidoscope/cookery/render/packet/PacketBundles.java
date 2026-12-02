@@ -1,4 +1,4 @@
-package net.kaleidoscope.cookery.wok.render;
+package net.kaleidoscope.cookery.render.packet;
 
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;

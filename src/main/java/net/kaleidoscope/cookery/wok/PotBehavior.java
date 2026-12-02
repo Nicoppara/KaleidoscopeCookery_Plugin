@@ -1,5 +1,9 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.hint.HintService;
+import net.kaleidoscope.cookery.menu.RecipeMenu;
+import net.kaleidoscope.cookery.message.CookeryMessages;
+import net.kaleidoscope.cookery.world.BlockSupport;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
@@ -13,31 +17,45 @@ import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
+import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.SupportTypeProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
+
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public final class PotBehavior extends BukkitBlockBehavior implements EntityBlock {
+    public static final Key TYPE = Key.of("kaleidoscopecookery:cooking_pot");
     // Mojang 26.3 updateShape 的邻居坐标与 updateShape$neighborState 配对
     private static final int NEIGHBOR_POS = 5;
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
+    private final RecipeMenu menu;
+    private final HintService hints;
     private final WokRecipes rules;
     private final Property<Boolean> base;
     private final Property<Boolean> oil;
     private int controllerId;
 
-    PotBehavior(CookeryPlugin plugin, BlockDefinition block, String path, WokRecipes rules) {
+    private PotBehavior(Plugin plugin, CookeryMessages messages, RecipeMenu menu, HintService hints,
+                        WokRecipes rules, BlockDefinition block, String path) {
         super(block);
         this.plugin = plugin;
+        this.messages = messages;
+        this.menu = menu;
+        this.hints = hints;
         this.rules = rules;
         this.base = BlockBehaviorFactory.getProperty(path, block, "has_base", Boolean.class);
         this.oil = BlockBehaviorFactory.getProperty(path, block, "has_oil", Boolean.class);
+    }
+
+    public static BlockBehaviorFactory<PotBehavior> factory(Plugin plugin, CookeryMessages messages,
+                                                             RecipeMenu menu, HintService hints, WokRecipes rules) {
+        return (block, section) -> new PotBehavior(plugin, messages, menu, hints, rules, block, section.path());
     }
 
     @Override
@@ -56,9 +74,9 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
         Player player = (Player) context.getPlayer().platformPlayer();
         if (context.isSecondaryUseActive()) {
             if (pot == null) {
-                plugin.menuNotice(player, "menu-missing");
+                messages.actionBar(player, "menu-missing");
             } else {
-                plugin.openRecipeMenu(player, pot);
+                menu.open(player, pot);
             }
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
@@ -82,7 +100,7 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
             return state;
         }
         // CE 26.3 的 updateShape 参数已经带下方坐标和状态
-        boolean needsBase = needsBase(args[updateShape$level], args[NEIGHBOR_POS], args[updateShape$neighborState]);
+        boolean needsBase = !BlockSupport.hasSturdyTop(args[updateShape$level], args[NEIGHBOR_POS], args[updateShape$neighborState]);
         return custom.get(base) == needsBase ? state : custom.with(base, needsBase).customBlockState().minecraftState();
     }
 
@@ -90,12 +108,7 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
     public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
         Object level = context.getLevel().minecraftWorld();
         Object below = LocationUtils.below(LocationUtils.toBlockPos(context.getClickedPos()));
-        return state.with(base, needsBase(level, below, BlockGetterProxy.INSTANCE.getBlockState(level, below)));
-    }
-
-    private static boolean needsBase(Object level, Object below, Object state) {
-        return !BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isFaceSturdy(
-                state, level, below, DirectionProxy.UP, SupportTypeProxy.FULL);
+        return state.with(base, !BlockSupport.hasSturdyTop(level, below, BlockGetterProxy.INSTANCE.getBlockState(level, below)));
     }
 
     @Override
@@ -105,6 +118,6 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new PotController(entity, plugin, rules, oil);
+        return new PotController(entity, plugin, messages, hints, rules, oil);
     }
 }

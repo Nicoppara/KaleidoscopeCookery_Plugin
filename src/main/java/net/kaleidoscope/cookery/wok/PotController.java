@@ -1,15 +1,19 @@
 package net.kaleidoscope.cookery.wok;
 
+import net.kaleidoscope.cookery.hint.HintService;
+import net.kaleidoscope.cookery.item.ItemDrops;
+import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.kaleidoscope.cookery.recipe.CookingRecipe;
-
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.recipe.RecipeStation;
+import net.kaleidoscope.cookery.render.TrackedPlayers;
+import net.kaleidoscope.cookery.world.HeatSource;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
+import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
 import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
-import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.entity.EquipmentSlot;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
@@ -17,21 +21,23 @@ import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
-import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import net.momirealms.craftengine.libraries.nbt.ListTag;
 import net.momirealms.craftengine.libraries.nbt.Tag;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
@@ -39,9 +45,13 @@ final class PotController extends BlockEntityController implements RecipeStation
     static final int MAX_INGREDIENTS = CookingRecipe.MAX_PORTIONS;
     private static final String DATA_KEY = "kaleidoscopecookery:cooking_pot";
     private static final Key AIR = Key.of("minecraft:air");
+    private static final Key OIL = Key.of("kaleidoscopecookery:oil");
+    private static final Key SHOVEL = Key.of("kaleidoscopecookery:kitchen_shovel_no_oil");
+    private static final Key OILED_SHOVEL = Key.of("kaleidoscopecookery:kitchen_shovel_has_oil");
     private static final Key CHARCOAL = Key.of("minecraft:charcoal");
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
     private final WokRecipes rules;
     private final PotElement element;
     private final Object belowPos;
@@ -70,14 +80,16 @@ final class PotController extends BlockEntityController implements RecipeStation
     private long seed = ThreadLocalRandom.current().nextLong();
     private Player cook;
 
-    PotController(BlockEntity entity, CookeryPlugin plugin, WokRecipes rules, Property<Boolean> oilProperty) {
+    PotController(BlockEntity entity, Plugin plugin, CookeryMessages messages, HintService hints,
+                  WokRecipes rules, Property<Boolean> oilProperty) {
         super(entity);
         this.plugin = plugin;
+        this.messages = messages;
         this.rules = rules;
         this.oiled = entity.blockState.get(oilProperty);
         this.belowPos = HeatSource.belowPosition(entity.pos);
         this.element = new PotElement(this, new WorldPosition(null,
-                entity.pos.x() + 0.5, entity.pos.y() + 0.1, entity.pos.z() + 0.5));
+                entity.pos.x() + 0.5, entity.pos.y() + 0.1, entity.pos.z() + 0.5), hints.create(this));
         ticker.sleep();
     }
 
@@ -109,14 +121,14 @@ final class PotController extends BlockEntityController implements RecipeStation
             if (carrier.equals(AIR)) {
                 tell(player, "ready");
             } else {
-                plugin.carrierNotice(player, "need-carrier", carrier);
+                messages.carrier(player, "need-carrier", carrier);
             }
             return true;
         }
-        if (tool.equals(CookeryPlugin.OIL) || tool.equals(CookeryPlugin.OILED_SHOVEL)) {
+        if (tool.equals(OIL) || tool.equals(OILED_SHOVEL)) {
             return addOil(player, hand, held, tool);
         }
-        if (tool.equals(CookeryPlugin.SHOVEL) && !ingredients.isEmpty()) {
+        if (tool.equals(SHOVEL) && !ingredients.isEmpty()) {
             return stir(player, hand, held);
         }
         if (main.isEmpty() && !ingredients.isEmpty()) {
@@ -167,8 +179,8 @@ final class PotController extends BlockEntityController implements RecipeStation
             tell(player, "need-heat");
             return true;
         }
-        if (tool.equals(CookeryPlugin.OILED_SHOVEL)) {
-            player.setItemInHand(hand, held.transmuteCopy(CookeryPlugin.SHOVEL));
+        if (tool.equals(OILED_SHOVEL)) {
+            player.setItemInHand(hand, held.transmuteCopy(SHOVEL));
         } else {
             takeOne(player, hand, held);
         }
@@ -257,7 +269,7 @@ final class PotController extends BlockEntityController implements RecipeStation
     }
 
     private static boolean isTool(Key id) {
-        return id.equals(CookeryPlugin.OIL) || id.equals(CookeryPlugin.SHOVEL) || id.equals(CookeryPlugin.OILED_SHOVEL);
+        return id.equals(OIL) || id.equals(SHOVEL) || id.equals(OILED_SHOVEL);
     }
 
     private void tick() {
@@ -451,6 +463,11 @@ final class PotController extends BlockEntityController implements RecipeStation
     }
 
     @Override
+    public double hintRearOffset() {
+        return .44;
+    }
+
+    @Override
     public int selectedCount(int slot) {
         return selectedCounts[slot];
     }
@@ -496,13 +513,13 @@ final class PotController extends BlockEntityController implements RecipeStation
     }
 
     private void tell(Player player, String key) {
-        plugin.menuNotice((org.bukkit.entity.Player) player.platformPlayer(), key);
+        messages.actionBar((org.bukkit.entity.Player) player.platformPlayer(), key);
     }
 
     private void drop(Item item) {
         if (item != null && !item.isEmpty()) {
             var pos = blockEntity.pos;
-            WokDrops.spawn(blockEntity.world.world().minecraftWorld(),
+            ItemDrops.spawn(blockEntity.world.world().minecraftWorld(),
                     pos.x() + .5, pos.y() + .5, pos.z() + .5, item);
         }
     }
@@ -513,7 +530,6 @@ final class PotController extends BlockEntityController implements RecipeStation
                 blockEntity.pos.x(), blockEntity.pos.y(), blockEntity.pos.z());
     }
 
-    CookeryPlugin plugin() { return plugin; }
     int animChunkRadius() { return rules.animationRadius(); }
     PotStage stage() { return stage; }
     int currentTick() { return currentTick; }

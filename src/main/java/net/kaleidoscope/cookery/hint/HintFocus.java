@@ -1,6 +1,7 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.hint;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.world.BlockPos;
@@ -12,6 +13,7 @@ import net.momirealms.craftengine.proxy.minecraft.world.phys.Vec3Proxy;
 import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
 import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
+
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -26,6 +28,7 @@ import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
@@ -40,12 +43,12 @@ final class HintFocus implements Listener {
     private static final int RETAIN = 40;
     private static final double REACH = 3;
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
     private final Map<World, Long2ObjectOpenHashMap<Long2ObjectOpenHashMap<IngredientHints>>> worlds = new IdentityHashMap<>();
     private final Map<org.bukkit.entity.Player, View> views = new HashMap<>();
     private BukkitTask task;
 
-    HintFocus(CookeryPlugin plugin) {
+    HintFocus(Plugin plugin) {
         this.plugin = plugin;
     }
 

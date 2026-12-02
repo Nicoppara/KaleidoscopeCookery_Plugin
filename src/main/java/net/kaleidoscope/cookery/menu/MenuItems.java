@@ -1,12 +1,13 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.menu;
 
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
+
 import org.bukkit.inventory.ItemStack;
 
-final class WokItems {
-    private WokItems() {}
+final class MenuItems {
+    private MenuItems() {}
 
     static ItemStack build(Key id, int amount) {
         Item item = Item.byId(id);

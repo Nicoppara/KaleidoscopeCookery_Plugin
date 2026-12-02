@@ -1,6 +1,10 @@
 package net.kaleidoscope.cookery.wok;
 
-import net.kaleidoscope.cookery.render.CookeryEffects;
+import net.kaleidoscope.cookery.hint.IngredientHints;
+import net.kaleidoscope.cookery.render.CookeryEffect;
+import net.kaleidoscope.cookery.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
 import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -8,12 +12,10 @@ import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
+
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -22,6 +24,8 @@ import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class PotElement implements BlockEntityElement {
+    private static final CookeryEffect FLICK = new CookeryEffect("minecraft:block.lava.extinguish", .75f, 1.23f, CookeryEffect.Particles.INSTANCE.smoke(), 5, .14f, .38);
+    private static final CookeryEffect LAND = new CookeryEffect("minecraft:block.lantern.place", .50f, .88f, CookeryEffect.Particles.INSTANCE.smoke(), 2, .12f, .28);
     private static final int SLOTS = PotController.MAX_INGREDIENTS;
     private static final int[] START = {0, 4, 5, 7, 10, 13, 16, 20};
     private static final int[] DURATION = {4, 1, 2, 3, 3, 3, 4, 4};
@@ -48,11 +52,11 @@ public final class PotElement implements BlockEntityElement {
     private StirAnimation animation;
     private int nextFrame;
 
-    public PotElement(@NotNull PotController controller, @NotNull WorldPosition position) {
+    PotElement(@NotNull PotController controller, @NotNull WorldPosition position, IngredientHints hints) {
         display = new ItemDisplaySet(controller.blockEntity(), SLOTS);
         this.controller = controller;
         this.basePos = position;
-        this.hints = controller.plugin().createHints(controller);
+        this.hints = hints;
         this.pan = new WokPan(controller.blockEntity(), DURATION);
     }
 
@@ -247,9 +251,9 @@ public final class PotElement implements BlockEntityElement {
             packets.add(packet);
         }
         if (step == 2) {
-            CookeryEffects.WOK_FLICK.append(controller.blockEntity(), packets, moveX, moveZ);
+            FLICK.append(controller.blockEntity(), packets, moveX, moveZ);
         } else if (step == 7) {
-            CookeryEffects.WOK_LAND.append(controller.blockEntity(), packets, moveX, moveZ);
+            LAND.append(controller.blockEntity(), packets, moveX, moveZ);
         }
         Object bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
         List<Player> recipients = current.recipients();

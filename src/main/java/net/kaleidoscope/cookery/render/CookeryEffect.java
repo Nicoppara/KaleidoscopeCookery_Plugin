@@ -1,7 +1,6 @@
 package net.kaleidoscope.cookery.render;
 
-import net.kaleidoscope.cookery.wok.render.PacketBundles;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.packet.PacketBundles;
 import net.momirealms.craftengine.bukkit.util.SoundUtils;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.util.Key;
@@ -17,26 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public enum CookeryEffects {
-    LID_OPEN("minecraft:block.iron_trapdoor.open", .42f, 1.2f, null, 0, 0, .46),
-    LID_CLOSE("minecraft:block.iron_trapdoor.close", .48f, 1.12f, null, 0, 0, .46),
-    WATER_IN("minecraft:item.bucket.empty", .60f, 1.08f, Particles.INSTANCE.splash(), 7, .13f, .42),
-    LAVA_IN("minecraft:item.bucket.empty_lava", .62f, 1.10f, Particles.INSTANCE.lava(), 3, .08f, .43),
-    WATER_OUT("minecraft:item.bucket.fill", .56f, 1.02f, null, 0, 0, .42),
-    LAVA_OUT("minecraft:item.bucket.fill_lava", .56f, 1.02f, null, 0, 0, .42),
-    FOOD_WATER("minecraft:entity.fish.swim", .67f, 1.32f, Particles.INSTANCE.splash(), 5, .08f, .44),
-    FOOD_LAVA("minecraft:block.lava.pop", .44f, 1.24f, Particles.INSTANCE.lava(), 2, .07f, .44),
-    SIMMER("kaleidoscopecookery:block.stockpot", .61f, 1.0f, Particles.INSTANCE.whiteSmoke(), 3, .12f, .60),
-    READY("minecraft:block.brewing_stand.brew", .56f, 1.18f, Particles.INSTANCE.whiteSmoke(), 5, .12f, .58),
-    SERVE("minecraft:item.bottle.fill", .62f, 1.02f, null, 0, 0, .43),
-    WOK_FLICK("minecraft:block.lava.extinguish", .75f, 1.23f, Particles.INSTANCE.smoke(), 5, .14f, .38),
-    BASIN_TAP("minecraft:block.lantern.break", .65f, .9f, null, 0, 0, .32),
-    BASIN_REST("minecraft:block.decorated_pot.step", .60f, .78f, null, 0, 0, .20),
-    BASIN_OIL_IN("minecraft:block.honey_block.break", .68f, .82f, null, 0, 0, .18),
-    BASIN_OIL_OUT("minecraft:block.honey_block.break", .60f, 1.2f, null, 0, 0, .18),
-    CHOP("minecraft:block.wood.hit", .68f, 1.24f, Particles.INSTANCE.crit(), 2, .035f, .24),
-    WOK_LAND("minecraft:block.lantern.place", .50f, .88f, Particles.INSTANCE.smoke(), 2, .12f, .28);
-
+public final class CookeryEffect {
     private final Object sound;
     private final Object particle;
     private final float volume;
@@ -45,7 +25,7 @@ public enum CookeryEffects {
     private final float spread;
     private final double height;
 
-    CookeryEffects(String sound, float volume, float pitch, Object particle, int count, float spread, double height) {
+    public CookeryEffect(String sound, float volume, float pitch, Object particle, int count, float spread, double height) {
         this.sound = SoundUtils.getOrCreateSoundHolder(Key.of(sound));
         this.particle = particle;
         this.volume = volume;

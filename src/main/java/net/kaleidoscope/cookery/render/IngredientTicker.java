@@ -1,6 +1,7 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.render;
 
 import org.bukkit.Bukkit;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashSet;
@@ -8,24 +9,24 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 
-final class IngredientRotation {
-    private final CookeryPlugin plugin;
+public final class IngredientTicker {
+    public static final int PERIOD_TICKS = 20;
+    private final Plugin plugin;
     private final Set<BooleanSupplier> active = new HashSet<>();
     private BukkitTask task;
 
-    IngredientRotation(CookeryPlugin plugin) {
+    public IngredientTicker(Plugin plugin) {
         this.plugin = plugin;
     }
 
-    void start(BooleanSupplier layer) {
+    public void start(BooleanSupplier layer) {
         active.add(layer);
         if (task == null) {
-            long period = CookeryPlugin.INGREDIENT_MOTION_TICKS;
-            task = Bukkit.getScheduler().runTaskTimer(plugin, this::pulse, period, period);
+            task = Bukkit.getScheduler().runTaskTimer(plugin, this::pulse, PERIOD_TICKS, PERIOD_TICKS);
         }
     }
 
-    void stop(BooleanSupplier layer) {
+    public void stop(BooleanSupplier layer) {
         if (active.remove(layer) && active.isEmpty()) {
             clear();
         }
@@ -39,7 +40,7 @@ final class IngredientRotation {
         }
     }
 
-    void clear() {
+    public void clear() {
         active.clear();
         if (task != null) {
             task.cancel();

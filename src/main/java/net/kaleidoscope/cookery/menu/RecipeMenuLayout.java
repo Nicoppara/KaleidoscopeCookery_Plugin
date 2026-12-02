@@ -1,8 +1,8 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.menu;
 
+import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
-import net.momirealms.craftengine.core.util.Key;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer> ingredients,
+public record RecipeMenuLayout(int rows, String title, List<Integer> recipes, List<Integer> ingredients,
                      int resultSlot, Style recipeStyle, Style ingredientStyle, Style resultStyle,
                      Map<String, Widget> controls, List<Widget> extras, Detail carrier, Detail liquid) {
     enum Sender { PLAYER, OP, CONSOLE }
@@ -21,11 +21,11 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
     record Widget(List<Integer> slots, Style style) {}
     record Detail(int slot, Style style) {}
 
-    static WokMenuLayout load(SectionNode yaml) {
+    public static RecipeMenuLayout load(SectionNode yaml) {
         return load(yaml, false);
     }
 
-    static WokMenuLayout load(SectionNode yaml, boolean hasLiquid) {
+    public static RecipeMenuLayout load(SectionNode yaml, boolean hasLiquid) {
         Object configuredRows = yaml.getValue(Route.from("rows"));
         int rows = configuredRows instanceof Number number ? number.intValue() : 0;
         if (rows < 1 || rows > 6) {
@@ -72,7 +72,7 @@ record WokMenuLayout(int rows, String title, List<Integer> recipes, List<Integer
         }
         Detail carrier = detail(yaml, "carrier", rows, used, center % 9 > 0 ? center - 1 : -1);
         Detail liquid = hasLiquid ? detail(yaml, "liquid", rows, used, center % 9 < 8 ? center + 1 : -1) : null;
-        return new WokMenuLayout(rows, yaml.getStringOrDefault("炒锅食谱", Route.from("title")), recipeSlots, ingredientSlots,
+        return new RecipeMenuLayout(rows, yaml.getStringOrDefault("炒锅食谱", Route.from("title")), recipeSlots, ingredientSlots,
                 center, style(recipes), style(ingredients), style(result), Map.copyOf(controls), List.copyOf(extras), carrier, liquid);
     }
 

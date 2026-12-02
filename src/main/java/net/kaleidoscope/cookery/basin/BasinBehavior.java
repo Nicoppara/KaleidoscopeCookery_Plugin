@@ -1,6 +1,6 @@
 package net.kaleidoscope.cookery.basin;
 
-import net.kaleidoscope.cookery.wok.CookeryPlugin;
+import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.core.block.BlockDefinition;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
@@ -16,10 +16,13 @@ import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 
+import org.bukkit.plugin.Plugin;
+
 public final class BasinBehavior extends BukkitBlockBehavior implements EntityBlock {
     public static final Key ITEM = Key.of("kaleidoscopecookery:enamel_basin");
     public static final Key TYPE = Key.of("kaleidoscopecookery:cooking_enamel_basin");
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
     private final BasinTargets targets;
     private final Property<Direction> facing;
     private final int capacity;
@@ -28,9 +31,10 @@ public final class BasinBehavior extends BukkitBlockBehavior implements EntityBl
     private final Key oiledShovel;
     private int controllerId;
 
-    private BasinBehavior(CookeryPlugin plugin, BasinTargets targets, BlockDefinition block, ConfigSection section) {
+    private BasinBehavior(Plugin plugin, CookeryMessages messages, BasinTargets targets, BlockDefinition block, ConfigSection section) {
         super(block);
         this.plugin = plugin;
+        this.messages = messages;
         this.targets = targets;
         facing = BlockBehaviorFactory.getProperty(section.path(), block, "facing", Direction.class);
         capacity = Math.max(1, section.getInt(new String[]{"max_oil", "max-oil"}, 16));
@@ -44,8 +48,8 @@ public final class BasinBehavior extends BukkitBlockBehavior implements EntityBl
         return Key.of(section.getString(keys, "kaleidoscopecookery:" + fallback));
     }
 
-    public static BlockBehaviorFactory<BasinBehavior> factory(CookeryPlugin plugin, BasinTargets targets) {
-        return (block, section) -> new BasinBehavior(plugin, targets, block, section);
+    public static BlockBehaviorFactory<BasinBehavior> factory(Plugin plugin, CookeryMessages messages, BasinTargets targets) {
+        return (block, section) -> new BasinBehavior(plugin, messages, targets, block, section);
     }
 
     @Override
@@ -75,6 +79,6 @@ public final class BasinBehavior extends BukkitBlockBehavior implements EntityBl
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new BasinController(entity, plugin, targets, entity.blockState.get(facing), capacity, oil, shovel, oiledShovel);
+        return new BasinController(entity, plugin, messages, targets, entity.blockState.get(facing), capacity, oil, shovel, oiledShovel);
     }
 }

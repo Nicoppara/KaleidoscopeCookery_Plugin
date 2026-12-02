@@ -1,8 +1,10 @@
-package net.kaleidoscope.cookery.wok;
+package net.kaleidoscope.cookery.hint;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.core.entity.player.Player;
+
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;

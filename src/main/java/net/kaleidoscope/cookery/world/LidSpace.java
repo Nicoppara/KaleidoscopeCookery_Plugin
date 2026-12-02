@@ -1,10 +1,8 @@
-package net.kaleidoscope.cookery.render;
+package net.kaleidoscope.cookery.world;
 
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.proxy.minecraft.core.BlockPosProxy;
-import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.SupportTypeProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.shapes.CollisionContextProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.shapes.VoxelShapeProxy;
@@ -35,7 +33,6 @@ public final class LidSpace {
         var pos = entity.pos;
         Object world = entity.world.world().minecraftWorld();
         Object below = BlockPosProxy.INSTANCE.newInstance(pos.x() + dx, pos.y() - 1, pos.z() + dz);
-        return BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isFaceSturdy(
-                BlockGetterProxy.INSTANCE.getBlockState(world, below), world, below, DirectionProxy.UP, SupportTypeProxy.FULL);
+        return BlockSupport.hasSturdyTop(world, below, BlockGetterProxy.INSTANCE.getBlockState(world, below));
     }
 }

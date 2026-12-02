@@ -1,5 +1,10 @@
 package net.kaleidoscope.cookery.stockpot;
 
+import net.kaleidoscope.cookery.hint.HintService;
+import net.kaleidoscope.cookery.menu.RecipeMenu;
+import net.kaleidoscope.cookery.message.CookeryMessages;
+import net.kaleidoscope.cookery.render.IngredientTicker;
+import net.kaleidoscope.cookery.world.BlockSupport;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
@@ -9,24 +14,29 @@ import net.momirealms.craftengine.core.block.behavior.BlockBehaviorFactory;
 import net.momirealms.craftengine.core.block.behavior.EntityBlock;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
+import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
-import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.util.Direction;
+import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.SupportTypeProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
-import net.kaleidoscope.cookery.wok.CookeryPlugin;
+
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public final class StockpotBehavior extends BukkitBlockBehavior implements EntityBlock {
+    public static final Key TYPE = Key.of("kaleidoscopecookery:stockpot");
     // 26.3 的 updateShape 参数携带下方位置与邻居状态
     private static final int NEIGHBOR_POS = 5;
 
-    private final CookeryPlugin plugin;
+    private final Plugin plugin;
+    private final CookeryMessages messages;
+    private final RecipeMenu menu;
+    private final HintService hints;
+    private final IngredientTicker ingredients;
     private final StockpotRecipes rules;
     private final StockpotTargets targets;
     private final Property<Direction> facing;
@@ -34,9 +44,15 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     private final Property<Boolean> base;
     private int controllerId;
 
-    private StockpotBehavior(CookeryPlugin plugin, StockpotTargets targets, StockpotRecipes rules, BlockDefinition block, String path) {
+    private StockpotBehavior(Plugin plugin, CookeryMessages messages, RecipeMenu menu, HintService hints,
+                             IngredientTicker ingredients, StockpotTargets targets, StockpotRecipes rules,
+                             BlockDefinition block, String path) {
         super(block);
         this.plugin = plugin;
+        this.messages = messages;
+        this.menu = menu;
+        this.hints = hints;
+        this.ingredients = ingredients;
         this.targets = targets;
         this.rules = rules;
         facing = BlockBehaviorFactory.getProperty(path, block, "facing", Direction.class);
@@ -44,8 +60,10 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         base = BlockBehaviorFactory.getProperty(path, block, "has_base", Boolean.class);
     }
 
-    public static BlockBehaviorFactory<StockpotBehavior> factory(CookeryPlugin plugin, StockpotTargets targets, StockpotRecipes rules) {
-        return (block, section) -> new StockpotBehavior(plugin, targets, rules, block, section.path());
+    public static BlockBehaviorFactory<StockpotBehavior> factory(Plugin plugin, CookeryMessages messages,
+            RecipeMenu menu, HintService hints, IngredientTicker ingredients, StockpotTargets targets, StockpotRecipes rules) {
+        return (block, section) -> new StockpotBehavior(plugin, messages, menu, hints, ingredients, targets, rules, block,
+                section.path());
     }
 
     @Override
@@ -64,7 +82,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         if (context.isSecondaryUseActive()) {
             Player viewer = (Player) player.platformPlayer();
             if (pot == null) {
-                plugin.menuNotice(viewer, "menu-missing");
+                messages.actionBar(viewer, "menu-missing");
             } else {
                 pot.openMenu(viewer);
             }
@@ -86,7 +104,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         if (custom == null || custom.isEmpty()) {
             return state;
         }
-        boolean needsBase = needsBase(args[updateShape$level], args[NEIGHBOR_POS], args[updateShape$neighborState]);
+        boolean needsBase = !BlockSupport.hasSturdyTop(args[updateShape$level], args[NEIGHBOR_POS], args[updateShape$neighborState]);
         return custom.get(base) == needsBase ? state : custom.with(base, needsBase).customBlockState().minecraftState();
     }
 
@@ -94,12 +112,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
         Object level = context.getLevel().minecraftWorld();
         Object below = LocationUtils.below(LocationUtils.toBlockPos(context.getClickedPos()));
-        return state.with(base, needsBase(level, below, BlockGetterProxy.INSTANCE.getBlockState(level, below)));
-    }
-
-    private static boolean needsBase(Object level, Object below, Object state) {
-        return !BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isFaceSturdy(
-                state, level, below, DirectionProxy.UP, SupportTypeProxy.FULL);
+        return state.with(base, !BlockSupport.hasSturdyTop(level, below, BlockGetterProxy.INSTANCE.getBlockState(level, below)));
     }
 
     @Override
@@ -109,6 +122,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new StockpotController(entity, plugin, targets, rules, lid, entity.blockState.get(facing));
+        return new StockpotController(entity, plugin, messages, menu, hints, ingredients, targets, rules, lid,
+                entity.blockState.get(facing));
     }
 }

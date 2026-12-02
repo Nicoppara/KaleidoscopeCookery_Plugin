@@ -1,16 +1,15 @@
 package net.kaleidoscope.cookery.wok;
 
-import net.kaleidoscope.cookery.recipe.CookingRecipe;
-
 import net.kaleidoscope.cookery.api.CookeryCatalog;
+import net.kaleidoscope.cookery.recipe.CookingRecipe;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-record WokCatalog(Map<String, Food> wokFoods, Map<String, Recipe> wokRecipes,
+public record WokCatalog(Map<String, Food> wokFoods, Map<String, Recipe> wokRecipes,
                   Map<String, Dish> wokDishes) implements CookeryCatalog {
-    WokCatalog(WokRecipes rules) {
+    public WokCatalog(WokRecipes rules) {
         this(foods(rules), recipes(rules), dishes(rules));
     }
 

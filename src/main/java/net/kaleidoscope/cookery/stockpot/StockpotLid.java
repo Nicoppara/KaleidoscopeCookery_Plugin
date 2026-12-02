@@ -1,9 +1,9 @@
 package net.kaleidoscope.cookery.stockpot;
 
-import net.kaleidoscope.cookery.render.LidSpace;
 import net.kaleidoscope.cookery.render.LidAudience;
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
+import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
+import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
+import net.kaleidoscope.cookery.world.LidSpace;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -11,6 +11,7 @@ import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.WorldPosition;
+
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.joml.Quaternionf;
