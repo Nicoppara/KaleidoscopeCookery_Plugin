@@ -16,6 +16,7 @@ import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.Clientbo
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundMoveEntityPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.network.syncher.SynchedEntityDataProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.PositionPathProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.Vec3Proxy;
 import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
@@ -36,20 +37,20 @@ final class MillstoneVisual implements FurnitureElement {
     private static final Key[] MODELS = {
             Key.of("kaleidoscopecookery:display/millstone/axle"),
             Key.of("kaleidoscopecookery:display/millstone/arm"),
-            Key.of("kaleidoscopecookery:display/millstone/roller"),
-            Key.of("minecraft:wheat")
+            Key.of("kaleidoscopecookery:display/millstone/roller")
     };
     private static final int AXLE = 0, ARM = 1, ROLLER = 2, GRAIN = 3;
     private static final float HALF_PI = (float) (Math.PI / 2);
 
     private final WorldPosition center;
     private final int chunkX, chunkZ;
-    private final int[] displayIds = new int[MODELS.length];
-    private final Object[] spawns = new Object[MODELS.length];
+    private final int[] displayIds = new int[MODELS.length + 1];
+    private final Object[] spawns = new Object[MODELS.length + 1];
     private final int animalId = EntityUtils.ENTITY_COUNTER.incrementAndGet();
     private final UUID animalUuid = UUID.randomUUID();
     private final Object animalMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, List.of(
             BaseEntityData.NoGravity.createEntityData(true), BaseEntityData.Silent.createEntityData(true)));
+    private Object chestMeta;
     private final Object removeAnimal = remove(animalId);
     private final Object removeGrain;
     private final Object removeAll;
@@ -68,7 +69,7 @@ final class MillstoneVisual implements FurnitureElement {
         }
         removeGrain = remove(displayIds[GRAIN]);
         removeAll = remove(displayIds[AXLE], displayIds[ARM], displayIds[ROLLER], displayIds[GRAIN], animalId);
-        frame = new Frame(initial, false, false);
+        frame = new Frame(initial, null, false, Item.empty());
     }
 
     synchronized void open() {
@@ -82,9 +83,9 @@ final class MillstoneVisual implements FurnitureElement {
         models = null;
     }
 
-    synchronized void render(MillstoneTrack.Pose pose, boolean animal, boolean grain, boolean moving) {
+    synchronized void render(MillstoneTrack.Pose pose, MillstoneAnimal animal, boolean chest, Item grain, boolean moving) {
         Frame previous = frame;
-        Frame next = new Frame(pose, animal, grain);
+        Frame next = new Frame(pose, animal, chest, grain);
         frame = next;
         if (viewers.isEmpty() || next.equals(previous) && moving) {
             return;
@@ -114,13 +115,13 @@ final class MillstoneVisual implements FurnitureElement {
         }
         List<Object> packets = new ArrayList<>(10);
         for (int slot = AXLE; slot <= ROLLER; slot++) {
-            appendDisplay(packets, slot, frame.pose());
+            appendDisplay(packets, slot, frame);
         }
-        if (frame.grain()) {
-            appendDisplay(packets, GRAIN, frame.pose());
+        if (!frame.grain().isEmpty()) {
+            appendDisplay(packets, GRAIN, frame);
         }
-        if (frame.animal()) {
-            appendAnimal(packets, frame.pose());
+        if (frame.animal() != null) {
+            appendAnimal(packets, frame);
         }
         viewers.put(player.uuid(), new Viewer(player, frame));
         PacketBundles.send(player, packets);
@@ -147,35 +148,30 @@ final class MillstoneVisual implements FurnitureElement {
             }
         }
         if (from.animal() != to.animal()) {
-            if (to.animal()) {
-                appendAnimal(packets, to.pose());
-            } else {
-                packets.add(removeAnimal);
-            }
-        } else if (to.animal() && !from.pose().equals(to.pose())) {
-            packets.add(moveAnimal(from.pose(), to.pose()));
+            if (from.animal() != null) packets.add(removeAnimal);
+            if (to.animal() != null) appendAnimal(packets, to);
+        } else if (to.animal() != null) {
+            if (!from.pose().equals(to.pose())) packets.add(moveAnimal(from.pose(), to.pose()));
+            if (to.chest() && !from.chest()) packets.add(chest());
         }
         if (from.grain() != to.grain()) {
-            if (to.grain()) {
-                appendDisplay(packets, GRAIN, to.pose());
-            } else {
-                packets.add(removeGrain);
-            }
+            if (!from.grain().isEmpty()) packets.add(removeGrain);
+            if (!to.grain().isEmpty()) appendDisplay(packets, GRAIN, to);
         }
         return packets;
     }
 
-    private void appendDisplay(List<Object> target, int slot, MillstoneTrack.Pose pose) {
+    private void appendDisplay(List<Object> target, int slot, Frame frame) {
         if (models == null) {
             models = new Item[MODELS.length];
             for (int i = 0; i < MODELS.length; i++) {
                 models[i] = Item.byId(MODELS[i]);
             }
         }
-        Item model = models[slot];
+        Item model = slot == GRAIN ? frame.grain() : models[slot];
         if (model != null && !model.isEmpty()) {
             target.add(spawns[slot]);
-            target.add(pose(slot, pose).item(model).scale(slot == GRAIN ? .55f : 1f)
+            target.add(pose(slot, frame.pose()).item(model).scale(slot == GRAIN ? .55f : 1f)
                     .itemTransform((byte) 8).meta(displayIds[slot]));
         }
     }
@@ -187,7 +183,7 @@ final class MillstoneVisual implements FurnitureElement {
             case AXLE -> builder.translation(0, .9f, 0).leftRotation(new Quaternionf().rotateY(rotation));
             case ARM -> builder.translation(0, .6f, 0).leftRotation(new Quaternionf().rotateY(rotation).rotateX(-frame.tilt()));
             case ROLLER -> {
-                var offset = new Vector3f(0, 1.4f, -.5f).rotateY(rotation + (float) Math.PI);
+                var offset = new Vector3f(0, 1.34f, -.5f).rotateY(rotation + (float) Math.PI);
                 yield builder.translation(offset.x, offset.y, offset.z)
                         .leftRotation(new Quaternionf().rotateY(rotation).rotateZ(frame.angle() * 6f));
             }
@@ -195,10 +191,20 @@ final class MillstoneVisual implements FurnitureElement {
         };
     }
 
-    private void appendAnimal(List<Object> packets, MillstoneTrack.Pose pose) {
+    private void appendAnimal(List<Object> packets, Frame frame) {
+        var pose = frame.pose();
         packets.add(ClientboundAddEntityPacketProxy.INSTANCE.newInstance(animalId, animalUuid,
-                pose.x(), pose.y(), pose.z(), 0, pose.yaw(), Types.INSTANCE.donkey(), 0, Vec3Proxy.ZERO, pose.yaw()));
+                pose.x(), pose.y(), pose.z(), 0, pose.yaw(), frame.animal().entityType(), 0, Vec3Proxy.ZERO, pose.yaw()));
         packets.add(animalMeta);
+        if (frame.chest()) packets.add(chest());
+    }
+
+    private Object chest() {
+        if (chestMeta == null) {
+            Object data = SynchedEntityDataProxy.DataValueProxy.INSTANCE.create(Chest.INSTANCE.chest(), true);
+            chestMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, List.of(data));
+        }
+        return chestMeta;
     }
 
     private Object moveAnimal(MillstoneTrack.Pose from, MillstoneTrack.Pose to) {
@@ -221,7 +227,7 @@ final class MillstoneVisual implements FurnitureElement {
         return ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(new IntArrayList(ids));
     }
 
-    private record Frame(MillstoneTrack.Pose pose, boolean animal, boolean grain) {}
+    private record Frame(MillstoneTrack.Pose pose, MillstoneAnimal animal, boolean chest, Item grain) {}
 
     private static final class Viewer {
         private final Player player;
@@ -233,11 +239,11 @@ final class MillstoneVisual implements FurnitureElement {
         }
     }
 
-    @ReflectionProxy(name = "net.minecraft.world.entity.EntityTypes")
-    public interface Types {
-        Types INSTANCE = ASMProxyFactory.create(Types.class);
+    @ReflectionProxy(name = "net.minecraft.world.entity.animal.equine.AbstractChestedHorse")
+    public interface Chest {
+        Chest INSTANCE = ASMProxyFactory.create(Chest.class);
 
-        @FieldGetter(name = "DONKEY", isStatic = true)
-        Object donkey();
+        @FieldGetter(name = "DATA_ID_CHEST", isStatic = true)
+        Object chest();
     }
 }

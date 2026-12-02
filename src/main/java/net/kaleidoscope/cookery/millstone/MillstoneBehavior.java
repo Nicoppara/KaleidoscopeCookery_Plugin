@@ -12,19 +12,22 @@ public final class MillstoneBehavior extends FurnitureBehaviorTemplate {
     public static final Key TYPE = Key.of("kaleidoscopecookery:millstone");
     private final CookeryMessages messages;
     private final MillstoneTicker ticker;
+    private final MillstoneRecipes recipes;
 
-    private MillstoneBehavior(FurnitureDefinition definition, CookeryMessages messages, MillstoneTicker ticker) {
+    private MillstoneBehavior(FurnitureDefinition definition, CookeryMessages messages, MillstoneTicker ticker, MillstoneRecipes recipes) {
         super(definition);
         this.messages = messages;
         this.ticker = ticker;
+        this.recipes = recipes;
     }
 
-    public static FurnitureBehaviorFactory<MillstoneBehavior> factory(CookeryMessages messages, MillstoneTicker ticker) {
-        return (definition, config) -> new MillstoneBehavior(definition, messages, ticker);
+    public static FurnitureBehaviorFactory<MillstoneBehavior> factory(CookeryMessages messages, MillstoneTicker ticker,
+                                                                      MillstoneRecipes recipes) {
+        return (definition, config) -> new MillstoneBehavior(definition, messages, ticker, recipes);
     }
 
     @Override
     public FurnitureController createController(Furniture furniture) {
-        return new MillstoneController(furniture, messages, ticker);
+        return new MillstoneController(furniture, messages, ticker, recipes);
     }
 }

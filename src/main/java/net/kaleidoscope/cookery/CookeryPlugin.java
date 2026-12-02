@@ -10,6 +10,7 @@ import net.kaleidoscope.cookery.hint.HintService;
 import net.kaleidoscope.cookery.menu.RecipeMenu;
 import net.kaleidoscope.cookery.menu.RecipeMenuLayout;
 import net.kaleidoscope.cookery.millstone.MillstoneBehavior;
+import net.kaleidoscope.cookery.millstone.MillstoneRecipes;
 import net.kaleidoscope.cookery.millstone.MillstoneTicker;
 import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.kaleidoscope.cookery.render.IngredientTicker;
@@ -75,7 +76,8 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         var stockpotLayout = RecipeMenuLayout.load(CookeryYaml.loadSetting(this, "stockpot-menu.yml"), true);
         hints = new HintService(this, CookeryYaml.section(config, "hints"), ingredients);
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
-        FurnitureBehaviors.register(MillstoneBehavior.TYPE, MillstoneBehavior.factory(messages, millstones));
+        FurnitureBehaviors.register(MillstoneBehavior.TYPE, MillstoneBehavior.factory(messages, millstones,
+                MillstoneRecipes.load(CookeryYaml.loadSetting(this, "millstone-recipes.yml"))));
         wokMenu = new RecipeMenu(this, messages, wok.catalog(), wokLayout, ingredients, "wok");
         stockpotMenu = new RecipeMenu(this, messages, stockpot.catalog(), stockpotLayout, ingredients, "stockpot");
         catalog = new WokCatalog(wok);

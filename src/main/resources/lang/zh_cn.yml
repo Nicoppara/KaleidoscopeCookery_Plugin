@@ -24,7 +24,11 @@ basin-full: '瓷盆里的油脂已经装满'
 basin-empty: '瓷盆里没有油脂'
 
 
-millstone-bound: 驴已套上挽具，放入小麦开始研磨
 millstone-unbound: 已解开挽具
 millstone-blocked: 绕磨的位置不平或被挡住了
-millstone-needs-donkey: 先用拴绳给石磨套上拉磨的驴
+millstone-worker-bound: 挽具已套好，放入原料开始研磨
+millstone-no-feed-animal: 只有驴和骡能带供料箱
+millstone-feed-title: 石磨供料箱
+millstone-feed-attached: 供料箱已装好，空手右键打开
+millstone-push: 贴着磨杆沿转动方向走，就能推动石磨
+millstone-occupied: 石磨还在处理这一批原料或成品

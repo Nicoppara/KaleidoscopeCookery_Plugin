@@ -24,7 +24,11 @@ basin-full: 'The basin is full'
 basin-empty: 'The basin is empty'
 
 
-millstone-bound: Donkey attached. Add wheat to start milling.
 millstone-unbound: Donkey detached.
 millstone-blocked: The track is uneven or blocked.
-millstone-needs-donkey: Use a lead on the millstone to attach a donkey.
+millstone-worker-bound: Harness attached. Add material to start milling.
+millstone-no-feed-animal: Only donkeys and mules can carry a feed chest.
+millstone-feed-title: Millstone Feed Chest
+millstone-feed-attached: Feed chest attached. Use the millstone with an empty hand to open it.
+millstone-push: Walk alongside the arm in its turning direction to push the millstone.
+millstone-occupied: The millstone is still handling the current batch.
