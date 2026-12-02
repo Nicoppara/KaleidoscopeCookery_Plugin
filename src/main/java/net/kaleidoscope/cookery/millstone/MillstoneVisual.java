@@ -5,6 +5,7 @@ import net.kaleidoscope.cookery.render.TrackedPlayers;
 import net.kaleidoscope.cookery.render.packet.ItemDisplayPackets;
 import net.kaleidoscope.cookery.render.packet.PacketBundles;
 import net.momirealms.craftengine.bukkit.entity.data.BaseEntityData;
+import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
 import net.momirealms.craftengine.core.entity.furniture.element.FurnitureElement;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -36,6 +37,9 @@ import java.util.function.IntConsumer;
 
 final class MillstoneVisual implements FurnitureElement {
     static final int FRAME_TICKS = 3;
+    private static final Object ANIMATION_DURATION = DisplayData.TransformationInterpolationDuration.createEntityData(FRAME_TICKS);
+    private static final Object SNAP_DURATION = DisplayData.TransformationInterpolationDuration.createEntityData(0);
+    private static final Object INTERPOLATION_START = DisplayData.TransformationInterpolationDelay.createEntityData(0);
     private static final Key[] MODELS = {
             Key.of("kaleidoscopecookery:display/millstone/axle"),
             Key.of("kaleidoscopecookery:display/millstone/arm"),
@@ -99,6 +103,7 @@ final class MillstoneVisual implements FurnitureElement {
         List<Object> effects = null;
         boolean commonBuilt = false;
         Frame distantFrom = null;
+        boolean distantDurationChanged = false;
         for (Viewer viewer : viewers.values()) {
             boolean near = TrackedPlayers.withinChunkRange(viewer.player, chunkX, chunkZ, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
             if (moving && !near) continue;
@@ -107,21 +112,26 @@ final class MillstoneVisual implements FurnitureElement {
                 if (grinding != null) MillstoneEffects.appendGrinding(effects, center, pose, grinding, frames);
                 if (sound != null) effects.add(MillstoneEffects.soundPacket(center, sound, 1.05f));
             }
+            int duration = near ? FRAME_TICKS : 0;
+            boolean durationChanged = viewer.interpolation != duration;
+            Object durationData = durationChanged ? interpolationDuration(duration) : null;
             Object packet;
-            if (near && viewer.frame.equals(previous)) {
-                if (!commonBuilt) common = wire(delta(previous, next, FRAME_TICKS), effects);
+            if (near && !durationChanged && viewer.frame.equals(previous)) {
+                if (!commonBuilt) common = wire(delta(previous, next, null), effects);
                 commonBuilt = true;
                 packet = common;
             } else if (!near && distantFrom == null) {
                 distantFrom = viewer.frame;
-                distant = wire(delta(distantFrom, next, 0), null);
+                distantDurationChanged = durationChanged;
+                distant = wire(delta(distantFrom, next, durationData), null);
                 packet = distant;
-            } else if (!near && viewer.frame.equals(distantFrom)) {
+            } else if (!near && durationChanged == distantDurationChanged && viewer.frame.equals(distantFrom)) {
                 packet = distant;
             } else {
-                packet = wire(delta(viewer.frame, next, near ? FRAME_TICKS : 0), near ? effects : null);
+                packet = wire(delta(viewer.frame, next, durationData), near ? effects : null);
             }
             if (packet != null) viewer.player.sendPacket(packet, false);
+            if (durationChanged && assemblyChanged(viewer.frame.pose(), next.pose())) viewer.interpolation = duration;
             viewer.frame = next;
         }
     }
@@ -140,9 +150,11 @@ final class MillstoneVisual implements FurnitureElement {
         if (!loaded || viewers.containsKey(player.uuid())) {
             return;
         }
+        int duration = TrackedPlayers.withinChunkRange(player, chunkX, chunkZ, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS)
+                ? FRAME_TICKS : 0;
         List<Object> packets = new ArrayList<>(10);
         for (int slot = AXLE; slot <= ROLLER; slot++) {
-            appendDisplay(packets, slot, frame);
+            appendDisplay(packets, slot, frame, duration);
         }
         for (int i = 0; i < frame.grains().length; i++) {
             Item grain = frame.grains()[i];
@@ -152,7 +164,7 @@ final class MillstoneVisual implements FurnitureElement {
         if (frame.animal() != null) {
             appendAnimal(packets, frame);
         }
-        viewers.put(player.uuid(), new Viewer(player, frame));
+        viewers.put(player.uuid(), new Viewer(player, frame, duration));
         PacketBundles.send(player, packets);
     }
 
@@ -169,19 +181,31 @@ final class MillstoneVisual implements FurnitureElement {
     @Override
     public void gatherInteractableEntityId(IntConsumer collector) {}
 
-    private List<Object> delta(Frame from, Frame to, int interpolation) {
+    private static boolean assemblyChanged(MillstoneTrack.Pose from, MillstoneTrack.Pose to) {
+        return from.angle() != to.angle() || from.tilt() != to.tilt();
+    }
+
+    private static Object interpolationDuration(int duration) {
+        return duration == 0 ? SNAP_DURATION : ANIMATION_DURATION;
+    }
+
+    private static Object animated(ItemDisplayPackets transform, int id, Object duration) {
+        // 每帧重置插值起点，时长只在切换时补发
+        if (duration != null) transform.data().add(duration);
+        transform.data().add(INTERPOLATION_START);
+        return transform.meta(id);
+    }
+
+    private List<Object> delta(Frame from, Frame to, Object duration) {
         List<Object> packets = new ArrayList<>(7);
         var oldPose = from.pose();
         var nextPose = to.pose();
-        if (!oldPose.equals(nextPose)) {
-            boolean tilts = oldPose.tilt() != nextPose.tilt();
-            if (oldPose.angle() != nextPose.angle() || tilts) {
-                var rotation = assemblyRotation(nextPose);
-                var arm = ItemDisplayPackets.builder().leftRotation(rotation).interpolation(interpolation, 0);
-                if (tilts) arm.scale(1, 1, MillstoneArm.lengthScale(nextPose.tilt()));
-                packets.add(arm.meta(displayIds[ARM]));
-                packets.add(rollerPose(nextPose, rotation).interpolation(interpolation, 0).meta(displayIds[ROLLER]));
-            }
+        if (assemblyChanged(oldPose, nextPose)) {
+            var rotation = assemblyRotation(nextPose);
+            var arm = ItemDisplayPackets.builder().leftRotation(rotation);
+            if (oldPose.tilt() != nextPose.tilt()) arm.scale(1, 1, MillstoneArm.lengthScale(nextPose.tilt()));
+            packets.add(animated(arm, displayIds[ARM], duration));
+            packets.add(animated(rollerPose(nextPose, rotation), displayIds[ROLLER], duration));
         }
         if (from.animal() != to.animal()) {
             if (from.animal() != null) packets.add(removeAnimal);
@@ -207,7 +231,7 @@ final class MillstoneVisual implements FurnitureElement {
         return packets;
     }
 
-    private void appendDisplay(List<Object> target, int slot, Frame frame) {
+    private void appendDisplay(List<Object> target, int slot, Frame frame, int duration) {
         if (models == null) {
             models = new Item[MODELS.length];
             for (int i = 0; i < MODELS.length; i++) {
@@ -222,6 +246,7 @@ final class MillstoneVisual implements FurnitureElement {
             case ARM -> armPose(assemblyRotation(frame.pose())).scale(1, 1, MillstoneArm.lengthScale(frame.pose().tilt()));
             default -> rollerPose(frame.pose(), assemblyRotation(frame.pose()));
         };
+        if (slot != AXLE) meta.data().add(interpolationDuration(duration));
         target.add(meta.item(model).itemTransform((byte) 8).meta(displayIds[slot]));
     }
 
@@ -310,10 +335,12 @@ final class MillstoneVisual implements FurnitureElement {
     private static final class Viewer {
         private final Player player;
         private Frame frame;
+        private int interpolation;
 
-        private Viewer(Player player, Frame frame) {
+        private Viewer(Player player, Frame frame, int interpolation) {
             this.player = player;
             this.frame = frame;
+            this.interpolation = interpolation;
         }
     }
 

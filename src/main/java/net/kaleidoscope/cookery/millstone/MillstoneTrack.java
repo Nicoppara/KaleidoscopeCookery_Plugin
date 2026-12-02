@@ -5,6 +5,7 @@ import net.momirealms.craftengine.core.entity.furniture.Furniture;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.core.BlockPosProxy;
+import net.momirealms.craftengine.proxy.minecraft.core.MutableBlockPosProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.EntityGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelHeightAccessorProxy;
@@ -157,8 +158,7 @@ final class MillstoneTrack {
         return floor;
     }
 
-    private Cell readCell(int x, int y, int z) {
-        Object pos = BlockPosProxy.INSTANCE.newInstance(x, y, z);
+    private Cell readCell(Object pos) {
         Object state = BlockGetterProxy.INSTANCE.getBlockStateIfLoaded(level, pos);
         if (state == null) {
             return UNAVAILABLE;
@@ -182,6 +182,7 @@ final class MillstoneTrack {
         private final int depth = (int) Math.floor(center.z + CHANGE_RADIUS) - minZ + 1;
         private final int minY, maxY, height;
         private final Cell[] data;
+        private final Object queryPos = MutableBlockPosProxy.INSTANCE.newInstance();
 
         private Cells(int minY, int maxY) {
             this.minY = minY;
@@ -193,7 +194,10 @@ final class MillstoneTrack {
         private Cell at(int x, int y, int z) {
             int index = ((x - minX) * depth + z - minZ) * height + y - minY;
             Cell cell = data[index];
-            if (cell == null) data[index] = cell = readCell(x, y, z);
+            if (cell == null) {
+                MutableBlockPosProxy.INSTANCE.setWithOffset(queryPos, BlockPosProxy.ZERO, x, y, z);
+                data[index] = cell = readCell(queryPos);
+            }
             return cell;
         }
     }

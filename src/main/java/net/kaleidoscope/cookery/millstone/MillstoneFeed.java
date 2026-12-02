@@ -19,11 +19,13 @@ final class MillstoneFeed implements InventoryHolder {
     private final MillstoneController owner;
     private final Inventory inventory;
     private final Object container;
+    private final SavedSlot[] savedSlots;
 
     MillstoneFeed(MillstoneController owner, String title) {
         this.owner = owner;
         inventory = Bukkit.createInventory(this, 9, Component.text(title == null ? "石磨供料箱" : title));
         container = CraftInventoryProxy.INSTANCE.getInventory(inventory);
+        savedSlots = new SavedSlot[inventory.getSize()];
     }
 
     @Override
@@ -58,6 +60,7 @@ final class MillstoneFeed implements InventoryHolder {
                     items.shrink(stack, taken);
                     slots.setChanged(container);
                 }
+                savedSlots[slot] = null;
                 return true;
             }
         }
@@ -66,15 +69,25 @@ final class MillstoneFeed implements InventoryHolder {
 
     ListTag save() {
         var entries = new ListTag();
-        for (int slot = 0; slot < inventory.getSize(); slot++) {
+        var items = ItemStackProxy.INSTANCE;
+        for (int slot = 0; slot < savedSlots.length; slot++) {
             Object stack = ContainerProxy.INSTANCE.getItem(container, slot);
-            if (ItemStackProxy.INSTANCE.isEmpty(stack)) {
+            if (items.isEmpty(stack)) {
+                savedSlots[slot] = null;
                 continue;
             }
-            var entry = new CompoundTag();
-            entry.putInt("slot", slot);
-            entry.put("item", ItemStackUtils.wrap(stack).toNBT());
-            entries.add(entry);
+            var saved = savedSlots[slot];
+            // 原版容器会原地修改物品，保存时核对数量和组件
+            if (saved == null || items.getCount(stack) != items.getCount(saved.stack())
+                    || !items.isSameItemSameComponents(stack, saved.stack())) {
+                var encoded = ItemStackUtils.saveMinecraftItemStackAsTag(stack);
+                if (encoded == null) continue;
+                var entry = new CompoundTag();
+                entry.putInt("slot", slot);
+                entry.put("item", encoded);
+                savedSlots[slot] = saved = new SavedSlot(items.copy(stack), entry);
+            }
+            entries.add(saved.entry());
         }
         return entries;
     }
@@ -87,6 +100,7 @@ final class MillstoneFeed implements InventoryHolder {
                 Object stack = ItemStackUtils.parseMinecraftItem(entry.get("item"), version);
                 if (slot >= 0 && slot < inventory.getSize() && stack != null) {
                     ContainerProxy.INSTANCE.setItem(container, slot, stack);
+                    savedSlots[slot] = null;
                 }
             }
         }
@@ -98,7 +112,10 @@ final class MillstoneFeed implements InventoryHolder {
             Object stack = slots.getItem(container, slot);
             if (ItemStackProxy.INSTANCE.isEmpty(stack)) continue;
             slots.setItem(container, slot, ItemStackProxy.EMPTY);
+            savedSlots[slot] = null;
             destination.accept(ItemStackUtils.wrap(stack));
         }
     }
+
+    private record SavedSlot(Object stack, CompoundTag entry) {}
 }

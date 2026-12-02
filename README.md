@@ -44,4 +44,19 @@
 
 此前的 main → wok.11 对照记录了炒锅动画启动 56.65 → 50.70 µs、每铲动画合计 342.55 → 295.70 µs。wok.10 → wok.11 另测得单次炒锅音效调用从 26.05 降到 16.15 µs。[此前主分支对照](https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/blob/a9e359ba3bb5030fd5f66473e31fcc821d340f50/README.md) · [此前音效对照](https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/blob/3090eb4a4d700f0f13a407b00e9ac8f560ea2ae7/README.md)
 
+### 石磨
+
+重构前 `main 1627532` 对照 `millstone.8`。同一片平地，同样用驴将 1 份小麦磨成 1 份面粉。旧版默认 10 秒一圈，测试中统一为 6 秒，两版都用 120 tick。每版预热 2 批，取后续 4 批的中位数。
+
+| 场景 | 重构前 | millstone.8 |
+| --- | ---: | ---: |
+| 右键放入 1 份小麦的主线程耗时 | 0.420 ms | 0.429 ms |
+| 磨完一圈并出料的主线程累计耗时 | 35.226 ms | 12.898 ms |
+| 近处约 2.4 格，每批下行 | 19,428 B | 5,594 B |
+| 远处 37 格，每批下行 | 2,386.5 B | 682.5 B |
+
+主线程时间统计石磨控制器的投料、推进和结算，其中旧版含同步动物传送。原版生物独立更新、网络线程和磁盘写入未计入。下行以实际游戏协议帧计，含压缩和包长前缀，涵盖石磨、动物、出料和声画效果。
+
+本次一圈耗时的样本范围为旧版 13.25–43.11 ms、新版 9.89–13.40 ms。
+
 原版玩法与素材来自 Kaleidoscope Cookery 团队。沿用[来源说明](src/main/resources/licenses/KaleidoscopeCookery-NOTICE.txt)、[代码许可](src/main/resources/licenses/KaleidoscopeCookery-LICENSE-CODE.txt)和[素材许可](src/main/resources/licenses/KaleidoscopeCookery-LICENSE-ASSETS.txt)。
