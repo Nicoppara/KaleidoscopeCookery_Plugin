@@ -94,10 +94,6 @@ public final class ChoppingAssets implements Listener {
         return foods.get(item);
     }
 
-    public List<Key> sampleItems() {
-        return foods.keySet().stream().sorted((a, b) -> a.asString().compareTo(b.asString())).toList();
-    }
-
     @EventHandler
     public void contributePack(AsyncResourcePackCacheEvent event) {
         event.registerExternalResourcePack(pack);

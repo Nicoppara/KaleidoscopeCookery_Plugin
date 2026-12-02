@@ -18,28 +18,22 @@ import net.kyori.adventure.text.Component;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.momirealms.sparrow.ui.SparrowUI;
 import org.bukkit.plugin.ServicePriority;
-import org.bukkit.Material;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 
 public final class CookeryPlugin extends JavaPlugin implements Listener {
     public static final int INGREDIENT_MOTION_TICKS = 20;
     static final String NAMESPACE = "kaleidoscopecookery";
-    static final Key POT = Key.of(NAMESPACE, "pot");
     static final Key OIL = Key.of(NAMESPACE, "oil");
     static final Key SHOVEL = Key.of(NAMESPACE, "kitchen_shovel_no_oil");
     static final Key OILED_SHOVEL = Key.of(NAMESPACE, "kitchen_shovel_has_oil");
@@ -187,35 +181,5 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
 
     private Path dataPath(String name) {
         return getDataFolder().toPath().resolve(name);
-    }
-
-    @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (args.length != 0 || !(sender instanceof Player player)) {
-            return false;
-        }
-        if (command.getName().equals("kcboard")) {
-            WokItems.give(player, WokItems.build(ChoppingAssets.BOARD, 1));
-            WokItems.give(player, WokItems.build(ChoppingAssets.KNIFE, 1));
-            for (Key sample : chopping.sampleItems()) {
-                ItemStack stack = WokItems.build(sample, 1);
-                if (!stack.isEmpty()) {
-                    WokItems.give(player, stack);
-                }
-            }
-            player.sendMessage(message(player, "chopping-kit"));
-            return true;
-        }
-        List<ItemStack> kit = List.of(WokItems.build(POT, 1), WokItems.build(SHOVEL, 1), WokItems.build(OIL, 8),
-                new ItemStack(Material.BEEF, 8), new ItemStack(Material.PORKCHOP, 8),
-                new ItemStack(Material.POTATO, 8), new ItemStack(Material.BOWL, 8),
-                new ItemStack(Material.MAGMA_BLOCK, 1), new ItemStack(Material.SUGAR, 8));
-        if (kit.stream().anyMatch(ItemStack::isEmpty)) {
-            player.sendMessage(message(player, "kit-unavailable"));
-            return true;
-        }
-        kit.forEach(stack -> WokItems.give(player, stack));
-        player.sendMessage(message(player, "kit"));
-        return true;
     }
 }
