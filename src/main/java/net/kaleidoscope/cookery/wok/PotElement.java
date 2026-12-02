@@ -41,7 +41,7 @@ public final class PotElement implements BlockEntityElement {
     private final WorldPosition basePos;
     private final IngredientHints hints;
     private final WokPan pan;
-    private final ItemDisplaySet display = new ItemDisplaySet(SLOTS);
+    private final ItemDisplaySet display;
     private final Item[] rendered = new Item[SLOTS];
     private final float[] randomAngles = new float[SLOTS];
     private final IngredientFrame[][] ingredientFrames = new IngredientFrame[SLOTS][];
@@ -49,6 +49,7 @@ public final class PotElement implements BlockEntityElement {
     private int nextFrame;
 
     public PotElement(@NotNull PotController controller, @NotNull WorldPosition position) {
+        display = new ItemDisplaySet(controller.blockEntity(), SLOTS);
         this.controller = controller;
         this.basePos = position;
         this.hints = controller.plugin().createHints(controller);

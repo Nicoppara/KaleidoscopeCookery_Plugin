@@ -23,7 +23,7 @@ public final class LiquidVolume implements BlockEntityElement {
     private record Shape(Object scale, Object translation) {}
 
     private final BlockEntity entity;
-    private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private final ItemDisplaySet view;
     private final float bottom;
     private final float depth;
     private Shape minimum;
@@ -32,6 +32,7 @@ public final class LiquidVolume implements BlockEntityElement {
     private Object itemData;
 
     public LiquidVolume(BlockEntity entity, float bottom, float depth) {
+        view = new ItemDisplaySet(entity, 1);
         this.entity = entity;
         this.bottom = bottom;
         this.depth = depth;

@@ -426,6 +426,11 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     }
 
     @Override
+    public double hintForwardOffset() {
+        return .23;
+    }
+
+    @Override
     public int selectedCount(int slot) {
         var choices = selected.ingredients().get(slot).accepts();
         int count = 0;

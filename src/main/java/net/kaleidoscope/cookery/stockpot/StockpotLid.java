@@ -23,16 +23,9 @@ final class StockpotLid implements BlockEntityElement {
     private static final int FRAME_TICKS = 2;
     private static final int[] LIFT = {0, 6, 10, 10, 10, 8, 3, 0};
     private static final int[] TURN = {0, 0, 0, 15, 39, 65, 85, 92};
-    // 沿前后滑出时先抬内侧，末帧把外侧降到台面附近
-    private static final Slide[] SLIDE = {
-            new Slide(0, 0, 0), new Slide(.015f, .012f, 7), new Slide(.095f, .035f, 10),
-            new Slide(.270f, .055f, 11), new Slide(.475f, .001f, 15), new Slide(.590f, -.165f, 24),
-            new Slide(.670f, -.394f, 34), new Slide(.667f, -.430f, 36)
-    };
-    private static final float[] TUCK = {0, .012f, .029f, .047f, .076f, .098f, .108f, .115f};
-    private record Slide(float distance, float lift, int angle) {}
+    private static final int[] RAISE = {0, 5, 12, 24, 38, 50, 57, 60};
     private static final int OPEN = LIFT.length - 1;
-    private enum Route { RIGHT, LEFT, BACK, FRONT, TUCK }
+    private enum Route { RIGHT, LEFT, UP }
     private record Frame(Quaternionf rotation, Vector3f translation) {}
 
     private static final Map<Direction, Pose> POSES = Map.of(
@@ -40,7 +33,7 @@ final class StockpotLid implements BlockEntityElement {
             Direction.EAST, new Pose(90), Direction.WEST, new Pose(-90));
 
     private final BlockEntity entity;
-    private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private final ItemDisplaySet view;
     private final LidAudience audience;
     private final Pose pose;
     private final int rightX;
@@ -55,6 +48,7 @@ final class StockpotLid implements BlockEntityElement {
     private int ticks;
 
     StockpotLid(BlockEntity entity, Direction facing) {
+        view = new ItemDisplaySet(entity, 1);
         this.entity = entity;
         audience = new LidAudience(entity, view);
         pose = POSES.get(facing);
@@ -99,10 +93,7 @@ final class StockpotLid implements BlockEntityElement {
         if (LidSpace.sideClear(entity, -rightX, -rightZ)) {
             return Route.LEFT;
         }
-        if (LidSpace.sideClear(entity, rightZ, -rightX)) {
-            return Route.BACK;
-        }
-        return LidSpace.sideClear(entity, -rightZ, rightX) ? Route.FRONT : Route.TUCK;
+        return Route.UP;
     }
 
     boolean moving() {
@@ -170,17 +161,12 @@ final class StockpotLid implements BlockEntityElement {
     float targetHeight() {
         return switch (route) {
             case RIGHT, LEFT -> .22f;
-            case BACK, FRONT -> .32f;
-            case TUCK -> .17f;
+            case UP -> .47f;
         };
     }
 
     float targetWidth() {
-        return switch (route) {
-            case RIGHT, LEFT -> .70f;
-            case BACK, FRONT -> .48f;
-            case TUCK -> .44f;
-        };
+        return .70f;
     }
 
     @Override
@@ -214,9 +200,7 @@ final class StockpotLid implements BlockEntityElement {
             hinge = facing.transform(new Vector3f(6f / 16, -.98f / 16, -6f / 16));
             hit = new Vector3f[]{facing.transform(new Vector3f(.862f, .43f, -.01f)),
                     facing.transform(new Vector3f(-.862f, .43f, -.01f)),
-                    facing.transform(new Vector3f(0, .085f, -.77f)),
-                    facing.transform(new Vector3f(0, .085f, .77f)),
-                    facing.transform(new Vector3f(0, .48f, .265f))};
+                    facing.transform(new Vector3f(0, .66f, -.17f))};
             for (int i = 0; i < LIFT.length; i++) {
                 frames[Route.RIGHT.ordinal()][i] = new Frame(new Quaternionf(facing).rotateY(radians(TURN[i]))
                         .rotateZ(radians(-LIFT[i])), null);
@@ -225,20 +209,9 @@ final class StockpotLid implements BlockEntityElement {
                 var pivot = new Vector3f(-.75f, 0, 0);
                 var offset = new Vector3f(pivot).sub(left.transform(pivot));
                 frames[Route.LEFT.ordinal()][i] = new Frame(new Quaternionf(facing).mul(left), facing.transform(offset));
-                Slide slide = SLIDE[i];
-                var rear = new Quaternionf().rotateX(radians(-slide.angle()));
-                frames[Route.BACK.ordinal()][i] = new Frame(new Quaternionf(facing).mul(rear),
-                        facing.transform(new Vector3f(0, slide.lift(), -slide.distance())));
-                var front = new Quaternionf().rotateX(radians(slide.angle()));
-                var edge = new Vector3f(0, 0, .75f);
-                var frontOffset = new Vector3f(edge).sub(front.transform(edge))
-                        .add(0, slide.lift(), slide.distance());
-                frames[Route.FRONT.ordinal()][i] = new Frame(new Quaternionf(facing).mul(front),
-                        facing.transform(frontOffset));
-                // 前后也没有空间时，略抬后沿并沿前侧低位收起，给锅后方的提示留视线
-                var tucked = new Quaternionf().rotateX(radians(i == 0 ? 0 : 3));
-                frames[Route.TUCK.ordinal()][i] = new Frame(new Quaternionf(facing).mul(tucked),
-                        facing.transform(new Vector3f(0, i == 0 ? 0 : .040f, TUCK[i])));
+                // 两侧都受挡时以原来的后沿为轴，盖面留在锅的后半部
+                frames[Route.UP.ordinal()][i] = new Frame(new Quaternionf(facing)
+                        .rotateX(radians(-RAISE[i])), null);
             }
         }
 

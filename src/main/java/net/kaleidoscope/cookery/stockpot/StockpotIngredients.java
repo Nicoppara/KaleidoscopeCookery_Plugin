@@ -173,7 +173,7 @@ final class StockpotIngredients implements BlockEntityElement {
 
     private Portion prepare(int slot, Item item) {
         if (view == null) {
-            view = new ItemDisplaySet(SLOTS);
+            view = new ItemDisplaySet(entity, SLOTS);
         }
         Portion existing = portions[slot];
         if (existing != null && existing.item == item) {

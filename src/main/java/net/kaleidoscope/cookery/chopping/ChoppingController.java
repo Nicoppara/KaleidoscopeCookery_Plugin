@@ -46,7 +46,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
 
     private final ChoppingAssets assets;
-    private final ItemDisplaySet display = new ItemDisplaySet(PIECES);
+    private final ItemDisplaySet display;
     private final WorldPosition anchor;
     private final Quaternionf upright;
     private final Quaternionf flat;
@@ -64,6 +64,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
 
     ChoppingController(BlockEntity entity, ChoppingAssets assets, Direction facing) {
         super(entity);
+        display = new ItemDisplaySet(entity, PIECES);
         this.assets = assets;
         ticker.sleep();
         float yaw = (float) Math.atan2(facing.stepX(), facing.stepZ());

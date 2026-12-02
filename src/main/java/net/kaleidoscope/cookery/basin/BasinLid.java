@@ -36,7 +36,7 @@ final class BasinLid implements BlockEntityElement {
     private static final int OPEN = SIDE.length - 1;
 
     private final BlockEntity entity;
-    private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private final ItemDisplaySet view;
     private final LidAudience audience;
     private final Quaternionf facing;
     final int rightX;
@@ -51,6 +51,7 @@ final class BasinLid implements BlockEntityElement {
     private int ticks;
 
     BasinLid(BlockEntity entity, Direction direction) {
+        view = new ItemDisplaySet(entity, 1);
         this.entity = entity;
         rightX = direction.stepZ();
         rightZ = -direction.stepX();

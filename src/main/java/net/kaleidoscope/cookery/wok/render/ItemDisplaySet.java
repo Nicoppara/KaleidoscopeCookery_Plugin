@@ -1,6 +1,7 @@
 package net.kaleidoscope.cookery.wok.render;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
+import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
@@ -15,6 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 // 展示实体槽集合 管理一组假 ItemDisplay 的 entityId/uuid 与已构建的生成/元数据包
 public final class ItemDisplaySet {
+    private final BlockEntity owner;
     private final int[] entityIds;
     private final UUID[] uuids;
     private final Object[] removePackets;
@@ -79,7 +81,8 @@ public final class ItemDisplaySet {
         }
     }
 
-    public ItemDisplaySet(int size) {
+    public ItemDisplaySet(BlockEntity owner, int size) {
+        this.owner = owner;
         this.entityIds = new int[size];
         this.uuids = new UUID[size];
         this.removePackets = new Object[size];
@@ -196,7 +199,7 @@ public final class ItemDisplaySet {
 
     // 有内容的槽整帧发出 合成一个 Bundle 客户端才会在同一帧一起应用
     public void show(Player player) {
-        show(player, frame, sent.get(player.uuid()), null);
+        update(player);
     }
 
     private void show(Player player, Slot[] current, int[] seen, List<Object> packets) {
@@ -226,7 +229,14 @@ public final class ItemDisplaySet {
         update(player, null, false);
     }
 
-    public boolean update(Player player, List<Object> leadingPackets, boolean animate) {
+    public synchronized boolean update(Player player, List<Object> leadingPackets, boolean animate) {
+        // CE 的剔除回调和烹饪更新可以来自不同线程，不能在 hide 后重新生成
+        if (!player.isDynamicBlockEntityVisible(owner.pos)) {
+            if (leadingPackets != null && !leadingPackets.isEmpty()) {
+                PacketBundles.send(player, leadingPackets);
+            }
+            return false;
+        }
         Slot[] current = this.frame;
         int[] seen = sent.get(player.uuid());
         List<Object> packets = null;
@@ -311,7 +321,7 @@ public final class ItemDisplaySet {
         return !sent.isEmpty();
     }
 
-    public void hide(Player player) {
+    public synchronized void hide(Player player) {
         UUID playerId = player.uuid();
         if (this.sent.remove(playerId) != null) {
             removeAll(player);

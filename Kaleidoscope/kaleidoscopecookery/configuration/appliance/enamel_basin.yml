@@ -15,6 +15,9 @@ items:
     behavior:
       type: block_item
       block:
+        entity_culling:
+          aabb: [-1.15, -0.50, -1.15, 1.15, 0.30, 1.15]
+          aabb_expansion: 0
         loot:
           pools:
             - rolls: 1

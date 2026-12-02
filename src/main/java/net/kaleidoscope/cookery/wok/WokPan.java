@@ -17,7 +17,7 @@ final class WokPan {
     private static final int[] PITCH = {8, 8, -16, -9, 5, -3, 1, 0};
     private static final float[] BOUNCE = {0, 0, .083f, .062f, .025f, .016f, .009f, 0};
 
-    private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private final ItemDisplaySet view;
     private final Object spawn;
     private final Quaternionf facing;
     private final int[] durations;
@@ -27,6 +27,7 @@ final class WokPan {
     private Key texture;
 
     WokPan(BlockEntity entity, int[] durations) {
+        view = new ItemDisplaySet(entity, 1);
         this.durations = durations;
         var state = entity.blockState;
         var direction = state.<Direction>getProperty("facing");
