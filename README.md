@@ -15,8 +15,11 @@
 
 炒锅每铲会后撤蓄力，前甩时食材飞起，再随落回声归位。支架保持固定。
 
+有测试权限时执行 `/kcboard` 领取砧板、铁菜刀及当前食材。把砧板放在实心方块上，右键放一份食材，持铁菜刀右键两次，再空手右键取回。普通食材复用原贴图，南瓜保留立体外形。
+
 ## 配置
 
+- [砧板食材](src/main/resources/chopping-ingredients.yml) 关联已有贴图。新增食材后重启插件并生成资源包，切片资产随 CraftEngine 工作流合入。
 - [工位与语言](src/main/resources/config.yml) 管共享冷却、语言和锅顶展示。
 - [食材](src/main/resources/wok-ingredients.yml) 管每份食材需要的翻炒次数。
 - [菜谱](src/main/resources/wok-recipes.yml) 管精确数量、成品和盛装容器。

@@ -6,6 +6,8 @@ import net.momirealms.craftengine.libraries.yaml.YamlDocument;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.sparrow.reflection.SReflection;
 import net.kaleidoscope.cookery.api.CookeryCatalog;
+import net.kaleidoscope.cookery.chopping.ChoppingAssets;
+import net.kaleidoscope.cookery.chopping.ChoppingBehavior;
 import net.kaleidoscope.cookery.stockpot.StockpotBehavior;
 import net.kaleidoscope.cookery.stockpot.StockpotTargets;
 import net.kaleidoscope.cookery.stockpot.StockpotRecipes;
@@ -24,6 +26,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -39,6 +42,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     static final Key SHOVEL = Key.of(NAMESPACE, "kitchen_shovel_no_oil");
     static final Key OILED_SHOVEL = Key.of(NAMESPACE, "kitchen_shovel_has_oil");
     private WokRecipes rules;
+    private ChoppingAssets chopping;
     private Map<String, String> chinese;
     private Map<String, String> english;
     private String languageMode;
@@ -63,6 +67,12 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         english = loadLang("lang/en_us.yml", Map.of());
         languageMode = config.getStringOrDefault("zh_cn", Route.from("language"));
         rules = WokRecipes.load(config, loadSetting("wok-ingredients.yml"), loadSetting("wok-recipes.yml"));
+        try {
+            chopping = new ChoppingAssets(loadSetting("chopping-ingredients.yml"), dataPath("generated-chopping.zip"));
+        } catch (IOException error) {
+            throw new IllegalStateException("Cannot build chopping board resource assets", error);
+        }
+        BlockBehaviors.register(ChoppingAssets.BOARD, ChoppingBehavior.factory(this, chopping));
         menuLayout = WokMenuLayout.load(loadSetting("wok-menu.yml"));
         stockpotRules = StockpotRecipes.load(loadSetting("stockpot-recipes.yml"));
         stockpotLayout = WokMenuLayout.load(loadSetting("stockpot-menu.yml"), true);
@@ -81,6 +91,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         stockpotMenu = new RecipeMenu(this, stockpotRules.catalog(), stockpotLayout, ingredientRotation, "stockpot");
         getServer().getServicesManager().register(CookeryCatalog.class, new WokCatalog(rules), this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(chopping, this);
         getServer().getPluginManager().registerEvents(hintAudience, this);
         getServer().getPluginManager().registerEvents(stockpotTargets, this);
     }
@@ -166,6 +177,18 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length != 0 || !(sender instanceof Player player)) {
             return false;
+        }
+        if (command.getName().equals("kcboard")) {
+            WokItems.give(player, WokItems.build(ChoppingAssets.BOARD, 1));
+            WokItems.give(player, WokItems.build(ChoppingAssets.KNIFE, 1));
+            for (Key sample : chopping.sampleItems()) {
+                ItemStack stack = WokItems.build(sample, 1);
+                if (!stack.isEmpty()) {
+                    WokItems.give(player, stack);
+                }
+            }
+            player.sendMessage(message(player, "chopping-kit"));
+            return true;
         }
         List<ItemStack> kit = List.of(WokItems.build(POT, 1), WokItems.build(SHOVEL, 1), WokItems.build(OIL, 8),
                 new ItemStack(Material.BEEF, 8), new ItemStack(Material.PORKCHOP, 8),

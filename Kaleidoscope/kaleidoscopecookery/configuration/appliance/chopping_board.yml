@@ -1,0 +1,60 @@
+templates:
+  kaleidoscopecookery:chopping_board/appearance:
+    state: iron_trapdoor[open=false, half=bottom, powered=true]
+    transparent: true
+    entity_renderer:
+      item: kaleidoscopecookery:display/chopping_board
+      yaw: ${yaw}
+
+items:
+  kaleidoscopecookery:chopping_board:
+    material: nether_brick
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.chopping_board>
+    model: kaleidoscopecookery:block/kitchen/chopping_board
+    behavior:
+      type: block_item
+      block:
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscopecookery:chopping_board
+        settings:
+          hardness: 1.0
+          resistance: 1.0
+          replaceable: false
+          is_redstone_conductor: false
+          is_suffocating: false
+          tags: [minecraft:mineable/axe]
+        behaviors:
+          - type: sturdy_base_block
+            direction: down
+            support_types: [full]
+          - type: kaleidoscopecookery:chopping_board
+        states:
+          properties:
+            facing:
+              type: 4-direction
+              default: north
+          appearances:
+            north: {template: 'kaleidoscopecookery:chopping_board/appearance', arguments: {yaw: 180}}
+            south: {template: 'kaleidoscopecookery:chopping_board/appearance', arguments: {yaw: 0}}
+            east: {template: 'kaleidoscopecookery:chopping_board/appearance', arguments: {yaw: -90}}
+            west: {template: 'kaleidoscopecookery:chopping_board/appearance', arguments: {yaw: 90}}
+          variants:
+            facing=north: {appearance: north}
+            facing=south: {appearance: south}
+            facing=east: {appearance: east}
+            facing=west: {appearance: west}
+
+  kaleidoscopecookery:display/chopping_board:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/chopping_board
+
+  kaleidoscopecookery:iron_kitchen_knife:
+    material: iron_sword
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.iron_kitchen_knife>
+    model: kaleidoscopecookery:item/kitchen/iron_kitchen_knife

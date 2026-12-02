@@ -1,9 +1,13 @@
 name: KaleidoscopeCookeryPlugin
-version: '2.0.0-stockpot.10'
+version: '2.0.0-chopping.1'
 main: net.kaleidoscope.cookery.wok.CookeryPlugin
 api-version: '26.3'
 depend: [CraftEngine]
 commands:
+  kcboard:
+    description: 领取砧板、菜刀和测试食材
+    usage: /kcboard
+    permission: kaleidoscopecookery.wok.test
   kcwok:
     description: 领取炒锅测试材料
     usage: /kcwok

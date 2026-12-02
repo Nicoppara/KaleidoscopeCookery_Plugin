@@ -5,3 +5,6 @@ Source: https://github.com/KaleidoscopeMods/KaleidoscopeCookery
 Asset license: https://creativecommons.org/licenses/by-nc-sa/4.0/
 Changes: asset paths and namespace, and model UVs for the pot surface.
 Original PNG, animation metadata, and OGG data are retained.
+
+Chopping board and iron kitchen knife art from the original Kaleidoscope Cookery resource pack.
+Same attribution and asset license above. Changed asset paths and namespace.

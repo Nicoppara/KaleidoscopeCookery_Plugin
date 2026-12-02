@@ -1,0 +1,19 @@
+# 砧板食材与已有的静态贴图。南瓜使用立体模型的外皮贴图。
+ingredients:
+  minecraft:potato: minecraft:item/potato
+  minecraft:kelp: minecraft:item/kelp
+  minecraft:chorus_fruit: minecraft:item/chorus_fruit
+  minecraft:beef: minecraft:item/beef
+  minecraft:chicken: minecraft:item/chicken
+  minecraft:cod: minecraft:item/cod
+  minecraft:salmon: minecraft:item/salmon
+  minecraft:mutton: minecraft:item/mutton
+  minecraft:porkchop: minecraft:item/porkchop
+  minecraft:rabbit: minecraft:item/rabbit
+  minecraft:sugar: minecraft:item/sugar
+  minecraft:carrot: minecraft:item/carrot
+  minecraft:brown_mushroom: minecraft:block/brown_mushroom
+  minecraft:beetroot: minecraft:item/beetroot
+  minecraft:wheat: minecraft:item/wheat
+  minecraft:pumpkin: minecraft:block/pumpkin_side
+  minecraft:red_mushroom: minecraft:block/red_mushroom

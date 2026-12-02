@@ -30,6 +30,7 @@ public enum CookeryEffects {
     READY("minecraft:block.brewing_stand.brew", .56f, 1.18f, Particles.INSTANCE.whiteSmoke(), 5, .12f, .58),
     SERVE("minecraft:item.bottle.fill", .62f, 1.02f, null, 0, 0, .43),
     WOK_FLICK("minecraft:block.lava.extinguish", .75f, 1.23f, Particles.INSTANCE.smoke(), 5, .14f, .38),
+    CHOP("minecraft:block.wood.hit", .68f, 1.24f, Particles.INSTANCE.crit(), 2, .035f, .24),
     WOK_LAND("minecraft:block.lantern.place", .50f, .88f, Particles.INSTANCE.smoke(), 2, .12f, .28);
 
     private final Object sound;
@@ -90,6 +91,9 @@ public enum CookeryEffects {
 
         @FieldGetter(name = "SMOKE", isStatic = true)
         Object smoke();
+
+        @FieldGetter(name = "CRIT", isStatic = true)
+        Object crit();
     }
 
     @ReflectionProxy(name = "net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket")

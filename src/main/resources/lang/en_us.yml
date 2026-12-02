@@ -22,3 +22,4 @@ stockpot-menu-busy: The stockpot is moving or cooking. Open the lid to change re
 stockpot-need-liquid: Add liquid to the stockpot first.
 stockpot-wrong-liquid: The selected recipe needs a different liquid.
 stockpot-need-carrier: 'Serve the soup with {carrier}.'
+chopping-kit: 'Right-click to place food, cut twice with the kitchen knife, then take it back with an empty hand.'
