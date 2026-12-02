@@ -54,6 +54,8 @@ final class PotController extends BlockEntityController implements RecipeStation
     private boolean oiled;
     private boolean heated;
     private int stirs;
+    // 备料次数按当前配置累计，开炒后另存本批锁定的次数
+    private int ingredientStirs;
     private int requiredStirs;
     private CookingRecipe.Dish recipe;
     private CookingRecipe selected;
@@ -121,7 +123,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             resumePreparation();
             Item extracted = ingredients.removeLast();
             Key id = extracted.id();
-            requiredStirs -= rules.effort(id);
+            ingredientStirs -= rules.effort(id);
             adjustSelectedCount(id, -1);
             int remaining = quantities.get(id) - 1;
             if (remaining == 0) {
@@ -149,7 +151,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             if (slot >= 0) {
                 selectedCounts[slot]++;
             }
-            requiredStirs += effort;
+            ingredientStirs += effort;
             takeOne(player, InteractionHand.MAIN_HAND, main);
             syncDisplay();
             action(player, InteractionHand.MAIN_HAND, WokSound.ITEM);
@@ -198,6 +200,7 @@ final class PotController extends BlockEntityController implements RecipeStation
                 }
                 recipe = selected.dish();
             }
+            requiredStirs = ingredientStirs;
             selectionRevision++;
             stage = PotStage.COOKING;
             refreshHints();
@@ -323,7 +326,8 @@ final class PotController extends BlockEntityController implements RecipeStation
             plugin.getLogger().warning("Cannot build wok item " + dish.item() + " at " + blockEntity.pos);
             return false;
         }
-        result = built.copyWithCount(result.isEmpty() ? 1 : result.count());
+        built.count(result.isEmpty() ? 1 : result.count());
+        result = built;
         carrier = dish.carrier();
         stage = next;
         currentTick = ticks;
@@ -337,6 +341,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         if (stage == PotStage.COOKING) {
             stage = PotStage.IDLE;
             stirs = 0;
+            requiredStirs = 0;
             recipe = null;
             cook = null;
             selectionRevision++;
@@ -354,6 +359,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         carrier = AIR;
         stage = PotStage.IDLE;
         stirs = 0;
+        ingredientStirs = 0;
         requiredStirs = 0;
         recipe = null;
         currentTick = 0;
@@ -419,7 +425,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         selectionRevision++;
         if (next != null) {
             quantities.clear();
-            requiredStirs = 0;
+            ingredientStirs = 0;
             var iterator = ingredients.iterator();
             while (iterator.hasNext()) {
                 Item item = iterator.next();
@@ -431,7 +437,7 @@ final class PotController extends BlockEntityController implements RecipeStation
                 } else {
                     quantities.merge(id, 1, Integer::sum);
                     selectedCounts[slot]++;
-                    requiredStirs += rules.effort(id);
+                    ingredientStirs += rules.effort(id);
                 }
             }
         }
@@ -597,6 +603,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         quantities.clear();
         selected = rules.catalog().get(data.getString("selected_recipe", ""));
         selectedCounts = selected == null ? null : new int[selected.ingredients().size()];
+        ingredientStirs = 0;
         requiredStirs = 0;
         recipe = null;
         ListTag storedIngredients = data.getList("ingredients");
@@ -608,7 +615,7 @@ final class PotController extends BlockEntityController implements RecipeStation
                     Key id = item.id();
                     quantities.merge(id, 1, Integer::sum);
                     adjustSelectedCount(id, 1);
-                    requiredStirs += rules.effort(id);
+                    ingredientStirs += rules.effort(id);
                 }
             }
         }
@@ -626,12 +633,12 @@ final class PotController extends BlockEntityController implements RecipeStation
             String resultId = data.getString("recipe_result", null);
             recipe = resultId == null ? rules.match(quantities, ingredients.size()) : new CookingRecipe.Dish(
                     Key.of(resultId), Key.of(data.getString("recipe_carrier", AIR.asString())));
-            if (recipe == null || (requiredStirs == 0 && resultId == null)) {
+            if (recipe == null || (ingredientStirs == 0 && resultId == null)) {
                 stage = PotStage.IDLE;
                 stirs = 0;
                 stirringTicks = 0;
             } else {
-                requiredStirs = data.getInt("required_stirs", requiredStirs);
+                requiredStirs = data.getInt("required_stirs", ingredientStirs);
                 if (stirringTicks == 0 && stirs >= requiredStirs) {
                     stirringTicks = 1;
                 }
