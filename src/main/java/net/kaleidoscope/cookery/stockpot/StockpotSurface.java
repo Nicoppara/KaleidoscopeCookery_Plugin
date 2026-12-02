@@ -1,14 +1,11 @@
 package net.kaleidoscope.cookery.stockpot;
 
-import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
-import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
+import net.kaleidoscope.cookery.render.LiquidVolume;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.world.WorldPosition;
 
 final class StockpotSurface implements BlockEntityElement {
     // 锅底 2 像素、锅沿 7 像素，液体填到锅沿下 0.45 像素
@@ -19,47 +16,38 @@ final class StockpotSurface implements BlockEntityElement {
     static final int SPAWN_DELAY = 2;
     private static final Key FINISHED = Key.of("kaleidoscopecookery", "display/stockpot/finished");
 
-    private final BlockEntity entity;
-    private final WorldPosition center;
-    private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private final LiquidVolume volume;
     private StockpotController.Liquid liquid;
-    private Item model;
     private int ticks;
 
     StockpotSurface(BlockEntity entity) {
-        this.entity = entity;
-        var pos = entity.pos;
-        center = new WorldPosition(null, pos.x() + .5, pos.y() + .5, pos.z() + .5);
+        volume = new LiquidVolume(entity, BOTTOM, DEPTH);
     }
 
     void restore(StockpotController.Liquid restored, boolean cooked) {
         liquid = restored;
         if (restored == null) {
-            view.clear(0);
-            model = null;
+            volume.clear();
         } else {
-            model = Item.byId(cooked ? FINISHED : restored.model);
-            setSpawn(1);
+            volume.set(Item.byId(cooked ? FINISHED : restored.model), 1);
         }
     }
 
     void change(StockpotController.Liquid next) {
         liquid = next;
         if (next == null) {
-            if (!view.hasViewers()) {
-                view.clear(0);
-                model = null;
+            if (!volume.hasViewers()) {
+                volume.clear();
                 return;
             }
-            setHeight(0);
-            flush();
+            volume.resize(0, INTERPOLATION);
+            volume.flush();
             ticks = INTERPOLATION + 1;
             return;
         }
-        model = Item.byId(next.model);
-        setSpawn(0);
-        flush();
-        setHeight(1);
+        volume.set(Item.byId(next.model), 0);
+        volume.flush();
+        volume.resize(1, INTERPOLATION);
         // 客户端先收到贴底的首帧，再用插值补包升到满液面
         ticks = SPAWN_DELAY + INTERPOLATION;
     }
@@ -74,11 +62,10 @@ final class StockpotSurface implements BlockEntityElement {
         }
         ticks--;
         if (liquid != null && ticks == INTERPOLATION) {
-            flush();
+            volume.flush();
         } else if (liquid == null && ticks == 0) {
-            view.clear(0);
-            model = null;
-            flush();
+            volume.clear();
+            volume.flush();
         }
         return ticks == 0;
     }
@@ -88,68 +75,33 @@ final class StockpotSurface implements BlockEntityElement {
         if (cooked == null || cooked.isEmpty()) {
             return;
         }
-        model = cooked;
-        if (view.spawn(0) == null) {
-            setSpawn(1);
-        } else {
-            var delta = ItemDisplayPackets.builder().item(model).meta(view.id(0));
-            view.updateMetadata(0, full(1), delta);
-        }
-        flush();
-    }
-
-    private void setSpawn(float level) {
-        if (model == null || model.isEmpty()) {
-            return;
-        }
-        var packets = ItemDisplayPackets.at(center);
-        view.setPackets(0, packets.spawn(view.id(0), view.uuid(0)), full(level));
-    }
-
-    private void setHeight(float level) {
-        if (view.spawn(0) != null) {
-            var delta = shape(ItemDisplayPackets.builder(), level).interpolation(INTERPOLATION, 0).meta(view.id(0));
-            view.updateMetadata(0, full(level), delta);
-        }
-    }
-
-    private Object full(float level) {
-        return shape(ItemDisplayPackets.builder(), level).item(model).meta(view.id(0));
-    }
-
-    // 展示模型以中心为轴缩放，同步平移半个高度才能让底面固定
-    private static ItemDisplayPackets shape(ItemDisplayPackets packets, float level) {
-        float height = DEPTH * level;
-        return packets.scale(1, height, 1).translation(0, BOTTOM - .5f + height / 2, 0);
-    }
-
-    private void flush() {
-        TrackedPlayers.forEach(entity, view::update);
+        volume.setModel(cooked, 1);
+        volume.flush();
     }
 
     @Override
     public void show(Player player) {
         if (liquid != null) {
-            view.show(player);
+            volume.show(player);
         }
     }
 
     @Override
     public void update(Player player) {
         if (liquid != null) {
-            view.update(player);
+            volume.update(player);
         }
     }
 
     @Override
     public void hide(Player player) {
-        view.hide(player);
+        volume.hide(player);
     }
 
     @Override
     public void deactivate() {
         if (ticks > 0 && liquid == null) {
-            view.clear(0);
+            volume.clear();
         }
         ticks = 0;
     }
