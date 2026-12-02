@@ -94,7 +94,7 @@ public final class StockpotTargets implements Listener {
         }
         var player = BukkitAdaptor.adapt(event.getPlayer());
         if (player != null) {
-            target.pot.useTarget(player, target.lid);
+            target.pot.useTarget(player, target.lid, null);
         }
     }
 

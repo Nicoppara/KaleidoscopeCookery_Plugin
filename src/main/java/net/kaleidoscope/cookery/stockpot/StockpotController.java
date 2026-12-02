@@ -33,6 +33,7 @@ import net.momirealms.craftengine.libraries.nbt.Tag;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Interaction;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -116,12 +117,13 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         plugin.openStockpotMenu(player, this);
     }
 
-    boolean useTarget(Player player, boolean hittingLid) {
+    boolean useTarget(Player player, boolean hittingLid, @Nullable Item contextItem) {
         if (!blockEntity.isValid() || lid.moving() || surface.animating()) {
             return true;
         }
         if (!hittingLid && !closed) {
-            Item held = player.getItemInHand(HAND);
+            // Interaction 实体入口没有方块交互上下文
+            Item held = contextItem == null ? player.getItemInHand(HAND) : contextItem;
             Key id = held.isEmpty() ? AIR : held.id();
             if (!result.isEmpty()) {
                 if (canInteract((org.bukkit.entity.Player) player.platformPlayer())) {

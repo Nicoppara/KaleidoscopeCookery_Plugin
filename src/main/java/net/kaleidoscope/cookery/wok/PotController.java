@@ -79,8 +79,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         ticker.sleep();
     }
 
-    boolean interact(Player player) {
-        Item main = player.getItemInHand(InteractionHand.MAIN_HAND);
+    boolean interact(Player player, Item main) {
         Item off = player.getItemInHand(InteractionHand.OFF_HAND);
         Key mainId = main.isEmpty() ? AIR : main.id();
         Key offId = off.isEmpty() ? AIR : off.id();

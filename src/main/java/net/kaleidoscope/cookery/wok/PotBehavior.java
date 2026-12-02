@@ -68,7 +68,7 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
         if (!BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, pot.location())) {
             return InteractionResult.PASS;
         }
-        return pot.interact(context.getPlayer()) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
+        return pot.interact(context.getPlayer(), context.getItem()) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
     }
 
     @Override

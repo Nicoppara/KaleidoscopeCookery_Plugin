@@ -73,7 +73,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         if (pot == null) {
             return InteractionResult.PASS;
         }
-        return pot.useTarget(player, false) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
+        return pot.useTarget(player, false, context.getItem()) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
     }
 
     @Override
