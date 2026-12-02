@@ -13,6 +13,10 @@ public interface RecipeStation {
     Location location();
     CookingRecipe selectedRecipe();
     CookingRecipe hintRecipe();
+    default double hintRearOffset() {
+        return .44;
+    }
+
     int selectedCount(int slot);
     Key latestIngredientIn(int slot);
     int selectionRevision();

@@ -58,6 +58,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private final StockpotTargets stockpotTargets = new StockpotTargets(this);
     private final BasinTargets basinTargets = new BasinTargets();
     private final HintAudience hintAudience = new HintAudience();
+    private HintFocus hintFocus;
     private final IngredientRotation ingredientRotation = new IngredientRotation(this);
 
     @Override
@@ -81,6 +82,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         stockpotRules = StockpotRecipes.load(loadSetting("stockpot-recipes.yml"));
         stockpotLayout = WokMenuLayout.load(loadSetting("stockpot-menu.yml"), true);
         hintStyle = IngredientHints.Style.load(config);
+        if (config.getStringOrDefault("ce", Route.from("pot", "hints", "visibility")).equalsIgnoreCase("ray")) {
+            hintFocus = new HintFocus(this);
+        }
         hintLabels = IngredientHints.labels(hintStyle);
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
         BlockBehaviors.register(Key.of(NAMESPACE, "cooking_pot"),
@@ -96,7 +100,10 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         getServer().getServicesManager().register(CookeryCatalog.class, new WokCatalog(rules), this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(chopping, this);
-        getServer().getPluginManager().registerEvents(hintAudience, this);
+        getServer().getPluginManager().registerEvents(hintFocus == null ? hintAudience : hintFocus, this);
+        if (hintFocus != null) {
+            hintFocus.start();
+        }
         getServer().getPluginManager().registerEvents(stockpotTargets, this);
         getServer().getPluginManager().registerEvents(basinTargets, this);
     }
@@ -112,6 +119,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         getServer().getServicesManager().unregisterAll(this);
         ingredientRotation.clear();
         hintAudience.clear();
+        if (hintFocus != null) {
+            hintFocus.stop();
+        }
         stockpotTargets.clear();
         basinTargets.clear();
         ItemDisplaySet.clearAll();
@@ -131,7 +141,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     }
 
     public IngredientHints createHints(RecipeStation pot) {
-        return new IngredientHints(this, pot, hintAudience, hintStyle, hintLabels, ingredientRotation);
+        return new IngredientHints(this, pot, hintAudience, hintFocus, hintStyle, hintLabels, ingredientRotation);
     }
 
     public void startIngredientMotion(BooleanSupplier motion) {

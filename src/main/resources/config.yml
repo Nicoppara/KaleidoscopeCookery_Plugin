@@ -11,6 +11,8 @@ pot:
   failed-result: kaleidoscopecookery:suspicious_stir_fry
   failed-carrier: minecraft:bowl
   hints:
+    # ce 为附近玩家显示，ray 只在玩家 3 格内看向锅时显示
+    visibility: ce
     height: 0.6
     spacing: 0.28
     item-scale: 0.27

@@ -33,14 +33,14 @@ final class StockpotLid implements BlockEntityElement {
     private static final Tilt FIRST = new Tilt(8, .466f, CLOSED_REAR, 1);
     private static final Tilt[] REAR = {
             CLOSED, FIRST, new Tilt(19, .512f, -.407f, 1), new Tilt(34, .530f, -.490f, 1),
-            new Tilt(49, .425f, -.540f, 1), againstRim(56, .273f, 1, .025f),
-            againstRim(60, .089f, 1, .015f), againstRim(60, FLOOR, 1, 0)
+            new Tilt(61, .458f, -.540f, 1), new Tilt(77, .292f, -.541f, 1),
+            new Tilt(87, .094f, -.526f, 1), new Tilt(90, FLOOR, -.52f, 1)
     };
     // 后墙与锅沿只留 1 像素，靠墙时沿厚度轴收薄，盖面的高和宽保留
     private static final Tilt[] UPRIGHT = {
-            CLOSED, FIRST, new Tilt(21, .487f, -.386f, .89f), new Tilt(39, .486f, -.394f, .64f),
-            new Tilt(61, .449f, -.427f, .45f), againstRim(82, .318f, .30f, .001f),
-            againstRim(86, .118f, .25f, .001f), againstRim(88, FLOOR, .25f, 0)
+            CLOSED, FIRST, new Tilt(21, .487f, -.386f, .89f), new Tilt(43, .486f, -.402f, .59f),
+            new Tilt(73, .474f, -.451f, .30f), againstRim(83, .338f, .26f, .007f),
+            againstRim(87, .118f, .25f, .004f), new Tilt(90, FLOOR, RIM_REAR, .25f)
     };
     private record Tilt(int degrees, float height, float rear, float thickness) {}
 
@@ -189,7 +189,7 @@ final class StockpotLid implements BlockEntityElement {
     float targetHeight() {
         return switch (route) {
             case RIGHT, LEFT -> .22f;
-            case REAR, UPRIGHT -> .64f;
+            case REAR, UPRIGHT -> .67f;
         };
     }
 
@@ -228,7 +228,7 @@ final class StockpotLid implements BlockEntityElement {
             hinge = facing.transform(new Vector3f(6f / 16, CLOSED_HEIGHT - .5f, CLOSED_REAR));
             hit = new Vector3f[]{facing.transform(new Vector3f(.862f, .43f, -.01f)),
                     facing.transform(new Vector3f(-.862f, .43f, -.01f)),
-                    facing.transform(new Vector3f(0, .10f, -.51f)),
+                    facing.transform(new Vector3f(0, .10f, -.52f)),
                     facing.transform(new Vector3f(0, .10f, -.44f))};
             for (int i = 0; i < LIFT.length; i++) {
                 frames[Route.RIGHT.ordinal()][i] = new Frame(new Quaternionf(facing).rotateY(radians(TURN[i]))

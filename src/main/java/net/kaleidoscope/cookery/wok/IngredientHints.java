@@ -12,6 +12,7 @@ import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.plugin.config.Config;
+import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
@@ -39,7 +40,6 @@ import java.util.function.BooleanSupplier;
 public final class IngredientHints implements net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement {
     private static final int LIGHT = (15 << 4) | (15 << 20);
     private static final int COMPLETE_LIGHT = (7 << 4) | (7 << 20);
-    private static final double REAR_OFFSET = .44;
     private static final int COLUMNS = 3;
     private static final byte TEXT_SEE_THROUGH = 2;
 
@@ -71,6 +71,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     private final CookeryPlugin plugin;
     private final RecipeStation pot;
     private final HintAudience audience;
+    private final HintFocus focus;
     private final Style style;
     private final Labels labels;
     private final IngredientRotation ticker;
@@ -90,10 +91,11 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     private boolean enterAnimation;
     private final Set<UUID> growing = new HashSet<>();
 
-    IngredientHints(CookeryPlugin plugin, RecipeStation pot, HintAudience audience, Style style, Labels labels, IngredientRotation ticker) {
+    IngredientHints(CookeryPlugin plugin, RecipeStation pot, HintAudience audience, HintFocus focus, Style style, Labels labels, IngredientRotation ticker) {
         this.plugin = plugin;
         this.pot = pot;
         this.audience = audience;
+        this.focus = focus;
         this.style = style;
         this.labels = labels;
         this.ticker = ticker;
@@ -111,19 +113,28 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     }
 
     World world() { return activeWorld; }
+    BlockPos blockPos() { return pot.blockEntity().pos; }
     int chunkX() { return pot.blockEntity().pos.x() >> 4; }
     int chunkZ() { return pot.blockEntity().pos.z() >> 4; }
 
     private void registerIfLoaded() {
         if (activeWorld == null && pot.blockEntity().world != null) {
             activeWorld = (World) pot.blockEntity().world.world().platformWorld();
-            audience.add(this);
+            if (focus == null) {
+                audience.add(this);
+            } else {
+                focus.add(this);
+            }
         }
     }
 
     private void unregister() {
         if (activeWorld != null) {
-            audience.remove(this);
+            if (focus == null) {
+                audience.remove(this);
+            } else {
+                focus.remove(this);
+            }
             activeWorld = null;
         }
     }
@@ -167,7 +178,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         if (display != null) {
             clearSlots();
         } else {
-            display = new ItemDisplaySet(pot.blockEntity(), CookingRecipe.MAX_PORTIONS * 2, true);
+            display = new ItemDisplaySet(pot.blockEntity(), CookingRecipe.MAX_PORTIONS * 2, focus == null, focus != null);
         }
         shown = wanted;
         keys = new Key[wanted.ingredients().size()];
@@ -179,8 +190,9 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         Direction facing = facingProperty == null ? Direction.NORTH : state.get(facingProperty);
         rotation = new Quaternionf().rotateY((float) Math.atan2(facing.stepX(), facing.stepZ()));
         var pos = pot.blockEntity().pos;
-        double centerX = pos.x() + .5 - facing.stepX() * REAR_OFFSET;
-        double centerZ = pos.z() + .5 - facing.stepZ() * REAR_OFFSET;
+        double rear = pot.hintRearOffset();
+        double centerX = pos.x() + .5 - facing.stepX() * rear;
+        double centerZ = pos.z() + .5 - facing.stepZ() * rear;
         for (int index = 0; index < keys.length; index++) {
             int row = index / COLUMNS;
             int width = Math.min(COLUMNS, keys.length - row * COLUMNS);
@@ -216,7 +228,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
             var location = new WorldPosition(null, textX, textY, textZ);
             Object spawn = ItemDisplayPackets.spawn(location, display.id(textSlot),
                     display.uuid(textSlot), EntityTypesProxy.TEXT_DISPLAY);
-            if (Config.entityCullingRayTracing()) {
+            if (focus == null && Config.entityCullingRayTracing()) {
                 double half = style.textScale() * .10;
                 var bounds = new AABB(textX - half, textY, textZ - half, textX + half,
                         textY + style.textScale() * .30, textZ + half);
@@ -289,7 +301,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     }
 
     private void syncRotation() {
-        if (shown != null && display.hasViewers()) {
+        if (shown != null && display.hasActiveViewers()) {
             for (int i = 0; i < cycles.size(); i++) {
                 if (missing[cycles.get(i).index] != 0) {
                     ticker.start(rotationPulse);
@@ -301,7 +313,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     }
 
     private boolean rotateIcons() {
-        if (shown == null || !display.hasViewers()) {
+        if (shown == null || !display.hasActiveViewers()) {
             return false;
         }
         boolean pending = false;
@@ -324,7 +336,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         }
         if (changed) {
             TrackedPlayers.forEach(pot.blockEntity(), player -> {
-                if (near(player) && display.hasViewer(player)) {
+                if (near(player) && display.hasActiveViewer(player)) {
                     display.update(player);
                 }
             });
@@ -359,7 +371,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
             DisplayData.BrightnessOverride.addEntityData(LIGHT, metadata);
             DisplayData.Scale.addEntityData(new Vector3f(style.textScale()), metadata);
             DisplayData.TextDisplayData.BackgroundColor.addEntityData(0, metadata);
-            if (Config.entityCullingRayTracing()) {
+            if (focus != null || Config.entityCullingRayTracing()) {
                 DisplayData.TextDisplayData.Flags.addEntityData(TEXT_SEE_THROUGH, metadata);
             }
         }
@@ -368,7 +380,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     @Override
     public void show(Player player) {
-        if (shown != null && near(player) && !display.hasViewer(player)) {
+        if (focus == null && shown != null && near(player) && !display.hasViewer(player)) {
             display.show(player);
             syncRotation();
         }
@@ -376,12 +388,30 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     @Override
     public void update(Player player) {
-        if (shown == null || !near(player)) {
-            return;
+        if (shown != null && near(player) && (focus == null || display.hasActiveViewer(player))) {
+            publish(player, false);
         }
-        boolean firstView = !display.hasViewer(player);
-        display.update(player);
-        if (!display.hasViewer(player)) {
+    }
+
+    void showFocus(Player player) {
+        if (shown != null) {
+            publish(player, true);
+        }
+    }
+
+    void suspendFocus(Player player) {
+        display.suspend(player);
+        syncRotation();
+    }
+
+    private void publish(Player player, boolean resume) {
+        boolean firstView = !display.hasActiveViewer(player);
+        if (resume) {
+            display.resume(player);
+        } else {
+            display.update(player);
+        }
+        if (!display.hasActiveViewer(player)) {
             return;
         }
         if (firstView) {
@@ -409,6 +439,12 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     @Override
     public void hide(Player player) {
+        if (focus == null) {
+            removeFocus(player);
+        }
+    }
+
+    void removeFocus(Player player) {
         if (display != null) {
             display.hide(player);
             syncRotation();
@@ -430,7 +466,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         });
         fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             fadeTask = null;
-            TrackedPlayers.forEach(pot.blockEntity(), this::hide);
+            TrackedPlayers.forEach(pot.blockEntity(), this::removeFocus);
             clearSlots();
         }, style.fadeTicks() + 1L);
     }
@@ -472,6 +508,9 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     public void deactivate() {
         ticker.stop(rotationPulse);
         unregister();
+        if (focus != null && display != null && display.hasViewers()) {
+            TrackedPlayers.forEach(pot.blockEntity(), this::removeFocus);
+        }
         cancelFade();
         enterAnimation = false;
     }

@@ -1,6 +1,7 @@
 package net.kaleidoscope.cookery.wok.render;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
+import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.culling.Cullable;
 import net.momirealms.craftengine.core.entity.culling.CullingData;
@@ -8,6 +9,7 @@ import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
 
 import java.util.ArrayList;
@@ -22,6 +24,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class ItemDisplaySet {
     private final BlockEntity owner;
     private final boolean cullSlots;
+    private final Set<UUID> suspended;
+    private final Object[][] rangePackets;
     private final int[] entityIds;
     private final UUID[] uuids;
     private final Object[] removePackets;
@@ -41,7 +45,12 @@ public final class ItemDisplaySet {
     public static void forgetPlayer(UUID playerId) {
         Set<ItemDisplaySet> sets = BY_PLAYER.remove(playerId);
         if (sets != null) {
-            sets.forEach(set -> set.sent.remove(playerId));
+            sets.forEach(set -> {
+                set.sent.remove(playerId);
+                if (set.suspended != null) {
+                    set.suspended.remove(playerId);
+                }
+            });
         }
     }
 
@@ -124,12 +133,14 @@ public final class ItemDisplaySet {
     }
 
     public ItemDisplaySet(BlockEntity owner, int size) {
-        this(owner, size, false);
+        this(owner, size, false, false);
     }
 
-    public ItemDisplaySet(BlockEntity owner, int size, boolean cullSlots) {
+    public ItemDisplaySet(BlockEntity owner, int size, boolean cullSlots, boolean independent) {
         this.owner = owner;
         this.cullSlots = cullSlots;
+        this.suspended = independent ? ConcurrentHashMap.newKeySet() : null;
+        this.rangePackets = independent ? new Object[2][size] : null;
         this.entityIds = new int[size];
         this.uuids = new UUID[size];
         this.removePackets = new Object[size];
@@ -263,7 +274,7 @@ public final class ItemDisplaySet {
 
     public synchronized boolean update(Player player, List<Object> leadingPackets, boolean animate) {
         // CE 的剔除回调和烹饪更新可以来自不同线程，不能在 hide 后重新生成
-        if (!player.isDynamicBlockEntityVisible(owner.pos)) {
+        if (suspended != null ? suspended.contains(player.uuid()) : !player.isDynamicBlockEntityVisible(owner.pos)) {
             if (leadingPackets != null && !leadingPackets.isEmpty()) {
                 PacketBundles.send(player, leadingPackets);
             }
@@ -370,6 +381,49 @@ public final class ItemDisplaySet {
         return slot.spawn() != null;
     }
 
+    public synchronized void suspend(Player player) {
+        int[] known = sent.get(player.uuid());
+        if (known != null && suspended.add(player.uuid())) {
+            PacketBundles.send(player, ranges(known, 0));
+        }
+    }
+
+    public synchronized void resume(Player player) {
+        if (suspended.remove(player.uuid())) {
+            // 显示距离和最新槽位合在一个 Bundle，避免先闪出旧数量
+            int[] known = sent.get(player.uuid());
+            update(player, known == null ? null : ranges(known, 1), false);
+        } else {
+            update(player);
+        }
+    }
+
+    private List<Object> ranges(int[] known, int value) {
+        List<Object> packets = new ArrayList<>(known.length);
+        for (int i = 0; i < known.length; i++) {
+            if (known[i] == 0) {
+                continue;
+            }
+            Object packet = rangePackets[value][i];
+            if (packet == null) {
+                List<Object> metadata = new ArrayList<>(1);
+                DisplayData.ViewRange.addEntityData((float) value, metadata);
+                packet = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(entityIds[i], metadata);
+                rangePackets[value][i] = packet;
+            }
+            packets.add(packet);
+        }
+        return packets;
+    }
+
+    public boolean hasActiveViewer(Player player) {
+        return hasViewer(player) && (suspended == null || !suspended.contains(player.uuid()));
+    }
+
+    public boolean hasActiveViewers() {
+        return suspended == null ? hasViewers() : sent.size() > suspended.size();
+    }
+
     public boolean hasViewer(Player player) {
         return sent.containsKey(player.uuid());
     }
@@ -385,6 +439,9 @@ public final class ItemDisplaySet {
             }
         }
         UUID playerId = player.uuid();
+        if (suspended != null) {
+            suspended.remove(playerId);
+        }
         if (this.sent.remove(playerId) != null) {
             removeAll(player);
             Set<ItemDisplaySet> sets = BY_PLAYER.get(playerId);
