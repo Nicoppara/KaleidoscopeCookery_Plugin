@@ -22,4 +22,4 @@ stockpot-menu-busy: 汤锅正在开合或炖煮，请开盖后再换菜谱
 stockpot-need-liquid: 先向汤锅倒入液体
 stockpot-wrong-liquid: 选中的菜谱需要另一种液体
 stockpot-need-carrier: '用 {carrier} 盛出汤品'
-chopping-kit: '右键放食材，拿铁菜刀右键切两次，空手右键取回。'
+chopping-kit: '右键放食材，拿铁菜刀右键切两次。切完前可空手取回。'

@@ -27,10 +27,12 @@ import org.joml.Vector3f;
 import java.util.function.Consumer;
 
 final class ChoppingController extends BlockEntityController implements BlockEntityElement {
-    private static final int PIECES = 3;
-    private static final int CUT_TICKS = 4;
+    private static final int PIECES = 2;
+    private static final int CLICK_INTERVAL = 4;
     private static final float BOARD_TOP = .125f;
-    private static final float[][] GAP = {{0, 0, 0}, {-.064f, .02f, .02f}, {-.073f, -.006f, .078f}};
+    private static final float FLAT_SCALE = .65f;
+    private static final float PUMPKIN_SCALE = .52f;
+    private static final float HALF_GAP = .018f;
     private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
     private static final Key PAPER = Key.minecraft("paper");
 
@@ -42,7 +44,6 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private final float rightX;
     private final float rightZ;
     private final Object[] spawn = new Object[PIECES];
-    private final Item[] pieces = new Item[PIECES];
     private Item ingredient = Item.empty();
     private ChoppingAssets.Food food;
     private int cuts;
@@ -78,13 +79,20 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
                 player.giveItem(taken, false);
             } else if (food != null && held.id().equals(ChoppingAssets.KNIFE)) {
                 int tick = Bukkit.getCurrentTick();
-                if (cuts == 2 || lastCut != Integer.MIN_VALUE && tick - lastCut < CUT_TICKS) {
+                if (lastCut != Integer.MIN_VALUE && tick - lastCut < CLICK_INTERVAL) {
                     return true;
                 }
                 lastCut = tick;
-                cuts++;
-                updatePieces();
-                CookeryEffects.CHOP.play(blockEntity);
+                float seam = ChoppingAssets.seam() * scale();
+                CookeryEffects.CHOP.play(blockEntity, rightX * seam, rightZ * seam);
+                if (cuts == 0) {
+                    cuts = 1;
+                    showSplit();
+                    flush();
+                } else {
+                    ingredient = Item.empty();
+                    clearDisplay();
+                }
                 changed();
             } else {
                 return false;
@@ -101,7 +109,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
             if (!player.canInstabuild()) {
                 held.shrink(1);
             }
-            preparePieces();
+            showWhole();
             flush();
             changed();
         }
@@ -109,36 +117,34 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         return true;
     }
 
-    private void preparePieces() {
+    private void showWhole() {
+        setDisplay(0, ingredient, 0);
+    }
+
+    private void showSplit() {
         for (int i = 0; i < PIECES; i++) {
-            if (spawn[i] == null) {
-                spawn[i] = ItemDisplayPackets.at(anchor).spawn(display.id(i), display.uuid(i));
+            Item piece = Item.byId(PAPER).itemModel(food.modelId(i));
+            float offset = i == 0 ? -HALF_GAP : HALF_GAP;
+            if (!food.pumpkin()) {
+                offset += ChoppingAssets.center(i) * FLAT_SCALE;
             }
-            pieces[i] = Item.byId(PAPER).itemModel(food.modelId(i));
-            display.setPackets(i, spawn[i], full(i));
+            setDisplay(i, piece, offset);
         }
     }
 
-    private void updatePieces() {
-        for (int i = 0; i < PIECES; i++) {
-            Object delta = translation(ItemDisplayPackets.builder(), i).interpolation(CUT_TICKS, 0).meta(display.id(i));
-            display.updateMetadata(i, full(i), delta);
+    private void setDisplay(int slot, Item item, float offset) {
+        if (spawn[slot] == null) {
+            spawn[slot] = ItemDisplayPackets.at(anchor).spawn(display.id(slot), display.uuid(slot));
         }
-        flush();
+        Object model = ItemDisplayPackets.builder()
+                .translation(rightX * offset, food.pumpkin() ? PUMPKIN_SCALE / 2 : .024f, rightZ * offset)
+                .item(item).itemTransform((byte) 0).scale(scale())
+                .leftRotation(food.pumpkin() ? upright : flat).meta(display.id(slot));
+        display.setPackets(slot, spawn[slot], model);
     }
 
-    private Object full(int piece) {
-        return translation(ItemDisplayPackets.builder(), piece).item(pieces[piece])
-                .itemTransform((byte) 0).scale(food.pumpkin() ? .52f : .65f)
-                .leftRotation(food.pumpkin() ? upright : flat).meta(display.id(piece));
-    }
-
-    private ItemDisplayPackets translation(ItemDisplayPackets packet, int piece) {
-        float offset = GAP[cuts][piece];
-        if (!food.pumpkin()) {
-            offset += ChoppingAssets.center(piece) * .65f;
-        }
-        return packet.translation(rightX * offset, food.pumpkin() ? .26f : .024f, rightZ * offset);
+    private float scale() {
+        return food.pumpkin() ? PUMPKIN_SCALE : FLAT_SCALE;
     }
 
     private void clearDisplay() {
@@ -216,8 +222,12 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         if (!ingredient.isEmpty()) {
             food = assets.food(ingredient.id());
             if (food != null) {
-                cuts = Math.clamp(data.getInt("board_cuts", 0), 0, 2);
-                preparePieces();
+                cuts = Math.clamp(data.getInt("board_cuts", 0), 0, 1);
+                if (cuts == 0) {
+                    showWhole();
+                } else {
+                    showSplit();
+                }
             }
         }
     }

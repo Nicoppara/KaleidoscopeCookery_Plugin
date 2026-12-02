@@ -24,7 +24,7 @@ public final class ChoppingAssets implements Listener {
     public static final Key BOARD = Key.of("kaleidoscopecookery:chopping_board");
     public static final Key KNIFE = Key.of("kaleidoscopecookery:iron_kitchen_knife");
     private static final Key PUMPKIN = Key.minecraft("pumpkin");
-    private static final int[] EDGES = {0, 6, 10, 16};
+    private static final int[] EDGES = {0, 6, 16};
     private static final Gson GSON = new Gson();
 
     record Food(String path, Key texture, boolean pumpkin) {
@@ -64,6 +64,10 @@ public final class ChoppingAssets implements Listener {
         event.registerExternalResourcePack(pack);
     }
 
+    static float seam() {
+        return EDGES[1] / 16f - .5f;
+    }
+
     static float center(int i) {
         return (EDGES[i] + EDGES[i + 1]) / 32f - .5f;
     }
@@ -73,8 +77,8 @@ public final class ChoppingAssets implements Listener {
         List<Object> sources = new ArrayList<>();
         try (var zip = new ZipOutputStream(data)) {
             for (Food food : foods.values()) {
-                List<Object> regions = new ArrayList<>(3);
-                for (int piece = 0; piece < 3; piece++) {
+                List<Object> regions = new ArrayList<>(EDGES.length - 1);
+                for (int piece = 0; piece < EDGES.length - 1; piece++) {
                     int left = EDGES[piece], right = EDGES[piece + 1];
                     String name = food.modelId(piece);
                     String path = name.substring(name.indexOf(':') + 1);

@@ -52,12 +52,16 @@ public enum CookeryEffects {
     }
 
     public void play(BlockEntity entity) {
+        play(entity, 0, 0);
+    }
+
+    public void play(BlockEntity entity, double xOffset, double zOffset) {
         var players = TrackedPlayers.snapshotInRange(entity, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
         if (players.isEmpty()) {
             return;
         }
         List<Object> packets = new ArrayList<>(particle == null ? 1 : 2);
-        append(entity, packets, 0, 0);
+        append(entity, packets, xOffset, zOffset);
         Object packet = packets.size() == 1 ? packets.getFirst() : PacketBundles.of(packets);
         for (int i = 0; i < players.size(); i++) {
             players.get(i).sendPacket(packet, false);
