@@ -4,6 +4,7 @@ import net.kaleidoscope.cookery.recipe.CookingRecipe;
 
 import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
+import net.kaleidoscope.cookery.wok.render.PacketBundles;
 import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
 import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.bukkit.util.ComponentUtils;
@@ -18,7 +19,6 @@ import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.libraries.adventure.text.Component;
 import net.momirealms.craftengine.libraries.adventure.text.format.NamedTextColor;
 import net.momirealms.craftengine.libraries.adventure.text.format.TextColor;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityTypesProxy;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 public final class IngredientHints implements net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement {
@@ -85,11 +84,11 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
     private Quaternionf rotation;
     private World activeWorld;
     private BukkitTask fadeTask;
-    private Object zero;
-    private Object grow;
-    private Object shrink;
+    private List<Object> zero;
+    private List<Object> grow;
+    private List<Object> shrink;
     private boolean enterAnimation;
-    private final Set<UUID> growing = new HashSet<>();
+    private final Set<Player> growing = new HashSet<>();
 
     IngredientHints(CookeryPlugin plugin, RecipeStation pot, HintAudience audience, HintFocus focus, Style style, Labels labels, IngredientRotation ticker) {
         this.plugin = plugin;
@@ -388,53 +387,72 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
 
     @Override
     public void update(Player player) {
-        if (shown != null && near(player) && (focus == null || display.hasActiveViewer(player))) {
-            publish(player, false);
+        if (shown == null || !near(player) || focus != null && !display.hasActiveViewer(player)) {
+            return;
         }
-    }
-
-    void showFocus(Player player) {
-        if (shown != null) {
-            publish(player, true);
-        }
-    }
-
-    void suspendFocus(Player player) {
-        display.suspend(player);
-        syncRotation();
-    }
-
-    private void publish(Player player, boolean resume) {
         boolean firstView = !display.hasActiveViewer(player);
-        if (resume) {
-            display.resume(player);
-        } else {
-            display.update(player);
-        }
+        display.update(player);
         if (!display.hasActiveViewer(player)) {
             return;
         }
         if (firstView) {
             syncRotation();
         }
-        if (enterAnimation && growing.add(player.uuid())) {
-            if (zero == null) {
-                zero = scale(false, 0);
-                grow = scale(true, style.fadeTicks());
-            }
-            player.sendPacket(zero, false);
-            if (fadeTask == null) {
-                fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                    fadeTask = null;
-                    enterAnimation = false;
-                    TrackedPlayers.forEach(pot.blockEntity(), viewer -> {
-                        if (growing.contains(viewer.uuid()) && near(viewer) && display.hasViewer(viewer)) {
-                            viewer.sendPacket(grow, false);
-                        }
-                    });
-                }, 1);
+        if (enterAnimation && !growing.contains(player)) {
+            prepareScale();
+            PacketBundles.send(player, zero);
+            growNextTick(player);
+        }
+    }
+
+    int focusFadeTicks() {
+        return style.fadeTicks();
+    }
+
+    void showFocus(Player player) {
+        if (shown == null) {
+            return;
+        }
+        prepareScale();
+        boolean firstView = display.resume(player, zero, grow);
+        if (display.hasActiveViewer(player)) {
+            syncRotation();
+            if (firstView) {
+                growNextTick(player);
             }
         }
+    }
+
+    void suspendFocus(Player player) {
+        prepareScale();
+        display.suspend(player, shrink);
+        syncRotation();
+    }
+
+    private void prepareScale() {
+        if (zero == null) {
+            zero = scale(false, 0);
+            grow = scale(true, style.fadeTicks());
+            shrink = scale(false, style.fadeTicks());
+        }
+    }
+
+    // 同一锅首包的放大共用一个任务，回看的观众直接恢复插值
+    private void growNextTick(Player player) {
+        growing.add(player);
+        if (fadeTask != null) {
+            return;
+        }
+        fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            fadeTask = null;
+            enterAnimation = false;
+            for (Player viewer : growing) {
+                if (near(viewer) && display.hasActiveViewer(viewer)) {
+                    PacketBundles.send(viewer, grow);
+                }
+            }
+            growing.clear();
+        }, 1);
     }
 
     @Override
@@ -458,10 +476,10 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
             clearSlots();
             return;
         }
-        shrink = scale(false, style.fadeTicks());
+        prepareScale();
         TrackedPlayers.forEach(pot.blockEntity(), viewer -> {
             if (display.hasViewer(viewer)) {
-                viewer.sendPacket(shrink, false);
+                PacketBundles.send(viewer, shrink);
             }
         });
         fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
@@ -471,7 +489,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         }, style.fadeTicks() + 1L);
     }
 
-    private Object scale(boolean fullSize, int duration) {
+    private List<Object> scale(boolean fullSize, int duration) {
         List<Object> packets = new ArrayList<>(keys.length * 2);
         for (int slot = 0; slot < keys.length * 2; slot++) {
             if (display.spawn(slot) != null) {
@@ -480,7 +498,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
                         .interpolation(duration, 0).meta(display.id(slot)));
             }
         }
-        return ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
+        return packets;
     }
 
     private void clearSlots() {

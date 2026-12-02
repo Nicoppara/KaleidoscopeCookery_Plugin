@@ -1,7 +1,6 @@
 package net.kaleidoscope.cookery.wok.render;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
-import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.culling.Cullable;
 import net.momirealms.craftengine.core.entity.culling.CullingData;
@@ -9,7 +8,6 @@ import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
 
 import java.util.ArrayList;
@@ -25,7 +23,6 @@ public final class ItemDisplaySet {
     private final BlockEntity owner;
     private final boolean cullSlots;
     private final Set<UUID> suspended;
-    private final Object[][] rangePackets;
     private final int[] entityIds;
     private final UUID[] uuids;
     private final Object[] removePackets;
@@ -140,7 +137,6 @@ public final class ItemDisplaySet {
         this.owner = owner;
         this.cullSlots = cullSlots;
         this.suspended = independent ? ConcurrentHashMap.newKeySet() : null;
-        this.rangePackets = independent ? new Object[2][size] : null;
         this.entityIds = new int[size];
         this.uuids = new UUID[size];
         this.removePackets = new Object[size];
@@ -273,6 +269,10 @@ public final class ItemDisplaySet {
     }
 
     public synchronized boolean update(Player player, List<Object> leadingPackets, boolean animate) {
+        return update(player, leadingPackets, animate, null);
+    }
+
+    private boolean update(Player player, List<Object> leadingPackets, boolean animate, List<Object> trailingPackets) {
         // CE 的剔除回调和烹饪更新可以来自不同线程，不能在 hide 后重新生成
         if (suspended != null ? suspended.contains(player.uuid()) : !player.isDynamicBlockEntityVisible(owner.pos)) {
             if (leadingPackets != null && !leadingPackets.isEmpty()) {
@@ -353,13 +353,21 @@ public final class ItemDisplaySet {
             } else {
                 removal = ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed);
             }
-            if (packets == null) {
+            if (packets == null && trailingPackets == null) {
                 player.sendPacket(removal, false);
                 return false;
             }
+            if (packets == null) {
+                packets = new ArrayList<>(1 + trailingPackets.size());
+            }
             packets.add(removal);
         }
-        if (packets != null) {
+        if (packets == null) {
+            PacketBundles.send(player, trailingPackets);
+        } else {
+            if (trailingPackets != null) {
+                packets.addAll(trailingPackets);
+            }
             PacketBundles.send(player, packets);
         }
         return animated;
@@ -381,39 +389,20 @@ public final class ItemDisplaySet {
         return slot.spawn() != null;
     }
 
-    public synchronized void suspend(Player player) {
-        int[] known = sent.get(player.uuid());
-        if (known != null && suspended.add(player.uuid())) {
-            PacketBundles.send(player, ranges(known, 0));
+    public synchronized void suspend(Player player, List<Object> shrink) {
+        if (sent.containsKey(player.uuid()) && suspended.add(player.uuid())) {
+            // 缩到零即隐藏，保留实体 ID，期间不发槽位更新
+            PacketBundles.send(player, shrink);
         }
     }
 
-    public synchronized void resume(Player player) {
-        if (suspended.remove(player.uuid())) {
-            // 显示距离和最新槽位合在一个 Bundle，避免先闪出旧数量
-            int[] known = sent.get(player.uuid());
-            update(player, known == null ? null : ranges(known, 1), false);
-        } else {
-            update(player);
-        }
-    }
-
-    private List<Object> ranges(int[] known, int value) {
-        List<Object> packets = new ArrayList<>(known.length);
-        for (int i = 0; i < known.length; i++) {
-            if (known[i] == 0) {
-                continue;
-            }
-            Object packet = rangePackets[value][i];
-            if (packet == null) {
-                List<Object> metadata = new ArrayList<>(1);
-                DisplayData.ViewRange.addEntityData((float) value, metadata);
-                packet = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(entityIds[i], metadata);
-                rangePackets[value][i] = packet;
-            }
-            packets.add(packet);
-        }
-        return packets;
+    public synchronized boolean resume(Player player, List<Object> zero, List<Object> grow) {
+        UUID id = player.uuid();
+        boolean firstView = !sent.containsKey(id);
+        boolean wasSuspended = suspended.remove(id);
+        // 补齐最新内容后在同一 Bundle 恢复缩放，客户端继续用已有实体插值
+        update(player, null, false, firstView ? zero : wasSuspended ? grow : null);
+        return firstView;
     }
 
     public boolean hasActiveViewer(Player player) {

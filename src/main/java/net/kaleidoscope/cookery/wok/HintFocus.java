@@ -36,7 +36,8 @@ import java.util.Map;
 final class HintFocus implements Listener {
     private static final int INTERVAL = 3;
     private static final int RECHECK = 24;
-    private static final int RETAIN = 24;
+    private static final int LINGER = 60;
+    private static final int RETAIN = 40;
     private static final double REACH = 3;
 
     private final CookeryPlugin plugin;
@@ -76,9 +77,15 @@ final class HintFocus implements Listener {
                 }
             }
         }
+        invalidate(hints.world(), pos.x(), pos.y(), pos.z());
         views.values().forEach(view -> {
+            if (view.aimed == hints) {
+                view.aimed = null;
+                view.dirty = true;
+            }
             if (view.focused == hints) {
                 view.focused = null;
+                view.lingering = false;
                 view.dirty = true;
             }
             if (view.retained == hints) {
@@ -138,47 +145,66 @@ final class HintFocus implements Listener {
         var vec = Vec3Proxy.INSTANCE;
         double x = vec.getX(position), y = nms.getEyeY(entity), z = vec.getZ(position);
         float yaw = nms.getYRot(entity), pitch = nms.getXRot(entity);
-        if (view.retained != null && (tick - view.expiry >= 0 || !inReach(view.retained.blockPos(), x, y, z)
-                || !sent(actor, view.retained.blockPos()))) {
-            view.retained.removeFocus(view.player);
-            view.retained = null;
+        if (view.retained != null) {
+            BlockPos retained = view.retained.blockPos();
+            if (tick - view.retainUntil >= 0 || !sent(actor, retained)
+                    || tick - view.shrinkUntil >= 0 && !inReach(retained, x, y, z)) {
+                view.retained.removeFocus(view.player);
+                view.retained = null;
+            }
         }
         boolean moved = view.x != x || view.y != y || view.z != z;
-        if (!view.dirty && !moved && view.yaw == yaw && view.pitch == pitch && tick - view.recheck < 0) {
-            return;
+        if (view.dirty || moved || view.yaw != yaw || view.pitch != pitch || tick - view.recheck >= 0) {
+            // 兜底复查只更新遮挡结果，位置和索引没变时复用候选锅
+            if (moved || view.dirty) {
+                view.hasCandidate = candidate(index, x, y, z);
+            }
+            view.x = x;
+            view.y = y;
+            view.z = z;
+            view.yaw = yaw;
+            view.pitch = pitch;
+            view.dirty = false;
+            view.recheck = tick + RECHECK;
+            view.aimed = view.hasCandidate ? trace(index, entity) : null;
+            if (view.aimed != null && !sent(actor, view.aimed.blockPos())) {
+                view.aimed = null;
+                view.dirty = true;
+            }
         }
-        if (moved || view.dirty || tick - view.recheck >= 0) {
-            view.hasCandidate = candidate(index, x, y, z);
-        }
-        view.x = x;
-        view.y = y;
-        view.z = z;
-        view.yaw = yaw;
-        view.pitch = pitch;
-        view.dirty = false;
-        view.recheck = tick + RECHECK;
-        IngredientHints next = view.hasCandidate ? trace(index, entity) : null;
-        if (next != null && !sent(actor, next.blockPos())) {
-            view.dirty = true;
-            next = null;
-        }
+        IngredientHints next = view.aimed;
         if (next == view.focused) {
+            view.lingering = false;
             return;
         }
+
+        IngredientHints previous = view.focused;
+        boolean tracked = previous != null && sent(actor, previous.blockPos());
+        if (next == null && tracked && inReach(previous.blockPos(), x, y, z)) {
+            if (!view.lingering) {
+                view.lingering = true;
+                view.lingerUntil = tick + LINGER;
+            }
+            if (tick - view.lingerUntil < 0) {
+                return;
+            }
+        }
+        view.lingering = false;
         if (next != null && next == view.retained) {
             view.retained = null;
         }
-        if (view.focused != null) {
+        if (previous != null) {
             if (view.retained != null) {
                 view.retained.removeFocus(view.player);
                 view.retained = null;
             }
-            if (inReach(view.focused.blockPos(), x, y, z) && sent(actor, view.focused.blockPos())) {
-                view.focused.suspendFocus(view.player);
-                view.retained = view.focused;
-                view.expiry = tick + RETAIN;
+            if (tracked) {
+                previous.suspendFocus(view.player);
+                view.retained = previous;
+                view.shrinkUntil = tick + previous.focusFadeTicks();
+                view.retainUntil = view.shrinkUntil + RETAIN;
             } else {
-                view.focused.removeFocus(view.player);
+                previous.removeFocus(view.player);
             }
         }
         view.focused = next;
@@ -296,11 +322,13 @@ final class HintFocus implements Listener {
     private static final class View {
         final Player player;
         World world;
+        IngredientHints aimed;
         IngredientHints focused;
         IngredientHints retained;
         double x, y, z;
         float yaw, pitch;
-        int recheck, expiry;
+        int recheck, lingerUntil, shrinkUntil, retainUntil;
+        boolean lingering;
         boolean dirty = true;
         boolean hasCandidate;
 
@@ -309,6 +337,8 @@ final class HintFocus implements Listener {
         }
 
         void clear() {
+            aimed = null;
+            lingering = false;
             if (focused != null) {
                 focused.removeFocus(player);
                 focused = null;
