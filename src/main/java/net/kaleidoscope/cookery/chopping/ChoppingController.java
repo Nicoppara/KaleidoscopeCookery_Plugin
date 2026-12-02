@@ -18,7 +18,6 @@ import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.util.Direction;
-import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
@@ -45,7 +44,6 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private static final float IMPACT_SHIFT = .026f;
     private static final float IMPACT_LIFT = .038f;
     private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
-    private static final Key PAPER = Key.minecraft("paper");
 
     private final ChoppingAssets assets;
     private final ItemDisplaySet display = new ItemDisplaySet(PIECES);
@@ -61,6 +59,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private ChoppingAssets.Food food;
     private int cuts;
     private int motionTicks;
+    private List<Player> settlingViewers;
     private int lastCut = Integer.MIN_VALUE;
 
     ChoppingController(BlockEntity entity, ChoppingAssets assets, Direction facing) {
@@ -148,6 +147,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         }
         frame.publish();
         if (impact) {
+            settlingViewers = null;
             motionTicks = 2;
             ticker.wakeUp();
         }
@@ -155,7 +155,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
 
     private void showSlice(ItemDisplaySet.FrameUpdate frame, int slot, Slice slice, float separation,
                            float kick, float lift, boolean visibleBefore) {
-        Item item = Item.byId(PAPER).itemModel(ChoppingAssets.PIECE_MODEL).customModelData(food.modelNumber(slice));
+        Item item = food.display(slice);
         // 裁过的平面贴图铺满切片模型，绕展示实体中心缩回原图宽度
         float offset = food.pumpkin() ? separation : separation + slice.center * FLAT_SCALE;
         float width = food.pumpkin() ? PUMPKIN_SCALE : slice.width * FLAT_SCALE;
@@ -202,13 +202,21 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         if (--motionTicks > 0) {
             return;
         }
+        var viewers = settlingViewers;
         finishMotion();
-        flush();
+        if (viewers != null) {
+            for (Player viewer : viewers) {
+                if (display.hasViewer(viewer)) {
+                    display.update(viewer);
+                }
+            }
+        }
     }
 
     private void finishMotion() {
         ticker.sleep();
         motionTicks = 0;
+        settlingViewers = null;
         display.finishMotions();
     }
 
@@ -231,7 +239,13 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
                     effects = new ArrayList<>(2);
                     CookeryEffects.CHOP.append(blockEntity, effects, rightX * seam, rightZ * seam);
                 }
-                display.update(viewer, effects, true);
+                // 只有实际收到抬起帧的观众才需要两刻后的回落
+                if (display.update(viewer, effects, true)) {
+                    if (settlingViewers == null) {
+                        settlingViewers = new ArrayList<>();
+                    }
+                    settlingViewers.add(viewer);
+                }
             } else {
                 display.update(viewer);
             }

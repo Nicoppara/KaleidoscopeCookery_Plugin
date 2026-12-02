@@ -3,6 +3,7 @@ package net.kaleidoscope.cookery.chopping;
 import com.google.gson.Gson;
 import net.kaleidoscope.cookery.recipe.CookingRecipe;
 import net.momirealms.craftengine.bukkit.api.event.AsyncResourcePackCacheEvent;
+import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import org.bukkit.event.EventHandler;
@@ -26,6 +27,7 @@ public final class ChoppingAssets implements Listener {
     public static final Key BOARD = Key.of("kaleidoscopecookery:chopping_board");
     public static final Key KNIFE = Key.of("kaleidoscopecookery:iron_kitchen_knife");
     private static final Key PUMPKIN = Key.minecraft("pumpkin");
+    private static final Key PAPER = Key.minecraft("paper");
     static final String PIECE_MODEL = "kaleidoscopecookery:chop/piece";
     private static final String ASSETS = "assets/kaleidoscopecookery/";
     private static final LocalDateTime ZIP_TIME = LocalDateTime.of(2000, 1, 1, 0, 0);
@@ -47,9 +49,14 @@ public final class ChoppingAssets implements Listener {
         }
     }
 
-    record Food(Key texture, boolean pumpkin, int firstModel) {
+    record Food(Key texture, boolean pumpkin, int firstModel, List<Item> slices) {
         int modelNumber(Slice slice) {
             return firstModel + slice.ordinal();
+        }
+
+        // 仅供展示元数据引用，切片栈不进入玩家背包
+        Item display(Slice slice) {
+            return slices.get(slice.ordinal());
         }
     }
 
@@ -69,7 +76,11 @@ public final class ChoppingAssets implements Listener {
         int slicesPerFood = Slice.values().length;
         for (var entry : textures.entrySet()) {
             Key item = Key.of(entry.getKey());
-            entries.put(item, new Food(entry.getValue(), item.equals(PUMPKIN), firstModel));
+            List<Item> slices = new ArrayList<>(slicesPerFood);
+            for (int index = 0; index < slicesPerFood; index++) {
+                slices.add(Item.byId(PAPER).itemModel(PIECE_MODEL).customModelData(firstModel + index));
+            }
+            entries.put(item, new Food(entry.getValue(), item.equals(PUMPKIN), firstModel, List.copyOf(slices)));
             firstModel += slicesPerFood;
         }
         foods = Map.copyOf(entries);

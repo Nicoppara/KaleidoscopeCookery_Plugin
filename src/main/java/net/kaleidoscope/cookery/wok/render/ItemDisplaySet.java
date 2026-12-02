@@ -226,7 +226,7 @@ public final class ItemDisplaySet {
         update(player, null, false);
     }
 
-    public void update(Player player, List<Object> leadingPackets, boolean animate) {
+    public boolean update(Player player, List<Object> leadingPackets, boolean animate) {
         Slot[] current = this.frame;
         int[] seen = sent.get(player.uuid());
         List<Object> packets = null;
@@ -236,8 +236,9 @@ public final class ItemDisplaySet {
         }
         if (seen == null) {
             show(player, current, null, packets);
-            return;
+            return false;
         }
+        boolean animated = false;
         int firstRemoved = -1;
         IntArrayList removed = null;
         for (int index = 0; index < current.length; index++) {
@@ -273,6 +274,7 @@ public final class ItemDisplaySet {
             }
             // 首包可以直接跳到稳定姿态。只有收到动画首帧的观众才需要回落
             boolean impact = animate && motion != null;
+            animated |= impact;
             int delivered = impact ? slot.version() - 1 : slot.version();
             int baseline = slot.version() - (motion == null ? 1 : 2);
             Object full = impact ? motion.impact() : slot.meta();
@@ -291,13 +293,14 @@ public final class ItemDisplaySet {
             }
             if (packets == null) {
                 player.sendPacket(removal, false);
-                return;
+                return false;
             }
             packets.add(removal);
         }
         if (packets != null) {
             PacketBundles.send(player, packets);
         }
+        return animated;
     }
 
     public boolean hasViewer(Player player) {
