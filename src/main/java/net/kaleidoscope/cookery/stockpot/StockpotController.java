@@ -89,7 +89,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private CookingRecipe selected;
     private int selectionRevision;
     private int remaining;
-    private Dish simmering;
+    private Dish batchDish;
+    private boolean simmering;
     private int untilHeatCheck;
     private int untilSimmerEffect;
     private boolean heated;
@@ -155,7 +156,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             closed = !closed;
             selectionRevision++;
             if (!closed) {
-                simmering = null;
+                simmering = false;
                 food.reveal(ingredients);
                 CookeryEffects.LID_OPEN.play(blockEntity);
             }
@@ -190,7 +191,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         CookeryEffects effect = taking ? liquid == Liquid.LAVA ? CookeryEffects.LAVA_OUT : CookeryEffects.WATER_OUT
                 : filling == Liquid.LAVA ? CookeryEffects.LAVA_IN : CookeryEffects.WATER_IN;
         liquid = filling;
-        remaining = 0;
+        resetBatch();
         updateSurface();
         effect.play(blockEntity);
         player.swingHand(HAND);
@@ -223,7 +224,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 held.shrink(1);
             }
         }
-        remaining = 0;
+        resetBatch();
         refreshHints();
         changed();
         player.swingHand(HAND);
@@ -256,19 +257,30 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (liquid == null || ingredients.isEmpty() || !result.isEmpty()) {
             return;
         }
-        CookingRecipe recipe = selected;
-        if (recipe == null) {
-            recipe = rules.match(liquid, counts, ingredients.size());
-        } else if (!liquid.bucket.equals(recipe.liquid()) || !recipe.matches(counts, ingredients.size())) {
-            return;
+        if (batchDish == null) {
+            CookingRecipe recipe = selected;
+            if (recipe == null) {
+                recipe = rules.match(liquid, counts, ingredients.size());
+            } else if (!liquid.bucket.equals(recipe.liquid()) || !recipe.matches(counts, ingredients.size())) {
+                return;
+            }
+            // 暂停保留本批已匹配的成品和容器，结算时才创建物品
+            batchDish = recipe == null ? rules.failed() : recipe.dish();
+            if (remaining <= 0) {
+                remaining = recipe == null ? rules.failedTicks() : recipe.cookTicks();
+            }
+            changed();
         }
-        simmering = recipe == null ? rules.failed() : recipe.dish();
-        if (remaining <= 0) {
-            remaining = recipe == null ? rules.failedTicks() : recipe.cookTicks();
-        }
+        simmering = true;
         untilHeatCheck = 0;
         untilSimmerEffect = 1;
         ticker.wakeUp();
+    }
+
+    private void resetBatch() {
+        simmering = false;
+        batchDish = null;
+        remaining = 0;
     }
 
     private void tick() {
@@ -289,10 +301,10 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 refreshHints();
             }
         }
-        if (simmering != null) {
+        if (simmering) {
             tickSimmer();
         }
-        if (!surface.animating() && !lid.moving() && !food.active() && simmering == null) {
+        if (!surface.animating() && !lid.moving() && !food.active() && !simmering) {
             ticker.sleep();
         }
     }
@@ -310,19 +322,19 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             return;
         }
         if (--remaining == 0) {
-            Item cooked = Item.byId(simmering.item());
+            Item cooked = Item.byId(batchDish.item());
             if (cooked == null || cooked.isEmpty()) {
-                plugin.getLogger().warning("Cannot build stockpot item " + simmering.item() + " at " + blockEntity.pos);
+                plugin.getLogger().warning("Cannot build stockpot item " + batchDish.item() + " at " + blockEntity.pos);
             } else {
                 result = cooked;
-                carrier = simmering.carrier();
+                carrier = batchDish.carrier();
                 ingredients.clear();
                 counts.clear();
                 food.refresh(ingredients);
                 surface.finish();
                 CookeryEffects.READY.play(blockEntity);
             }
-            simmering = null;
+            resetBatch();
             changed();
         } else if (--untilSimmerEffect == 0) {
             untilSimmerEffect = 24;
@@ -363,7 +375,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (!result.isEmpty()) {
             return "menu-finished";
         }
-        return lid.moving() || simmering != null ? "stockpot-menu-busy" : null;
+        return lid.moving() || simmering ? "stockpot-menu-busy" : null;
     }
 
     @Override
@@ -393,7 +405,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
         }
         selectionRevision++;
-        remaining = 0;
+        resetBatch();
         food.refresh(ingredients);
         refreshHints();
         if (closed) {
@@ -502,7 +514,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     @Override
     public void onUnload() {
         ticker.sleep();
-        simmering = null;
+        simmering = false;
         hints.deactivate();
         surface.deactivate();
         lid.restore(closed);
@@ -543,6 +555,10 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
             tag.put("stockpot_ingredients", stored);
             tag.putInt("stockpot_remaining", remaining);
+            if (batchDish != null && remaining > 0) {
+                tag.putString("stockpot_batch_item", batchDish.item().asString());
+                tag.putString("stockpot_batch_carrier", batchDish.carrier().asString());
+            }
         }
         if (!result.isEmpty()) {
             tag.put("stockpot_result", result.toNBT());
@@ -560,7 +576,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             default -> null;
         };
         selected = rules.catalog().get(tag.getString("stockpot_recipe", ""));
-        remaining = tag.getInt("stockpot_remaining", 0);
+        resetBatch();
+        remaining = Math.max(0, tag.getInt("stockpot_remaining", 0));
         int version = tag.getInt("stockpot_data_version", Config.itemDataFixerUpperFallbackVersion());
         ListTag stored = tag.getList("stockpot_ingredients");
         ingredients.clear();
@@ -577,6 +594,15 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         Tag storedResult = tag.get("stockpot_result");
         result = storedResult == null ? Item.empty() : readItem(storedResult, version);
         carrier = Key.of(tag.getString("stockpot_carrier", AIR.asString()));
+        if (remaining > 0 && liquid != null && !ingredients.isEmpty() && result.isEmpty()) {
+            // 旧档只有剩余时间，恢复时按现有规则匹配一次
+            String batchItem = tag.getString("stockpot_batch_item", null);
+            if (batchItem != null) {
+                batchDish = new Dish(Key.of(batchItem), Key.of(tag.getString("stockpot_batch_carrier", AIR.asString())));
+            }
+        } else {
+            remaining = 0;
+        }
         surface.restore(liquid, !result.isEmpty());
         lid.restore(closed);
     }
