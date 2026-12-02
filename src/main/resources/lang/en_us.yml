@@ -31,4 +31,4 @@ millstone-no-feed-animal: Only donkeys and mules can carry a feed chest.
 millstone-feed-title: Millstone Feed Chest
 millstone-feed-attached: Feed chest attached. Use the millstone with an empty hand to open it.
 millstone-push: Walk alongside the arm in its turning direction to push the millstone.
-millstone-occupied: The millstone is still handling the current batch.
+millstone-occupied: All millstone positions are full or this material has no available result.

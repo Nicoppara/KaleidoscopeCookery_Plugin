@@ -27,7 +27,6 @@ final class MillstoneController extends FurnitureController {
     private static final Key WHEAT = Key.of("minecraft:wheat");
     private static final Key FLOUR = Key.of("kaleidoscopecookery:flour");
     private static final String DATA = "kaleidoscopecookery:millstone_trial";
-    private static final int CAPACITY = 8;
 
     private final CookeryMessages messages;
     private final MillstoneTicker ticker;
@@ -48,10 +47,8 @@ final class MillstoneController extends FurnitureController {
     private int animalCredit;
     private int frames;
     private int quietTicks;
-    private Item input = Item.empty();
-    private Item result = Item.empty();
-    private int unitsPerInput;
-    private int stepsRequired;
+    private final MillstoneBatches batches = new MillstoneBatches();
+    private Item output = Item.empty();
     private int pendingOutput;
     private MillstoneTrack.Pose pose;
 
@@ -80,6 +77,7 @@ final class MillstoneController extends FurnitureController {
         Item held = context.getItem();
         InteractionHand hand = context.getHand();
         Key id = held.isEmpty() ? null : held.id();
+        Object sound = null;
         MillstoneAnimal selection = LEAD.equals(id) ? MillstoneAnimal.DONKEY : MillstoneAnimal.forEgg(id);
         if (selection != null && animal == null) {
             animal = selection;
@@ -121,45 +119,50 @@ final class MillstoneController extends FurnitureController {
         } else if (held.isEmpty() && pendingOutput > 0) {
             ejectOutput();
             tryFeed();
+        } else if (held.isEmpty() && context.isSecondaryUseActive() && hasBatch()) {
+            ticker.remove(this);
+            batches.drain(item -> player.giveItem(item, false));
+            resetProgress();
         } else if (held.isEmpty() && feed != null) {
             ((org.bukkit.entity.Player) player.platformPlayer()).openInventory(feed.getInventory());
             return InteractionResult.SUCCESS_AND_CANCEL;
-        } else if (held.isEmpty() && context.isSecondaryUseActive() && hasBatch()) {
-            ticker.remove(this);
-            player.giveItem(input, false);
-            clearBatch();
-        } else if (recipes.find(held) != null) {
-            int taken = startBatch(held);
+        } else {
+            var recipe = recipes.find(held);
+            if (recipe == null) return InteractionResult.PASS;
+            boolean wasEmpty = !hasBatch();
+            int taken = offer(held, recipe);
             if (taken == 0) {
-                tell(player, animal != null && dirtyTrack ? "millstone-blocked" : "millstone-occupied");
+                tell(player, "millstone-occupied");
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
             take(player, held, hand, taken);
-            if (animal == null) tell(player, "millstone-push");
-        } else {
-            return InteractionResult.PASS;
+            if (wasEmpty) {
+                if (animal == null) tell(player, "millstone-push");
+                else if (pendingOutput == 0 && dirtyTrack && !refreshTrack()) tell(player, "millstone-blocked");
+            }
+            sound = MillstoneEffects.LOAD;
         }
         player.swingHand(hand);
-        changed();
+        changed(sound);
         return InteractionResult.SUCCESS_AND_CANCEL;
     }
 
-    int startBatch(Item item) {
-        if (hasBatch() || pendingOutput != 0) return 0;
+    private int offer(Item item, MillstoneRecipes.Recipe recipe) {
+        boolean wasEmpty = !hasBatch();
+        int taken = batches.offer(item, recipe, progress != 0);
+        if (taken != 0 && wasEmpty && pendingOutput == 0) {
+            if (animal != null) dirtyTrack = true;
+            ticker.wake(this);
+        }
+        return taken;
+    }
+
+    int supply(Item item) {
         var recipe = recipes.find(item);
         if (recipe == null) return 0;
-        Item output = Item.byId(recipe.output());
-        if (output == null || output.isEmpty() || animal != null && !refreshTrack()) return 0;
-
-        int take = Math.min(item.count(), CAPACITY);
-        input = item.copyWithCount(take);
-        result = output;
-        unitsPerInput = recipe.count();
-        stepsRequired = recipe.steps();
-        progress = 0;
-        ticker.wake(this);
-        changed();
-        return take;
+        int taken = offer(item, recipe);
+        if (taken != 0) changed(MillstoneEffects.LOAD);
+        return taken;
     }
 
     private static void take(Player player, Item held, InteractionHand hand, int count) {
@@ -170,10 +173,12 @@ final class MillstoneController extends FurnitureController {
     }
 
     boolean hasBatch() {
-        return !input.isEmpty();
+        return batches.first() != null;
     }
 
     boolean tick() {
+        var batch = batches.first();
+        if (batch == null || pendingOutput != 0) return false;
         if (animal != null && dirtyTrack && !refreshTrack()) {
             changed();
             return false;
@@ -193,17 +198,21 @@ final class MillstoneController extends FurnitureController {
             }
             step = next;
             pose = candidate;
-            furniture().setUnsaved();
-            if (++progress == stepsRequired) {
-                pendingOutput = input.count() * unitsPerInput;
-                clearBatch();
+            if (++progress == batch.steps) {
+                batches.finish();
+                pendingOutput = batch.count * batch.units;
+                output = batch.result;
+                resetProgress();
                 ejectOutput();
-                changed();
-                // 下轮供料由调度器在迭代结束后唤醒
-                return false;
+                changed(MillstoneEffects.FINISH);
+                return loaded && hasBatch() && pendingOutput == 0;
             }
         }
-        if (++frames % MillstoneVisual.FRAME_TICKS == 0) render(true);
+        markChanged();
+        if (++frames % MillstoneVisual.FRAME_TICKS == 0) {
+            visual.render(pose, animal, feed != null, batches.views(), true,
+                    frames % MillstoneEffects.DUST_INTERVAL == 0 ? batch : null, frames, null);
+        }
         return true;
     }
 
@@ -216,30 +225,31 @@ final class MillstoneController extends FurnitureController {
     }
 
     private void ejectOutput() {
-        while (pendingOutput > 0 && !result.isEmpty()) {
-            int count = Math.min(pendingOutput, result.maxStackSize());
+        while (pendingOutput > 0 && !output.isEmpty()) {
+            int count = Math.min(pendingOutput, output.maxStackSize());
             pendingOutput -= count;
             boolean success = false;
             try {
-                success = outlet.eject(result.copyWithCount(count));
+                success = outlet.eject(output.copyWithCount(count));
             } finally {
                 if (!success) pendingOutput += count;
             }
             if (!success) break;
         }
-        if (pendingOutput == 0 && !hasBatch()) result = Item.empty();
+        if (pendingOutput == 0) output = Item.empty();
         markChanged();
     }
 
-    private void clearBatch() {
-        input = Item.empty();
+    private void resetProgress() {
         progress = 0;
         frames = 0;
         handPush.reset();
     }
 
     void tryFeed() {
-        if (loaded && feed != null && animal != null && !hasBatch() && pendingOutput == 0) feed.supply();
+        if (!loaded || pendingOutput != 0) return;
+        if (hasBatch()) ticker.wake(this);
+        else if (feed != null && animal != null) feed.supply();
     }
 
     void feedAvailable(MillstoneFeed source) {
@@ -266,12 +276,12 @@ final class MillstoneController extends FurnitureController {
     void markChanged() { furniture().setUnsaved(); }
 
     private void changed() {
-        render(false);
-        markChanged();
+        changed(null);
     }
 
-    private void render(boolean moving) {
-        visual.render(pose, animal, feed != null, input, moving);
+    private void changed(Object sound) {
+        visual.render(pose, animal, feed != null, batches.views(), false, null, 0, sound);
+        markChanged();
     }
 
     private void tell(Player player, String key) {
@@ -283,9 +293,9 @@ final class MillstoneController extends FurnitureController {
         loaded = true;
         visual.open();
         if (animal != null) refreshTrack();
-        render(false);
-        if (hasBatch()) ticker.wake(this);
-        else if (pendingOutput == 0) tryFeed();
+        visual.render(pose, animal, feed != null, batches.views(), false, null, 0, null);
+        if (pendingOutput > 0) ejectOutput();
+        tryFeed();
     }
 
     @Override
@@ -297,8 +307,8 @@ final class MillstoneController extends FurnitureController {
             feed.drain(this::drop);
             if (returnChest) drop(Item.byId(CHEST));
         }
-        drop(input);
-        if (pendingOutput > 0 && !result.isEmpty()) ejectOutput();
+        batches.drain(this::drop);
+        if (pendingOutput > 0 && !output.isEmpty()) ejectOutput();
         onUnload();
     }
 
@@ -328,10 +338,8 @@ final class MillstoneController extends FurnitureController {
         }
         state.putInt("step", step);
         state.putInt("progress", progress);
-        if (hasBatch()) state.put("input_item", input.toNBT());
-        if (!result.isEmpty() && (hasBatch() || pendingOutput != 0)) state.put("result_item", result.toNBT());
-        state.putInt("result_count", unitsPerInput);
-        state.putInt("required_steps", stepsRequired);
+        if (hasBatch()) state.put("batches", batches.save());
+        if (pendingOutput != 0 && !output.isEmpty()) state.put("pending_item", output.toNBT());
         state.putInt("output", pendingOutput);
         state.putInt("item_version", VersionHelper.WORLD_VERSION);
         tag.put(DATA, state);
@@ -354,22 +362,37 @@ final class MillstoneController extends FurnitureController {
             returnChest = state.getBoolean("chest_paid", false);
         }
         step = Math.floorMod(state.getInt("step", 0), MillstoneTrack.STEPS);
-        stepsRequired = Math.clamp(state.getInt("required_steps", MillstoneTrack.STEPS), MillstoneTrack.STEPS, MillstoneTrack.STEPS * 16);
-        progress = Math.clamp(state.getInt("progress", 0), 0, stepsRequired - 1);
-        unitsPerInput = Math.clamp(state.getInt("result_count", 1), 1, 64);
-        pendingOutput = Math.clamp(state.getInt("output", 0), 0, CAPACITY * 64);
-        input = item(state, "input_item", version);
-        int oldInput = Math.clamp(state.getInt("input", 0), 0, CAPACITY);
-        if (input.isEmpty() && oldInput > 0) input = Item.byId(WHEAT).count(oldInput);
-        result = item(state, "result_item", version);
-        if (result.isEmpty() && (oldInput > 0 || pendingOutput > 0)) {
-            Item flour = Item.byId(FLOUR);
-            if (flour != null) result = flour;
+        pendingOutput = Math.clamp(state.getInt("output", 0), 0, MillstoneBatches.CAPACITY * 64);
+        output = item(state, "pending_item", version);
+        var storedBatches = state.getList("batches");
+        if (storedBatches != null) batches.load(storedBatches, version);
+        if (state.get("input_item") != null || state.get("input") != null || state.get("result_item") != null) {
+            loadPreviousBatch(state, version);
         }
+        if (output.isEmpty()) pendingOutput = 0;
+        var first = batches.first();
+        progress = first == null ? 0 : Math.clamp(state.getInt("progress", 0), 0, first.steps - 1);
         pose = track.flat(step);
     }
 
-    private static Item item(CompoundTag state, String key, int version) {
+    private void loadPreviousBatch(CompoundTag state, int version) {
+        Item previousResult = item(state, "result_item", version);
+        int oldCount = Math.clamp(state.getInt("input", 0), 0, MillstoneBatches.PER_POSITION);
+        if (previousResult.isEmpty() && (oldCount > 0 || pendingOutput > 0)) {
+            Item flour = Item.byId(FLOUR);
+            if (flour != null) previousResult = flour;
+        }
+        if (pendingOutput != 0) output = previousResult;
+        Item previousInput = item(state, "input_item", version);
+        if (previousInput.isEmpty() && oldCount > 0) {
+            Item wheat = Item.byId(WHEAT);
+            if (wheat != null) previousInput = wheat.count(oldCount);
+        }
+        batches.restore(previousInput, previousInput.count(), previousResult, state.getInt("result_count", 1),
+                state.getInt("required_steps", MillstoneTrack.STEPS));
+    }
+
+    static Item item(CompoundTag state, String key, int version) {
         var saved = state.get(key);
         if (saved == null) return Item.empty();
         Object stack = ItemStackUtils.parseMinecraftItem(saved, version);

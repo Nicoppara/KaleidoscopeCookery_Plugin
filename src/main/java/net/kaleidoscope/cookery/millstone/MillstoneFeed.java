@@ -46,7 +46,7 @@ final class MillstoneFeed implements InventoryHolder {
             if (stack == null || stack.isEmpty()) {
                 continue;
             }
-            int taken = owner.startBatch(ItemStackUtils.wrap(stack));
+            int taken = owner.supply(ItemStackUtils.wrap(stack));
             if (taken > 0) {
                 if (taken == stack.getAmount()) {
                     inventory.clear(slot);

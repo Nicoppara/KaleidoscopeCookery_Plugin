@@ -31,4 +31,4 @@ millstone-no-feed-animal: 只有驴和骡能带供料箱
 millstone-feed-title: 石磨供料箱
 millstone-feed-attached: 供料箱已装好，空手右键打开
 millstone-push: 贴着磨杆沿转动方向走，就能推动石磨
-millstone-occupied: 石磨还在处理这一批原料或成品
+millstone-occupied: 石磨的位置已满，或这种原料的产物不可用

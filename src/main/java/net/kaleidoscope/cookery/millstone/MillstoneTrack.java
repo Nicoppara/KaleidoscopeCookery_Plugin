@@ -42,7 +42,7 @@ final class MillstoneTrack {
             Pose flat = flat(index);
             double floor = floorAt(cells, flat.x(), flat.z());
             poses[index] = Double.isFinite(floor)
-                    ? new Pose(flat.x(), floor, flat.z(), flat.angle(), flat.yaw(), (float) Math.atan2(floor - center.y, RADIUS))
+                    ? new Pose(flat.x(), floor, flat.z(), flat.angle(), flat.yaw(), MillstoneArm.tilt(floor - center.y))
                     : null;
         }
     }

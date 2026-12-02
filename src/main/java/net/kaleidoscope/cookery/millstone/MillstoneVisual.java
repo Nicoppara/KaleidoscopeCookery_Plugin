@@ -39,20 +39,21 @@ final class MillstoneVisual implements FurnitureElement {
             Key.of("kaleidoscopecookery:display/millstone/arm"),
             Key.of("kaleidoscopecookery:display/millstone/roller")
     };
-    private static final int AXLE = 0, ARM = 1, ROLLER = 2, GRAIN = 3;
+    private static final int AXLE = 0, ARM = 1, ROLLER = 2, GRAIN = MODELS.length;
+    private static final int DISPLAY_COUNT = GRAIN + MillstoneBatches.POSITIONS;
     private static final float HALF_PI = (float) (Math.PI / 2);
 
     private final WorldPosition center;
     private final int chunkX, chunkZ;
-    private final int[] displayIds = new int[MODELS.length + 1];
-    private final Object[] spawns = new Object[MODELS.length + 1];
+    private final int[] displayIds = new int[DISPLAY_COUNT];
+    private final Object[] spawns = new Object[DISPLAY_COUNT];
+    private final ItemDisplayPackets[] grainPoses = new ItemDisplayPackets[MillstoneBatches.POSITIONS];
     private final int animalId = EntityUtils.ENTITY_COUNTER.incrementAndGet();
     private final UUID animalUuid = UUID.randomUUID();
     private final Object animalMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, List.of(
             BaseEntityData.NoGravity.createEntityData(true), BaseEntityData.Silent.createEntityData(true)));
     private Object chestMeta;
     private final Object removeAnimal = remove(animalId);
-    private final Object removeGrain;
     private final Object removeAll;
     private final Map<UUID, Viewer> viewers = new HashMap<>();
     private Item[] models;
@@ -65,11 +66,12 @@ final class MillstoneVisual implements FurnitureElement {
         chunkZ = ((int) Math.floor(center.z)) >> 4;
         for (int slot = 0; slot < displayIds.length; slot++) {
             displayIds[slot] = EntityUtils.ENTITY_COUNTER.incrementAndGet();
-            spawns[slot] = ItemDisplayPackets.at(center).spawn(displayIds[slot], UUID.randomUUID());
+            if (slot < GRAIN) spawns[slot] = ItemDisplayPackets.at(center).spawn(displayIds[slot], UUID.randomUUID());
         }
-        removeGrain = remove(displayIds[GRAIN]);
-        removeAll = remove(displayIds[AXLE], displayIds[ARM], displayIds[ROLLER], displayIds[GRAIN], animalId);
-        frame = new Frame(initial, null, false, Item.empty());
+        var ids = new IntArrayList(displayIds);
+        ids.add(animalId);
+        removeAll = ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids);
+        frame = new Frame(initial, null, false, MillstoneBatches.EMPTY_VIEW);
     }
 
     synchronized void open() {
@@ -83,29 +85,51 @@ final class MillstoneVisual implements FurnitureElement {
         models = null;
     }
 
-    synchronized void render(MillstoneTrack.Pose pose, MillstoneAnimal animal, boolean chest, Item grain, boolean moving) {
+    synchronized void render(MillstoneTrack.Pose pose, MillstoneAnimal animal, boolean chest, Item[] grains,
+                             boolean moving, MillstoneBatches.Batch grinding, int frames, Object sound) {
         Frame previous = frame;
-        Frame next = new Frame(pose, animal, chest, grain);
+        Frame next = new Frame(pose, animal, chest, grains);
         frame = next;
-        if (viewers.isEmpty() || next.equals(previous) && moving) {
-            return;
-        }
-        List<Object> common = null;
+        if (viewers.isEmpty() || moving && next.equals(previous) && grinding == null) return;
+
+        Object common = null;
+        Object distant = null;
+        List<Object> effects = null;
+        boolean commonBuilt = false, distantBuilt = false;
         for (Viewer viewer : viewers.values()) {
-            if (moving && !TrackedPlayers.withinChunkRange(viewer.player, chunkX, chunkZ,
-                    TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS)) {
-                continue;
+            boolean near = TrackedPlayers.withinChunkRange(viewer.player, chunkX, chunkZ, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS);
+            if (moving && !near) continue;
+            if (near && effects == null && (grinding != null || sound != null)) {
+                effects = new ArrayList<>(2);
+                if (grinding != null) MillstoneEffects.appendGrinding(effects, center, pose, grinding, frames);
+                if (sound != null) effects.add(MillstoneEffects.soundPacket(center, sound, 1.05f));
             }
+            Object packet;
             if (viewer.frame.equals(previous)) {
-                if (common == null) {
-                    common = delta(previous, next, moving);
+                if (near) {
+                    if (!commonBuilt) common = wire(delta(previous, next, FRAME_TICKS), effects);
+                    commonBuilt = true;
+                    packet = common;
+                } else {
+                    if (!distantBuilt) distant = wire(delta(previous, next, 0), null);
+                    distantBuilt = true;
+                    packet = distant;
                 }
-                PacketBundles.send(viewer.player, common);
             } else {
-                PacketBundles.send(viewer.player, delta(viewer.frame, next, moving));
+                packet = wire(delta(viewer.frame, next, near ? FRAME_TICKS : 0), near ? effects : null);
             }
+            if (packet != null) viewer.player.sendPacket(packet, false);
             viewer.frame = next;
         }
+    }
+
+    private static Object wire(List<Object> packets, List<Object> effects) {
+        if (effects != null) packets.addAll(effects);
+        return switch (packets.size()) {
+            case 0 -> null;
+            case 1 -> packets.getFirst();
+            default -> PacketBundles.of(packets);
+        };
     }
 
     @Override
@@ -117,8 +141,10 @@ final class MillstoneVisual implements FurnitureElement {
         for (int slot = AXLE; slot <= ROLLER; slot++) {
             appendDisplay(packets, slot, frame);
         }
-        if (!frame.grain().isEmpty()) {
-            appendDisplay(packets, GRAIN, frame);
+        for (int i = 0; i < frame.grains().length; i++) {
+            Item grain = frame.grains()[i];
+            if (grain == null) break;
+            appendGrain(packets, i, grain, true);
         }
         if (frame.animal() != null) {
             appendAnimal(packets, frame);
@@ -140,11 +166,18 @@ final class MillstoneVisual implements FurnitureElement {
     @Override
     public void gatherInteractableEntityId(IntConsumer collector) {}
 
-    private List<Object> delta(Frame from, Frame to, boolean moving) {
+    private List<Object> delta(Frame from, Frame to, int interpolation) {
         List<Object> packets = new ArrayList<>(7);
-        if (!from.pose().equals(to.pose())) {
-            for (int slot = AXLE; slot <= ROLLER; slot++) {
-                packets.add(pose(slot, to.pose()).interpolation(moving ? FRAME_TICKS : 0, 0).meta(displayIds[slot]));
+        var oldPose = from.pose();
+        var nextPose = to.pose();
+        if (!oldPose.equals(nextPose)) {
+            boolean tilts = oldPose.tilt() != nextPose.tilt();
+            if (oldPose.angle() != nextPose.angle() || tilts) {
+                var rotation = assemblyRotation(nextPose);
+                var arm = ItemDisplayPackets.builder().leftRotation(rotation).interpolation(interpolation, 0);
+                if (tilts) arm.scale(1, 1, MillstoneArm.lengthScale(nextPose.tilt()));
+                packets.add(arm.meta(displayIds[ARM]));
+                packets.add(rollerPose(nextPose, rotation).interpolation(interpolation, 0).meta(displayIds[ROLLER]));
             }
         }
         if (from.animal() != to.animal()) {
@@ -154,9 +187,19 @@ final class MillstoneVisual implements FurnitureElement {
             if (!from.pose().equals(to.pose())) packets.add(moveAnimal(from.pose(), to.pose()));
             if (to.chest() && !from.chest()) packets.add(chest());
         }
-        if (from.grain() != to.grain()) {
-            if (!from.grain().isEmpty()) packets.add(removeGrain);
-            if (!to.grain().isEmpty()) appendDisplay(packets, GRAIN, to);
+        if (from.grains() != to.grains()) {
+            IntArrayList removed = null;
+            for (int i = 0; i < to.grains().length; i++) {
+                Item old = from.grains()[i], grain = to.grains()[i];
+                if (old == grain) continue;
+                if (grain == null) {
+                    if (removed == null) removed = new IntArrayList();
+                    removed.add(displayIds[GRAIN + i]);
+                } else {
+                    appendGrain(packets, i, grain, old == null);
+                }
+            }
+            if (removed != null) packets.add(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed));
         }
         return packets;
     }
@@ -168,27 +211,48 @@ final class MillstoneVisual implements FurnitureElement {
                 models[i] = Item.byId(MODELS[i]);
             }
         }
-        Item model = slot == GRAIN ? frame.grain() : models[slot];
-        if (model != null && !model.isEmpty()) {
-            target.add(spawns[slot]);
-            target.add(pose(slot, frame.pose()).item(model).scale(slot == GRAIN ? .55f : 1f)
-                    .itemTransform((byte) 8).meta(displayIds[slot]));
-        }
+        Item model = models[slot];
+        if (model == null || model.isEmpty()) return;
+        target.add(spawns[slot]);
+        var meta = switch (slot) {
+            case AXLE -> ItemDisplayPackets.builder().translation(0, .9f, 0);
+            case ARM -> armPose(assemblyRotation(frame.pose())).scale(1, 1, MillstoneArm.lengthScale(frame.pose().tilt()));
+            default -> rollerPose(frame.pose(), assemblyRotation(frame.pose()));
+        };
+        target.add(meta.item(model).itemTransform((byte) 8).meta(displayIds[slot]));
     }
 
-    private ItemDisplayPackets pose(int slot, MillstoneTrack.Pose frame) {
-        float rotation = frame.angle() - HALF_PI;
-        var builder = ItemDisplayPackets.builder();
-        return switch (slot) {
-            case AXLE -> builder.translation(0, .9f, 0).leftRotation(new Quaternionf().rotateY(rotation));
-            case ARM -> builder.translation(0, .6f, 0).leftRotation(new Quaternionf().rotateY(rotation).rotateX(-frame.tilt()));
-            case ROLLER -> {
-                var offset = new Vector3f(0, 1.34f, -.5f).rotateY(rotation + (float) Math.PI);
-                yield builder.translation(offset.x, offset.y, offset.z)
-                        .leftRotation(new Quaternionf().rotateY(rotation).rotateZ(frame.angle() * 6f));
+    private void appendGrain(List<Object> packets, int index, Item grain, boolean spawn) {
+        int slot = GRAIN + index;
+        var meta = ItemDisplayPackets.builder();
+        if (spawn) {
+            if (spawns[slot] == null) {
+                spawns[slot] = ItemDisplayPackets.at(center).spawn(displayIds[slot], UUID.randomUUID());
+                float angle = (float) Math.toRadians(center.yRot() + index * 45 + 12);
+                grainPoses[index] = ItemDisplayPackets.builder()
+                        .translation((float) Math.sin(angle) * .59f, .92f, (float) Math.cos(angle) * .59f)
+                        .rotation(angle).scale(.42f).itemTransform((byte) 8);
             }
-            default -> builder.translation(.36f, .95f, .35f).rotation(0);
-        };
+            packets.add(spawns[slot]);
+            meta.data().addAll(grainPoses[index].data());
+        }
+        packets.add(meta.item(grain).meta(displayIds[slot]));
+    }
+
+    private static Quaternionf assemblyRotation(MillstoneTrack.Pose pose) {
+        return new Quaternionf().rotateY(pose.angle() - HALF_PI).rotateX(-pose.tilt());
+    }
+
+    private static ItemDisplayPackets armPose(Quaternionf rotation) {
+        return ItemDisplayPackets.builder().translation(0, MillstoneArm.JOINT_Y, 0).leftRotation(rotation);
+    }
+
+    private static ItemDisplayPackets rollerPose(MillstoneTrack.Pose pose, Quaternionf rotation) {
+        // 磨石跟随木架绕磨心俯仰，滚动只叠加在自身轴上
+        var offset = new Vector3f(0, 1.34f - MillstoneArm.JOINT_Y,
+                .5f * MillstoneArm.lengthScale(pose.tilt())).rotate(rotation);
+        return ItemDisplayPackets.builder().translation(offset.x, offset.y + MillstoneArm.JOINT_Y, offset.z)
+                .leftRotation(new Quaternionf(rotation).rotateZ(pose.angle() * 6f));
     }
 
     private void appendAnimal(List<Object> packets, Frame frame) {
@@ -227,7 +291,7 @@ final class MillstoneVisual implements FurnitureElement {
         return ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(new IntArrayList(ids));
     }
 
-    private record Frame(MillstoneTrack.Pose pose, MillstoneAnimal animal, boolean chest, Item grain) {}
+    private record Frame(MillstoneTrack.Pose pose, MillstoneAnimal animal, boolean chest, Item[] grains) {}
 
     private static final class Viewer {
         private final Player player;
