@@ -1,8 +1,8 @@
 package net.kaleidoscope.cookery.basin;
 
+import net.kaleidoscope.cookery.render.LidAudience;
 import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
-import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -37,6 +37,7 @@ final class BasinLid implements BlockEntityElement {
 
     private final BlockEntity entity;
     private final ItemDisplaySet view = new ItemDisplaySet(1);
+    private final LidAudience audience;
     private final Quaternionf facing;
     final int rightX;
     final int rightZ;
@@ -53,6 +54,7 @@ final class BasinLid implements BlockEntityElement {
         this.entity = entity;
         rightX = direction.stepZ();
         rightZ = -direction.stepX();
+        audience = new LidAudience(entity, view);
         facing = new Quaternionf().rotateY((float) Math.atan2(-rightZ, rightX));
         var pos = entity.pos;
         var pivot = new WorldPosition(null, pos.x() + .5, pos.y(), pos.z() + .5);
@@ -61,6 +63,7 @@ final class BasinLid implements BlockEntityElement {
 
     void restore(boolean closed, boolean side) {
         profile = side ? 0 : 1;
+        audience.clear();
         index = target = closed ? 0 : OPEN;
         ticks = 0;
         view.setPackets(0, spawn, full());
@@ -69,6 +72,7 @@ final class BasinLid implements BlockEntityElement {
     void move(boolean closed, boolean side) {
         profile = side ? 0 : 1;
         target = closed ? 0 : OPEN;
+        audience.begin();
         step();
     }
 
@@ -95,15 +99,7 @@ final class BasinLid implements BlockEntityElement {
             delta[profile][index] = frame;
         }
         view.updateMetadata(0, full(), frame);
-        if (view.hasViewers()) {
-            if (index == target) {
-                TrackedPlayers.forEach(entity, view::update);
-            } else {
-                for (var player : TrackedPlayers.snapshotInRange(entity, TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS)) {
-                    view.update(player);
-                }
-            }
-        }
+        audience.send(index == target);
         ticks = STEP_TICKS;
     }
 
@@ -139,6 +135,11 @@ final class BasinLid implements BlockEntityElement {
     @Override
     public void update(Player player) {
         view.update(player);
+    }
+
+    @Override
+    public void deactivate() {
+        audience.clear();
     }
 
     @Override

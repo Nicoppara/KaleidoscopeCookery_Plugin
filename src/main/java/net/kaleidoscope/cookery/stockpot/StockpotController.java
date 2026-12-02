@@ -494,7 +494,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     }
 
     private void addLidTarget() {
-        lidHit = targets.add(lid.targetLocation(), this, true, .70f, lid.targetHeight());
+        lidHit = targets.add(lid.targetLocation(), this, true, lid.targetWidth(), lid.targetHeight());
     }
 
     private void removeLidTarget() {
