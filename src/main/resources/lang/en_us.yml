@@ -22,3 +22,9 @@ stockpot-wrong-liquid: The selected recipe needs a different liquid.
 stockpot-need-carrier: 'Serve the soup with {carrier}.'
 basin-full: 'The basin is full'
 basin-empty: 'The basin is empty'
+
+
+millstone-bound: Donkey attached. Add wheat to start milling.
+millstone-unbound: Donkey detached.
+millstone-blocked: The track is uneven or blocked.
+millstone-needs-donkey: Use a lead on the millstone to attach a donkey.

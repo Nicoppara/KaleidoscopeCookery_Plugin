@@ -9,6 +9,8 @@ import net.kaleidoscope.cookery.config.CookeryYaml;
 import net.kaleidoscope.cookery.hint.HintService;
 import net.kaleidoscope.cookery.menu.RecipeMenu;
 import net.kaleidoscope.cookery.menu.RecipeMenuLayout;
+import net.kaleidoscope.cookery.millstone.MillstoneBehavior;
+import net.kaleidoscope.cookery.millstone.MillstoneTicker;
 import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.kaleidoscope.cookery.render.IngredientTicker;
 import net.kaleidoscope.cookery.render.packet.ItemDisplaySet;
@@ -19,6 +21,7 @@ import net.kaleidoscope.cookery.wok.PotBehavior;
 import net.kaleidoscope.cookery.wok.WokCatalog;
 import net.kaleidoscope.cookery.wok.WokRecipes;
 import net.momirealms.craftengine.core.block.behavior.BlockBehaviors;
+import net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.sparrow.reflection.SReflection;
 import net.momirealms.sparrow.ui.SparrowUI;
@@ -35,6 +38,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private final StockpotTargets stockpotTargets = new StockpotTargets(this);
     private final BasinTargets basinTargets = new BasinTargets();
     private final IngredientTicker ingredients = new IngredientTicker(this);
+    private final MillstoneTicker millstones = new MillstoneTicker(this);
     private ChoppingAssets chopping;
     private HintService hints;
     private RecipeMenu wokMenu;
@@ -71,6 +75,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         var stockpotLayout = RecipeMenuLayout.load(CookeryYaml.loadSetting(this, "stockpot-menu.yml"), true);
         hints = new HintService(this, CookeryYaml.section(config, "hints"), ingredients);
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
+        FurnitureBehaviors.register(MillstoneBehavior.TYPE, MillstoneBehavior.factory(messages, millstones));
         wokMenu = new RecipeMenu(this, messages, wok.catalog(), wokLayout, ingredients, "wok");
         stockpotMenu = new RecipeMenu(this, messages, stockpot.catalog(), stockpotLayout, ingredients, "stockpot");
         catalog = new WokCatalog(wok);
@@ -89,6 +94,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         hints.start();
         listeners.registerEvents(stockpotTargets, this);
         listeners.registerEvents(basinTargets, this);
+        listeners.registerEvents(millstones, this);
     }
 
     @Override
@@ -101,6 +107,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         }
         getServer().getServicesManager().unregisterAll(this);
         ingredients.clear();
+        millstones.clear();
         if (hints != null) {
             hints.stop();
         }

@@ -8,11 +8,12 @@ Java 源码根目录为 `src/main/java/net/kaleidoscope/cookery/`。
 
 | 路径 | 职责 |
 | --- | --- |
-| `CookeryPlugin.java` | 插件入口，接线四种工位、配置、公共服务和事件。 |
+| `CookeryPlugin.java` | 插件入口，接线工位、配置、公共服务和事件。 |
 | `wok/` | 炒锅的加油、翻炒、火候、出锅、锅身动画和菜谱目录实现。 |
 | `stockpot/` | 汤锅的装水、加料、炖煮和盛出，管理锅盖、汤面和食材展示。 |
 | `basin/` | 猪油瓷盆的存取油、锅铲上油、开盖和液面。 |
 | `chopping/` | 砧板交互、切片进度、切菜动画和切片模型生成。 |
+| `millstone/` | 石磨试装交互、研磨状态、绕磨地形、发包动物与动画。 |
 | `recipe/` | 精确配方与可选菜谱工位的共用契约。 |
 | `menu/` | 菜谱菜单、格位布局、物品图标、收藏和菜单命令执行。 |
 | `hint/` | 锅顶食材与数字、短射线判定、观众范围及提示退场。 |
@@ -23,7 +24,7 @@ Java 源码根目录为 `src/main/java/net/kaleidoscope/cookery/`。
 | `config/`、`message/` | 配置读取与校验、语言消息和原版容器提示。 |
 | `api/` | 自建界面可读取的炒锅食材、菜谱和成品目录。 |
 
-四种工位之间没有直接依赖。工位通过公共接口使用菜单、提示等服务，入口负责把具体实现和配置接好。
+各工位之间没有直接依赖。工位通过公共接口使用菜单、提示等服务，入口负责把具体实现和配置接好。
 
 | `src/main/resources/` 中的配置 | 职责 |
 | --- | --- |
@@ -44,7 +45,7 @@ Java 源码根目录为 `src/main/java/net/kaleidoscope/cookery/`。
 | 路径 | 职责 |
 | --- | --- |
 | `pack.yml` | 声明 `kaleidoscopecookery` 命名空间。 |
-| `configuration/appliance/` | 砧板、炒锅、汤锅和瓷盆的工位定义、方块状态、模型和插件行为绑定。 |
+| `configuration/appliance/` | 各工位的定义、模型和插件行为绑定。石磨使用 `millstone.yml` 中的家具与碰撞配置。 |
 | `configuration/item/` | `cooking_tools.yml` 定义油脂、普通锅铲和带油锅铲，供炒锅和瓷盆使用。 |
 | `configuration/dish/` | 炒锅成品物品定义。配方和食材数量在插件 YAML 中配置。 |
 | `configuration/template/` | 炒锅外观与支架的共用模板。 |

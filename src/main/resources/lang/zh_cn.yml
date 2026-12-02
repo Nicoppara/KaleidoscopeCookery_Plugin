@@ -22,3 +22,9 @@ stockpot-wrong-liquid: 选中的菜谱需要另一种液体
 stockpot-need-carrier: '用 {carrier} 盛出汤品'
 basin-full: '瓷盆里的油脂已经装满'
 basin-empty: '瓷盆里没有油脂'
+
+
+millstone-bound: 驴已套上挽具，放入小麦开始研磨
+millstone-unbound: 已解开挽具
+millstone-blocked: 绕磨的位置不平或被挡住了
+millstone-needs-donkey: 先用拴绳给石磨套上拉磨的驴

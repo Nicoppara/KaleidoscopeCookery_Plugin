@@ -1,0 +1,77 @@
+templates:
+  kaleidoscopecookery:millstone/collision:
+    type: shulker
+    position: ${position}
+    scale: ${scale}
+    peek: ${peek}
+    direction: up
+    invisible: true
+    interactive: true
+    interaction_entity: true
+    blocks_building: false
+
+items:
+  kaleidoscopecookery:new_millstone:
+    material: nether_brick
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.new_millstone>
+    texture: kaleidoscopecookery:item/kitchen/millstone
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscopecookery:new_millstone
+          hit_times: 3
+          sounds:
+            break: minecraft:block.metal.break
+            place: minecraft:block.metal.place
+            hit: minecraft:block.metal.hit
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: furniture_item
+                  item: kaleidoscopecookery:new_millstone
+        behaviors:
+          - type: kaleidoscopecookery:millstone
+        variants:
+          ground:
+            loot_spawn_offset: 0,0,0.3
+            elements:
+              - type: item_display
+                item: kaleidoscopecookery:display/millstone/base
+                position: 0,0.5,0
+                billboard: fixed
+            hitboxes:
+              - template: kaleidoscopecookery:millstone/collision
+                arguments: {position: '0.5,0,0.5', scale: 0.95, peek: 0}
+              - template: kaleidoscopecookery:millstone/collision
+                arguments: {position: '0.5,0,-0.5', scale: 0.95, peek: 0}
+              - template: kaleidoscopecookery:millstone/collision
+                arguments: {position: '-0.5,0,-0.5', scale: 0.95, peek: 0}
+              - template: kaleidoscopecookery:millstone/collision
+                arguments: {position: '-0.5,0,0.5', scale: 0.95, peek: 0}
+              - template: kaleidoscopecookery:millstone/collision
+                arguments: {position: '0,1,0', scale: 0.68, peek: 100}
+
+  kaleidoscopecookery:display/millstone/base:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/millstone/base
+  kaleidoscopecookery:display/millstone/axle:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/millstone/axle
+  kaleidoscopecookery:display/millstone/arm:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/millstone/arm
+  kaleidoscopecookery:display/millstone/roller:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/millstone/roller
+  kaleidoscopecookery:flour:
+    material: paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.flour>
+    texture: kaleidoscopecookery:item/food/flour

@@ -1,5 +1,5 @@
 name: KaleidoscopeCookeryPlugin
-version: '2.0.0-basin.11'
+version: '${version}'
 main: net.kaleidoscope.cookery.CookeryPlugin
 api-version: '26.3'
 depend: [CraftEngine]
