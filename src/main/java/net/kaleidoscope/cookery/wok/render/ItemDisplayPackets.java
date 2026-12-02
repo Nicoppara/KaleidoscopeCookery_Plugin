@@ -88,6 +88,11 @@ public final class ItemDisplayPackets {
         return data;
     }
 
+    // 同一组变更可先生成增量，再追加完整姿态所需的字段
+    public Object snapshotMeta(int entityId) {
+        return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(entityId, new ArrayList<>(data));
+    }
+
     public Object meta(int entityId) {
         return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(entityId, data);
     }

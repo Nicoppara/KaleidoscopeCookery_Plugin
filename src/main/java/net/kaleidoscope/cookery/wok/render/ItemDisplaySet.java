@@ -116,6 +116,32 @@ public final class ItemDisplaySet {
         this.frame = next;
     }
 
+    // 同一帧的槽位由所属线程一次发布，观察者只能看到提交后的完整快照
+    public FrameUpdate editFrame() {
+        return new FrameUpdate(frame.clone());
+    }
+
+    public final class FrameUpdate {
+        private Slot[] slots;
+
+        private FrameUpdate(Slot[] slots) {
+            this.slots = slots;
+        }
+
+        public void setPackets(int index, Object spawnPacket, Object fullPacket, Object deltaPacket) {
+            slots[index] = slots[index].next(spawnPacket, fullPacket, deltaPacket);
+        }
+
+        public void updateMetadata(int index, Object fullPacket, Object deltaPacket) {
+            setPackets(index, slots[index].spawn(), fullPacket, deltaPacket);
+        }
+
+        public void publish() {
+            frame = slots;
+            slots = null;
+        }
+    }
+
     public Object spawn(int index) {
         return this.frame[index].spawn();
     }
@@ -142,9 +168,10 @@ public final class ItemDisplaySet {
 
     // 有内容的槽整帧发出 合成一个 Bundle 客户端才会在同一帧一起应用
     public void show(Player player) {
-        Slot[] current = this.frame;
-        int[] seen = sent.get(player.uuid());
-        List<Object> packets = null;
+        show(player, frame, sent.get(player.uuid()), null);
+    }
+
+    private void show(Player player, Slot[] current, int[] seen, List<Object> packets) {
         for (int index = 0; index < current.length; index++) {
             Slot slot = current[index];
             if (slot.spawn() == null) {
@@ -152,7 +179,9 @@ public final class ItemDisplaySet {
             }
             if (packets == null) {
                 packets = new ArrayList<>();
-                seen = seen == null ? seenOf(player) : seen;
+            }
+            if (seen == null) {
+                seen = seenOf(player);
             }
             packets.add(slot.spawn());
             packets.add(slot.meta());
@@ -166,13 +195,21 @@ public final class ItemDisplaySet {
     // 按槽差异补包 已生成的只补元数据 重发 spawn 会让客户端重建实体丢插值
     // 帧号没变的槽一个包都不发 邻居更新会把整帧重建一遍 内容其实大多没动
     public void update(Player player) {
+        update(player, null);
+    }
+
+    public void update(Player player, List<Object> leadingPackets) {
         Slot[] current = this.frame;
         int[] seen = sent.get(player.uuid());
+        List<Object> packets = null;
+        if (leadingPackets != null && !leadingPackets.isEmpty()) {
+            packets = new ArrayList<>(leadingPackets.size() + current.length);
+            packets.addAll(leadingPackets);
+        }
         if (seen == null) {
-            show(player);
+            show(player, current, null, packets);
             return;
         }
-        List<Object> packets = null;
         int firstRemoved = -1;
         IntArrayList removed = null;
         for (int index = 0; index < current.length; index++) {
@@ -210,8 +247,14 @@ public final class ItemDisplaySet {
             seen[index] = slot.version();
         }
         if (firstRemoved >= 0) {
-            Object removal = removed == null ? removePackets[firstRemoved]
-                    : ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed);
+            Object removal;
+            if (removed == null) {
+                removal = removePackets[firstRemoved];
+            } else if (removed.size() == current.length) {
+                removal = removeAllPacket;
+            } else {
+                removal = ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed);
+            }
             if (packets == null) {
                 player.sendPacket(removal, false);
                 return;

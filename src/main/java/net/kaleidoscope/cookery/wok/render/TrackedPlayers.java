@@ -15,12 +15,18 @@ public final class TrackedPlayers {
     // 动画视距默认值 切比雪夫区块距离 远于此的玩家反正也不渲染动画 就不发动画包
     public static final int DEFAULT_ANIM_CHUNK_RADIUS = 1;
 
-    public static void forEach(BlockEntity blockEntity, Consumer<Player> action) {
+    // CE 已从 NMS 跟踪表构造独立的玩家列表
+    public static List<Player> snapshot(BlockEntity blockEntity) {
         CEChunk chunk = blockEntity.world.getChunkAtIfLoaded(blockEntity.pos.x() >> 4, blockEntity.pos.z() >> 4);
-        if (chunk == null) return;
-        for (Player player : new ArrayList<>(chunk.getTrackedBy())) {
-            action.accept(player);
-        }
+        return chunk == null ? List.of() : chunk.getTrackedBy();
+    }
+
+    public static void forEach(BlockEntity blockEntity, Consumer<Player> action) {
+        snapshot(blockEntity).forEach(action);
+    }
+
+    public static boolean withinAnimationRange(BlockEntity blockEntity, Player player) {
+        return withinChunkRange(player, blockEntity.pos.x() >> 4, blockEntity.pos.z() >> 4, DEFAULT_ANIM_CHUNK_RADIUS);
     }
 
     // 先快照再回调 回调里可能触发追踪集合变更

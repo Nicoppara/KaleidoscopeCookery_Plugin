@@ -46,7 +46,7 @@ public final class ChoppingBehavior extends BukkitBlockBehavior implements Entit
                 (Player) player.platformPlayer(), Flag.INTERACT, board.location())) {
             return InteractionResult.PASS;
         }
-        return board.use(player) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
+        return board.use(player, context.getItem()) ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.PASS;
     }
 
     @Override
