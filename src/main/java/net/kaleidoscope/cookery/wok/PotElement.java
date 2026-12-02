@@ -1,18 +1,22 @@
 package net.kaleidoscope.cookery.wok;
 
 import net.kaleidoscope.cookery.render.CookeryEffects;
+import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundBundlePacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import net.kaleidoscope.cookery.wok.render.ItemDisplayPackets;
 import net.kaleidoscope.cookery.wok.render.ItemDisplaySet;
 import net.kaleidoscope.cookery.wok.render.TrackedPlayers;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
@@ -25,6 +29,11 @@ public final class PotElement implements BlockEntityElement {
     private static final float[] TRAVEL = {.12f, .12f, -.20f, -.23f, -.11f, .035f, .022f, 0};
     private static final int[] SPIN = {5, 5, -34, -97, -191, -251, -340, -360};
     static final int STIR_TICKS = 24;
+    private static final Object STIR_DELAY = DisplayData.TransformationInterpolationDelay.createEntityData(0);
+    private static final Object[] STIR_DURATIONS = Arrays.stream(DURATION)
+            .mapToObj(DisplayData.TransformationInterpolationDuration::createEntityData).toArray();
+
+    private record IngredientFrame(Object rotation, Object fixedPacket) {}
 
     private record StirAnimation(float[] peaks, List<Player> recipients) {}
 
@@ -35,7 +44,7 @@ public final class PotElement implements BlockEntityElement {
     private final ItemDisplaySet display = new ItemDisplaySet(SLOTS);
     private final Item[] rendered = new Item[SLOTS];
     private final float[] randomAngles = new float[SLOTS];
-    private final Quaternionf[][] stirRotations = new Quaternionf[SLOTS][];
+    private final IngredientFrame[][] ingredientFrames = new IngredientFrame[SLOTS][];
     private StirAnimation animation;
     private int nextFrame;
 
@@ -115,7 +124,7 @@ public final class PotElement implements BlockEntityElement {
         float angle = (float) Math.toRadians(index * 45 + random.nextFloat() * 90);
         if (randomAngles[index] != angle) {
             randomAngles[index] = angle;
-            stirRotations[index] = null;
+            ingredientFrames[index] = null;
         }
 
         ItemDisplayPackets packets = itemPose(index, item);
@@ -169,20 +178,38 @@ public final class PotElement implements BlockEntityElement {
             peaks[i] = .27f + random.nextFloat() * .29f;
         }
         for (int i = 0; i < ingredientCount; i++) {
-            if (stirRotations[i] == null) {
-                var rotations = new Quaternionf[SPIN.length];
-                for (int step = 0; step < rotations.length; step++) {
-                    if (step != 1) {
-                        rotations[step] = new Quaternionf().rotateY(randomAngles[i])
-                                .rotateX((float) Math.toRadians(-90 + SPIN[step]));
-                    }
-                }
-                stirRotations[i] = rotations;
+            if (ingredientFrames[i] == null) {
+                ingredientFrames[i] = prepareIngredientFrames(i);
             }
         }
         animation = new StirAnimation(peaks, recipients);
         nextFrame = 1;
         sendStirFrame(animation, 0);
+    }
+
+    private IngredientFrame[] prepareIngredientFrames(int slot) {
+        var frames = new IngredientFrame[SPIN.length];
+        // 首尾的高度和位移固定，直接复用原版元数据包
+        for (int step = 0; step < frames.length; step++) {
+            if (step == 1) {
+                continue;
+            }
+            var angle = new Quaternionf().rotateY(randomAngles[slot])
+                    .rotateX((float) Math.toRadians(-90 + SPIN[step]));
+            Object rotation = DisplayData.LeftRotation.createEntityData(angle);
+            Object fixed = HEIGHT[step] == 0
+                    ? ingredientPacket(slot, step, pan.forwardX * TRAVEL[step], slot * .025f,
+                            pan.forwardZ * TRAVEL[step], rotation)
+                    : null;
+            frames[step] = new IngredientFrame(rotation, fixed);
+        }
+        return frames;
+    }
+
+    private Object ingredientPacket(int slot, int step, float x, float y, float z, Object rotation) {
+        Object translation = DisplayData.Translation.createEntityData(new Vector3f(x, y, z));
+        return ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(display.id(slot),
+                List.of(translation, rotation, STIR_DURATIONS[step], STIR_DELAY));
     }
 
     void advanceStirAnimation(int remaining) {
@@ -210,10 +237,13 @@ public final class PotElement implements BlockEntityElement {
         float moveX = pan.forwardX * TRAVEL[step];
         float moveZ = pan.forwardZ * TRAVEL[step];
         for (int i = 0; i < peaks.length; i++) {
-            float y = i * .025f + peaks[i] * HEIGHT[step];
-            packets.add(ItemDisplayPackets.builder().translation(moveX, y, moveZ)
-                    .leftRotation(stirRotations[i][step])
-                    .interpolation(DURATION[step], 0).meta(display.id(i)));
+            IngredientFrame frame = ingredientFrames[i][step];
+            Object packet = frame.fixedPacket();
+            if (packet == null) {
+                float y = i * .025f + peaks[i] * HEIGHT[step];
+                packet = ingredientPacket(i, step, moveX, y, moveZ, frame.rotation());
+            }
+            packets.add(packet);
         }
         if (step == 2) {
             CookeryEffects.WOK_FLICK.append(controller.blockEntity(), packets, moveX, moveZ);
