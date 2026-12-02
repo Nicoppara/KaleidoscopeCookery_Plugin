@@ -1,6 +1,7 @@
 package net.kaleidoscope.cookery.basin;
 
 import net.kaleidoscope.cookery.render.CookeryEffects;
+import net.kaleidoscope.cookery.render.LidSpace;
 import net.kaleidoscope.cookery.render.LiquidVolume;
 import net.kaleidoscope.cookery.wok.CookeryPlugin;
 import net.kaleidoscope.cookery.wok.WokDrops;
@@ -19,11 +20,6 @@ import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
-import net.momirealms.craftengine.proxy.minecraft.core.BlockPosProxy;
-import net.momirealms.craftengine.proxy.minecraft.core.DirectionProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.SupportTypeProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Interaction;
@@ -36,7 +32,7 @@ final class BasinController extends BlockEntityController {
     private static final Key STICK = Key.minecraft("stick");
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
     private static final InteractionHand OFF = InteractionHand.OFF_HAND;
-    private static final int LIQUID_TICKS = 5;
+    private static final int LIQUID_TICKS = LiquidVolume.INTERPOLATION;
 
     private final CookeryPlugin plugin;
     private final BasinTargets targets;
@@ -164,22 +160,7 @@ final class BasinController extends BlockEntityController {
     }
 
     private boolean hasLandingSpace() {
-        var pos = blockEntity.pos;
-        int x = pos.x() + lid.rightX;
-        int z = pos.z() + lid.rightZ;
-        if (blockEntity.world.getChunkAtIfLoaded(x >> 4, z >> 4) == null) {
-            return false;
-        }
-        Object world = blockEntity.world.world().minecraftWorld();
-        var blocks = BlockGetterProxy.INSTANCE;
-        var states = BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE;
-        Object sidePos = BlockPosProxy.INSTANCE.newInstance(x, pos.y(), z);
-        if (!states.isAir(blocks.getBlockState(world, sidePos))) {
-            return false;
-        }
-        Object supportPos = BlockPosProxy.INSTANCE.newInstance(x, pos.y() - 1, z);
-        return states.isFaceSturdy(blocks.getBlockState(world, supportPos), world,
-                supportPos, DirectionProxy.UP, SupportTypeProxy.FULL);
+        return LidSpace.sideSupported(blockEntity, lid.rightX, lid.rightZ);
     }
 
     private void oilChanged(int difference) {
@@ -191,13 +172,13 @@ final class BasinController extends BlockEntityController {
             liquidTicks = 2;
             ticker.wakeUp();
         } else if (oilCount == 0) {
-            volume.resize(0, LIQUID_TICKS);
+            volume.resize(0);
             volume.flush();
             liquidTicks = LIQUID_TICKS + 1;
             ticker.wakeUp();
         } else {
             liquidTicks = 0;
-            volume.resize(level(), LIQUID_TICKS);
+            volume.resize(level());
             volume.flush();
         }
     }
@@ -235,7 +216,7 @@ final class BasinController extends BlockEntityController {
             if (oilCount == 0) {
                 volume.clear();
             } else {
-                volume.resize(level(), LIQUID_TICKS);
+                volume.resize(level());
             }
             volume.flush();
         }

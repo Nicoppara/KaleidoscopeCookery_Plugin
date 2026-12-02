@@ -12,7 +12,7 @@ final class StockpotSurface implements BlockEntityElement {
     static final float BOTTOM = 2.1f / 16;
     private static final float DEPTH = 4.45f / 16;
     static final float FILLED_HEIGHT = BOTTOM + DEPTH;
-    static final int INTERPOLATION = 5;
+    static final int INTERPOLATION = LiquidVolume.INTERPOLATION;
     static final int SPAWN_DELAY = 2;
     private static final Key FINISHED = Key.of("kaleidoscopecookery", "display/stockpot/finished");
 
@@ -40,14 +40,14 @@ final class StockpotSurface implements BlockEntityElement {
                 volume.clear();
                 return;
             }
-            volume.resize(0, INTERPOLATION);
+            volume.resize(0);
             volume.flush();
             ticks = INTERPOLATION + 1;
             return;
         }
         volume.set(Item.byId(next.model), 0);
         volume.flush();
-        volume.resize(1, INTERPOLATION);
+        volume.resize(1);
         // 客户端先收到贴底的首帧，再用插值补包升到满液面
         ticks = SPAWN_DELAY + INTERPOLATION;
     }
