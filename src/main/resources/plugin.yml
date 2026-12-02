@@ -1,5 +1,5 @@
 name: KaleidoscopeCookeryPlugin
-version: '2.0.0-chopping.7'
+version: '2.0.0-basin.1'
 main: net.kaleidoscope.cookery.wok.CookeryPlugin
 api-version: '26.3'
 depend: [CraftEngine]

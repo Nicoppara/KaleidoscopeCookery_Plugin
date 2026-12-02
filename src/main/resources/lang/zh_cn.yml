@@ -23,3 +23,5 @@ stockpot-need-liquid: 先向汤锅倒入液体
 stockpot-wrong-liquid: 选中的菜谱需要另一种液体
 stockpot-need-carrier: '用 {carrier} 盛出汤品'
 chopping-kit: '右键放食材，拿铁菜刀右键切两次。切完前可空手取回。'
+basin-full: '瓷盆里的油脂已经装满'
+basin-empty: '瓷盆里没有油脂'

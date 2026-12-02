@@ -30,6 +30,10 @@ public enum CookeryEffects {
     READY("minecraft:block.brewing_stand.brew", .56f, 1.18f, Particles.INSTANCE.whiteSmoke(), 5, .12f, .58),
     SERVE("minecraft:item.bottle.fill", .62f, 1.02f, null, 0, 0, .43),
     WOK_FLICK("minecraft:block.lava.extinguish", .75f, 1.23f, Particles.INSTANCE.smoke(), 5, .14f, .38),
+    BASIN_TAP("minecraft:block.lantern.break", .65f, .9f, null, 0, 0, .32),
+    BASIN_REST("minecraft:block.decorated_pot.step", .60f, .78f, null, 0, 0, .20),
+    BASIN_OIL_IN("minecraft:block.honey_block.break", .68f, .82f, null, 0, 0, .18),
+    BASIN_OIL_OUT("minecraft:block.honey_block.break", .60f, 1.2f, null, 0, 0, .18),
     CHOP("minecraft:block.wood.hit", .68f, 1.24f, Particles.INSTANCE.crit(), 2, .035f, .24),
     WOK_LAND("minecraft:block.lantern.place", .50f, .88f, Particles.INSTANCE.smoke(), 2, .12f, .28);
 

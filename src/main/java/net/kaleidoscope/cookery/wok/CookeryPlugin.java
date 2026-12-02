@@ -6,6 +6,8 @@ import net.momirealms.craftengine.libraries.yaml.YamlDocument;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
 import net.momirealms.sparrow.reflection.SReflection;
 import net.kaleidoscope.cookery.api.CookeryCatalog;
+import net.kaleidoscope.cookery.basin.BasinBehavior;
+import net.kaleidoscope.cookery.basin.BasinTargets;
 import net.kaleidoscope.cookery.chopping.ChoppingAssets;
 import net.kaleidoscope.cookery.chopping.ChoppingBehavior;
 import net.kaleidoscope.cookery.stockpot.StockpotBehavior;
@@ -54,6 +56,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private IngredientHints.Style hintStyle;
     private IngredientHints.Labels hintLabels;
     private final StockpotTargets stockpotTargets = new StockpotTargets(this);
+    private final BasinTargets basinTargets = new BasinTargets();
     private final HintAudience hintAudience = new HintAudience();
     private final IngredientRotation ingredientRotation = new IngredientRotation(this);
 
@@ -73,6 +76,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
             throw new IllegalStateException("Cannot build chopping board resource assets", error);
         }
         BlockBehaviors.register(ChoppingAssets.BOARD, ChoppingBehavior.factory(this, chopping));
+        BlockBehaviors.register(BasinBehavior.TYPE, BasinBehavior.factory(this, basinTargets));
         menuLayout = WokMenuLayout.load(loadSetting("wok-menu.yml"));
         stockpotRules = StockpotRecipes.load(loadSetting("stockpot-recipes.yml"));
         stockpotLayout = WokMenuLayout.load(loadSetting("stockpot-menu.yml"), true);
@@ -94,6 +98,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(chopping, this);
         getServer().getPluginManager().registerEvents(hintAudience, this);
         getServer().getPluginManager().registerEvents(stockpotTargets, this);
+        getServer().getPluginManager().registerEvents(basinTargets, this);
     }
 
     @Override
@@ -108,6 +113,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         ingredientRotation.clear();
         hintAudience.clear();
         stockpotTargets.clear();
+        basinTargets.clear();
         ItemDisplaySet.clearAll();
     }
 

@@ -1,0 +1,68 @@
+{
+  "textures": {
+    "1": "kaleidoscopecookery:block/kitchen/enamel_basin",
+    "particle": "kaleidoscopecookery:block/kitchen/enamel_basin"
+  },
+  "elements": [
+    {
+      "from": [
+        3.94,
+        0,
+        3.94
+      ],
+      "to": [
+        12.06,
+        16,
+        12.06
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

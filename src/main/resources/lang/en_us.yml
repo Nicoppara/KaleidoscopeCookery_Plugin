@@ -23,3 +23,5 @@ stockpot-need-liquid: Add liquid to the stockpot first.
 stockpot-wrong-liquid: The selected recipe needs a different liquid.
 stockpot-need-carrier: 'Serve the soup with {carrier}.'
 chopping-kit: 'Right-click to place food and cut twice with the kitchen knife. You can take it back before the last cut.'
+basin-full: 'The basin is full'
+basin-empty: 'The basin is empty'

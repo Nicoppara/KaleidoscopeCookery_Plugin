@@ -1,0 +1,97 @@
+templates:
+  kaleidoscopecookery:enamel_basin/appearance:
+    state: soul_campfire[lit=false, signal_fire=true, facing=east]
+    transparent: true
+    entity_renderer:
+      item: kaleidoscopecookery:display/enamel_basin/body
+      yaw: ${yaw}
+
+items:
+  kaleidoscopecookery:enamel_basin:
+    material: nether_brick
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.enamel_basin>
+    texture: kaleidoscopecookery:item/kitchen/enamel_basin
+    behavior:
+      type: block_item
+      block:
+        loot:
+          pools:
+            - rolls: 1
+              conditions:
+                - type: survives_explosion
+              entries:
+                - type: item
+                  item: kaleidoscopecookery:enamel_basin
+        settings:
+          hardness: 1.0
+          resistance: 1.0
+          replaceable: false
+          is_redstone_conductor: false
+          is_suffocating: false
+          instrument: basedrum
+          map_color: 15
+          tags: [minecraft:mineable/pickaxe]
+          sounds:
+            break: minecraft:block.metal.break
+            step: minecraft:block.metal.step
+            place: minecraft:block.metal.place
+            hit: minecraft:block.metal.hit
+            fall: minecraft:block.metal.fall
+        behaviors:
+          - type: kaleidoscopecookery:cooking_enamel_basin
+        states:
+          properties:
+            facing: {type: 4-direction, default: north}
+            # 保留旧区块中的档位，实际液面由控制器单独更新
+            oil_level: {type: int, default: 0, min: 0, max: 4}
+          appearances:
+            north: {template: 'kaleidoscopecookery:enamel_basin/appearance', arguments: {yaw: 180}}
+            south: {template: 'kaleidoscopecookery:enamel_basin/appearance', arguments: {yaw: 0}}
+            east: {template: 'kaleidoscopecookery:enamel_basin/appearance', arguments: {yaw: -90}}
+            west: {template: 'kaleidoscopecookery:enamel_basin/appearance', arguments: {yaw: 90}}
+          variants:
+            facing=north,oil_level=0: {appearance: north}
+            facing=north,oil_level=1: {appearance: north}
+            facing=north,oil_level=2: {appearance: north}
+            facing=north,oil_level=3: {appearance: north}
+            facing=north,oil_level=4: {appearance: north}
+            facing=south,oil_level=0: {appearance: south}
+            facing=south,oil_level=1: {appearance: south}
+            facing=south,oil_level=2: {appearance: south}
+            facing=south,oil_level=3: {appearance: south}
+            facing=south,oil_level=4: {appearance: south}
+            facing=east,oil_level=0: {appearance: east}
+            facing=east,oil_level=1: {appearance: east}
+            facing=east,oil_level=2: {appearance: east}
+            facing=east,oil_level=3: {appearance: east}
+            facing=east,oil_level=4: {appearance: east}
+            facing=west,oil_level=0: {appearance: west}
+            facing=west,oil_level=1: {appearance: west}
+            facing=west,oil_level=2: {appearance: west}
+            facing=west,oil_level=3: {appearance: west}
+            facing=west,oil_level=4: {appearance: west}
+
+  kaleidoscopecookery:display/enamel_basin/body:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/enamel_basin/body
+
+  kaleidoscopecookery:display/enamel_basin/lid:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/enamel_basin/lid
+
+  kaleidoscopecookery:display/enamel_basin/lard:
+    material: paper
+    model: kaleidoscopecookery:block/kitchen/enamel_basin/lard
+
+recipes:
+  kaleidoscopecookery:craft_enamel_basin:
+    type: shaped
+    pattern: [O, I, B]
+    ingredients:
+      O: minecraft:stone_button
+      I: minecraft:heavy_weighted_pressure_plate
+      B: minecraft:bucket
+    result:
+      id: kaleidoscopecookery:enamel_basin
+      count: 1
