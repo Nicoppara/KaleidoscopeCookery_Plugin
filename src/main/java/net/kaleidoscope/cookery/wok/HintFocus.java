@@ -36,7 +36,7 @@ import java.util.Map;
 final class HintFocus implements Listener {
     private static final int INTERVAL = 3;
     private static final int RECHECK = 24;
-    private static final int LINGER = 60;
+    private static final int LINGER = 30;
     private static final int RETAIN = 40;
     private static final double REACH = 3;
 

@@ -5,6 +5,7 @@ import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.entity.culling.Cullable;
 import net.momirealms.craftengine.core.entity.culling.CullingData;
 import net.momirealms.craftengine.core.entity.player.Player;
+import net.momirealms.craftengine.core.plugin.CraftEngine;
 import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.world.collision.AABB;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
@@ -421,22 +422,41 @@ public final class ItemDisplaySet {
         return !sent.isEmpty();
     }
 
+    public synchronized void hideAll() {
+        // 缩小期间玩家可能离开区块，按实际收到实体的观众清理
+        var platform = CraftEngine.instance().platform();
+        for (UUID id : sent.keySet()) {
+            Player viewer = platform.getPlayer(id);
+            if (viewer == null) {
+                forgetViewer(id);
+            } else {
+                hide(viewer);
+            }
+        }
+    }
+
     public synchronized void hide(Player player) {
         if (cullSlots) {
             for (int id : entityIds) {
                 player.removeTrackedEntity(id);
             }
         }
-        UUID playerId = player.uuid();
+        if (forgetViewer(player.uuid())) {
+            removeAll(player);
+        }
+    }
+
+    private boolean forgetViewer(UUID playerId) {
         if (suspended != null) {
             suspended.remove(playerId);
         }
-        if (this.sent.remove(playerId) != null) {
-            removeAll(player);
-            Set<ItemDisplaySet> sets = BY_PLAYER.get(playerId);
-            if (sets != null) {
-                sets.remove(this);
-            }
+        if (sent.remove(playerId) == null) {
+            return false;
         }
+        Set<ItemDisplaySet> sets = BY_PLAYER.get(playerId);
+        if (sets != null) {
+            sets.remove(this);
+        }
+        return true;
     }
 }

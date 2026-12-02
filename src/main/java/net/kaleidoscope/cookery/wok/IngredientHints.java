@@ -484,7 +484,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         });
         fadeTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             fadeTask = null;
-            TrackedPlayers.forEach(pot.blockEntity(), this::removeFocus);
+            display.hideAll();
             clearSlots();
         }, style.fadeTicks() + 1L);
     }
@@ -527,7 +527,7 @@ public final class IngredientHints implements net.momirealms.craftengine.core.bl
         ticker.stop(rotationPulse);
         unregister();
         if (focus != null && display != null && display.hasViewers()) {
-            TrackedPlayers.forEach(pot.blockEntity(), this::removeFocus);
+            display.hideAll();
         }
         cancelFade();
         enterAnimation = false;
