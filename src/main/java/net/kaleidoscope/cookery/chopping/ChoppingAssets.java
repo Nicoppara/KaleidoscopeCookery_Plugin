@@ -86,7 +86,10 @@ public final class ChoppingAssets implements Listener {
                     Object definition = food.pumpkin
                             ? Map.of("type", "minecraft:model", "model", name)
                             : Map.of("type", "minecraft:model", "model", name, "transformation",
-                            Map.of("scale", List.of((right - left) / 16.0, 1, 1)));
+                            Map.of("scale", List.of((right - left) / 16.0, 1, 1),
+                                   "translation", List.of(0, 0, 0),
+                                   "left_rotation", List.of(0, 0, 0, 1),
+                                   "right_rotation", List.of(0, 0, 0, 1)));
                     write(zip, "assets/kaleidoscopecookery/items/" + path + ".json", Map.of("model", definition));
                     if (!food.pumpkin) {
                         regions.add(Map.of("sprite", name, "x", left, "y", 0, "width", right - left, "height", 16));
