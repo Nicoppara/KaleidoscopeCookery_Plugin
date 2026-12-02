@@ -23,23 +23,35 @@ final class StockpotLid implements BlockEntityElement {
     private static final int FRAME_TICKS = 2;
     private static final int[] LIFT = {0, 6, 10, 10, 10, 8, 3, 0};
     private static final int[] TURN = {0, 0, 0, 15, 39, 65, 85, 92};
-    // 先抬盖再后移，停下时约半片盖面仍伸进锅的这一格
+    // lid.json 的板身为 12×1.98×12 像素；body.json 的后缘外侧为 1/16，顶部为 7/16
+    private static final float CLOSED_HEIGHT = 7.02f / 16;
+    private static final float CLOSED_REAR = -6f / 16;
+    private static final float RIM_HEIGHT = 7f / 16;
+    private static final float RIM_REAR = -7f / 16;
+    private static final float FLOOR = .002f;
+    private static final Tilt CLOSED = new Tilt(0, CLOSED_HEIGHT, CLOSED_REAR, 1);
+    private static final Tilt FIRST = new Tilt(8, .466f, CLOSED_REAR, 1);
     private static final Tilt[] REAR = {
-            new Tilt(0, 0, 0), new Tilt(5, .018f, 0), new Tilt(13, .036f, -.018f),
-            new Tilt(26, .048f, -.078f), new Tilt(41, .041f, -.181f),
-            new Tilt(53, .007f, -.278f), new Tilt(60, -.054f, -.319f),
-            new Tilt(63, -.069f, -.32f)
+            CLOSED, FIRST, new Tilt(19, .512f, -.407f, 1), new Tilt(34, .530f, -.490f, 1),
+            new Tilt(49, .425f, -.540f, 1), againstRim(56, .273f, 1, .025f),
+            againstRim(60, .089f, 1, .015f), againstRim(60, FLOOR, 1, 0)
     };
-    // 后方靠墙时抬得更陡，整条轨迹留在锅这一格
+    // 后墙与锅沿只留 1 像素，靠墙时沿厚度轴收薄，盖面的高和宽保留
     private static final Tilt[] UPRIGHT = {
-            REAR[0], REAR[1], new Tilt(16, .028f, -.006f), new Tilt(30, .032f, -.020f),
-            new Tilt(49, .022f, -.038f), new Tilt(65, -.012f, -.051f),
-            new Tilt(74, -.065f, -.061f), new Tilt(77, -.080f, -.062f)
+            CLOSED, FIRST, new Tilt(21, .487f, -.386f, .89f), new Tilt(39, .486f, -.394f, .64f),
+            new Tilt(61, .449f, -.427f, .45f), againstRim(82, .318f, .30f, .001f),
+            againstRim(86, .118f, .25f, .001f), againstRim(88, FLOOR, .25f, 0)
     };
-    private record Tilt(int degrees, float lift, float depth) {}
+    private record Tilt(int degrees, float height, float rear, float thickness) {}
+
+    private static Tilt againstRim(int degrees, float height, float thickness, float gap) {
+        // 盖面上升到锅沿高度时，盖内侧刚好贴到锅沿外侧
+        float rear = RIM_REAR - (RIM_HEIGHT - height) / (float) Math.tan(Math.toRadians(degrees)) - gap;
+        return new Tilt(degrees, height, rear, thickness);
+    }
     private static final int OPEN = LIFT.length - 1;
     private enum Route { RIGHT, LEFT, REAR, UPRIGHT }
-    private record Frame(Quaternionf rotation, Vector3f translation) {}
+    private record Frame(Quaternionf rotation, Vector3f translation, float thickness) {}
 
     private static final Map<Direction, Pose> POSES = Map.of(
             Direction.SOUTH, new Pose(0), Direction.NORTH, new Pose(180),
@@ -106,7 +118,7 @@ final class StockpotLid implements BlockEntityElement {
         if (LidSpace.sideClear(entity, -rightX, -rightZ)) {
             return Route.LEFT;
         }
-        return LidSpace.sideClear(entity, rightZ, -rightX) ? Route.REAR : Route.UPRIGHT;
+        return LidSpace.sideSupported(entity, rightZ, -rightX) ? Route.REAR : Route.UPRIGHT;
     }
 
     boolean moving() {
@@ -129,7 +141,7 @@ final class StockpotLid implements BlockEntityElement {
         Object[] packets = packetsFor(motionFrames);
         Object delta = packets[index];
         if (delta == null) {
-            delta = transform().interpolation(FRAME_TICKS, 0).meta(view.id(0));
+            delta = transform(false).interpolation(FRAME_TICKS, 0).meta(view.id(0));
             packets[index] = delta;
         }
         view.updateMetadata(0, full(), delta);
@@ -141,7 +153,7 @@ final class StockpotLid implements BlockEntityElement {
         Object[] packets = packetsFor(fullFrames);
         Object packet = packets[index];
         if (packet == null) {
-            packet = transform().scale(1).itemTransform((byte) 0).item(model).meta(view.id(0));
+            packet = transform(true).itemTransform((byte) 0).item(model).meta(view.id(0));
             packets[index] = packet;
         }
         return packet;
@@ -157,9 +169,12 @@ final class StockpotLid implements BlockEntityElement {
         return packets;
     }
 
-    private ItemDisplayPackets transform() {
+    private ItemDisplayPackets transform(boolean complete) {
         Frame frame = pose.frames[route.ordinal()][index];
         var packets = ItemDisplayPackets.builder().leftRotation(frame.rotation());
+        if (complete || route == Route.UPRIGHT) {
+            packets.scale(1, frame.thickness(), 1);
+        }
         var offset = frame.translation();
         return offset == null ? packets : packets.translation(offset.x, offset.y, offset.z);
     }
@@ -174,7 +189,7 @@ final class StockpotLid implements BlockEntityElement {
     float targetHeight() {
         return switch (route) {
             case RIGHT, LEFT -> .22f;
-            case REAR, UPRIGHT -> .51f;
+            case REAR, UPRIGHT -> .64f;
         };
     }
 
@@ -210,19 +225,19 @@ final class StockpotLid implements BlockEntityElement {
         private Pose(int yaw) {
             Quaternionf facing = new Quaternionf().rotateY(radians(yaw));
             // 模型原点在右后角，左右转轴共用一个展示实体
-            hinge = facing.transform(new Vector3f(6f / 16, -.98f / 16, -6f / 16));
+            hinge = facing.transform(new Vector3f(6f / 16, CLOSED_HEIGHT - .5f, CLOSED_REAR));
             hit = new Vector3f[]{facing.transform(new Vector3f(.862f, .43f, -.01f)),
                     facing.transform(new Vector3f(-.862f, .43f, -.01f)),
-                    facing.transform(new Vector3f(0, .60f, -.36f)),
-                    facing.transform(new Vector3f(0, .60f, -.23f))};
+                    facing.transform(new Vector3f(0, .10f, -.51f)),
+                    facing.transform(new Vector3f(0, .10f, -.44f))};
             for (int i = 0; i < LIFT.length; i++) {
                 frames[Route.RIGHT.ordinal()][i] = new Frame(new Quaternionf(facing).rotateY(radians(TURN[i]))
-                        .rotateZ(radians(-LIFT[i])), null);
+                        .rotateZ(radians(-LIFT[i])), null, 1);
                 var left = new Quaternionf().rotateY(radians(-TURN[i])).rotateZ(radians(LIFT[i]));
                 // 平移补偿左后角的旋转位移，使轴点停在原地
                 var pivot = new Vector3f(-.75f, 0, 0);
                 var offset = new Vector3f(pivot).sub(left.transform(pivot));
-                frames[Route.LEFT.ordinal()][i] = new Frame(new Quaternionf(facing).mul(left), facing.transform(offset));
+                frames[Route.LEFT.ordinal()][i] = new Frame(new Quaternionf(facing).mul(left), facing.transform(offset), 1);
                 frames[Route.REAR.ordinal()][i] = rearTilt(facing, REAR[i]);
                 frames[Route.UPRIGHT.ordinal()][i] = rearTilt(facing, UPRIGHT[i]);
             }
@@ -230,7 +245,8 @@ final class StockpotLid implements BlockEntityElement {
 
         private static Frame rearTilt(Quaternionf facing, Tilt tilt) {
             return new Frame(new Quaternionf(facing).rotateX(radians(-tilt.degrees())),
-                    facing.transform(new Vector3f(0, tilt.lift(), tilt.depth())));
+                    facing.transform(new Vector3f(0, tilt.height() - CLOSED_HEIGHT, tilt.rear() - CLOSED_REAR)),
+                    tilt.thickness());
         }
 
         private static float radians(int degrees) {
