@@ -40,3 +40,4 @@ millstone-animal-paused: "The animal has stopped pulling. Use shears to release 
 millstone-animal-method-disabled: "This attachment method is disabled."
 millstone-animal-type-disabled: "This mob type is not allowed to pull the millstone."
 millstone-animal-already-attached: "This millstone already has an animal."
+millstone-animal-leash-required: "Lead a mob to the millstone first."

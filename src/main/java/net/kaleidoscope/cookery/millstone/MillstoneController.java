@@ -28,10 +28,12 @@ import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
 
 import java.util.function.Consumer;
 
 final class MillstoneController extends FurnitureController {
+    private static final double LEASH_SEARCH_RANGE = 6;
     private static final Key LEAD = Key.of("minecraft:lead");
     private static final Key SHEARS = Key.of("minecraft:shears");
     private static final Key CHEST = Key.of("minecraft:chest");
@@ -97,11 +99,18 @@ final class MillstoneController extends FurnitureController {
         Key id = held.isEmpty() ? null : held.id();
         Object sound = null;
         boolean lead = LEAD.equals(id);
-        EntityType selection = lead ? animalPolicy.leadAnimal() : MillstoneAnimal.forEgg(id);
-        if (selection != null) {
+        EntityType selection = lead ? null : MillstoneAnimal.forEgg(id);
+        if (lead || selection != null) {
             if (lead ? !animalPolicy.allowLead() : !animalPolicy.allowEgg()) {
                 tell(player, "millstone-animal-method-disabled");
                 return InteractionResult.SUCCESS_AND_CANCEL;
+            }
+            if (lead && animal == null) {
+                selection = leashedAnimalType((org.bukkit.entity.Player) player.platformPlayer());
+                if (selection == null) {
+                    tell(player, "millstone-animal-leash-required");
+                    return InteractionResult.SUCCESS_AND_CANCEL;
+                }
             }
             Attachment result = attachAnimal(selection, player.canInstabuild() ? null : id);
             if (result == Attachment.ATTACHED) take(player, held, hand, 1);
@@ -154,6 +163,21 @@ final class MillstoneController extends FurnitureController {
         player.swingHand(hand);
         changed(sound);
         return InteractionResult.SUCCESS_AND_CANCEL;
+    }
+
+    private EntityType leashedAnimalType(org.bukkit.entity.Player player) {
+        var location = new Location(player.getWorld(), center.x, center.y, center.z);
+        EntityType closest = null;
+        double distance = LEASH_SEARCH_RANGE * LEASH_SEARCH_RANGE;
+        for (LivingEntity candidate : player.getWorld().getNearbyEntitiesByType(LivingEntity.class, location, LEASH_SEARCH_RANGE)) {
+            if (!candidate.isLeashed() || !player.equals(candidate.getLeashHolder())) continue;
+            double next = candidate.getLocation().distanceSquared(location);
+            if (next <= distance) {
+                closest = candidate.getType();
+                distance = next;
+            }
+        }
+        return closest;
     }
 
     Attachment attachAnimal(EntityType type, Key refund) {

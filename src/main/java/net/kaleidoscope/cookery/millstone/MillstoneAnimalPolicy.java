@@ -9,14 +9,15 @@ import java.util.List;
 import java.util.Set;
 
 public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead,
-                                    boolean allowEgg, EntityType leadAnimal) {
+                                    boolean allowEgg) {
     private static final Set<String> PREVIOUS_DEFAULT = Set.of("minecraft:donkey", "minecraft:mule", "minecraft:horse");
 
     public enum Mode { MOD, WHITELIST, BLACKLIST }
 
     public static boolean updateOldDefaults(SectionNode config) {
         if (config == null) return false;
-        boolean removedNote = config.removeSubNode("integration-note") != null;
+        boolean removedLegacy = config.removeSubNode("integration-note") != null;
+        removedLegacy |= config.removeSubNode("lead-animal") != null;
         var whitelist = config.getStringList(Route.from("whitelist"));
         if ("whitelist".equals(config.getValue(Route.from("mode"))) && whitelist.size() == PREVIOUS_DEFAULT.size()
                 && PREVIOUS_DEFAULT.containsAll(whitelist) && config.getStringList(Route.from("blacklist")).isEmpty()) {
@@ -25,7 +26,7 @@ public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead
             config.setSubNode("blacklist", List.of("minecraft:player"));
             return true;
         }
-        return removedNote;
+        return removedLegacy;
     }
 
     public static MillstoneAnimalPolicy load(SectionNode config) {
@@ -35,12 +36,9 @@ public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead
             case "blacklist" -> Mode.BLACKLIST;
             default -> throw new IllegalArgumentException("millstone-animals.mode must be mod, whitelist or blacklist");
         };
-        String lead = config.getStringOrDefault("minecraft:donkey", Route.from("lead-animal"));
-        EntityType leadAnimal = MobLists.type(lead);
-        if (!MillstoneAnimal.supports(leadAnimal)) throw new IllegalArgumentException("Invalid millstone-animals.lead-animal: " + lead);
         return new MillstoneAnimalPolicy(MobLists.load(config), mode,
                 config.getBooleanOrDefault(true, Route.from("allow-lead")),
-                config.getBooleanOrDefault(true, Route.from("allow-spawn-egg")), leadAnimal);
+                config.getBooleanOrDefault(true, Route.from("allow-spawn-egg")));
     }
 
     boolean allows(EntityType type) {

@@ -71,17 +71,17 @@ vanilla-leash:
 
 # 石磨动物独立于原版拴绳规则
 millstone-animals:
-  # mod 沿用模组的 1 格身高门槛，白名单可额外放行低于 1 格的受支持生物
-  # whitelist 只允许白名单，blacklist 放行不在黑名单中的受支持生物
-  # 黑名单始终优先。用完整 ID，例如 minecraft:cow
+  # mode 可选值，黑名单在三种模式下都优先
+  # mod（默认）：身高至少 1 格的受支持生物可上磨，白名单可额外放行小型生物
+  # whitelist：只允许白名单里的受支持生物
+  # blacklist：允许黑名单以外的所有受支持生物
+  # 名单使用完整 ID，例如 minecraft:cow
   mode: mod
   blacklist:
     - minecraft:player
   whitelist: []
-  # 拿原版拴绳右键石磨时，是否允许直接套上拉磨动物
+  # 拿拴绳右键石磨时，按玩家牵着且距离磨心最近的生物类型生成虚拟动物，范围 6 格
   allow-lead: true
-  # 拴绳入口使用的虚拟动物类型。白名单与黑名单对它照常生效
-  lead-animal: minecraft:donkey
   # 拿原版刷怪蛋右键石磨时，是否允许套上对应类型的虚拟动物
   allow-spawn-egg: true
   # 两个入口都设为 false 后，其他插件可用 Bukkit ServicesManager 获取
