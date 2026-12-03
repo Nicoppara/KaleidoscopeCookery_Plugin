@@ -71,9 +71,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         boolean removedReference = configured.removeSubNode("vanilla-mob-reference") != null;
         boolean migrateMobs = configured.getValue(Route.from("vanilla-leash")) == null
                 || configured.getValue(Route.from("millstone-animals")) == null;
-        boolean updatedAnimalDefaults = MillstoneAnimalPolicy.updateOldDefaults(configured.getSectionOrNull(Route.from("millstone-animals")));
+        boolean removedAnimalOptions = MillstoneAnimalPolicy.removeLegacyOptions(configured.getSectionOrNull(Route.from("millstone-animals")));
         var config = CookeryYaml.withDefaults(configured, defaults);
-        if (migrateMobs || removedReference || updatedAnimalDefaults) {
+        if (migrateMobs || removedReference || removedAnimalOptions) {
             try {
                 var path = getDataFolder().toPath().resolve("config.yml");
                 configured.save(path);

@@ -7,28 +7,14 @@ import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
 import org.bukkit.Location;
 
-import java.util.List;
-import java.util.Set;
-
 public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead,
                                     boolean allowEgg, boolean allowBabies) {
-    private static final Set<String> PREVIOUS_DEFAULT = Set.of("minecraft:donkey", "minecraft:mule", "minecraft:horse");
-
     public enum Mode { MOD, WHITELIST, BLACKLIST }
 
-    public static boolean updateOldDefaults(SectionNode config) {
+    public static boolean removeLegacyOptions(SectionNode config) {
         if (config == null) return false;
-        boolean removedLegacy = config.removeSubNode("integration-note") != null;
-        removedLegacy |= config.removeSubNode("lead-animal") != null;
-        var whitelist = config.getStringList(Route.from("whitelist"));
-        if ("whitelist".equals(config.getValue(Route.from("mode"))) && whitelist.size() == PREVIOUS_DEFAULT.size()
-                && PREVIOUS_DEFAULT.containsAll(whitelist) && config.getStringList(Route.from("blacklist")).isEmpty()) {
-            config.setSubNode("mode", "mod");
-            config.setSubNode("whitelist", List.of());
-            config.setSubNode("blacklist", List.of("minecraft:player"));
-            return true;
-        }
-        return removedLegacy;
+        boolean removedNote = config.removeSubNode("integration-note") != null;
+        return config.removeSubNode("lead-animal") != null || removedNote;
     }
 
     public static MillstoneAnimalPolicy load(SectionNode config) {

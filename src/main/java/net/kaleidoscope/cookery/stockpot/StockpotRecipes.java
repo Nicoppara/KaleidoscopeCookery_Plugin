@@ -21,8 +21,6 @@ import static net.kaleidoscope.cookery.config.CookeryYaml.key;
 import static net.kaleidoscope.cookery.config.CookeryYaml.section;
 
 public final class StockpotRecipes {
-    private record IngredientGroup(int amount, Set<Key> accepts) {}
-
     private final Map<String, CookingRecipe> catalog;
     private final Map<StockpotController.Liquid, Map<Integer, List<CookingRecipe>>> byLiquid;
     private final Set<Key> accepted;
@@ -44,7 +42,6 @@ public final class StockpotRecipes {
         var catalog = new LinkedHashMap<String, CookingRecipe>();
         var byLiquid = new EnumMap<StockpotController.Liquid, Map<Integer, List<CookingRecipe>>>(StockpotController.Liquid.class);
         Set<Key> accepted = new HashSet<>();
-        var signatures = new EnumMap<StockpotController.Liquid, Map<Set<IngredientGroup>, String>>(StockpotController.Liquid.class);
         for (Object rawName : recipes.value().keySet()) {
             String name = rawName.toString();
             var entry = section(recipes, name);
@@ -70,18 +67,10 @@ public final class StockpotRecipes {
             }
             var recipe = new CookingRecipe(name, ingredients, Map.copyOf(slots), CookingRecipe.result(entry),
                     0, 0, portions, liquidId, integer(entry, "cook-ticks", 1, Integer.MAX_VALUE));
-            // 查重忽略食材组和替换项的顺序，菜单仍使用原配置顺序
-            Set<IngredientGroup> signature = new HashSet<>();
-            for (var ingredient : ingredients) {
-                signature.add(new IngredientGroup(ingredient.amount(), Set.copyOf(ingredient.accepts())));
-            }
-            String duplicate = signatures.computeIfAbsent(liquid, ignored -> new HashMap<>())
-                    .putIfAbsent(signature, name);
-            if (duplicate != null) {
-                throw new IllegalArgumentException(entry.route() + " repeats " + duplicate);
-            }
-            byLiquid.computeIfAbsent(liquid, ignored -> new HashMap<>())
-                    .computeIfAbsent(portions, ignored -> new ArrayList<>()).add(recipe);
+            var candidates = byLiquid.computeIfAbsent(liquid, ignored -> new HashMap<>())
+                    .computeIfAbsent(portions, ignored -> new ArrayList<>());
+            CookingRecipe.checkOverlap(recipe, candidates, entry);
+            candidates.add(recipe);
             catalog.put(name, recipe);
             accepted.addAll(slots.keySet());
         }

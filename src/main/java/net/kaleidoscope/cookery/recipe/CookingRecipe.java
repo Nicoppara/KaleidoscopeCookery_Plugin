@@ -5,6 +5,7 @@ import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -36,6 +37,56 @@ public record CookingRecipe(String id, List<Ingredient> ingredients, Map<Key, In
             }
         }
         return true;
+    }
+
+    public static void checkOverlap(CookingRecipe recipe, List<CookingRecipe> candidates, SectionNode entry) {
+        for (CookingRecipe candidate : candidates) {
+            if (recipe.overlaps(candidate)) {
+                throw new IllegalArgumentException(entry.route() + " overlaps recipe " + candidate.id());
+            }
+        }
+    }
+
+    private boolean overlaps(CookingRecipe other) {
+        // 展开为最多九个份位，两个份位接受同一物品时才能配对
+        int[] otherPortions = new int[other.ingredients.size()];
+        int first = 0;
+        for (int slot = 0; slot < otherPortions.length; slot++) {
+            int amount = other.ingredients.get(slot).amount();
+            otherPortions[slot] = ((1 << amount) - 1) << first;
+            first += amount;
+        }
+        int[] options = new int[portions];
+        int portion = 0;
+        for (Ingredient ingredient : ingredients) {
+            int shares = 0;
+            for (Key item : ingredient.accepts()) {
+                int slot = other.slot(item);
+                if (slot >= 0) shares |= otherPortions[slot];
+            }
+            Arrays.fill(options, portion, portion + ingredient.amount(), shares);
+            portion += ingredient.amount();
+        }
+        int[] matched = new int[portions];
+        Arrays.fill(matched, -1);
+        int[] visited = new int[portions];
+        for (int i = 0; i < portions; i++) {
+            if (!matchPortion(i, options, matched, visited, i + 1)) return false;
+        }
+        return true;
+    }
+
+    private static boolean matchPortion(int portion, int[] options, int[] matched, int[] visited, int pass) {
+        for (int remaining = options[portion]; remaining != 0; remaining &= remaining - 1) {
+            int target = Integer.numberOfTrailingZeros(remaining);
+            if (visited[target] == pass) continue;
+            visited[target] = pass;
+            if (matched[target] == -1 || matchPortion(matched[target], options, matched, visited, pass)) {
+                matched[target] = portion;
+                return true;
+            }
+        }
+        return false;
     }
 
     public static Dish result(SectionNode entry) {

@@ -70,7 +70,9 @@ public record WokRecipes(int delay, int serveTicks, int burnTicks, double damage
             Dish dish = CookingRecipe.result(entry);
             var menu = new CookingRecipe(name, ingredients, Map.copyOf(slots), dish, stirs, maxStirs, total, null, 0);
             if (exact.size() != ingredients.size()) {
-                byPortions.computeIfAbsent(total, ignored -> new ArrayList<>()).add(menu);
+                var candidates = byPortions.computeIfAbsent(total, ignored -> new ArrayList<>());
+                CookingRecipe.checkOverlap(menu, candidates, entry);
+                candidates.add(menu);
             } else if (byIngredients.putIfAbsent(Map.copyOf(exact), dish) != null) {
                 throw new IllegalArgumentException(entry.route() + " repeats an ingredient combination");
             }
