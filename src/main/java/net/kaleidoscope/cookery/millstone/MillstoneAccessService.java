@@ -4,18 +4,18 @@ import net.kaleidoscope.cookery.api.MillstoneAccess;
 import net.momirealms.craftengine.bukkit.api.CraftEngineFurniture;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 
 import java.util.Objects;
 
 public record MillstoneAccessService(MillstoneAnimalPolicy policy) implements MillstoneAccess {
     @Override
-    public boolean canPull(EntityType type) {
-        return policy.allows(type);
+    public boolean canPull(Worker worker) {
+        var world = Bukkit.getWorlds().getFirst();
+        return policy.rejection(worker, world.getSpawnLocation()) == null;
     }
 
     @Override
-    public Attachment attach(Entity target, EntityType type) {
+    public Attachment attach(Entity target, Worker worker) {
         if (!Bukkit.isPrimaryThread()) throw new IllegalStateException("Millstone attach must run on the server thread");
         Objects.requireNonNull(target, "furniture");
         var furniture = CraftEngineFurniture.getLoadedFurnitureByMetaEntity(target);
@@ -23,6 +23,6 @@ public record MillstoneAccessService(MillstoneAnimalPolicy policy) implements Mi
         if (furniture == null || !(furniture.controller instanceof MillstoneController controller)) {
             return Attachment.NOT_A_LOADED_MILLSTONE;
         }
-        return controller.attachAnimal(type, null);
+        return controller.attachAnimal(worker, null);
     }
 }

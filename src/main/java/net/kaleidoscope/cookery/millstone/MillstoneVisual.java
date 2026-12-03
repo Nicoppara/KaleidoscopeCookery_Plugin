@@ -308,6 +308,9 @@ final class MillstoneVisual implements FurnitureElement {
         packets.add(ClientboundAddEntityPacketProxy.INSTANCE.newInstance(animalId, animalUuid,
                 pose.x(), pose.y(), pose.z(), 0, pose.yaw(), frame.animal().entityType(), 0, Vec3Proxy.ZERO, pose.yaw()));
         packets.add(animalMeta);
+        if (!frame.animal().initialMetadata().isEmpty()) {
+            packets.add(ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, frame.animal().initialMetadata()));
+        }
         if (frame.chest()) packets.add(chest());
     }
 

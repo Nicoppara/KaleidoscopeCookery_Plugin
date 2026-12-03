@@ -1,15 +1,17 @@
 package net.kaleidoscope.cookery.millstone;
 
 import net.kaleidoscope.cookery.config.MobLists;
+import net.kaleidoscope.cookery.api.MillstoneAccess.Attachment;
+import net.kaleidoscope.cookery.api.MillstoneAccess.Worker;
 import net.momirealms.craftengine.libraries.yaml.node.SectionNode;
 import net.momirealms.craftengine.libraries.yaml.route.Route;
-import org.bukkit.entity.EntityType;
+import org.bukkit.Location;
 
 import java.util.List;
 import java.util.Set;
 
 public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead,
-                                    boolean allowEgg) {
+                                    boolean allowEgg, boolean allowBabies) {
     private static final Set<String> PREVIOUS_DEFAULT = Set.of("minecraft:donkey", "minecraft:mule", "minecraft:horse");
 
     public enum Mode { MOD, WHITELIST, BLACKLIST }
@@ -38,16 +40,20 @@ public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead
         };
         return new MillstoneAnimalPolicy(MobLists.load(config), mode,
                 config.getBooleanOrDefault(true, Route.from("allow-lead")),
-                config.getBooleanOrDefault(true, Route.from("allow-spawn-egg")));
+                config.getBooleanOrDefault(true, Route.from("allow-spawn-egg")),
+                config.getBooleanOrDefault(false, Route.from("allow-babies")));
     }
 
-    boolean allows(EntityType type) {
-        if (!MillstoneAnimal.supports(type) || lists.blacklist().contains(type)) return false;
-        if (lists.whitelist().contains(type)) return true;
-        return switch (mode) {
-            case MOD -> MillstoneAnimal.of(type).height() >= 1;
+    Attachment rejection(Worker worker, Location location) {
+        var type = worker.type();
+        if (!MillstoneAnimal.supports(type) || lists.blacklist().contains(type)) return Attachment.DISALLOWED_TYPE;
+        if (mode != Mode.MOD && worker.baby() && !allowBabies) return Attachment.BABY_DISABLED;
+        if (lists.whitelist().contains(type)) return null;
+        boolean allowed = switch (mode) {
+            case MOD -> MillstoneAnimal.of(worker, location).height() >= 1;
             case BLACKLIST -> true;
             case WHITELIST -> false;
         };
+        return allowed ? null : Attachment.DISALLOWED_TYPE;
     }
 }

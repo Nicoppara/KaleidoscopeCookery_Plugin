@@ -1,6 +1,7 @@
 package net.kaleidoscope.cookery.millstone;
 
 import net.kaleidoscope.cookery.api.MillstoneAccess.Attachment;
+import net.kaleidoscope.cookery.api.MillstoneAccess.Worker;
 import net.kaleidoscope.cookery.item.ItemDrops;
 import net.kaleidoscope.cookery.message.CookeryMessages;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
@@ -25,6 +26,7 @@ import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EntityType;
@@ -99,16 +101,22 @@ final class MillstoneController extends FurnitureController {
         Key id = held.isEmpty() ? null : held.id();
         Object sound = null;
         boolean lead = LEAD.equals(id);
-        EntityType selection = lead ? null : MillstoneAnimal.forEgg(id);
-        if (lead || selection != null) {
+        EntityType egg = lead ? null : MillstoneAnimal.forEgg(id);
+        if (lead || egg != null) {
+            Worker selection = egg == null ? null : new Worker(egg, false);
             if (lead ? !animalPolicy.allowLead() : !animalPolicy.allowEgg()) {
                 tell(player, "millstone-animal-method-disabled");
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
             if (lead && animal == null) {
-                selection = leashedAnimalType((org.bukkit.entity.Player) player.platformPlayer());
-                if (selection == null) {
+                var carrier = leashedAnimal((org.bukkit.entity.Player) player.platformPlayer());
+                if (carrier == null) {
                     tell(player, "millstone-animal-leash-required");
+                    return InteractionResult.SUCCESS_AND_CANCEL;
+                }
+                selection = MillstoneAnimal.resolve(carrier);
+                if (selection == null) {
+                    tell(player, "millstone-animal-identity-required");
                     return InteractionResult.SUCCESS_AND_CANCEL;
                 }
             }
@@ -118,6 +126,7 @@ final class MillstoneController extends FurnitureController {
                 case ATTACHED -> "millstone-worker-bound";
                 case ALREADY_ATTACHED -> "millstone-animal-already-attached";
                 case DISALLOWED_TYPE -> "millstone-animal-type-disabled";
+                case BABY_DISABLED -> "millstone-animal-baby-disabled";
                 default -> "millstone-blocked";
             });
             if (result == Attachment.ATTACHED) player.swingHand(hand);
@@ -165,26 +174,32 @@ final class MillstoneController extends FurnitureController {
         return InteractionResult.SUCCESS_AND_CANCEL;
     }
 
-    private EntityType leashedAnimalType(org.bukkit.entity.Player player) {
-        var location = new Location(player.getWorld(), center.x, center.y, center.z);
-        EntityType closest = null;
+    private Location centerLocation() {
+        return new Location((World) center.world().platformWorld(), center.x, center.y, center.z);
+    }
+
+    private LivingEntity leashedAnimal(org.bukkit.entity.Player player) {
+        var location = centerLocation();
+        LivingEntity closest = null;
         double distance = LEASH_SEARCH_RANGE * LEASH_SEARCH_RANGE;
         for (LivingEntity candidate : player.getWorld().getNearbyEntitiesByType(LivingEntity.class, location, LEASH_SEARCH_RANGE)) {
             if (!candidate.isLeashed() || !player.equals(candidate.getLeashHolder())) continue;
             double next = candidate.getLocation().distanceSquared(location);
             if (next <= distance) {
-                closest = candidate.getType();
+                closest = candidate;
                 distance = next;
             }
         }
         return closest;
     }
 
-    Attachment attachAnimal(EntityType type, Key refund) {
+    Attachment attachAnimal(Worker worker, Key refund) {
         if (!loaded) return Attachment.NOT_A_LOADED_MILLSTONE;
         if (animal != null) return Attachment.ALREADY_ATTACHED;
-        if (!animalPolicy.allows(type)) return Attachment.DISALLOWED_TYPE;
-        animal = MillstoneAnimal.of(type);
+        var location = centerLocation();
+        Attachment rejected = animalPolicy.rejection(worker, location);
+        if (rejected != null) return rejected;
+        animal = MillstoneAnimal.of(worker, location);
         if (!refreshTrack()) {
             animal = null;
             return Attachment.BLOCKED;
@@ -432,7 +447,7 @@ final class MillstoneController extends FurnitureController {
         loaded = true;
         visual.open();
         if (animal != null) {
-            animalAllowed = animalPolicy.allows(animal.type());
+            animalAllowed = animalPolicy.rejection(animal.worker(), centerLocation()) == null;
             refreshTrack();
             if (animalAllowed) ticker.track(this);
             animalClicks.register(visual.animalId(), this);
@@ -479,7 +494,10 @@ final class MillstoneController extends FurnitureController {
     @Override
     public void saveCustomData(CompoundTag tag) {
         var state = new CompoundTag();
-        if (animal != null) state.putString("animal", animal.type().key().asString());
+        if (animal != null) {
+            state.putString("animal", animal.worker().type().key().asString());
+            if (animal.worker().baby()) state.putBoolean("animal_baby", true);
+        }
         if (harnessRefund != null) state.putString("harness", harnessRefund.asString());
         if (feed != null) {
             state.put("feed", feed.save());
@@ -499,8 +517,9 @@ final class MillstoneController extends FurnitureController {
         var state = tag.getCompound(DATA);
         if (state == null) return;
         String savedAnimal = state.getString("animal", "");
-        animal = savedAnimal.isEmpty() ? (state.getBoolean("bound", false) ? MillstoneAnimal.of(EntityType.DONKEY) : null)
-                : MillstoneAnimal.load(savedAnimal);
+        Worker worker = savedAnimal.isEmpty() ? (state.getBoolean("bound", false) ? new Worker(EntityType.DONKEY, false) : null)
+                : MillstoneAnimal.load(savedAnimal, state.getBoolean("animal_baby", false));
+        animal = worker == null ? null : MillstoneAnimal.of(worker, centerLocation());
         String refund = state.getString("harness", "");
         harnessRefund = refund.isEmpty() ? (state.getBoolean("lead", false) ? LEAD : null) : Key.of(refund);
         int version = state.getInt("item_version", VersionHelper.WORLD_VERSION);

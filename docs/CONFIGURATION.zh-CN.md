@@ -64,7 +64,7 @@ ingredients:
 
 `millstone-animals` 单独控制虚拟拉磨动物。默认 `mode: mod` 参考森罗厨房 1.7.0 的绑定条件，按 Minecraft 26.3 对应生物的默认身高判定，达到 1 格的受支持生物可拉磨。白名单可放行小型生物，黑名单优先。`mode: whitelist` 仅允许白名单，`mode: blacklist` 放行黑名单外的受支持生物。由于插件使用虚拟生物，玩家、盔甲架、人体模型和多段实体末影龙不可选。模组的专属速度表只配置研磨参数。
 
-`allow-lead` 控制拴绳右键石磨。石磨在磨心 6 格内选择玩家正在牵引且距离最近的生物，按它的类型套上虚拟动物。真实生物继续由玩家牵着，成功套磨时消耗手持的一根拴绳。`allow-spawn-egg` 控制原版刷怪蛋右键石磨。关闭两个玩家入口后，可以通过 API 采用其他上磨方式。改动配置后重启服务端。`vanilla-mob-reference` 是目标版本的对照表，供查询 ID 和默认行为。
+`allow-lead` 控制拴绳右键石磨。石磨在磨心 6 格内选择玩家正在牵引且距离最近的生物，按它的类型套上虚拟动物。真实生物继续由玩家牵着，成功套磨时消耗手持的一根拴绳。`allow-spawn-egg` 控制原版刷怪蛋右键石磨。关闭两个玩家入口后，可以通过 API 采用其他上磨方式。改动配置后重启服务端。配置末尾的注释是目标版本的成年体对照表。`allow-babies` 控制白名单与黑名单模式的幼体资格，默认关闭。模组模式按幼体身高判断。成年体拉磨速度减半，幼体拉磨用原有速度。
 
 ### 第三方上磨 API
 
@@ -78,7 +78,7 @@ if (millstone != null && millstone.canPull(EntityType.SHEEP)) {
 }
 ```
 
-接口位于 `net.kaleidoscope.cookery.api.MillstoneAccess`。`attach` 使用配置的石磨名单，返回已绑定、不允许的类型、磨道受阻等状态。调用方负责自定义入口的权限、道具和费用。配置改为禁止已绑定的动物时，重新加载区块或重启后动物停工，可以用剪刀解绑。
+接口位于 `net.kaleidoscope.cookery.api.MillstoneAccess`。用 `new MillstoneAccess.Worker(EntityType.SHEEP, true)` 可以指定幼体。默认牵引识别使用 Bukkit 年龄接口，刷怪蛋选择成年体。组合生物可通过 Bukkit `ServicesManager` 注册 `MillstoneMobResolver`，返回外观类型和年龄，或者在自定义入口直接传 `Worker`。解析器在上磨时调用一次，年龄写入存档。`attach` 使用配置的石磨名单，返回已绑定、不允许的类型、磨道受阻等状态。调用方负责自定义入口的权限、道具和费用。配置改为禁止已绑定的动物时，重新加载区块或重启后动物停工，可以用剪刀解绑。
 
 ## 石磨
 

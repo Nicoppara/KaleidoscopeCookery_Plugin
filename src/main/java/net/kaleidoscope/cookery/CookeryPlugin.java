@@ -68,17 +68,16 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
             }
         }
         var defaults = CookeryYaml.resource("config.yml");
-        var referenceRoute = Route.from("vanilla-mob-reference");
-        var reference = defaults.getValue(referenceRoute);
-        boolean refreshReference = !reference.equals(configured.getValue(referenceRoute));
+        boolean removedReference = configured.removeSubNode("vanilla-mob-reference") != null;
         boolean migrateMobs = configured.getValue(Route.from("vanilla-leash")) == null
                 || configured.getValue(Route.from("millstone-animals")) == null;
         boolean updatedAnimalDefaults = MillstoneAnimalPolicy.updateOldDefaults(configured.getSectionOrNull(Route.from("millstone-animals")));
-        if (refreshReference) configured.setSubNode("vanilla-mob-reference", reference);
         var config = CookeryYaml.withDefaults(configured, defaults);
-        if (migrateMobs || refreshReference || updatedAnimalDefaults) {
+        if (migrateMobs || removedReference || updatedAnimalDefaults) {
             try {
-                configured.save(getDataFolder().toPath().resolve("config.yml"));
+                var path = getDataFolder().toPath().resolve("config.yml");
+                configured.save(path);
+                if (removedReference || migrateMobs) CookeryYaml.appendMobReference(this, path);
             } catch (IOException error) {
                 getLogger().warning("Could not write mob settings to config.yml: " + error.getMessage());
             }

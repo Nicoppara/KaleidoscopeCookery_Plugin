@@ -11,6 +11,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -47,6 +49,16 @@ public final class CookeryYaml {
             }
         }
         return config;
+    }
+
+    public static void appendMobReference(JavaPlugin plugin, Path path) throws IOException {
+        String header = "# Paper 26.3 原版生物对照表（仅供查阅，按成年体）";
+        if (Files.readString(path).contains(header)) return;
+        try (var input = plugin.getResource("config.yml")) {
+            String resource = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+            int start = resource.indexOf(header);
+            if (start >= 0) Files.writeString(path, "\n" + resource.substring(start), StandardOpenOption.APPEND);
+        }
     }
 
     public static Map<String, String> messages(SectionNode source) {
