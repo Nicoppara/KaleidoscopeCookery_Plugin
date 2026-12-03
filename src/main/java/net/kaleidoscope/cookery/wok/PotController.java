@@ -60,6 +60,8 @@ final class PotController extends BlockEntityController implements RecipeStation
     private final List<Item> ingredients = new ArrayList<>(MAX_INGREDIENTS);
     private PotStage stage = PotStage.IDLE;
     private Item result = Item.empty();
+    private ListTag ingredientTags;
+    private CompoundTag resultTag;
     private Key carrier = AIR;
     private boolean oiled;
     private boolean heated;
@@ -133,6 +135,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         }
         if (main.isEmpty() && !ingredients.isEmpty()) {
             resumePreparation();
+            ingredientTags = null;
             Item extracted = ingredients.removeLast();
             Key id = extracted.id();
             ingredientStirs -= rules.effort(id);
@@ -158,6 +161,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         }
         if (ingredients.size() < MAX_INGREDIENTS) {
             resumePreparation();
+            ingredientTags = null;
             ingredients.add(main.copyWithCount(1));
             quantities.merge(mainId, 1, Integer::sum);
             if (slot >= 0) {
@@ -241,6 +245,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             reset();
         } else {
             result.count(result.count() - 1);
+            resultTag = null;
             changed();
         }
         action(player, InteractionHand.MAIN_HAND, WokSound.ITEM);
@@ -339,7 +344,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             return false;
         }
         built.count(result.isEmpty() ? 1 : result.count());
-        result = built;
+        setResult(built);
         carrier = dish.carrier();
         stage = next;
         currentTick = ticks;
@@ -362,12 +367,13 @@ final class PotController extends BlockEntityController implements RecipeStation
     }
 
     private void reset() {
+        ingredientTags = null;
         ingredients.clear();
         quantities.clear();
         if (selectedCounts != null) {
             Arrays.fill(selectedCounts, 0);
         }
-        result = Item.empty();
+        setResult(Item.empty());
         carrier = AIR;
         stage = PotStage.IDLE;
         stirs = 0;
@@ -444,6 +450,7 @@ final class PotController extends BlockEntityController implements RecipeStation
                 Key id = item.id();
                 int slot = next.slot(id);
                 if (slot < 0 || selectedCounts[slot] >= next.ingredients().get(slot).amount()) {
+                    ingredientTags = null;
                     iterator.remove();
                     drop(item);
                 } else {
@@ -571,8 +578,9 @@ final class PotController extends BlockEntityController implements RecipeStation
         } else {
             drop(result);
         }
+        ingredientTags = null;
         ingredients.clear();
-        result = Item.empty();
+        setResult(Item.empty());
         super.onRemove();
     }
 
@@ -586,14 +594,11 @@ final class PotController extends BlockEntityController implements RecipeStation
         data.putInt("stir_animation_ticks", stirringTicks);
         data.putInt("cooking_status", stage.saveId);
         data.putInt("current_tick", currentTick);
-        ListTag storedIngredients = new ListTag();
-        for (int i = 0; i < ingredients.size(); i++) {
-            storedIngredients.add(ingredients.get(i).toNBT());
-        }
-        data.put("ingredients", storedIngredients);
+        data.put("ingredients", ingredientTags());
         ListTag storedResults = new ListTag();
         if (!result.isEmpty()) {
-            storedResults.add(result.toNBT());
+            if (resultTag == null) resultTag = result.toNBT();
+            storedResults.add(resultTag);
         }
         data.put("results", storedResults);
         if (recipe != null && stage == PotStage.COOKING) {
@@ -615,6 +620,7 @@ final class PotController extends BlockEntityController implements RecipeStation
             return;
         }
         int version = data.getInt("data_version", Config.itemDataFixerUpperFallbackVersion());
+        ingredientTags = null;
         ingredients.clear();
         quantities.clear();
         selected = rules.catalog().get(data.getString("selected_recipe", ""));
@@ -636,8 +642,8 @@ final class PotController extends BlockEntityController implements RecipeStation
             }
         }
         ListTag storedResults = data.getList("results");
-        result = storedResults == null || storedResults.isEmpty()
-                ? Item.empty() : readItem(storedResults.iterator().next(), version);
+        setResult(storedResults == null || storedResults.isEmpty()
+                ? Item.empty() : readItem(storedResults.iterator().next(), version));
         carrier = Key.of(data.getString("carrier", AIR.asString()));
         oiled = data.getBoolean("has_oil", oiled);
         seed = data.getLong("seed", seed);
@@ -668,6 +674,20 @@ final class PotController extends BlockEntityController implements RecipeStation
         }
         element.refreshPackets();
         element.refreshHints();
+    }
+
+    private void setResult(Item next) {
+        result = next;
+        resultTag = null;
+    }
+
+    private ListTag ingredientTags() {
+        if (ingredientTags == null) {
+            var encoded = new ListTag();
+            for (Item ingredient : ingredients) encoded.add(ingredient.toNBT());
+            ingredientTags = encoded;
+        }
+        return ingredientTags;
     }
 
     private static Item readItem(Tag tag, int version) {

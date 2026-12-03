@@ -58,6 +58,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     private final SleepingBlockEntityTicker<ChoppingController> ticker =
             new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.advanceMotion());
     private Item ingredient = Item.empty();
+    private CompoundTag ingredientTag;
     private ChoppingAssets.Food food;
     private int cuts;
     private int motionTicks;
@@ -89,7 +90,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         if (!ingredient.isEmpty()) {
             if (held.isEmpty()) {
                 Item taken = ingredient;
-                ingredient = Item.empty();
+                setIngredient(Item.empty());
                 clearDisplay();
                 flush();
                 changed();
@@ -104,7 +105,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
                 if (cuts < FINAL_CUT) {
                     showSplit(true);
                 } else {
-                    ingredient = Item.empty();
+                    setIngredient(Item.empty());
                     clearDisplay();
                 }
                 flushCut(seam);
@@ -117,7 +118,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
             if (next == null) {
                 return false;
             }
-            ingredient = held.copyWithCount(1);
+            setIngredient(held.copyWithCount(1));
             food = next;
             cuts = 0;
             lastCut = Integer.MIN_VALUE;
@@ -259,6 +260,11 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         TrackedPlayers.forEach(blockEntity, display::update);
     }
 
+    private void setIngredient(Item next) {
+        ingredient = next;
+        ingredientTag = null;
+    }
+
     private void changed() {
         blockEntity.world.blockEntityChanged(blockEntity.pos);
     }
@@ -304,7 +310,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         if (!ingredient.isEmpty()) {
             var pos = blockEntity.pos;
             ItemDrops.spawn(blockEntity.world.world().minecraftWorld(), pos.x() + .5, pos.y() + .21, pos.z() + .5, ingredient);
-            ingredient = Item.empty();
+            setIngredient(Item.empty());
             clearDisplay();
             flush();
         }
@@ -314,7 +320,8 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
     @Override
     public void saveCustomData(CompoundTag data) {
         if (!ingredient.isEmpty()) {
-            data.put("board_ingredient", ingredient.toNBT());
+            if (ingredientTag == null) ingredientTag = ingredient.toNBT();
+            data.put("board_ingredient", ingredientTag);
             data.putInt("board_cuts", cuts);
             data.putInt("board_data_version", VersionHelper.WORLD_VERSION);
         }
@@ -331,7 +338,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         if (stack == null) {
             return;
         }
-        ingredient = ItemStackUtils.wrap(stack);
+        setIngredient(ItemStackUtils.wrap(stack));
         if (!ingredient.isEmpty()) {
             food = assets.food(ingredient.id());
             if (food != null) {

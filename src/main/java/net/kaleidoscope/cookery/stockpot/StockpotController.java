@@ -102,6 +102,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private int untilSimmerEffect;
     private boolean heated;
     private Item result = Item.empty();
+    private ListTag ingredientTags;
+    private CompoundTag resultTag;
     private Key carrier = AIR;
 
     StockpotController(BlockEntity entity, Plugin plugin, CookeryMessages messages, RecipeMenu menu,
@@ -209,6 +211,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
 
     private void useIngredient(Player player, Item held, Key id) {
         if (held.isEmpty()) {
+            ingredientTags = null;
             Item extracted = ingredients.removeLast();
             counts.compute(extracted.id(), (key, amount) -> amount == 1 ? null : amount - 1);
             player.giveItem(extracted, false);
@@ -226,6 +229,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
             Item added = held.copyWithCount(1);
             int slotIndex = ingredients.size();
+            ingredientTags = null;
             ingredients.add(added);
             counts.merge(id, 1, Integer::sum);
             food.add(slotIndex, added);
@@ -244,10 +248,11 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         if (!held.isEmpty() && !player.canInstabuild()) {
             held.shrink(1);
         }
-        player.giveItem(result, false);
-        result = Item.empty();
+        Item served = result;
+        setResult(Item.empty());
         carrier = AIR;
         liquid = null;
+        player.giveItem(served, false);
         refreshHints();
         updateSurface();
         StockpotEffects.SERVE.play(blockEntity);
@@ -336,8 +341,9 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             if (cooked == null || cooked.isEmpty()) {
                 plugin.getLogger().warning("Cannot build stockpot item " + batchDish.item() + " at " + blockEntity.pos);
             } else {
-                result = cooked;
+                setResult(cooked);
                 carrier = batchDish.carrier();
+                ingredientTags = null;
                 ingredients.clear();
                 counts.clear();
                 food.refresh(ingredients);
@@ -406,6 +412,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
                 Key id = item.id();
                 int slot = recipe.slot(id);
                 if (slot < 0 || portions[slot] >= recipe.ingredients().get(slot).amount()) {
+                    ingredientTags = null;
                     iterator.remove();
                     drop(item);
                 } else {
@@ -565,11 +572,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             tag.putString("stockpot_recipe", selected.id());
         }
         if (!ingredients.isEmpty()) {
-            ListTag stored = new ListTag();
-            for (int i = 0; i < ingredients.size(); i++) {
-                stored.add(ingredients.get(i).toNBT());
-            }
-            tag.put("stockpot_ingredients", stored);
+            tag.put("stockpot_ingredients", ingredientTags());
             tag.putInt("stockpot_remaining", remaining);
             if (batchDish != null && remaining > 0) {
                 tag.putString("stockpot_batch_item", batchDish.item().asString());
@@ -577,7 +580,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
         }
         if (!result.isEmpty()) {
-            tag.put("stockpot_result", result.toNBT());
+            if (resultTag == null) resultTag = result.toNBT();
+            tag.put("stockpot_result", resultTag);
             tag.putString("stockpot_carrier", carrier.asString());
         }
     }
@@ -596,6 +600,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         remaining = Math.max(0, tag.getInt("stockpot_remaining", 0));
         int version = tag.getInt("stockpot_data_version", Config.itemDataFixerUpperFallbackVersion());
         ListTag stored = tag.getList("stockpot_ingredients");
+        ingredientTags = null;
         ingredients.clear();
         counts.clear();
         if (stored != null) {
@@ -608,7 +613,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
         }
         Tag storedResult = tag.get("stockpot_result");
-        result = storedResult == null ? Item.empty() : readItem(storedResult, version);
+        setResult(storedResult == null ? Item.empty() : readItem(storedResult, version));
         carrier = Key.of(tag.getString("stockpot_carrier", AIR.asString()));
         if (remaining > 0 && liquid != null && !ingredients.isEmpty() && result.isEmpty()) {
             // 旧档只有剩余时间，恢复时按现有规则匹配一次
@@ -621,6 +626,20 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         }
         surface.restore(liquid, !result.isEmpty());
         lid.restore(closed);
+    }
+
+    private void setResult(Item next) {
+        result = next;
+        resultTag = null;
+    }
+
+    private ListTag ingredientTags() {
+        if (ingredientTags == null) {
+            var encoded = new ListTag();
+            for (Item ingredient : ingredients) encoded.add(ingredient.toNBT());
+            ingredientTags = encoded;
+        }
+        return ingredientTags;
     }
 
     private static Item readItem(Tag tag, int version) {

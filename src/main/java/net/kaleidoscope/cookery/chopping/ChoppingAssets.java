@@ -1,6 +1,9 @@
 package net.kaleidoscope.cookery.chopping;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonSerializer;
 
 import net.kaleidoscope.cookery.config.CookeryYaml;
 import net.momirealms.craftengine.bukkit.api.event.AsyncResourcePackCacheEvent;
@@ -33,7 +36,14 @@ public final class ChoppingAssets implements Listener {
     static final String PIECE_MODEL = "kaleidoscopecookery:chop/piece";
     private static final String ASSETS = "assets/kaleidoscopecookery/";
     private static final LocalDateTime ZIP_TIME = LocalDateTime.of(2000, 1, 1, 0, 0);
-    private static final Gson GSON = new Gson();
+    // ZIP 时间戳与 JSON 键顺序固定，配置不变时保留资源包摘要
+    private static final Gson GSON = new GsonBuilder()
+            .registerTypeHierarchyAdapter(Map.class, (JsonSerializer<Map<String, ?>>) (fields, type, context) -> {
+                var object = new JsonObject();
+                new TreeMap<>(fields).forEach((key, value) -> object.add(key, context.serialize(value)));
+                return object;
+            })
+            .create();
 
     enum Slice {
         LEFT(0, 6), RIGHT(6, 16), MIDDLE(6, 10), END(10, 16);
