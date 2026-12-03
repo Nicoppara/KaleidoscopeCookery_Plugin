@@ -56,32 +56,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onLoad() {
-        var configured = CookeryYaml.loadSetting(this, "config.yml");
-        var oldHints = configured.getSectionOrNull(Route.from("pot", "hints"));
-        if (oldHints != null) {
-            // 旧配置的提示选项继续生效，新位置的显式值优先
-            var current = configured.getSectionOrNull(Route.from("hints"));
-            if (current == null) {
-                configured.setSubNode("hints", oldHints.representValue());
-            } else {
-                CookeryYaml.withDefaults(current, oldHints);
-            }
-        }
-        var defaults = CookeryYaml.resource("config.yml");
-        boolean removedReference = configured.removeSubNode("vanilla-mob-reference") != null;
-        boolean migrateMobs = configured.getValue(Route.from("vanilla-leash")) == null
-                || configured.getValue(Route.from("millstone-animals")) == null;
-        boolean removedAnimalOptions = MillstoneAnimalPolicy.removeLegacyOptions(configured.getSectionOrNull(Route.from("millstone-animals")));
-        var config = CookeryYaml.withDefaults(configured, defaults);
-        if (migrateMobs || removedReference || removedAnimalOptions) {
-            try {
-                var path = getDataFolder().toPath().resolve("config.yml");
-                configured.save(path);
-                if (removedReference || migrateMobs) CookeryYaml.appendMobReference(this, path);
-            } catch (IOException error) {
-                getLogger().warning("Could not write mob settings to config.yml: " + error.getMessage());
-            }
-        }
+        var config = CookeryYaml.loadSetting(this, "config.yml");
         var millstonePolicy = MillstoneAnimalPolicy.load(CookeryYaml.section(config, "millstone-animals"));
         millstoneAccess = new MillstoneAccessService(millstonePolicy);
         var vanillaLeash = CookeryYaml.section(config, "vanilla-leash");

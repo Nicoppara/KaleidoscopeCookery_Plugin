@@ -40,7 +40,6 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     private final StockpotRecipes rules;
     private final StockpotTargets targets;
     private final Property<Direction> facing;
-    private final Property<Boolean> lid;
     private final Property<Boolean> base;
     private int controllerId;
 
@@ -56,7 +55,6 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         this.targets = targets;
         this.rules = rules;
         facing = BlockBehaviorFactory.getProperty(path, block, "facing", Direction.class);
-        lid = BlockBehaviorFactory.getProperty(path, block, "has_lid", Boolean.class);
         base = BlockBehaviorFactory.getProperty(path, block, "has_base", Boolean.class);
     }
 
@@ -122,7 +120,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
 
     @Override
     public BlockEntityController createBlockEntityController(BlockEntity entity) {
-        return new StockpotController(entity, plugin, messages, menu, hints, ingredients, targets, rules, lid,
+        return new StockpotController(entity, plugin, messages, menu, hints, ingredients, targets, rules,
                 entity.blockState.get(facing));
     }
 }

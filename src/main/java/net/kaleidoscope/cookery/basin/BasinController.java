@@ -88,9 +88,8 @@ final class BasinController extends BlockEntityController {
         InteractionHand hand = useOff ? OFF : MAIN;
         Key id = useOff ? offId : held.isEmpty() ? null : held.id();
         boolean plainShovel = shovel.equals(id);
-        boolean wetShovel = oiledShovel.equals(id)
-                || plainShovel && held.itemModel().orElse("").equals(oiledShovel.asString());
-        if (STICK.equals(id) || plainShovel && !wetShovel && sneaking) {
+        boolean wetShovel = oiledShovel.equals(id);
+        if (STICK.equals(id) || plainShovel && sneaking) {
             act(player, hand, BasinEffects.TAP);
         } else if (closed) {
             toggle(player);
@@ -319,7 +318,6 @@ final class BasinController extends BlockEntityController {
 
     @Override
     public void loadCustomData(CompoundTag tag) {
-        // 复用旧盆的载入字段，无需重写世界存档
         CompoundTag data = tag.getCompound(DATA_KEY);
         if (data != null) {
             oilCount = Math.clamp(data.getInt("oil_count", 0), 0, capacity);

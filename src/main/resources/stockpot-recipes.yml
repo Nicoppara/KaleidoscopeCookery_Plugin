@@ -9,8 +9,8 @@ recipes:
     liquid: minecraft:water_bucket
     cook-ticks: 100
     ingredients:
-      minecraft:brown_mushroom: 1
-      minecraft:red_mushroom: 1
+      - {amount: 1, accepts: [minecraft:brown_mushroom]}
+      - {amount: 1, accepts: [minecraft:red_mushroom]}
     result:
       item: minecraft:mushroom_stew
       carrier: minecraft:bowl
@@ -28,7 +28,7 @@ recipes:
     liquid: minecraft:lava_bucket
     cook-ticks: 80
     ingredients:
-      minecraft:potato: 1
+      - {amount: 1, accepts: [minecraft:potato]}
     result:
       item: minecraft:baked_potato
       carrier: minecraft:air

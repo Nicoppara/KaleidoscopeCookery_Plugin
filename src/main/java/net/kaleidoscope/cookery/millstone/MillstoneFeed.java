@@ -89,13 +89,13 @@ final class MillstoneFeed implements InventoryHolder {
         return entries;
     }
 
-    void load(ListTag entries, int version) {
+    void load(ListTag entries) {
         for (var tag : entries) {
             if (!(tag instanceof CompoundTag entry)) continue;
             int slot = entry.getInt("slot", -1);
             var item = entry.get("item");
             if (slot < 0 || slot >= savedSlots.length || item == null) continue;
-            Object stack = ItemStackUtils.parseMinecraftItem(item, version);
+            Object stack = ItemStackUtils.parseMinecraftItem(item);
             if (stack != null) {
                 ContainerProxy.INSTANCE.setItem(container, slot, stack);
                 savedSlots[slot] = null;

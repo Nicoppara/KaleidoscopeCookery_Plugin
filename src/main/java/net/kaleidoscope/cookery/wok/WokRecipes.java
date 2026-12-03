@@ -90,8 +90,7 @@ public record WokRecipes(int delay, int serveTicks, int burnTicks, double damage
                 integer(pot, "burn-ticks", 1, Integer.MAX_VALUE),
                 chance, integer(pot, "animation-chunk-radius", 0, 32),
                 new Dish(key(pot.getString(Route.from("burnt-result"))), key(pot.getString(Route.from("burnt-carrier")))),
-                new Dish(key(pot.getStringOrDefault("kaleidoscopecookery:suspicious_stir_fry", Route.from("failed-result"))),
-                        key(pot.getStringOrDefault("minecraft:bowl", Route.from("failed-carrier")))),
+                new Dish(key(pot.getString(Route.from("failed-result"))), key(pot.getString(Route.from("failed-carrier")))),
                 Map.copyOf(byIngredients), Map.copyOf(byPortions), Collections.unmodifiableMap(catalog), Map.copyOf(foods));
     }
 

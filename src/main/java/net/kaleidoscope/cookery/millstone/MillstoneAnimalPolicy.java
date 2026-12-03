@@ -11,12 +11,6 @@ public record MillstoneAnimalPolicy(MobLists lists, Mode mode, boolean allowLead
                                     boolean allowEgg, boolean allowBabies) {
     public enum Mode { MOD, WHITELIST, BLACKLIST }
 
-    public static boolean removeLegacyOptions(SectionNode config) {
-        if (config == null) return false;
-        boolean removedNote = config.removeSubNode("integration-note") != null;
-        return config.removeSubNode("lead-animal") != null || removedNote;
-    }
-
     public static MillstoneAnimalPolicy load(SectionNode config) {
         Mode mode = switch (config.getStringOrDefault("mod", Route.from("mode"))) {
             case "mod" -> Mode.MOD;

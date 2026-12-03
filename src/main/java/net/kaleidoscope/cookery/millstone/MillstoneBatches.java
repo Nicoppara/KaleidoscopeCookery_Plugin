@@ -91,16 +91,16 @@ final class MillstoneBatches {
         return list;
     }
 
-    void load(ListTag list, int version) {
+    void load(ListTag list) {
         for (var element : list) {
             if (!(element instanceof CompoundTag tag) || occupied == POSITIONS) break;
-            restore(MillstoneController.item(tag, "input", version), tag.getInt("count", 0),
-                    MillstoneController.item(tag, "result", version), tag.getInt("units", 1),
+            restore(MillstoneController.item(tag, "input"), tag.getInt("count", 0),
+                    MillstoneController.item(tag, "result"), tag.getInt("units", 1),
                     tag.getInt("steps", MillstoneTrack.STEPS));
         }
     }
 
-    void restore(Item sample, int count, Item result, int units, int steps) {
+    private void restore(Item sample, int count, Item result, int units, int steps) {
         int capped = Math.min(count, (POSITIONS - occupied) * PER_POSITION);
         if (!sample.isEmpty() && !result.isEmpty() && capped > 0) {
             add(new Batch(sample.count() == 1 ? sample : sample.copyWithCount(1), capped, result,

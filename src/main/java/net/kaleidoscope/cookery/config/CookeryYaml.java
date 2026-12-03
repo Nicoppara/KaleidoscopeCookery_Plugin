@@ -11,8 +11,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -34,30 +32,6 @@ public final class CookeryYaml {
             return YAML.loadFromResource(CookeryYaml.class.getClassLoader(), name);
         } catch (IOException | RuntimeException error) {
             throw new IllegalStateException("Cannot load bundled " + name, error);
-        }
-    }
-
-    // 启动时补齐缺项，保留磁盘上的配置内容和注释
-    public static SectionNode withDefaults(SectionNode config, SectionNode defaults) {
-        for (var entry : defaults.value().entrySet()) {
-            var current = config.value().get(entry.getKey());
-            var fallback = entry.getValue();
-            if (current == null || current.value() == null) {
-                config.setSubNode(entry.getKey(), fallback.representValue());
-            } else if (current instanceof SectionNode section && fallback instanceof SectionNode defaultSection) {
-                withDefaults(section, defaultSection);
-            }
-        }
-        return config;
-    }
-
-    public static void appendMobReference(JavaPlugin plugin, Path path) throws IOException {
-        String header = "# Paper 26.3 原版生物对照表（仅供查阅，按成年体）";
-        if (Files.readString(path).contains(header)) return;
-        try (var input = plugin.getResource("config.yml")) {
-            String resource = new String(input.readAllBytes(), StandardCharsets.UTF_8);
-            int start = resource.indexOf(header);
-            if (start >= 0) Files.writeString(path, "\n" + resource.substring(start), StandardOpenOption.APPEND);
         }
     }
 

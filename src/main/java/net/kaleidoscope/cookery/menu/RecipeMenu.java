@@ -184,14 +184,11 @@ public final class RecipeMenu {
                 if (preview.dish().carrier().equals(EMPTY_HAND)) {
                     carrier.editMeta(meta -> meta.itemName(Component.text(messages.text(player, "menu-empty-hand"))));
                 }
-                ItemStack liquid = preview.liquid() == null ? null : icon(preview.liquid());
-                List<Component> details = new ArrayList<>(2);
-                detail(layout.carrier(), carrier, details);
-                if (liquid != null) {
-                    detail(layout.liquid(), liquid, details);
+                detail(layout.carrier(), carrier);
+                if (preview.liquid() != null) {
+                    detail(layout.liquid(), icon(preview.liquid()));
                 }
-                frame[layout.resultSlot()] = styledItem(layout.resultStyle(), result, preview, 1,
-                        null, null, true, false, details);
+                put(layout.resultSlot(), layout.resultStyle(), result, preview, 1, null);
                 int index = 0;
                 for (var ingredient : preview.ingredients()) {
                     renderIngredient(index, ingredient);
@@ -200,16 +197,11 @@ public final class RecipeMenu {
             }
             widget(layout.controls().get("previous"), page > 0, () -> page(page - 1));
             widget(layout.controls().get("next"), page + 1 < pages(), () -> page(page + 1));
-            RecipeMenuLayout.Widget pageWidget = layout.controls().get("page");
-            if (pageWidget != null) {
-                widget(pageWidget, true, null);
-            }
             widget(layout.controls().get("confirm"), preview != null, () -> choose(preview));
             widget(layout.controls().get("clear"), preview != null || pot.selectedRecipe() != null, this::clear);
             layout.extras().forEach(widget -> widget(widget, true, null));
 
-            Component nextTitle = TEXT.deserialize(layout.title(), vars(preview, Component.empty(), 1),
-                    Placeholder.component("favorite_overlay", Component.empty()));
+            Component nextTitle = TEXT.deserialize(layout.title(), vars(preview, Component.empty(), 1));
             if (!nextTitle.equals(title)) {
                 title = nextTitle;
                 window.setTitle(title);
@@ -220,13 +212,7 @@ public final class RecipeMenu {
             syncRotation();
         }
 
-        private void detail(RecipeMenuLayout.Detail detail, ItemStack icon, List<Component> fallback) {
-            if (detail == null) {
-                if (!icon.isEmpty()) {
-                    fallback.add(icon.effectiveName().color(NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-                }
-                return;
-            }
+        private void detail(RecipeMenuLayout.Detail detail, ItemStack icon) {
             put(detail.slot(), detail.style(), icon, preview, 1, null);
         }
 
@@ -327,19 +313,13 @@ public final class RecipeMenu {
 
         private Item styledItem(RecipeMenuLayout.Style style, ItemStack icon, CookingRecipe recipe,
                                 int amount, Runnable action, Runnable rightClick, boolean enabled, boolean complete) {
-            return styledItem(style, icon, recipe, amount, action, rightClick, enabled, complete, List.of());
-        }
-
-        private Item styledItem(RecipeMenuLayout.Style style, ItemStack icon, CookingRecipe recipe, int amount,
-                                Runnable action, Runnable rightClick, boolean enabled, boolean complete,
-                                List<Component> extraLore) {
             if (icon.isEmpty()) {
                 return Item.empty();
             }
             Component name = icon.effectiveName();
             if (style.item() != null && !style.item().asString().equals("minecraft:air")
                     && (style == layout.resultStyle() || style == layout.ingredientStyle() || style == layout.recipeStyle()
-                    || layout.carrier() != null && style == layout.carrier().style()
+                    || style == layout.carrier().style()
                     || layout.liquid() != null && style == layout.liquid().style())) {
                 icon = icon(style.item());
                 if (icon.isEmpty()) {
@@ -357,11 +337,6 @@ public final class RecipeMenu {
                 if (style.lore() != null) {
                     meta.lore(style.lore().stream().map(line -> TEXT.deserialize(line, vars)
                             .decoration(TextDecoration.ITALIC, false)).toList());
-                }
-                if (!extraLore.isEmpty()) {
-                    List<Component> lore = new ArrayList<>(meta.lore() == null ? List.of() : meta.lore());
-                    lore.addAll(extraLore);
-                    meta.lore(lore);
                 }
                 if (style.hideTooltip()) {
                     meta.setHideTooltip(true);

@@ -51,9 +51,6 @@ items:
             has_base:
               type: boolean
               default: false
-            has_lid:
-              type: boolean
-              default: true
           appearances:
             north_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: body}}
             north_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 180, model: base}}
@@ -64,22 +61,14 @@ items:
             west_body: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: body}}
             west_base: {template: 'kaleidoscopecookery:stockpot/appearance', arguments: {yaw: 90, model: base}}
           variants:
-            facing=north,has_base=false,has_lid=false: {appearance: north_body}
-            facing=north,has_base=false,has_lid=true: {appearance: north_body}
-            facing=north,has_base=true,has_lid=false: {appearance: north_base}
-            facing=north,has_base=true,has_lid=true: {appearance: north_base}
-            facing=south,has_base=false,has_lid=false: {appearance: south_body}
-            facing=south,has_base=false,has_lid=true: {appearance: south_body}
-            facing=south,has_base=true,has_lid=false: {appearance: south_base}
-            facing=south,has_base=true,has_lid=true: {appearance: south_base}
-            facing=east,has_base=false,has_lid=false: {appearance: east_body}
-            facing=east,has_base=false,has_lid=true: {appearance: east_body}
-            facing=east,has_base=true,has_lid=false: {appearance: east_base}
-            facing=east,has_base=true,has_lid=true: {appearance: east_base}
-            facing=west,has_base=false,has_lid=false: {appearance: west_body}
-            facing=west,has_base=false,has_lid=true: {appearance: west_body}
-            facing=west,has_base=true,has_lid=false: {appearance: west_base}
-            facing=west,has_base=true,has_lid=true: {appearance: west_base}
+            facing=north,has_base=false: {appearance: north_body}
+            facing=north,has_base=true: {appearance: north_base}
+            facing=south,has_base=false: {appearance: south_body}
+            facing=south,has_base=true: {appearance: south_base}
+            facing=east,has_base=false: {appearance: east_body}
+            facing=east,has_base=true: {appearance: east_base}
+            facing=west,has_base=false: {appearance: west_body}
+            facing=west,has_base=true: {appearance: west_base}
 
   kaleidoscopecookery:display/stockpot/body:
     material: paper

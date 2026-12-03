@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static net.kaleidoscope.cookery.config.CookeryYaml.integer;
+import static net.kaleidoscope.cookery.config.CookeryYaml.section;
 import static net.kaleidoscope.cookery.config.CookeryYaml.key;
 
 public record CookingRecipe(String id, List<Ingredient> ingredients, Map<Key, Integer> slots, Dish dish,
@@ -90,36 +90,26 @@ public record CookingRecipe(String id, List<Ingredient> ingredients, Map<Key, In
     }
 
     public static Dish result(SectionNode entry) {
-        var result = entry.getSectionOrNull(Route.from("result"));
-        // 早期配置把容器写在菜谱同一层
-        return result == null
-                ? new Dish(key(entry.getString(Route.from("result"))), key(entry.getStringOrDefault("minecraft:air", Route.from("carrier"))))
-                : new Dish(key(result.getString(Route.from("item"))), key(result.getStringOrDefault("minecraft:air", Route.from("carrier"))));
+        var result = section(entry, "result");
+        return new Dish(key(result.getString(Route.from("item"))),
+                key(result.getStringOrDefault("minecraft:air", Route.from("carrier"))));
     }
 
     public static List<Ingredient> ingredients(SectionNode entry) {
         List<Ingredient> ingredients = new ArrayList<>();
-        var fixed = entry.getSectionOrNull(Route.from("ingredients"));
-        if (fixed != null) {
-            for (Object rawId : fixed.value().keySet()) {
-                String id = rawId.toString();
-                ingredients.add(new Ingredient(List.of(key(id)), integer(fixed, id, 1, MAX_PORTIONS)));
+        for (Map<?, ?> row : entry.getMapList(Route.from("ingredients"))) {
+            if (!(row.get("amount") instanceof Integer amount) || amount < 1 || amount > MAX_PORTIONS
+                    || !(row.get("accepts") instanceof List<?> accepted) || accepted.isEmpty()) {
+                throw new IllegalArgumentException(entry.route() + ".ingredients requires amount and accepts");
             }
-        } else {
-            for (Map<?, ?> row : entry.getMapList(Route.from("ingredients"))) {
-                if (!(row.get("amount") instanceof Integer amount) || amount < 1 || amount > MAX_PORTIONS
-                        || !(row.get("accepts") instanceof List<?> accepted) || accepted.isEmpty()) {
-                    throw new IllegalArgumentException(entry.route() + ".ingredients requires amount and accepts");
+            List<Key> keys = new ArrayList<>(accepted.size());
+            for (Object value : accepted) {
+                if (!(value instanceof String id)) {
+                    throw new IllegalArgumentException(entry.route() + ".ingredients requires item IDs");
                 }
-                List<Key> keys = new ArrayList<>(accepted.size());
-                for (Object value : accepted) {
-                    if (!(value instanceof String id)) {
-                        throw new IllegalArgumentException(entry.route() + ".ingredients requires item IDs");
-                    }
-                    keys.add(key(id));
-                }
-                ingredients.add(new Ingredient(List.copyOf(keys), amount));
+                keys.add(key(id));
             }
+            ingredients.add(new Ingredient(List.copyOf(keys), amount));
         }
         if (ingredients.isEmpty()) {
             throw new IllegalArgumentException(entry.route() + " must use 1–9 portions");

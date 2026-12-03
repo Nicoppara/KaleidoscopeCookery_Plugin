@@ -19,9 +19,7 @@ import net.momirealms.craftengine.core.entity.EquipmentSlot;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
-import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
@@ -184,7 +182,9 @@ final class PotController extends BlockEntityController implements RecipeStation
             return true;
         }
         if (tool.equals(OILED_SHOVEL)) {
-            player.setItemInHand(hand, held.transmuteCopy(SHOVEL));
+            Item dry = Item.byId(SHOVEL);
+            if (dry == null || dry.isEmpty()) return false;
+            player.setItemInHand(hand, held.mergeCopy(dry));
         } else {
             takeOne(player, hand, held);
         }
@@ -587,7 +587,6 @@ final class PotController extends BlockEntityController implements RecipeStation
     @Override
     public void saveCustomData(CompoundTag tag) {
         CompoundTag data = new CompoundTag();
-        data.putInt("data_version", VersionHelper.WORLD_VERSION);
         data.putBoolean("has_oil", oiled);
         data.putLong("seed", seed);
         data.putInt("stir_fry_count", stirs);
@@ -619,7 +618,6 @@ final class PotController extends BlockEntityController implements RecipeStation
         if (data == null) {
             return;
         }
-        int version = data.getInt("data_version", Config.itemDataFixerUpperFallbackVersion());
         ingredientTags = null;
         ingredients.clear();
         quantities.clear();
@@ -631,7 +629,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         ListTag storedIngredients = data.getList("ingredients");
         if (storedIngredients != null) {
             for (Tag tagItem : storedIngredients) {
-                Item item = readItem(tagItem, version);
+                Item item = readItem(tagItem);
                 if (!item.isEmpty()) {
                     ingredients.add(item);
                     Key id = item.id();
@@ -643,7 +641,7 @@ final class PotController extends BlockEntityController implements RecipeStation
         }
         ListTag storedResults = data.getList("results");
         setResult(storedResults == null || storedResults.isEmpty()
-                ? Item.empty() : readItem(storedResults.iterator().next(), version));
+                ? Item.empty() : readItem(storedResults.iterator().next()));
         carrier = Key.of(data.getString("carrier", AIR.asString()));
         oiled = data.getBoolean("has_oil", oiled);
         seed = data.getLong("seed", seed);
@@ -653,17 +651,14 @@ final class PotController extends BlockEntityController implements RecipeStation
         stirringTicks = data.getInt("stir_animation_ticks", 0);
         if (stage == PotStage.COOKING) {
             String resultId = data.getString("recipe_result", null);
-            recipe = resultId == null ? rules.match(quantities, ingredients.size()) : new CookingRecipe.Dish(
-                    Key.of(resultId), Key.of(data.getString("recipe_carrier", AIR.asString())));
-            if (recipe == null || (ingredientStirs == 0 && resultId == null)) {
+            String carrierId = data.getString("recipe_carrier", null);
+            requiredStirs = data.getInt("required_stirs", 0);
+            if (resultId == null || carrierId == null || requiredStirs <= 0 || ingredients.isEmpty()) {
                 stage = PotStage.IDLE;
                 stirs = 0;
                 stirringTicks = 0;
             } else {
-                requiredStirs = data.getInt("required_stirs", ingredientStirs);
-                if (stirringTicks == 0 && stirs >= requiredStirs) {
-                    stirringTicks = 1;
-                }
+                recipe = new CookingRecipe.Dish(Key.of(resultId), Key.of(carrierId));
             }
         }
         // 只在翻炒动画和出锅倒计时需要推进时进入 CE 的活跃 tick 列表
@@ -690,8 +685,8 @@ final class PotController extends BlockEntityController implements RecipeStation
         return ingredientTags;
     }
 
-    private static Item readItem(Tag tag, int version) {
-        Object stack = ItemStackUtils.parseMinecraftItem(tag, version);
+    private static Item readItem(Tag tag) {
+        Object stack = ItemStackUtils.parseMinecraftItem(tag);
         return stack == null ? Item.empty() : ItemStackUtils.wrap(stack);
     }
 }

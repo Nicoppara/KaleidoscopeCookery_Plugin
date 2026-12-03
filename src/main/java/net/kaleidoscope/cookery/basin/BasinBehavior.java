@@ -37,15 +37,14 @@ public final class BasinBehavior extends BukkitBlockBehavior implements EntityBl
         this.messages = messages;
         this.targets = targets;
         facing = BlockBehaviorFactory.getProperty(section.path(), block, "facing", Direction.class);
-        capacity = Math.max(1, section.getInt(new String[]{"max_oil", "max-oil"}, 16));
-        oil = item(section, "oil", "oil_item", "oil-item");
-        shovel = item(section, "kitchen_shovel_no_oil", "shovel_item", "shovel-item", "shovel_no_oil_item", "shovel-no-oil-item");
-        oiledShovel = item(section, "kitchen_shovel_has_oil", "shovel_oil_model", "shovel-oil-model",
-                "shovel_has_oil_item", "shovel-has-oil-item");
+        capacity = Math.max(1, section.getInt("max-oil", 16));
+        oil = item(section, "oil-item", "oil");
+        shovel = item(section, "shovel-item", "kitchen_shovel_no_oil");
+        oiledShovel = item(section, "shovel-has-oil-item", "kitchen_shovel_has_oil");
     }
 
-    private static Key item(ConfigSection section, String fallback, String... keys) {
-        return Key.of(section.getString(keys, "kaleidoscopecookery:" + fallback));
+    private static Key item(ConfigSection section, String key, String defaultItem) {
+        return Key.of(section.getString(key, "kaleidoscopecookery:" + defaultItem));
     }
 
     public static BlockBehaviorFactory<BasinBehavior> factory(Plugin plugin, CookeryMessages messages, BasinTargets targets) {

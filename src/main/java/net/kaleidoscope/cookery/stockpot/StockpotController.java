@@ -20,14 +20,11 @@ import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
 import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
-import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
-import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
@@ -83,7 +80,6 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private final StockpotLid lid;
     private final IngredientHints hints;
     private final StockpotTargets targets;
-    private final Property<Boolean> lidProperty;
     private final Object belowPos;
     private final SleepingBlockEntityTicker<StockpotController> ticker =
             new SleepingBlockEntityTicker<>((world, pos, state, controller) -> controller.tick());
@@ -92,7 +88,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     private Liquid liquid;
     private Interaction bodyHit;
     private Interaction lidHit;
-    private boolean closed;
+    private boolean closed = true;
     private CookingRecipe selected;
     private int selectionRevision;
     private int remaining;
@@ -108,20 +104,18 @@ final class StockpotController extends BlockEntityController implements RecipeSt
 
     StockpotController(BlockEntity entity, Plugin plugin, CookeryMessages messages, RecipeMenu menu,
                        HintService hintService, IngredientTicker ingredients, StockpotTargets targets,
-                       StockpotRecipes rules, Property<Boolean> lidProperty, Direction facing) {
+                       StockpotRecipes rules, Direction facing) {
         super(entity);
         this.plugin = plugin;
         this.messages = messages;
         this.menu = menu;
         this.targets = targets;
         this.rules = rules;
-        this.lidProperty = lidProperty;
         belowPos = HeatSource.belowPosition(entity.pos);
         surface = new StockpotSurface(entity);
         food = new StockpotIngredients(plugin, ingredients, entity, facing);
         lid = new StockpotLid(entity, facing);
         hints = hintService.create(this);
-        closed = entity.blockState.get(lidProperty);
         lid.restore(closed);
         ticker.sleep();
     }
@@ -281,9 +275,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
             // 暂停保留本批已匹配的成品和容器，结算时才创建物品
             batchDish = recipe == null ? rules.failed() : recipe.dish();
-            if (remaining <= 0) {
-                remaining = recipe == null ? rules.failedTicks() : recipe.cookTicks();
-            }
+            remaining = recipe == null ? rules.failedTicks() : recipe.cookTicks();
             changed();
         }
         simmering = true;
@@ -564,7 +556,6 @@ final class StockpotController extends BlockEntityController implements RecipeSt
     @Override
     public void saveCustomData(CompoundTag tag) {
         tag.putBoolean(LID_OPEN, !closed);
-        tag.putInt("stockpot_data_version", VersionHelper.WORLD_VERSION);
         if (liquid != null) {
             tag.putString("stockpot_liquid", liquid.name);
         }
@@ -588,8 +579,7 @@ final class StockpotController extends BlockEntityController implements RecipeSt
 
     @Override
     public void loadCustomData(CompoundTag tag) {
-        // 旧档只记录开合与现有液体
-        closed = !tag.getBoolean(LID_OPEN, !blockEntity.blockState.get(lidProperty));
+        closed = !tag.getBoolean(LID_OPEN, false);
         liquid = switch (tag.getString("stockpot_liquid", "")) {
             case "water" -> Liquid.WATER;
             case "lava" -> Liquid.LAVA;
@@ -597,15 +587,13 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         };
         selected = rules.catalog().get(tag.getString("stockpot_recipe", ""));
         resetBatch();
-        remaining = Math.max(0, tag.getInt("stockpot_remaining", 0));
-        int version = tag.getInt("stockpot_data_version", Config.itemDataFixerUpperFallbackVersion());
         ListTag stored = tag.getList("stockpot_ingredients");
         ingredientTags = null;
         ingredients.clear();
         counts.clear();
         if (stored != null) {
             for (Tag ingredient : stored) {
-                Item item = readItem(ingredient, version);
+                Item item = readItem(ingredient);
                 if (!item.isEmpty()) {
                     ingredients.add(item);
                     counts.merge(item.id(), 1, Integer::sum);
@@ -613,16 +601,15 @@ final class StockpotController extends BlockEntityController implements RecipeSt
             }
         }
         Tag storedResult = tag.get("stockpot_result");
-        setResult(storedResult == null ? Item.empty() : readItem(storedResult, version));
+        setResult(storedResult == null ? Item.empty() : readItem(storedResult));
         carrier = Key.of(tag.getString("stockpot_carrier", AIR.asString()));
-        if (remaining > 0 && liquid != null && !ingredients.isEmpty() && result.isEmpty()) {
-            // 旧档只有剩余时间，恢复时按现有规则匹配一次
-            String batchItem = tag.getString("stockpot_batch_item", null);
-            if (batchItem != null) {
-                batchDish = new Dish(Key.of(batchItem), Key.of(tag.getString("stockpot_batch_carrier", AIR.asString())));
-            }
-        } else {
-            remaining = 0;
+        int ticks = tag.getInt("stockpot_remaining", 0);
+        String batchItem = tag.getString("stockpot_batch_item", null);
+        String batchCarrier = tag.getString("stockpot_batch_carrier", null);
+        if (ticks > 0 && batchItem != null && batchCarrier != null
+                && liquid != null && !ingredients.isEmpty() && result.isEmpty()) {
+            batchDish = new Dish(Key.of(batchItem), Key.of(batchCarrier));
+            remaining = ticks;
         }
         surface.restore(liquid, !result.isEmpty());
         lid.restore(closed);
@@ -642,8 +629,8 @@ final class StockpotController extends BlockEntityController implements RecipeSt
         return ingredientTags;
     }
 
-    private static Item readItem(Tag tag, int version) {
-        Object stack = ItemStackUtils.parseMinecraftItem(tag, version);
+    private static Item readItem(Tag tag) {
+        Object stack = ItemStackUtils.parseMinecraftItem(tag);
         return stack == null ? Item.empty() : ItemStackUtils.wrap(stack);
     }
 }

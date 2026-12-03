@@ -16,9 +16,7 @@ import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTick
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
-import net.momirealms.craftengine.core.plugin.config.Config;
 import net.momirealms.craftengine.core.util.Direction;
-import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
@@ -323,7 +321,6 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
             if (ingredientTag == null) ingredientTag = ingredient.toNBT();
             data.put("board_ingredient", ingredientTag);
             data.putInt("board_cuts", cuts);
-            data.putInt("board_data_version", VersionHelper.WORLD_VERSION);
         }
     }
 
@@ -333,8 +330,7 @@ final class ChoppingController extends BlockEntityController implements BlockEnt
         if (saved == null) {
             return;
         }
-        Object stack = ItemStackUtils.parseMinecraftItem(saved,
-                data.getInt("board_data_version", Config.itemDataFixerUpperFallbackVersion()));
+        Object stack = ItemStackUtils.parseMinecraftItem(saved);
         if (stack == null) {
             return;
         }

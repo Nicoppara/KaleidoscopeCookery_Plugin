@@ -28,12 +28,12 @@ items:
       attribute_modifiers:
       - type: minecraft:attack_damage
         slot: mainhand
-        id: kaleidoscopecookery:legacy_kitchen_shovel_attack_damage
+        id: kaleidoscopecookery:kitchen_shovel_attack_damage
         amount: 2
         operation: add_value
       - type: minecraft:attack_speed
         slot: mainhand
-        id: kaleidoscopecookery:legacy_kitchen_shovel_attack_speed
+        id: kaleidoscopecookery:kitchen_shovel_attack_speed
         amount: -2
         operation: add_value
     texture: kaleidoscopecookery:item/kitchen/kitchen_shovel_has_oil

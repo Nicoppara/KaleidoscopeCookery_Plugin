@@ -50,10 +50,7 @@ public record RecipeMenuLayout(int rows, String title, List<Integer> recipes, Li
         reserve(used, resultArea, result);
         Map<String, Widget> controls = new LinkedHashMap<>();
         var controlsSection = section(yaml, "controls");
-        for (String key : List.of("previous", "next", "page", "confirm", "clear")) {
-            if (key.equals("page") && !controlsSection.contains(Route.from(key))) {
-                continue;
-            }
+        for (String key : List.of("previous", "next", "confirm", "clear")) {
             var button = section(controlsSection, key);
             var widget = widget(button, rows);
             reserve(used, widget.slots(), button);
@@ -70,18 +67,14 @@ public record RecipeMenuLayout(int rows, String title, List<Integer> recipes, Li
                 extras.add(widget);
             }
         }
-        Detail carrier = detail(yaml, "carrier", rows, used, center % 9 > 0 ? center - 1 : -1);
-        Detail liquid = hasLiquid ? detail(yaml, "liquid", rows, used, center % 9 < 8 ? center + 1 : -1) : null;
+        Detail carrier = detail(yaml, "carrier", rows, used);
+        Detail liquid = hasLiquid ? detail(yaml, "liquid", rows, used) : null;
         return new RecipeMenuLayout(rows, yaml.getStringOrDefault("炒锅食谱", Route.from("title")), recipeSlots, ingredientSlots,
                 center, style(recipes), style(ingredients), style(result), Map.copyOf(controls), List.copyOf(extras), carrier, liquid);
     }
 
-    private static Detail detail(SectionNode yaml, String name, int rows, Set<Integer> used, int fallback) {
-        var section = yaml.getSectionOrNull(Route.from(name));
-        if (section == null) {
-            return fallback >= 0 && used.add(fallback)
-                    ? new Detail(fallback, new Style(null, "<white><name>", null, false, List.of())) : null;
-        }
+    private static Detail detail(SectionNode yaml, String name, int rows, Set<Integer> used) {
+        var section = section(yaml, name);
         List<Integer> slots = slots(section, rows);
         if (slots.size() != 1) {
             throw invalid(section.route().toString(), "expected a single slot");

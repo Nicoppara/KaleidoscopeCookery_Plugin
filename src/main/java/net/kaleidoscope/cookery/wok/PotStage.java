@@ -6,7 +6,7 @@ enum PotStage {
     DONE(2),
     BURNT(3);
 
-    // 存档编号沿用旧版，调整枚举顺序时不移动这些编号
+    // 存档编号独立于枚举顺序
     final int saveId;
 
     PotStage(int saveId) {

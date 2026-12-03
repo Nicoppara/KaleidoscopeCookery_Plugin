@@ -19,7 +19,6 @@ import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.world.context.InteractEntityContext;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
@@ -40,8 +39,6 @@ final class MillstoneController extends FurnitureController {
     private static final Key LEAD = Key.of("minecraft:lead");
     private static final Key SHEARS = Key.of("minecraft:shears");
     private static final Key CHEST = Key.of("minecraft:chest");
-    private static final Key WHEAT = Key.of("minecraft:wheat");
-    private static final Key FLOUR = Key.of("kaleidoscopecookery:flour");
     private static final String DATA = "kaleidoscopecookery:millstone_trial";
 
     private final CookeryMessages messages;
@@ -530,7 +527,6 @@ final class MillstoneController extends FurnitureController {
             state.put("pending_item", pendingItemTag);
         }
         state.putInt("output", pendingOutput);
-        state.putInt("item_version", VersionHelper.WORLD_VERSION);
         tag.put(DATA, state);
     }
 
@@ -538,55 +534,33 @@ final class MillstoneController extends FurnitureController {
     public void loadCustomData(CompoundTag tag) {
         var state = tag.getCompound(DATA);
         if (state == null) return;
-        String savedAnimal = state.getString("animal", "");
-        Worker worker = savedAnimal.isEmpty() ? (state.getBoolean("bound", false) ? new Worker(EntityType.DONKEY, false) : null)
-                : MillstoneAnimal.load(savedAnimal, state.getBoolean("animal_baby", false));
+        String savedAnimal = state.getString("animal", null);
+        Worker worker = savedAnimal == null ? null : MillstoneAnimal.load(savedAnimal, state.getBoolean("animal_baby", false));
         animal = worker == null ? null : MillstoneAnimal.of(worker, centerLocation());
-        String refund = state.getString("harness", "");
-        harnessRefund = refund.isEmpty() ? (state.getBoolean("lead", false) ? LEAD : null) : Key.of(refund);
-        int version = state.getInt("item_version", VersionHelper.WORLD_VERSION);
+        String refund = state.getString("harness", null);
+        harnessRefund = refund == null ? null : Key.of(refund);
         var inventory = state.getList("feed");
         if (inventory != null && animal != null && animal.canCarryChest()) {
             feed = new MillstoneFeed(this, null);
-            feed.load(inventory, version);
+            feed.load(inventory);
             returnChest = state.getBoolean("chest_paid", false);
         }
         step = Math.floorMod(state.getInt("step", 0), MillstoneTrack.STEPS);
         pendingOutput = Math.clamp(state.getInt("output", 0), 0, MillstoneBatches.CAPACITY * 64);
-        output = item(state, "pending_item", version);
+        output = item(state, "pending_item");
         pendingItemTag = null;
         var storedBatches = state.getList("batches");
-        if (storedBatches != null) batches.load(storedBatches, version);
-        if (state.get("input_item") != null || state.get("input") != null || state.get("result_item") != null) {
-            loadPreviousBatch(state, version);
-        }
+        if (storedBatches != null) batches.load(storedBatches);
         if (output.isEmpty()) pendingOutput = 0;
         var first = batches.first();
         progress = first == null ? 0 : Math.clamp(state.getInt("progress", 0), 0, first.steps - 1);
         pose = track.flat(step);
     }
 
-    private void loadPreviousBatch(CompoundTag state, int version) {
-        Item previousResult = item(state, "result_item", version);
-        int oldCount = Math.clamp(state.getInt("input", 0), 0, MillstoneBatches.PER_POSITION);
-        if (previousResult.isEmpty() && (oldCount > 0 || pendingOutput > 0)) {
-            Item flour = Item.byId(FLOUR);
-            if (flour != null) previousResult = flour;
-        }
-        if (pendingOutput != 0) output = previousResult;
-        Item previousInput = item(state, "input_item", version);
-        if (previousInput.isEmpty() && oldCount > 0) {
-            Item wheat = Item.byId(WHEAT);
-            if (wheat != null) previousInput = wheat.count(oldCount);
-        }
-        batches.restore(previousInput, previousInput.count(), previousResult, state.getInt("result_count", 1),
-                state.getInt("required_steps", MillstoneTrack.STEPS));
-    }
-
-    static Item item(CompoundTag state, String key, int version) {
+    static Item item(CompoundTag state, String key) {
         var saved = state.get(key);
         if (saved == null) return Item.empty();
-        Object stack = ItemStackUtils.parseMinecraftItem(saved, version);
+        Object stack = ItemStackUtils.parseMinecraftItem(saved);
         return stack == null ? Item.empty() : ItemStackUtils.wrap(stack);
     }
 }

@@ -18,20 +18,12 @@ public interface CookeryCatalog {
         public Ingredient {
             acceptedItemIds = List.copyOf(acceptedItemIds);
         }
-
-        public Ingredient(String itemId, int amount) {
-            this(itemId, amount, List.of(itemId));
-        }
     }
 
     // stirs 和 maxStirs 分别是替换食材组合的最低和最高翻炒次数
     record Recipe(String id, Dish dish, int stirs, List<Ingredient> ingredients, int maxStirs) {
         public Recipe {
             ingredients = List.copyOf(ingredients);
-        }
-
-        public Recipe(String id, Dish dish, int stirs, List<Ingredient> ingredients) {
-            this(id, dish, stirs, ingredients, stirs);
         }
     }
 }
