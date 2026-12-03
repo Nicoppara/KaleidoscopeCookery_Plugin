@@ -67,11 +67,15 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
                 CookeryYaml.withDefaults(current, oldHints);
             }
         }
+        var defaults = CookeryYaml.resource("config.yml");
+        var referenceRoute = Route.from("vanilla-mob-reference");
+        var reference = defaults.getValue(referenceRoute);
+        boolean refreshReference = !reference.equals(configured.getValue(referenceRoute));
         boolean migrateMobs = configured.getValue(Route.from("vanilla-leash")) == null
-                || configured.getValue(Route.from("millstone-animals")) == null
-                || configured.getValue(Route.from("vanilla-mob-reference")) == null;
-        var config = CookeryYaml.withDefaults(configured, CookeryYaml.resource("config.yml"));
-        if (migrateMobs) {
+                || configured.getValue(Route.from("millstone-animals")) == null;
+        if (refreshReference) configured.setSubNode("vanilla-mob-reference", reference);
+        var config = CookeryYaml.withDefaults(configured, defaults);
+        if (migrateMobs || refreshReference) {
             try {
                 configured.save(getDataFolder().toPath().resolve("config.yml"));
             } catch (IOException error) {
