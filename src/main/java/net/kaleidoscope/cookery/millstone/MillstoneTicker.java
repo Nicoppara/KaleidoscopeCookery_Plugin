@@ -82,6 +82,10 @@ public final class MillstoneTicker implements Listener {
         return ((int) Math.floor(coordinate)) >> 4;
     }
 
+    boolean isRunning(MillstoneController millstone) {
+        return running.contains(millstone);
+    }
+
     void wake(MillstoneController millstone) {
         running.add(millstone);
         start();

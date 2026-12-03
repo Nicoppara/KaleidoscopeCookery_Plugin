@@ -80,6 +80,15 @@ final class MillstoneVisual implements FurnitureElement {
         frame = new Frame(initial, null, false, MillstoneBatches.EMPTY_VIEW);
     }
 
+    int animalId() {
+        return animalId;
+    }
+
+    synchronized MillstoneTrack.Pose animalPose(UUID player) {
+        var viewer = viewers.get(player);
+        return viewer == null || viewer.frame.animal() == null ? null : viewer.frame.pose();
+    }
+
     synchronized void open() {
         loaded = true;
     }

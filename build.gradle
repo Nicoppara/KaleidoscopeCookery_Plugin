@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'net.kaleidoscope'
-version = '2.0.0-millstone.8'
+version = '2.0.0-millstone.9'
 
 repositories {
     mavenCentral()
@@ -20,6 +20,7 @@ dependencies {
     compileOnly "net.momirealms:craft-engine-core:$craftEngineVersion"
     compileOnly "net.momirealms:craft-engine-bukkit-proxy:$craftEngineVersion"
     compileOnly 'it.unimi.dsi:fastutil:8.5.18'
+    compileOnly 'io.netty:netty-transport:4.2.16.Final'
     compileOnly 'org.joml:joml:1.10.8'
     implementation 'net.momirealms:sparrow-reflection:0.34'
     implementation 'net.momirealms:sparrow-ui:beta.38'

@@ -2,7 +2,12 @@ package net.kaleidoscope.cookery.millstone;
 
 import net.kaleidoscope.cookery.item.ItemDrops;
 import net.kaleidoscope.cookery.message.CookeryMessages;
+import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import net.momirealms.craftengine.bukkit.api.event.FurnitureInteractEvent;
+import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurniture;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.momirealms.craftengine.core.entity.furniture.Furniture;
 import net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureController;
 import net.momirealms.craftengine.core.entity.furniture.element.FurnitureElement;
@@ -17,6 +22,9 @@ import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.world.context.InteractEntityContext;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 
 import java.util.function.Consumer;
@@ -31,6 +39,7 @@ final class MillstoneController extends FurnitureController {
 
     private final CookeryMessages messages;
     private final MillstoneTicker ticker;
+    private final MillstoneAnimalClicks animalClicks;
     private final MillstoneRecipes recipes;
     private final WorldPosition center;
     private final MillstoneTrack track;
@@ -53,10 +62,12 @@ final class MillstoneController extends FurnitureController {
     private int pendingOutput;
     private MillstoneTrack.Pose pose;
 
-    MillstoneController(Furniture furniture, CookeryMessages messages, MillstoneTicker ticker, MillstoneRecipes recipes) {
+    MillstoneController(Furniture furniture, CookeryMessages messages, MillstoneTicker ticker,
+                        MillstoneAnimalClicks animalClicks, MillstoneRecipes recipes) {
         super(furniture);
         this.messages = messages;
         this.ticker = ticker;
+        this.animalClicks = animalClicks;
         this.recipes = recipes;
         center = furniture.position();
         track = new MillstoneTrack(furniture, center);
@@ -89,6 +100,7 @@ final class MillstoneController extends FurnitureController {
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
             ticker.track(this);
+            animalClicks.register(visual.animalId(), this);
             harnessRefund = player.canInstabuild() ? null : id;
             take(player, held, hand, 1);
             handPush.reset();
@@ -98,23 +110,7 @@ final class MillstoneController extends FurnitureController {
             tell(player, "millstone-no-feed-animal");
             return InteractionResult.SUCCESS_AND_CANCEL;
         } else if (SHEARS.equals(id) && animal != null) {
-            ticker.untrack(this);
-            Key refundKey = harnessRefund;
-            animal = null;
-            harnessRefund = null;
-            animalCredit = 0;
-            var previousFeed = feed;
-            feed = null;
-            if (previousFeed != null) {
-                previousFeed.close();
-                previousFeed.drain(item -> player.giveItem(item, false));
-                if (returnChest) player.giveItem(Item.byId(CHEST), false);
-                returnChest = false;
-            }
-            if (refundKey != null) player.giveItem(Item.byId(refundKey), false);
-            pose = track.flat(step);
-            if (hasBatch()) ticker.wake(this);
-            tell(player, "millstone-unbound");
+            releaseAnimal(player);
         } else if (CHEST.equals(id) && feed == null) {
             feed = new MillstoneFeed(this, messages.text((org.bukkit.entity.Player) player.platformPlayer(), "millstone-feed-title"));
             returnChest = !player.canInstabuild();
@@ -151,6 +147,58 @@ final class MillstoneController extends FurnitureController {
         player.swingHand(hand);
         changed(sound);
         return InteractionResult.SUCCESS_AND_CANCEL;
+    }
+
+    void useAnimal(org.bukkit.entity.Player viewer) {
+        if (!loaded || animal == null || !viewer.isOnline() || viewer.getGameMode() == GameMode.SPECTATOR
+                || viewer.getWorld() != center.world().platformWorld()) return;
+        var pose = visual.animalPose(viewer.getUniqueId());
+        if (pose == null) return;
+        var eye = viewer.getEyeLocation();
+        double x = Math.max(0, Math.abs(eye.getX() - pose.x()) - .7);
+        double y = eye.getY() - Math.clamp(eye.getY(), pose.y(), pose.y() + 1.65);
+        double z = Math.max(0, Math.abs(eye.getZ() - pose.z()) - .7);
+        double range = viewer.getAttribute(Attribute.ENTITY_INTERACTION_RANGE).getValue();
+        if (x * x + y * y + z * z > range * range) return;
+
+        var player = BukkitAdaptor.adapt(viewer);
+        if (player == null || !furniture().canInteract(player)) return;
+        var held = player.getItemInHand(InteractionHand.MAIN_HAND);
+        if (!held.isEmpty() && SHEARS.equals(held.id())) {
+            var furniture = (BukkitFurniture) furniture();
+            var location = new Location(viewer.getWorld(), pose.x(), pose.y(), pose.z());
+            if (new FurnitureInteractEvent(viewer, furniture, InteractionHand.MAIN_HAND, location, furniture.hitboxes().getFirst()).callEvent()) {
+                if (!loaded || animal == null) return;
+                releaseAnimal(player);
+                player.swingHand(InteractionHand.MAIN_HAND);
+                changed();
+            }
+            return;
+        }
+        String message = hasBatch() ? (ticker.isRunning(this) ? "millstone-animal-working" : "millstone-animal-paused")
+                : "millstone-animal-idle";
+        viewer.sendActionBar(Component.text(messages.text(viewer, message), NamedTextColor.YELLOW));
+    }
+
+    private void releaseAnimal(Player player) {
+        animalClicks.unregister(visual.animalId(), this);
+        ticker.untrack(this);
+        Key refundKey = harnessRefund;
+        animal = null;
+        harnessRefund = null;
+        animalCredit = 0;
+        var previousFeed = feed;
+        feed = null;
+        if (previousFeed != null) {
+            previousFeed.close();
+            previousFeed.drain(item -> player.giveItem(item, false));
+            if (returnChest) player.giveItem(Item.byId(CHEST), false);
+            returnChest = false;
+        }
+        if (refundKey != null) player.giveItem(Item.byId(refundKey), false);
+        pose = track.flat(step);
+        if (hasBatch()) ticker.wake(this);
+        tell(player, "millstone-unbound");
     }
 
     private int offer(Item item, MillstoneRecipes.Recipe recipe) {
@@ -330,6 +378,7 @@ final class MillstoneController extends FurnitureController {
         visual.open();
         if (animal != null) {
             ticker.track(this);
+            animalClicks.register(visual.animalId(), this);
             refreshTrack();
         }
         visual.render(pose, animal, feed != null, batches.views(), false, null, 0, null);
@@ -363,6 +412,7 @@ final class MillstoneController extends FurnitureController {
     @Override
     public void onUnload() {
         loaded = false;
+        animalClicks.unregister(visual.animalId(), this);
         if (feed != null) feed.close();
         ticker.untrack(this);
         ticker.remove(this);

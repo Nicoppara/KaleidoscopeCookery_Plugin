@@ -34,3 +34,6 @@ millstone-push: Walk alongside the arm in its turning direction to push the mill
 millstone-occupied: All millstone positions are full or this material has no available result.
 millstone-output-collect: Collect the finished items with an empty hand before breaking the millstone.
 millstone-output-full: The remaining items are still in the millstone. Make space in your inventory.
+millstone-animal-idle: "Taking a break~ Add material to the millstone to start work. Use shears to release the animal."
+millstone-animal-working: "The animal is working. Use shears to release it."
+millstone-animal-paused: "The animal has stopped pulling. Use shears to release it."
