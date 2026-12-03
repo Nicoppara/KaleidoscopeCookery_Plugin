@@ -37,3 +37,6 @@ millstone-output-full: The remaining items are still in the millstone. Make spac
 millstone-animal-idle: "Taking a break~ Add material to the millstone to start work. Use shears to release the animal."
 millstone-animal-working: "The animal is working. Use shears to release it."
 millstone-animal-paused: "The animal has stopped pulling. Use shears to release it."
+millstone-animal-method-disabled: "This attachment method is disabled."
+millstone-animal-type-disabled: "This mob type is not allowed to pull the millstone."
+millstone-animal-already-attached: "This millstone already has an animal."

@@ -20,3 +20,168 @@ hints:
   quantity-scale: 0.30
   font: minecraft:default
   fade-ticks: 4
+
+# 原版生物拴绳规则。关闭时完全交给原版处理
+vanilla-leash:
+  override: false
+  # 黑名单优先。白名单可以允许原版禁止、但实现了拴绳能力的生物
+  # 未列出的生物继续按原版处理。默认白名单来自 Paper 26.3 的原版规则
+  blacklist: []
+  whitelist:
+    - minecraft:allay
+    - minecraft:armadillo
+    - minecraft:axolotl
+    - minecraft:bee
+    - minecraft:camel
+    - minecraft:camel_husk
+    - minecraft:cat
+    - minecraft:chicken
+    - minecraft:copper_golem
+    - minecraft:cow
+    - minecraft:dolphin
+    - minecraft:donkey
+    - minecraft:fox
+    - minecraft:frog
+    - minecraft:glow_squid
+    - minecraft:goat
+    - minecraft:happy_ghast
+    - minecraft:hoglin
+    - minecraft:horse
+    - minecraft:iron_golem
+    - minecraft:llama
+    - minecraft:mooshroom
+    - minecraft:mule
+    - minecraft:nautilus
+    - minecraft:ocelot
+    - minecraft:parrot
+    - minecraft:pig
+    - minecraft:polar_bear
+    - minecraft:rabbit
+    - minecraft:sheep
+    - minecraft:skeleton_horse
+    - minecraft:sniffer
+    - minecraft:snow_golem
+    - minecraft:squid
+    - minecraft:strider
+    - minecraft:trader_llama
+    - minecraft:wolf
+    - minecraft:zoglin
+    - minecraft:zombie_horse
+    - minecraft:zombie_nautilus
+
+# 石磨动物独立于原版拴绳规则
+millstone-animals:
+  # whitelist 仅允许白名单中的类型，blacklist 允许所有受支持且不在黑名单中的类型
+  # 黑名单始终优先。用完整 ID，例如 minecraft:cow
+  mode: whitelist
+  blacklist: []
+  whitelist:
+    - minecraft:donkey
+    - minecraft:mule
+    - minecraft:horse
+  allow-lead: true
+  lead-animal: minecraft:donkey
+  allow-spawn-egg: true
+  # 两个入口都设为 false 后，其他插件可用 Bukkit ServicesManager 获取
+  # net.kaleidoscope.cookery.api.MillstoneAccess，自行决定上磨方式
+  # API 仍按本节黑白名单检查实体类型。必须留出允许拉磨的类型
+  # 石磨使用虚拟动物，不支持玩家、盔甲架、人体模型和多段实体末影龙
+  integration-note: "关闭拴绳和刷怪蛋上磨后，用 Bukkit ServicesManager 获取 net.kaleidoscope.cookery.api.MillstoneAccess；API 仍受石磨名单限制。"
+
+# Paper 26.3 原版生物对照表（仅供查阅，不影响配置）
+# 原版拴绳表示该类型通常是否可被玩家用拴绳拴住，个体状态仍按原版处理
+# 生物 ID : 原版拴绳 / 石磨默认允许
+vanilla-mob-reference:
+  minecraft:allay: "是 / 否"
+  minecraft:armadillo: "是 / 否"
+  minecraft:armor_stand: "否 / 否"
+  minecraft:axolotl: "是 / 否"
+  minecraft:bat: "否 / 否"
+  minecraft:bee: "是 / 否"
+  minecraft:blaze: "否 / 否"
+  minecraft:bogged: "否 / 否"
+  minecraft:breeze: "否 / 否"
+  minecraft:camel: "是 / 否"
+  minecraft:camel_husk: "是 / 否"
+  minecraft:cat: "是 / 否"
+  minecraft:cave_spider: "否 / 否"
+  minecraft:chicken: "是 / 否"
+  minecraft:cod: "否 / 否"
+  minecraft:copper_golem: "是 / 否"
+  minecraft:cow: "是 / 否"
+  minecraft:creaking: "否 / 否"
+  minecraft:creeper: "否 / 否"
+  minecraft:dolphin: "是 / 否"
+  minecraft:donkey: "是 / 是"
+  minecraft:drowned: "否 / 否"
+  minecraft:elder_guardian: "否 / 否"
+  minecraft:ender_dragon: "否 / 否"
+  minecraft:enderman: "否 / 否"
+  minecraft:endermite: "否 / 否"
+  minecraft:evoker: "否 / 否"
+  minecraft:fox: "是 / 否"
+  minecraft:frog: "是 / 否"
+  minecraft:ghast: "否 / 否"
+  minecraft:giant: "否 / 否"
+  minecraft:glow_squid: "是 / 否"
+  minecraft:goat: "是 / 否"
+  minecraft:guardian: "否 / 否"
+  minecraft:happy_ghast: "是 / 否"
+  minecraft:hoglin: "是 / 否"
+  minecraft:horse: "是 / 是"
+  minecraft:husk: "否 / 否"
+  minecraft:illusioner: "否 / 否"
+  minecraft:iron_golem: "是 / 否"
+  minecraft:llama: "是 / 否"
+  minecraft:magma_cube: "否 / 否"
+  minecraft:mannequin: "否 / 否"
+  minecraft:mooshroom: "是 / 否"
+  minecraft:mule: "是 / 是"
+  minecraft:nautilus: "是 / 否"
+  minecraft:ocelot: "是 / 否"
+  minecraft:panda: "否 / 否"
+  minecraft:parched: "否 / 否"
+  minecraft:parrot: "是 / 否"
+  minecraft:phantom: "否 / 否"
+  minecraft:pig: "是 / 否"
+  minecraft:piglin: "否 / 否"
+  minecraft:piglin_brute: "否 / 否"
+  minecraft:pillager: "否 / 否"
+  minecraft:player: "否 / 否"
+  minecraft:polar_bear: "是 / 否"
+  minecraft:pufferfish: "否 / 否"
+  minecraft:rabbit: "是 / 否"
+  minecraft:ravager: "否 / 否"
+  minecraft:salmon: "否 / 否"
+  minecraft:sheep: "是 / 否"
+  minecraft:shulker: "否 / 否"
+  minecraft:silverfish: "否 / 否"
+  minecraft:skeleton: "否 / 否"
+  minecraft:skeleton_horse: "是 / 否"
+  minecraft:slime: "否 / 否"
+  minecraft:sniffer: "是 / 否"
+  minecraft:snow_golem: "是 / 否"
+  minecraft:spider: "否 / 否"
+  minecraft:squid: "是 / 否"
+  minecraft:stray: "否 / 否"
+  minecraft:strider: "是 / 否"
+  minecraft:sulfur_cube: "否 / 否"
+  minecraft:tadpole: "否 / 否"
+  minecraft:trader_llama: "是 / 否"
+  minecraft:tropical_fish: "否 / 否"
+  minecraft:turtle: "否 / 否"
+  minecraft:vex: "否 / 否"
+  minecraft:villager: "否 / 否"
+  minecraft:vindicator: "否 / 否"
+  minecraft:wandering_trader: "否 / 否"
+  minecraft:warden: "否 / 否"
+  minecraft:witch: "否 / 否"
+  minecraft:wither: "否 / 否"
+  minecraft:wither_skeleton: "否 / 否"
+  minecraft:wolf: "是 / 否"
+  minecraft:zoglin: "是 / 否"
+  minecraft:zombie: "否 / 否"
+  minecraft:zombie_horse: "是 / 否"
+  minecraft:zombie_nautilus: "是 / 否"
+  minecraft:zombie_villager: "否 / 否"
+  minecraft:zombified_piglin: "否 / 否"

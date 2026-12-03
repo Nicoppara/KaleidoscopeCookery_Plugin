@@ -33,7 +33,9 @@ final class MillstoneTrack {
     private static final double EPSILON = 1e-5;
     private static final Cell UNAVAILABLE = new Cell(true, List.of());
 
-    static final double CHANGE_RADIUS = 4;
+    private double width = WIDTH;
+    private double bodyHeight = HEIGHT;
+    private double radius = 4;
     private final Furniture furniture;
     private final WorldPosition center;
     private final Object level;
@@ -48,18 +50,25 @@ final class MillstoneTrack {
         baseAngle = Math.toRadians(-center.yRot());
     }
 
-    void refresh() {
+    double radius() { return radius; }
+
+    double upperReach() { return Math.ceil(REACH_Y + bodyHeight); }
+
+    void refresh(MillstoneAnimal animal) {
+        width = Math.max(WIDTH, animal.halfWidth());
+        bodyHeight = Math.max(HEIGHT, animal.height());
+        radius = Math.max(4, Math.ceil(Math.hypot(RADIUS, SIDE) + width));
         var height = LevelHeightAccessorProxy.INSTANCE;
         int ceiling = height.getMaxY(level) + 1;
         int minY = Math.max(height.getMinY(level), (int) Math.floor(center.y - REACH_Y) - 1);
-        int maxY = Math.min(ceiling - 1, (int) Math.floor(center.y + REACH_Y + HEIGHT));
+        int maxY = Math.min(ceiling - 1, (int) Math.floor(center.y + REACH_Y + bodyHeight));
         if (minY > maxY) {
             Arrays.fill(poses, null);
             return;
         }
         var cells = new Cells(minY, maxY);
-        Object area = AABBProxy.INSTANCE.newInstance(center.x - CHANGE_RADIUS, minY, center.z - CHANGE_RADIUS,
-                center.x + CHANGE_RADIUS, maxY + 1d, center.z + CHANGE_RADIUS);
+        Object area = AABBProxy.INSTANCE.newInstance(center.x - radius, minY, center.z - radius,
+                center.x + radius, maxY + 1d, center.z + radius);
         var blockers = EntityGetterProxy.INSTANCE.getEntities(level, null, area, this::isOtherCollider);
         var bounds = AABBProxy.INSTANCE;
         Object[] furnitureBoxes = new Object[blockers.size()];
@@ -69,8 +78,8 @@ final class MillstoneTrack {
             double floor = floorAt(cells, flat.x(), flat.z(), ceiling);
             if (Double.isFinite(floor)) {
                 for (Object box : furnitureBoxes) {
-                    if (bounds.getMinY(box) < floor + HEIGHT && bounds.getMaxY(box) > floor + EPSILON
-                            && overlaps(box, 0, 0, flat.x(), flat.z(), WIDTH)) {
+                    if (bounds.getMinY(box) < floor + bodyHeight && bounds.getMaxY(box) > floor + EPSILON
+                            && overlaps(box, 0, 0, flat.x(), flat.z(), width)) {
                         floor = Double.NaN;
                         break;
                     }
@@ -114,8 +123,8 @@ final class MillstoneTrack {
     }
 
     private double floorAt(Cells cells, double x, double z, int ceiling) {
-        int x0 = (int) Math.floor(x - WIDTH), x1 = (int) Math.floor(x + WIDTH);
-        int z0 = (int) Math.floor(z - WIDTH), z1 = (int) Math.floor(z + WIDTH);
+        int x0 = (int) Math.floor(x - width), x1 = (int) Math.floor(x + width);
+        int z0 = (int) Math.floor(z - width), z1 = (int) Math.floor(z + width);
         int y0 = cells.minY;
         int y1 = cells.maxY;
         double floor = Double.NEGATIVE_INFINITY;
@@ -128,27 +137,27 @@ final class MillstoneTrack {
                     }
                     for (Object box : cell.boxes()) {
                         double top = y + AABBProxy.INSTANCE.getMaxY(box);
-                        if (top <= center.y + REACH_Y && top > floor && overlaps(box, columnX, columnZ, x, z, WIDTH)) {
+                        if (top <= center.y + REACH_Y && top > floor && overlaps(box, columnX, columnZ, x, z, width)) {
                             floor = top;
                         }
                     }
                 }
             }
         }
-        if (floor < center.y - REACH_Y || floor + HEIGHT > ceiling) {
+        if (floor < center.y - REACH_Y || floor + bodyHeight > ceiling) {
             return Double.NaN;
         }
         for (int columnX = x0; columnX <= x1; columnX++) {
             for (int columnZ = z0; columnZ <= z1; columnZ++) {
                 for (int y = (int) Math.floor(floor); y <= y1; y++) {
                     Cell cell = cells.at(columnX, y, columnZ);
-                    if (cell.fluid() && y < floor + HEIGHT && y + 1 > floor + EPSILON) {
+                    if (cell.fluid() && y < floor + bodyHeight && y + 1 > floor + EPSILON) {
                         return Double.NaN;
                     }
                     for (Object box : cell.boxes()) {
                         var bounds = AABBProxy.INSTANCE;
-                        if (y + bounds.getMinY(box) < floor + HEIGHT && y + bounds.getMaxY(box) > floor + EPSILON
-                                && overlaps(box, columnX, columnZ, x, z, WIDTH)) {
+                        if (y + bounds.getMinY(box) < floor + bodyHeight && y + bounds.getMaxY(box) > floor + EPSILON
+                                && overlaps(box, columnX, columnZ, x, z, width)) {
                             return Double.NaN;
                         }
                     }
@@ -177,9 +186,9 @@ final class MillstoneTrack {
 
     record Pose(double x, double y, double z, float angle, float yaw, float tilt) {}
     private final class Cells {
-        private final int minX = (int) Math.floor(center.x - CHANGE_RADIUS);
-        private final int minZ = (int) Math.floor(center.z - CHANGE_RADIUS);
-        private final int depth = (int) Math.floor(center.z + CHANGE_RADIUS) - minZ + 1;
+        private final int minX = (int) Math.floor(center.x - radius);
+        private final int minZ = (int) Math.floor(center.z - radius);
+        private final int depth = (int) Math.floor(center.z + radius) - minZ + 1;
         private final int minY, maxY, height;
         private final Cell[] data;
         private final Object queryPos = MutableBlockPosProxy.INSTANCE.newInstance();
@@ -188,7 +197,7 @@ final class MillstoneTrack {
             this.minY = minY;
             this.maxY = maxY;
             height = maxY - minY + 1;
-            data = new Cell[((int) Math.floor(center.x + CHANGE_RADIUS) - minX + 1) * depth * height];
+            data = new Cell[((int) Math.floor(center.x + radius) - minX + 1) * depth * height];
         }
 
         private Cell at(int x, int y, int z) {

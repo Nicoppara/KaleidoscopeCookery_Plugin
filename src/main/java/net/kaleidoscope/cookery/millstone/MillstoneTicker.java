@@ -55,7 +55,7 @@ public final class MillstoneTicker implements Listener {
         var center = millstone.furniture().position();
         var world = (World) center.world().platformWorld();
         var chunks = tracks.computeIfAbsent(world, ignored -> new Long2ObjectOpenHashMap<>());
-        trackChunks(center.x, center.z, key -> chunks.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(millstone));
+        trackChunks(center.x, center.z, millstone.trackRadius(), key -> chunks.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(millstone));
     }
 
     void untrack(MillstoneController millstone) {
@@ -64,15 +64,14 @@ public final class MillstoneTicker implements Listener {
         var world = (World) center.world().platformWorld();
         var chunks = tracks.get(world);
         if (chunks == null) return;
-        trackChunks(center.x, center.z, key -> {
+        trackChunks(center.x, center.z, millstone.trackRadius(), key -> {
             var mills = chunks.get(key);
             if (mills != null && mills.remove(millstone) && mills.isEmpty()) chunks.remove(key);
         });
         if (chunks.isEmpty()) tracks.remove(world);
     }
 
-    private static void trackChunks(double x, double z, LongConsumer visit) {
-        double radius = MillstoneTrack.CHANGE_RADIUS;
+    private static void trackChunks(double x, double z, double radius, LongConsumer visit) {
         for (int cx = chunk(x - radius); cx <= chunk(x + radius); cx++) {
             for (int cz = chunk(z - radius); cz <= chunk(z + radius); cz++) visit.accept(ChunkPos.asLong(cx, cz));
         }

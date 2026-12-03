@@ -58,9 +58,31 @@ ingredients:
 
 `hints.visibility` 可选 `ce` 或 `ray`。默认 `ce` 通过 CraftEngine 剔除控制锅所在区块和周围一圈区块的预览。`ray` 模式在三格内瞄准锅时显示，移开后停留 1.5 秒，缩小后保留两秒用于回看。锅体和锅中真实烹饪内容继续跟随 CraftEngine 区块追踪，翻炒动画有自己的观众范围。
 
+## 原版拴绳与石磨动物
+
+`config.yml` 的 `vanilla-leash.override` 默认为 `false`。开启后，`blacklist` 禁止对指定生物使用玩家拴绳，`whitelist` 可放行具有原版拴绳能力、平时却拒绝被拴的生物。名单外的类型沿用原版逻辑，冲突时优先黑名单。白名单扩展的是玩家用拴绳右键生物的入口。
+
+`millstone-animals` 单独控制虚拟拉磨动物。`mode: whitelist` 只允许白名单中的类型，`mode: blacklist` 允许未被禁止的受支持类型，两种模式都优先 `blacklist`。拴绳用 `lead-animal` 指定外观，刷怪蛋以原版蛋类选择对应动物。末影龙属于多段实体，石磨暂不支持它的虚拟显示。玩家、盔甲架和人体模型不属于拉磨生物。
+
+关闭 `allow-lead` 与 `allow-spawn-egg` 后，可以通过 API 采用其他上磨入口。改动配置后重启服务端。`vanilla-mob-reference` 是目标版本的对照表，供查询 ID 和默认行为。
+
+### 第三方上磨 API
+
+插件声明依赖 `KaleidoscopeCookeryPlugin`，在服务端主线程通过 Bukkit `ServicesManager` 取得服务。`furnitureEntity` 可传 CraftEngine 家具的存档实体或服务端碰撞实体。
+
+```java
+var millstone = Bukkit.getServicesManager().load(MillstoneAccess.class);
+if (millstone != null && millstone.canPull(EntityType.SHEEP)) {
+    var result = millstone.attach(furnitureEntity, EntityType.SHEEP);
+    // ATTACHED 时再扣除自定义道具
+}
+```
+
+接口位于 `net.kaleidoscope.cookery.api.MillstoneAccess`。`attach` 使用配置的石磨名单，返回已绑定、不允许的类型、磨道受阻等状态。调用方负责自定义入口的权限、道具和费用。配置改为禁止已绑定的动物时，重新加载区块或重启后动物停工，可以用剪刀解绑。
+
 ## 石磨
 
-物品 ID 为 `kaleidoscopecookery:new_millstone`。放入原料后，贴着磨杆顺着转动方向走可以手推。拴绳右键套上发包驴，驴、骡、马的刷怪蛋右键石磨也可以指定外观和速度。动物出现在磨杆当前的位置。空手右键动物可查看拉磨状态，手持剪刀右键动物或石磨可解除挽具，生存模式取回投入的道具。
+物品 ID 为 `kaleidoscopecookery:new_millstone`。放入原料后，贴着磨杆顺着转动方向走可以手推。拴绳右键套上配置指定的动物，默认是驴。允许的原版刷怪蛋可选择对应外观，默认开放驴、骡、马。动物出现在磨杆当前的位置。空手右键动物可查看拉磨状态，手持剪刀右键动物或石磨可解除挽具，生存模式取回投入的道具。
 
 磨盘有八个位置，每个位置最多放八份同种原料。起磨前，连续投入的同种同组件原料会合并。起磨后追加的原料排到当前批之后，按放入顺序研磨。潜行空手右键可收回磨盘上的剩余原料。磨完的成品从底座的槽口弹出。 如果服务器取消掉落物生成，成品会留在石磨内，空手右键可取到背包。剩余产物取完后才能拆除石磨。
 

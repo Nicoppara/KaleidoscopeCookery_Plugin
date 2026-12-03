@@ -13,24 +13,26 @@ public final class MillstoneBehavior extends FurnitureBehaviorTemplate {
     private final CookeryMessages messages;
     private final MillstoneTicker ticker;
     private final MillstoneAnimalClicks animalClicks;
+    private final MillstoneAnimalPolicy animalPolicy;
     private final MillstoneRecipes recipes;
 
     private MillstoneBehavior(FurnitureDefinition definition, CookeryMessages messages, MillstoneTicker ticker,
-                              MillstoneAnimalClicks animalClicks, MillstoneRecipes recipes) {
+                              MillstoneAnimalClicks animalClicks, MillstoneAnimalPolicy animalPolicy, MillstoneRecipes recipes) {
         super(definition);
         this.messages = messages;
         this.ticker = ticker;
         this.animalClicks = animalClicks;
+        this.animalPolicy = animalPolicy;
         this.recipes = recipes;
     }
 
     public static FurnitureBehaviorFactory<MillstoneBehavior> factory(CookeryMessages messages, MillstoneTicker ticker,
-                                                                      MillstoneAnimalClicks animalClicks, MillstoneRecipes recipes) {
-        return (definition, config) -> new MillstoneBehavior(definition, messages, ticker, animalClicks, recipes);
+                                                                      MillstoneAnimalClicks animalClicks, MillstoneAnimalPolicy animalPolicy, MillstoneRecipes recipes) {
+        return (definition, config) -> new MillstoneBehavior(definition, messages, ticker, animalClicks, animalPolicy, recipes);
     }
 
     @Override
     public FurnitureController createController(Furniture furniture) {
-        return new MillstoneController(furniture, messages, ticker, animalClicks, recipes);
+        return new MillstoneController(furniture, messages, ticker, animalClicks, animalPolicy, recipes);
     }
 }

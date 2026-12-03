@@ -37,3 +37,6 @@ millstone-output-full: 背包放不下剩余产物，它们已留在石磨里
 millstone-animal-idle: "生物罢工中～ 石磨上有材料才会工作。可以用剪刀放生动物"
 millstone-animal-working: "动物正在拉磨。可以用剪刀放生动物"
 millstone-animal-paused: "动物暂时停工。可以用剪刀放生动物"
+millstone-animal-method-disabled: "这个上磨方式已关闭"
+millstone-animal-type-disabled: "配置不允许这种生物拉磨"
+millstone-animal-already-attached: "这台石磨已经套上动物了"

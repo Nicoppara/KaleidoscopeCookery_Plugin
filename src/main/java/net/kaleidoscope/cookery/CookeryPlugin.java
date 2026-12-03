@@ -1,6 +1,10 @@
 package net.kaleidoscope.cookery;
 
 import net.kaleidoscope.cookery.api.CookeryCatalog;
+import net.kaleidoscope.cookery.api.MillstoneAccess;
+import net.kaleidoscope.cookery.config.MobLists;
+import net.kaleidoscope.cookery.millstone.MillstoneAccessService;
+import net.kaleidoscope.cookery.millstone.MillstoneAnimalPolicy;
 import net.kaleidoscope.cookery.basin.BasinBehavior;
 import net.kaleidoscope.cookery.basin.BasinTargets;
 import net.kaleidoscope.cookery.chopping.ChoppingAssets;
@@ -47,6 +51,8 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     private RecipeMenu wokMenu;
     private RecipeMenu stockpotMenu;
     private CookeryCatalog catalog;
+    private MillstoneAccess millstoneAccess;
+    private VanillaLeashRules leashRules;
 
     @Override
     public void onLoad() {
@@ -61,7 +67,23 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
                 CookeryYaml.withDefaults(current, oldHints);
             }
         }
+        boolean migrateMobs = configured.getValue(Route.from("vanilla-leash")) == null
+                || configured.getValue(Route.from("millstone-animals")) == null
+                || configured.getValue(Route.from("vanilla-mob-reference")) == null;
         var config = CookeryYaml.withDefaults(configured, CookeryYaml.resource("config.yml"));
+        if (migrateMobs) {
+            try {
+                configured.save(getDataFolder().toPath().resolve("config.yml"));
+            } catch (IOException error) {
+                getLogger().warning("Could not write mob settings to config.yml: " + error.getMessage());
+            }
+        }
+        var millstonePolicy = MillstoneAnimalPolicy.load(CookeryYaml.section(config, "millstone-animals"));
+        millstoneAccess = new MillstoneAccessService(millstonePolicy);
+        var vanillaLeash = CookeryYaml.section(config, "vanilla-leash");
+        if (vanillaLeash.getBooleanOrDefault(false, Route.from("override"))) {
+            leashRules = new VanillaLeashRules(MobLists.load(vanillaLeash));
+        }
         var messages = new CookeryMessages(this, config);
         var wok = WokRecipes.load(config, CookeryYaml.loadSetting(this, "wok-ingredients.yml"),
                 CookeryYaml.loadSetting(this, "wok-recipes.yml"));
@@ -78,7 +100,7 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
         var stockpotLayout = RecipeMenuLayout.load(CookeryYaml.loadSetting(this, "stockpot-menu.yml"), true);
         hints = new HintService(this, CookeryYaml.section(config, "hints"), ingredients);
         SReflection.setAsmClassPrefix("KaleidoscopeCookery");
-        FurnitureBehaviors.register(MillstoneBehavior.TYPE, MillstoneBehavior.factory(messages, millstones, millstoneAnimals,
+        FurnitureBehaviors.register(MillstoneBehavior.TYPE, MillstoneBehavior.factory(messages, millstones, millstoneAnimals, millstonePolicy,
                 MillstoneRecipes.load(CookeryYaml.loadSetting(this, "millstone-recipes.yml"))));
         wokMenu = new RecipeMenu(this, messages, wok.catalog(), wokLayout, ingredients, "wok");
         stockpotMenu = new RecipeMenu(this, messages, stockpot.catalog(), stockpotLayout, ingredients, "stockpot");
@@ -92,7 +114,9 @@ public final class CookeryPlugin extends JavaPlugin implements Listener {
     public void onEnable() {
         SparrowUI.getInstance().setUp(this);
         getServer().getServicesManager().register(CookeryCatalog.class, catalog, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(MillstoneAccess.class, millstoneAccess, this, ServicePriority.Normal);
         var listeners = getServer().getPluginManager();
+        if (leashRules != null) listeners.registerEvents(leashRules, this);
         listeners.registerEvents(this, this);
         listeners.registerEvents(chopping, this);
         hints.start();
