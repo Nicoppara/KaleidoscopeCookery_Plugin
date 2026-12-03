@@ -7,7 +7,7 @@
 <p align="center">在 Paper 与 Folia 上，从切菜、翻炒到蒸煮摆盘，打造自己的中式厨房。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/CraftEngine-26.9.2%20%2F%2026.10-4C8BF5" alt="CraftEngine 26.9.2 / 26.10 snapshot">
+  <img src="https://img.shields.io/badge/CraftEngine-26.9--26.11-4C8BF5" alt="CraftEngine 26.9–26.11">
   <img src="https://img.shields.io/badge/Paper-1.21--26.3-5865F2" alt="Paper Minecraft 1.21–26.3">
   <img src="https://img.shields.io/badge/Folia-supported-8b5cf6" alt="支持 Folia">
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
@@ -71,7 +71,7 @@ CraftEngine 提供自定义物品、方块与资源包，本插件负责厨具�
 | --- | --- | --- |
 | Paper 或 Folia | Minecraft **1.21–26.3** 的对应构建 | 服务端；Folia 需有相应版本的可用核心 |
 | Java | **1.21.x 用 Java 21；26.x 用 Java 25** | 服务端运行环境 |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **26.9.2 / 26.10-SNAPSHOT** | 必需，加载物品、方块、配方与资源包 |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **26.9–26.11**，选择支持当前 Minecraft 版本的构建 | 必需，加载物品、方块、配方与资源包 |
 | 完整森罗内容包 | 与插件版本匹配 | 必需，提供玩法配置、模型、贴图及音效 |
 | [UltimateAdvancementAPI](https://github.com/Nodemc-developing/UltimateAdvancementAPI) | 可选，兼容的 **2.8.1 Pro** 构建 | 森罗厨房成就 |
 | [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) | 可选 | 插件状态与配方统计变量，自动注册扩展 |

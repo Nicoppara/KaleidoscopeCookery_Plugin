@@ -36,7 +36,11 @@
 
 Windows 使用 `gradlew.bat build`。构建会编译正式插件源码和所有服务端适配模块并生成插件 JAR；Spigot NMS 依赖可从 CodeMC 获取，也可用 BuildTools 安装到本地 Maven 仓库。
 
-[`gradle.properties`](../gradle.properties) 中的 `craftEngineVersion` 统一控制 Bukkit、Core 和 Proxy 使用的 **公开 API 版本**。默认保持 **26.9.1** 编译基线，兼容运行环境中的 **26.9.2** 与 **26.10-SNAPSHOT**。新数据包在运行时按实际服务器接口绑定，发送给客户端的蒸笼状态使用 CE 的编号映射，服务端方块状态和食材数据保持原样。Core API 已包含重定位的 Adventure 类型，无需再混用旧版 `craft-engine-adventure`。
+[`gradle.properties`](../gradle.properties) 中的 `craftEngineVersion` 将 Bukkit、Core 和 Proxy 的编译基线设为 **26.9**。同一份插件 JAR 支持 **CraftEngine 26.9–26.11**。服务端也需要在所选 CE 构建支持的 Minecraft 版本范围内。
+
+在 Minecraft 26.3 上，插件按运行中的 CraftEngine 是否提供 `AddTransientBlockListener` 选择蒸笼下落包的处理方式。26.11 由 CE 按客户端类型转换方块状态；26.9.2 和缺少该处理器的 26.10 快照由插件处理，包含 bundle 内的蒸笼包。旧版 Minecraft 没有这种包，会跳过监听器注册。
+
+食谱编辑器可以读取 26.11 加载的 ZIP 内容包中的模板。需要在菜单中保存的食谱仍应放在解压后的内容包目录中。
 
 **Minecraft 26.3 蒸笼下落修复（1.2.3）**：旧版会把服务器专用的蒸笼状态编号写入 `add_transient_block` 数据包，原版客户端无法识别时会断线。1.2.3 补充该数据包及其所在 bundle 的转换，保留包内其他数据、原始方块状态、下落实体与落地食材恢复；CE 模组客户端沿用自身状态编号。未提供此新包的旧版 Minecraft 自动跳过处理。森罗资源包的模型、贴图和配置无需为本次修复修改。
 

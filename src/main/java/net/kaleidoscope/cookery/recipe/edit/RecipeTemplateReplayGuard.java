@@ -150,8 +150,9 @@ public final class RecipeTemplateReplayGuard {
                     for (Path file : files.filter(Files::isRegularFile).filter(RecipeTemplateReplayGuard::yaml).toList()) {
                         if (!scanned.add(file.toAbsolutePath().normalize())) continue;
                         YamlConfiguration configuration = new YamlConfiguration();
-                        try { configuration.load(file.toFile()); }
-                        catch (InvalidConfigurationException malformed) {
+                        try (var reader = Files.newBufferedReader(file)) {
+                            configuration.load(reader);
+                        } catch (InvalidConfigurationException malformed) {
                             throw new IOException("无法检查模板来源，配置格式错误：" + file, malformed);
                         }
                         sources.add(new DefinitionSource(pack.namespace(), map(configuration)));

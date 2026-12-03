@@ -7,7 +7,7 @@
 <p align="center">Chop, stir-fry, steam and serve Chinese dishes in your own Paper or Folia kitchen.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/CraftEngine-26.9.2%20%2F%2026.10-4C8BF5" alt="CraftEngine 26.9.2 / 26.10 snapshot">
+  <img src="https://img.shields.io/badge/CraftEngine-26.9--26.11-4C8BF5" alt="CraftEngine 26.9–26.11">
   <img src="https://img.shields.io/badge/Paper-1.21--26.3-5865F2" alt="Paper Minecraft 1.21–26.3">
   <img src="https://img.shields.io/badge/Folia-supported-8b5cf6" alt="Folia supported">
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
@@ -71,7 +71,7 @@ Stoves control heat, enamel basins store oil and cookware racks hold kitchen too
 | --- | --- | --- |
 | Paper or Folia | A corresponding build for Minecraft **1.21–26.3** | Server runtime; Folia requires an available build for your Minecraft version |
 | Java | **Java 21 for 1.21.x; Java 25 for 26.x** | Server runtime |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **26.9.2 / 26.10-SNAPSHOT** | Required for items, blocks, recipes and resource packs |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **26.9–26.11**, using a build that supports your Minecraft version | Required for items, blocks, recipes and resource packs |
 | Complete Kaleidoscope content pack | Matching the plugin version | Required for gameplay configuration, models, textures and sounds |
 | [UltimateAdvancementAPI](https://github.com/Nodemc-developing/UltimateAdvancementAPI) | Optional, compatible **2.8.1 Pro** build | Kitchen advancements |
 | [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) | Optional | Plugin status and recipe statistics; the expansion registers automatically |

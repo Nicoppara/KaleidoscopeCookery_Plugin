@@ -118,6 +118,15 @@ public final class SteamerTransientBlockListener implements Listener, AutoClosea
 
     private record Bindings(Class<?> packetClass, Method pos, Method state, Constructor<?> constructor) {
         private static Bindings find() {
+            // Newer CraftEngine builds already map this packet for both vanilla and mod clients.
+            // Probe the dependency itself because 26.10 snapshots exist with and without the handler.
+            try {
+                Class.forName("net.momirealms.craftengine.bukkit.plugin.network.listener.game.AddTransientBlockListener",
+                        false, BukkitNetworkManager.class.getClassLoader());
+                return null;
+            } catch (ClassNotFoundException olderCraftEngine) {
+                // Bind the fallback only on servers that send transient block packets.
+            }
             try {
                 Class<?> type = Class.forName("net.minecraft.network.protocol.game.ClientboundAddTransientBlockPacket");
                 Method pos = type.getMethod("getPos");

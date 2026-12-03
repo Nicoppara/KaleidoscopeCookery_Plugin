@@ -83,7 +83,6 @@ dependencies {
     compileOnly("net.momirealms:sparrow-heart:0.69")
     compileOnly("net.momirealms:sparrow-metadata:1.13")
     compileOnly("net.momirealms:sparrow-reflection:0.31")
-    compileOnly("net.momirealms:sparrow-reflection-proxy-scanner:1.1")
     compileOnly("me.clip:placeholderapi:2.11.6")
     implementation("net.momirealms:antigrieflib:1.0.11")
     implementation("org.bstats:bstats-bukkit:3.2.1")
