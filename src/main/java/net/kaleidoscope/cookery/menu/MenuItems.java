@@ -12,6 +12,6 @@ final class MenuItems {
     static ItemStack build(Key id, int amount) {
         Item item = Item.byId(id);
         return item == null || item.isEmpty() ? ItemStack.empty()
-                : ItemStackUtils.getBukkitStack(item.copyWithCount(amount)).clone();
+                : ItemStackUtils.getBukkitStack(item.copyWithCount(amount));
     }
 }

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'net.kaleidoscope'
-version = '2.0.0-millstone.14'
+version = '2.0.0-millstone.15'
 
 repositories {
     mavenCentral()

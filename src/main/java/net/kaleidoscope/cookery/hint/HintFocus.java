@@ -6,15 +6,19 @@ import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.ChunkPos;
+import net.momirealms.craftengine.proxy.bukkit.craftbukkit.CraftWorldProxy;
+import net.momirealms.craftengine.proxy.minecraft.server.level.ServerPlayerProxy;
 import net.momirealms.craftengine.proxy.minecraft.core.Vec3iProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.BlockHitResultProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.phys.Vec3Proxy;
 import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
+import net.momirealms.sparrow.reflection.proxy.annotation.FieldGetter;
 import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
+import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -31,9 +35,11 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Set;
 
 // 一个静止视点只记最近的锅，多个候选也共用一次原版射线
 final class HintFocus implements Listener {
@@ -46,6 +52,7 @@ final class HintFocus implements Listener {
     private final Plugin plugin;
     private final Map<World, Long2ObjectOpenHashMap<Long2ObjectOpenHashMap<IngredientHints>>> worlds = new IdentityHashMap<>();
     private final Map<org.bukkit.entity.Player, View> views = new HashMap<>();
+    private final Set<Object> nearby = Collections.newSetFromMap(new IdentityHashMap<>());
     private BukkitTask task;
 
     HintFocus(Plugin plugin) {
@@ -113,40 +120,76 @@ final class HintFocus implements Listener {
 
     private void tick() {
         int tick = Bukkit.getCurrentTick();
-        for (org.bukkit.entity.Player actor : Bukkit.getOnlinePlayers()) {
-            var index = worlds.get(actor.getWorld());
-            View view = views.get(actor);
-            if (index == null || actor.isDead() || actor.getGameMode() == org.bukkit.GameMode.SPECTATOR) {
-                if (view != null) {
+        var nms = EntityProxy.INSTANCE;
+        for (var active : worlds.entrySet()) {
+            World world = active.getKey();
+            var index = active.getValue();
+            Object players = NativeWorld.INSTANCE.nearbyPlayers(CraftWorldProxy.INSTANCE.getWorld(world));
+            var chunks = index.keySet().iterator();
+            while (chunks.hasNext()) {
+                long key = chunks.nextLong();
+                var local = NearbyPlayers.INSTANCE.inChunk(players, (int) key, (int) (key >>> 32), NearbyType.SMALL);
+                if (local == null) continue;
+                for (Object player : local) nearby.add(player);
+            }
+            // 同一人可能出现在多个活跃区块的索引里，每轮只采样一次
+            for (Object entity : nearby) {
+                double x = nms.getX(entity), z = nms.getZ(entity);
+                if (!nearActiveChunk(index, x, z)) continue;
+                var actor = ServerPlayerProxy.INSTANCE.getBukkitEntity(entity);
+                if (actor.isDead() || actor.getGameMode() == GameMode.SPECTATOR) continue;
+                View view = views.get(actor);
+                if (view == null) {
+                    Player player = BukkitAdaptor.adapt(actor);
+                    if (player == null) continue;
+                    view = new View(player);
+                    views.put(actor, view);
+                }
+                if (view.world != world) {
                     view.clear();
-                    views.remove(actor);
+                    view.world = world;
+                    view.dirty = true;
                 }
-                continue;
+                view.sampled = tick;
+                sample(actor, index, view, tick, x, z);
             }
-            if (view == null) {
-                Player player = BukkitAdaptor.adapt(actor);
-                if (player == null) {
-                    continue;
-                }
-                view = new View(player);
-                views.put(actor, view);
+            nearby.clear();
+        }
+        var iterator = views.entrySet().iterator();
+        while (iterator.hasNext()) {
+            var entry = iterator.next();
+            View view = entry.getValue();
+            if (view.sampled == tick) continue;
+            var actor = entry.getKey();
+            var index = worlds.get(view.world);
+            if ((view.focused != null || view.retained != null) && index != null && view.world == actor.getWorld()
+                    && !actor.isDead() && actor.getGameMode() != GameMode.SPECTATOR) {
+                Object entity = view.player.minecraftPlayer();
+                sample(actor, index, view, tick, nms.getX(entity), nms.getZ(entity));
+                if (view.focused != null || view.retained != null) continue;
             }
-            if (view.world != actor.getWorld()) {
-                view.clear();
-                view.world = actor.getWorld();
-                view.dirty = true;
-            }
-            sample(actor, index, view, tick);
+            view.clear();
+            iterator.remove();
         }
     }
 
+    private static boolean nearActiveChunk(Long2ObjectOpenHashMap<?> index, double x, double z) {
+        int minX = ((int) Math.floor(Math.nextDown(x - REACH))) >> 4, maxX = ((int) Math.floor(x + REACH)) >> 4;
+        int minZ = ((int) Math.floor(Math.nextDown(z - REACH))) >> 4, maxZ = ((int) Math.floor(z + REACH)) >> 4;
+        for (int cx = minX; cx <= maxX; cx++) {
+            for (int cz = minZ; cz <= maxZ; cz++) {
+                if (index.containsKey(chunk(cx, cz))) return true;
+            }
+        }
+        return false;
+    }
+
     private void sample(org.bukkit.entity.Player actor,
-                        Long2ObjectOpenHashMap<Long2ObjectOpenHashMap<IngredientHints>> index, View view, int tick) {
+                        Long2ObjectOpenHashMap<Long2ObjectOpenHashMap<IngredientHints>> index, View view, int tick,
+                        double x, double z) {
         Object entity = view.player.minecraftPlayer();
         var nms = EntityProxy.INSTANCE;
-        Object position = nms.getPosition(entity);
-        var vec = Vec3Proxy.INSTANCE;
-        double x = vec.getX(position), y = nms.getEyeY(entity), z = vec.getZ(position);
+        double y = nms.getEyeY(entity);
         float yaw = nms.getYRot(entity), pitch = nms.getXRot(entity);
         if (view.retained != null) {
             BlockPos retained = view.retained.blockPos();
@@ -330,7 +373,7 @@ final class HintFocus implements Listener {
         IngredientHints retained;
         double x, y, z;
         float yaw, pitch;
-        int recheck, lingerUntil, shrinkUntil, retainUntil;
+        int sampled, recheck, lingerUntil, shrinkUntil, retainUntil;
         boolean lingering;
         boolean dirty = true;
         boolean hasCandidate;
@@ -351,6 +394,32 @@ final class HintFocus implements Listener {
                 retained = null;
             }
         }
+    }
+
+    @ReflectionProxy(name = "ca.spottedleaf.moonrise.patches.chunk_system.level.ChunkSystemServerLevel")
+    public interface NativeWorld {
+        NativeWorld INSTANCE = ASMProxyFactory.create(NativeWorld.class);
+
+        @MethodInvoker(name = "moonrise$getNearbyPlayers")
+        Object nearbyPlayers(Object level);
+    }
+
+    @ReflectionProxy(name = "ca.spottedleaf.moonrise.common.misc.NearbyPlayers")
+    public interface NearbyPlayers {
+        NearbyPlayers INSTANCE = ASMProxyFactory.create(NearbyPlayers.class);
+
+        @MethodInvoker(name = "getPlayersByChunk")
+        Iterable<?> inChunk(Object nearbyPlayers, int x, int z,
+                @Type(name = "ca.spottedleaf.moonrise.common.misc.NearbyPlayers$NearbyMapType") Object type);
+    }
+
+    @ReflectionProxy(name = "ca.spottedleaf.moonrise.common.misc.NearbyPlayers$NearbyMapType")
+    public interface NearbyType {
+        NearbyType INSTANCE = ASMProxyFactory.create(NearbyType.class);
+        Object SMALL = INSTANCE.small();
+
+        @FieldGetter(name = "GENERAL_REALLY_SMALL", isStatic = true)
+        Object small();
     }
 
     @ReflectionProxy(name = "net.minecraft.world.entity.Entity")

@@ -337,7 +337,7 @@ public final class RecipeMenu {
                 return Item.empty();
             }
             Component name = icon.effectiveName();
-            if (style.item() != null && !style.item().asString().equals("minecraft:air") && !icon.isEmpty()
+            if (style.item() != null && !style.item().asString().equals("minecraft:air")
                     && (style == layout.resultStyle() || style == layout.ingredientStyle() || style == layout.recipeStyle()
                     || layout.carrier() != null && style == layout.carrier().style()
                     || layout.liquid() != null && style == layout.liquid().style())) {

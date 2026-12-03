@@ -29,13 +29,6 @@ public final class TrackedPlayers {
         return withinChunkRange(player, blockEntity.pos.x() >> 4, blockEntity.pos.z() >> 4, DEFAULT_ANIM_CHUNK_RADIUS);
     }
 
-    // 先快照再回调 回调里可能触发追踪集合变更
-    public static void forEach(Iterable<Player> tracked, Consumer<Player> action) {
-        List<Player> players = new ArrayList<>();
-        tracked.forEach(players::add);
-        players.forEach(action);
-    }
-
     // 切比雪夫区块距离都在 chunkRadius 内才算动画可见
     public static boolean withinChunkRange(Player player, int srcChunkX, int srcChunkZ, int chunkRadius) {
         int pcx = ((int) Math.floor(player.x())) >> 4;

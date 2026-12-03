@@ -64,11 +64,6 @@ public final class ItemDisplayPackets {
         return this;
     }
 
-    public ItemDisplayPackets billboard(byte mode) {
-        DisplayData.BillboardConstraints.addEntityData(mode, data);
-        return this;
-    }
-
     public ItemDisplayPackets itemTransform(byte mode) {
         DisplayData.ItemDisplayData.ItemTransform.addEntityData(mode, data);
         return this;

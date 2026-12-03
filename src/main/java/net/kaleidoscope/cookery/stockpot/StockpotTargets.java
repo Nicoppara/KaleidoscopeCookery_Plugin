@@ -5,7 +5,12 @@ import io.papermc.paper.event.packet.PlayerChunkUnloadEvent;
 import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
+import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
+import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
+import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 import org.bukkit.Chunk;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -120,12 +125,17 @@ public final class StockpotTargets implements Listener {
             return;
         }
         var chunks = bodies.get(player.getWorld());
-        if (chunks != null) {
-            // 登录时背包先同步，isChunkSent 在区块追踪器初始化前返回 false
+        if (chunks == null) return;
+        Object loader = NativePlayer.INSTANCE.chunkLoader(CraftEntityProxy.INSTANCE.getEntity(player));
+        if (loader == null) return;
+        // 只在主线程读取 Paper 已发送区块集合，选择两侧较小的一侧查询
+        var sent = ChunkLoader.INSTANCE.sentChunks(loader);
+        if (sent.size() < chunks.size()) {
+            var keys = sent.iterator();
+            while (keys.hasNext()) setVisible(player, chunks.get(keys.nextLong()), hasBucket);
+        } else {
             for (var entry : Long2ObjectMaps.fastIterable(chunks)) {
-                if (player.isChunkSent(entry.getLongKey())) {
-                    setVisible(player, entry.getValue(), hasBucket);
-                }
+                if (sent.contains(entry.getLongKey())) setVisible(player, entry.getValue(), hasBucket);
             }
         }
     }
@@ -173,6 +183,22 @@ public final class StockpotTargets implements Listener {
         for (Target target : targets.values().toArray(Target[]::new)) {
             target.pot.removeTargets();
         }
+    }
+
+    @ReflectionProxy(name = "ca.spottedleaf.moonrise.patches.chunk_system.player.ChunkSystemServerPlayer")
+    public interface NativePlayer {
+        NativePlayer INSTANCE = ASMProxyFactory.create(NativePlayer.class);
+
+        @MethodInvoker(name = "moonrise$getChunkLoader")
+        Object chunkLoader(Object player);
+    }
+
+    @ReflectionProxy(name = "ca.spottedleaf.moonrise.patches.chunk_system.player.RegionizedPlayerChunkLoader$PlayerChunkLoaderData")
+    public interface ChunkLoader {
+        ChunkLoader INSTANCE = ASMProxyFactory.create(ChunkLoader.class);
+
+        @MethodInvoker(name = "getSentChunksRaw")
+        LongOpenHashSet sentChunks(Object loader);
     }
 
     private record Target(StockpotController pot, boolean lid, long chunk) {}
