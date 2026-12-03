@@ -57,14 +57,13 @@ final class MillstoneBatches {
         views = next;
     }
 
-    Batch finish() {
+    void finish() {
         Batch batch = batches.removeFirst();
         int freed = batch.positions();
         occupied -= freed;
         Item[] next = occupied == 0 ? EMPTY_VIEW : new Item[POSITIONS];
         if (occupied != 0) System.arraycopy(views, freed, next, 0, occupied);
         views = next;
-        return batch;
     }
 
     void drain(Consumer<Item> destination) {
@@ -122,6 +121,10 @@ final class MillstoneBatches {
         private Tag inputTag() {
             if (inputTag == null) inputTag = sample.toNBT();
             return inputTag;
+        }
+
+        Tag cachedOutputTag() {
+            return outputTag;
         }
 
         private Tag outputTag() {

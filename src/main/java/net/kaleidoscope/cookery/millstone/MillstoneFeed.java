@@ -44,10 +44,8 @@ final class MillstoneFeed implements InventoryHolder {
         List.copyOf(inventory.getViewers()).forEach(HumanEntity::closeInventory);
     }
 
-    boolean supply() {
-        if (!inventory.getViewers().isEmpty()) {
-            return false;
-        }
+    void supply() {
+        if (!inventory.getViewers().isEmpty()) return;
         var slots = ContainerProxy.INSTANCE;
         var items = ItemStackProxy.INSTANCE;
         for (int slot = 0; slot < inventory.getSize(); slot++) {
@@ -61,10 +59,9 @@ final class MillstoneFeed implements InventoryHolder {
                     slots.setChanged(container);
                 }
                 savedSlots[slot] = null;
-                return true;
+                return;
             }
         }
-        return false;
     }
 
     ListTag save() {
@@ -93,15 +90,15 @@ final class MillstoneFeed implements InventoryHolder {
     }
 
     void load(ListTag entries, int version) {
-        if (entries == null) return;
         for (var tag : entries) {
-            if (tag instanceof CompoundTag entry) {
-                int slot = entry.getInt("slot", -1);
-                Object stack = ItemStackUtils.parseMinecraftItem(entry.get("item"), version);
-                if (slot >= 0 && slot < inventory.getSize() && stack != null) {
-                    ContainerProxy.INSTANCE.setItem(container, slot, stack);
-                    savedSlots[slot] = null;
-                }
+            if (!(tag instanceof CompoundTag entry)) continue;
+            int slot = entry.getInt("slot", -1);
+            var item = entry.get("item");
+            if (slot < 0 || slot >= savedSlots.length || item == null) continue;
+            Object stack = ItemStackUtils.parseMinecraftItem(item, version);
+            if (stack != null) {
+                ContainerProxy.INSTANCE.setItem(container, slot, stack);
+                savedSlots[slot] = null;
             }
         }
     }

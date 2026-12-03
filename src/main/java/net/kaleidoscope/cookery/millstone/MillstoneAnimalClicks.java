@@ -72,7 +72,7 @@ public final class MillstoneAnimalClicks implements Listener {
             pipeline.addBefore("packet_handler", HANDLER, new ChannelInboundHandlerAdapter() {
                 @Override
                 public void channelRead(ChannelHandlerContext context, Object packet) throws Exception {
-                    if (!animals.isEmpty() && ServerboundInteractPacketProxy.CLASS.isInstance(packet)) {
+                    if (ServerboundInteractPacketProxy.CLASS.isInstance(packet)) {
                         var target = animals.get(Click.INSTANCE.entityId(packet));
                         if (target != null) {
                             // 同一次右键可能还有副手包，只从主手响应

@@ -24,6 +24,7 @@ import net.momirealms.craftengine.core.world.WorldPosition;
 import net.momirealms.craftengine.core.world.context.InteractEntityContext;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
+import net.momirealms.craftengine.libraries.nbt.Tag;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -68,6 +69,8 @@ final class MillstoneController extends FurnitureController {
     private final MillstoneBatches batches = new MillstoneBatches();
     private Item output = Item.empty();
     private int pendingOutput;
+    private Tag pendingItemTag;
+    private boolean ejectingOutput;
     private MillstoneTrack.Pose pose;
 
     MillstoneController(Furniture furniture, CookeryMessages messages, MillstoneTicker ticker,
@@ -321,10 +324,11 @@ final class MillstoneController extends FurnitureController {
                 batches.finish();
                 pendingOutput = batch.count * batch.units;
                 output = batch.result;
+                pendingItemTag = batch.cachedOutputTag();
                 resetProgress();
-                ejectOutput();
-                changed(MillstoneEffects.FINISH);
-                return loaded && hasBatch() && pendingOutput == 0;
+                markChanged();
+                ticker.deferOutput(this);
+                return false;
             }
         }
         markChanged();
@@ -343,19 +347,34 @@ final class MillstoneController extends FurnitureController {
         return steps;
     }
 
+    void finishOutput() {
+        if (!loaded) return;
+        ejectOutput();
+        if (!loaded) return;
+        changed(MillstoneEffects.FINISH);
+        if (!hasPendingOutput()) ticker.deferFeed(this);
+    }
+
     private void ejectOutput() {
-        while (pendingOutput > 0 && !output.isEmpty()) {
-            int count = Math.min(pendingOutput, output.maxStackSize());
-            pendingOutput -= count;
-            boolean success = false;
-            try {
-                success = outlet.eject(output.copyWithCount(count));
-            } finally {
-                if (!success) pendingOutput += count;
+        if (ejectingOutput) return;
+        ejectingOutput = true;
+        try {
+            while (hasPendingOutput()) {
+                int count = Math.min(pendingOutput, output.maxStackSize());
+                if (!outlet.eject(output.copyWithCount(count))) break;
+                pendingOutput -= count;
             }
-            if (!success) break;
+        } finally {
+            ejectingOutput = false;
+            outputChanged();
         }
-        if (pendingOutput == 0) output = Item.empty();
+    }
+
+    private void outputChanged() {
+        if (pendingOutput == 0) {
+            output = Item.empty();
+            pendingItemTag = null;
+        }
         markChanged();
     }
 
@@ -366,6 +385,7 @@ final class MillstoneController extends FurnitureController {
     }
 
     private void recoverOutput(org.bukkit.entity.Player player) {
+        if (ejectingOutput) return;
         // 由背包明确返回余量，整叠装不下时只结算背包取到的份数
         var inventory = player.getInventory();
         while (hasPendingOutput()) {
@@ -375,8 +395,7 @@ final class MillstoneController extends FurnitureController {
             pendingOutput -= count - (remainder == null ? 0 : remainder.getAmount());
             if (remainder != null) break;
         }
-        if (pendingOutput == 0) output = Item.empty();
-        markChanged();
+        outputChanged();
     }
 
     private void resetProgress() {
@@ -506,7 +525,10 @@ final class MillstoneController extends FurnitureController {
         state.putInt("step", step);
         state.putInt("progress", progress);
         if (hasBatch()) state.put("batches", batches.save());
-        if (pendingOutput != 0 && !output.isEmpty()) state.put("pending_item", output.toNBT());
+        if (hasPendingOutput()) {
+            if (pendingItemTag == null) pendingItemTag = output.toNBT();
+            state.put("pending_item", pendingItemTag);
+        }
         state.putInt("output", pendingOutput);
         state.putInt("item_version", VersionHelper.WORLD_VERSION);
         tag.put(DATA, state);
@@ -532,6 +554,7 @@ final class MillstoneController extends FurnitureController {
         step = Math.floorMod(state.getInt("step", 0), MillstoneTrack.STEPS);
         pendingOutput = Math.clamp(state.getInt("output", 0), 0, MillstoneBatches.CAPACITY * 64);
         output = item(state, "pending_item", version);
+        pendingItemTag = null;
         var storedBatches = state.getList("batches");
         if (storedBatches != null) batches.load(storedBatches, version);
         if (state.get("input_item") != null || state.get("input") != null || state.get("result_item") != null) {

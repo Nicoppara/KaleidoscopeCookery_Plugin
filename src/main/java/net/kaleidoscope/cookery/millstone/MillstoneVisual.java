@@ -40,6 +40,8 @@ final class MillstoneVisual implements FurnitureElement {
     private static final Object ANIMATION_DURATION = DisplayData.TransformationInterpolationDuration.createEntityData(FRAME_TICKS);
     private static final Object SNAP_DURATION = DisplayData.TransformationInterpolationDuration.createEntityData(0);
     private static final Object INTERPOLATION_START = DisplayData.TransformationInterpolationDelay.createEntityData(0);
+    private static final List<Object> ANIMAL_METADATA = List.of(
+            BaseEntityData.NoGravity.createEntityData(true), BaseEntityData.Silent.createEntityData(true));
     private static final Key[] MODELS = {
             Key.of("kaleidoscopecookery:display/millstone/axle"),
             Key.of("kaleidoscopecookery:display/millstone/arm"),
@@ -56,8 +58,9 @@ final class MillstoneVisual implements FurnitureElement {
     private final ItemDisplayPackets[] grainPoses = new ItemDisplayPackets[MillstoneBatches.POSITIONS];
     private final int animalId = EntityUtils.ENTITY_COUNTER.incrementAndGet();
     private final UUID animalUuid = UUID.randomUUID();
-    private final Object animalMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, List.of(
-            BaseEntityData.NoGravity.createEntityData(true), BaseEntityData.Silent.createEntityData(true)));
+    private Object animalMeta;
+    private MillstoneAnimal metadataAnimal;
+    private boolean metadataChest;
     private Object chestMeta;
     private final Object removeAnimal = remove(animalId);
     private final Object removeAll;
@@ -307,17 +310,25 @@ final class MillstoneVisual implements FurnitureElement {
         var pose = frame.pose();
         packets.add(ClientboundAddEntityPacketProxy.INSTANCE.newInstance(animalId, animalUuid,
                 pose.x(), pose.y(), pose.z(), 0, pose.yaw(), frame.animal().entityType(), 0, Vec3Proxy.ZERO, pose.yaw()));
-        packets.add(animalMeta);
-        if (!frame.animal().initialMetadata().isEmpty()) {
-            packets.add(ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, frame.animal().initialMetadata()));
+        if (metadataAnimal != frame.animal() || metadataChest != frame.chest()) {
+            var initial = frame.animal().initialMetadata();
+            List<Object> data = ANIMAL_METADATA;
+            if (!initial.isEmpty() || frame.chest()) {
+                data = new ArrayList<>(ANIMAL_METADATA.size() + initial.size() + (frame.chest() ? 1 : 0));
+                data.addAll(ANIMAL_METADATA);
+                data.addAll(initial);
+                if (frame.chest()) data.add(Chest.ATTACHED);
+            }
+            animalMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, data);
+            metadataAnimal = frame.animal();
+            metadataChest = frame.chest();
         }
-        if (frame.chest()) packets.add(chest());
+        packets.add(animalMeta);
     }
 
     private Object chest() {
         if (chestMeta == null) {
-            Object data = SynchedEntityDataProxy.DataValueProxy.INSTANCE.create(Chest.INSTANCE.chest(), true);
-            chestMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, List.of(data));
+            chestMeta = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(animalId, List.of(Chest.ATTACHED));
         }
         return chestMeta;
     }
@@ -359,6 +370,7 @@ final class MillstoneVisual implements FurnitureElement {
     @ReflectionProxy(name = "net.minecraft.world.entity.animal.equine.AbstractChestedHorse")
     public interface Chest {
         Chest INSTANCE = ASMProxyFactory.create(Chest.class);
+        Object ATTACHED = SynchedEntityDataProxy.DataValueProxy.INSTANCE.create(INSTANCE.chest(), true);
 
         @FieldGetter(name = "DATA_ID_CHEST", isStatic = true)
         Object chest();

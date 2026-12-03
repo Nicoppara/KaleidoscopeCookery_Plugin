@@ -32,6 +32,7 @@ import org.bukkit.event.world.ChunkUnloadEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -43,6 +44,7 @@ public final class MillstoneTicker implements Listener {
     private final Plugin plugin;
     private final Map<World, Long2ObjectOpenHashMap<Set<MillstoneController>>> tracks = new HashMap<>();
     private final Set<MillstoneController> running = new LinkedHashSet<>();
+    private final ArrayDeque<MillstoneController> outputQueue = new ArrayDeque<>();
     private final Set<MillstoneController> feedQueue = new LinkedHashSet<>();
     private final Map<MillstoneController, Integer> pistonSettles = new HashMap<>();
     private BukkitTask task;
@@ -90,6 +92,10 @@ public final class MillstoneTicker implements Listener {
         start();
     }
 
+    void deferOutput(MillstoneController millstone) {
+        outputQueue.addLast(millstone);
+    }
+
     void deferFeed(MillstoneController millstone) {
         feedQueue.add(millstone);
         start();
@@ -111,6 +117,7 @@ public final class MillstoneTicker implements Listener {
         tracks.clear();
         pistonSettles.clear();
         running.clear();
+        outputQueue.clear();
         feedQueue.clear();
         sleepIfIdle();
     }
@@ -132,9 +139,11 @@ public final class MillstoneTicker implements Listener {
             MillstoneController millstone = iterator.next();
             if (!millstone.tick()) {
                 iterator.remove();
-                if (!millstone.hasBatch()) feedQueue.add(millstone);
+                if (!millstone.hasBatch() && !millstone.hasPendingOutput()) feedQueue.add(millstone);
             }
         }
+        // 掉落事件可能增删运转中的石磨，等运转集合遍历完再生成实体
+        while (!outputQueue.isEmpty()) outputQueue.removeFirst().finishOutput();
         if (!feedQueue.isEmpty()) {
             var ready = List.copyOf(feedQueue);
             feedQueue.clear();
@@ -144,7 +153,7 @@ public final class MillstoneTicker implements Listener {
     }
 
     private void sleepIfIdle() {
-        if (running.isEmpty() && feedQueue.isEmpty() && pistonSettles.isEmpty() && task != null) {
+        if (running.isEmpty() && outputQueue.isEmpty() && feedQueue.isEmpty() && pistonSettles.isEmpty() && task != null) {
             task.cancel();
             task = null;
         }
