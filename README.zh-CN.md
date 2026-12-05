@@ -42,6 +42,7 @@ CraftEngine 提供自定义物品、方块与资源包，本插件负责厨具�
 | 功能 | 包含内容 |
 | --- | --- |
 | 🍳 中式烹饪 | 炒锅翻炒、高汤锅炖煮、蒸笼蒸制、沙威玛烤架、石磨、砧板与茶壶 |
+| 裹糖果串 | 五种果串可用同一锅糖浆依次蘸取。手持相应的裹糖串可引来蜜蜂、狐狸、鸡或末影人。 |
 | 🥕 灵活配方 | 精准配方、食材分组、等效食材、调味品、投料配比与料理品质 |
 | ⏱️ 每配方加工设置 | 独立烹饪时间、翻炒次数、切配刀数与研磨圈数；修改从下一批次生效 |
 | 📖 食谱浏览 | 按厨具分类与翻页；成品保留 CE 原物品 Lore，品质说明通过独立注意图标悬停查看 |
@@ -84,7 +85,7 @@ CraftEngine 提供自定义物品、方块与资源包，本插件负责厨具�
 
 1. 准备受支持的 Paper / Folia、对应 Java 与 CraftEngine，将森罗插件 JAR 放入 `plugins/`。
 2. 手动安装**匹配版本的完整森罗内容包**到 `plugins/CraftEngine/resources/`。包根的 `pack.yml` 必须声明 `namespace: kaleidoscopecookery`。
-3. 如需成就与新版菜单提示，将仓库 [`Kaleidoscope/kaleidoscopecookery/`](Kaleidoscope/kaleidoscopecookery/) 中的增补文件合并到这个完整内容包。该目录只包含包元数据、成就文本与品质提示图标，不能单独替代完整包。
+3. 匹配的完整包已包含果串配方、贴图和翻译。升级自定义的 1.3.0 内容包时，可以合并仓库里的[增补文件](Kaleidoscope/kaleidoscopecookery/)。
 4. 按需安装可选依赖，启动服务器，确认 CraftEngine 正常加载内容。
 5. 按 CraftEngine 流程生成并分发客户端资源包，玩家接受后即可体验；使用 `/kcrecipe` 浏览食谱。
 

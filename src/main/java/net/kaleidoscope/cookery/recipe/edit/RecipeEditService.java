@@ -772,6 +772,7 @@ public final class RecipeEditService {
         if (!draft.useSeasonings()) {
             node.put("use_seasonings", false);
         }
+        if (!draft.allowExtraIngredients()) node.put("allow_extra_ingredients", false);
         if (draft.cookingTime() > 0) node.put("cooking_time", draft.cookingTime());
         if (draft.stirFryCount() > 0) node.put("stir_fry_count", draft.stirFryCount());
         return node;
@@ -839,7 +840,8 @@ public final class RecipeEditService {
                     carrier == null || carrier.isEmpty() || "minecraft:air".equals(carrier) ? null : Key.of(carrier),
                     section.getBoolean(new String[]{"use_equivalent_foods", "use-equivalent-foods"}, true),
                     section.getBoolean(new String[]{"use_seasonings", "use-seasonings"}, true),
-                    savedInt(expanded, "cooking_time", 0), savedInt(expanded, "stir_fry_count", 0));
+                    savedInt(expanded, "cooking_time", 0), savedInt(expanded, "stir_fry_count", 0),
+                    section.getBoolean(new String[]{"allow_extra_ingredients", "allow-extra-ingredients"}, true));
         }
         if (recipe instanceof TeapotRecipe value) {
             String[] input = section.getNonNullString("require").trim().split("\\s+", 2);

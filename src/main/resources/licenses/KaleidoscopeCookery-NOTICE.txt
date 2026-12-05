@@ -6,3 +6,8 @@ Changes: namespace and millstone icon mapping; plugin mechanic availability meta
 Original game text and assets: CC BY-NC-SA 4.0 (see LICENSE-ASSETS).
 Original source code: BSD-3-Clause (see LICENSE-CODE).
 The plugin integration code is implemented in this repository.
+
+Fruit skewer item textures and translated item names are from KaleidoscopeCookery 1.7.0.
+Source commit: 4ea0dea201001d7afb2741a92d3f057a3383cd0f
+The ten textures retain the original pixels and are distributed under CC BY-NC-SA 4.0.
+The CraftEngine configuration, stockpot integration and mob goals are implemented here.

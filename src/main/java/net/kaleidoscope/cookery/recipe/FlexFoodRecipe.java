@@ -20,12 +20,20 @@ public record FlexFoodRecipe(
         double norm,
         int totalWeight,
         int cookingTime,
-        int stirFryCount
+        int stirFryCount,
+        boolean allowExtraIngredients
 ) {
     public FlexFoodRecipe {
         perfect = Map.copyOf(perfect);
         liquids = List.copyOf(liquids);
         if (cookingTime < 0 || stirFryCount < 0) throw new IllegalArgumentException("processing values must be non-negative");
+    }
+
+    public FlexFoodRecipe(Key id, Key result, ApplianceType cook, Map<Key, Integer> perfect,
+                          List<Key> liquids, Key carrier, boolean useEquivalentFoods, boolean useSeasonings,
+                          double norm, int totalWeight, int cookingTime, int stirFryCount) {
+        this(id, result, cook, perfect, liquids, carrier, useEquivalentFoods, useSeasonings,
+                norm, totalWeight, cookingTime, stirFryCount, true);
     }
 
     public FlexFoodRecipe(Key id, Key result, ApplianceType cook, Map<Key, Integer> perfect,
@@ -48,6 +56,14 @@ public record FlexFoodRecipe(
                                     Map<Key, Integer> perfect, List<Key> liquids, Key carrier,
                                     boolean useEquivalentFoods, boolean useSeasonings,
                                     int cookingTime, int stirFryCount) {
+        return of(id, result, cook, perfect, liquids, carrier, useEquivalentFoods, useSeasonings,
+                cookingTime, stirFryCount, true);
+    }
+
+    public static FlexFoodRecipe of(Key id, Key result, ApplianceType cook,
+                                    Map<Key, Integer> perfect, List<Key> liquids, Key carrier,
+                                    boolean useEquivalentFoods, boolean useSeasonings,
+                                    int cookingTime, int stirFryCount, boolean allowExtraIngredients) {
         double square = 0;
         int total = 0;
         for (int weight : perfect.values()) {
@@ -55,11 +71,11 @@ public record FlexFoodRecipe(
             total += weight;
         }
         return new FlexFoodRecipe(id, result, cook, Map.copyOf(perfect), List.copyOf(liquids), carrier,
-                useEquivalentFoods, useSeasonings, Math.sqrt(square), total, cookingTime, stirFryCount);
+                useEquivalentFoods, useSeasonings, Math.sqrt(square), total, cookingTime, stirFryCount, allowExtraIngredients);
     }
 
     public FlexFoodRecipe withToggles(boolean useEquivalentFoods, boolean useSeasonings) {
         return of(this.id, this.result, this.cook, this.perfect, this.liquids, this.carrier,
-                useEquivalentFoods, useSeasonings, this.cookingTime, this.stirFryCount);
+                useEquivalentFoods, useSeasonings, this.cookingTime, this.stirFryCount, allowExtraIngredients);
     }
 }
