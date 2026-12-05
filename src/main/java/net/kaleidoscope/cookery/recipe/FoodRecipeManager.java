@@ -421,6 +421,7 @@ public final class FoodRecipeManager {
         // 两张组表默认对所有菜生效 只有明确写 false 的菜才退回按具体物品严格匹配
         boolean useEquivalent = section.getBoolean(USE_EQUIVALENT_FOODS, true);
         boolean useSeasonings = section.getBoolean(USE_SEASONINGS, true);
+        boolean allowExtra = section.getBoolean(new String[]{"allow_extra_ingredients", "allow-extra-ingredients"}, true);
         int cookingTime = RecipeProcessingFields.optionalPositive(section, "cooking_time", "cooking-time");
         int stirFryCount = RecipeProcessingFields.optionalPositive(section, "stir_fry_count", "stir-fry-count");
         if (cookingTime > 0 && cook != ApplianceType.STOCKPOT
@@ -428,7 +429,7 @@ public final class FoodRecipeManager {
             throw new IllegalArgumentException(section.path() + " has a processing field for a different appliance");
         }
         FlexFoodRecipe recipe = FlexFoodRecipe.of(id, result, cook, perfect, liquids, carrier,
-                useEquivalent, useSeasonings, cookingTime, stirFryCount);
+                useEquivalent, useSeasonings, cookingTime, stirFryCount, allowExtra);
         FoodRecipeRegistry.instance().registerMenuFlex(recipe);
         RecipeSourceIndex.instance().put(kind, id, path, target, recipe, duplicate);
         if (duplicate) {

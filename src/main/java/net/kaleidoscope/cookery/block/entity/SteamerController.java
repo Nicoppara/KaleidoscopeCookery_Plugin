@@ -363,7 +363,7 @@ public class SteamerController extends BlockEntityController {
         double x = super.blockEntity.pos.x + 0.5 + (random.nextDouble() / 1.25) * (random.nextBoolean() ? 1 : -1);
         double y = super.blockEntity.pos.y + yOffset + random.nextDouble() / 2;
         double z = super.blockEntity.pos.z + 0.5 + (random.nextDouble() / 1.25) * (random.nextBoolean() ? 1 : -1);
-        Particles.emit(super.blockEntity.world, Particle.CLOUD, x, y, z, behavior.particleCount, 0.05, 0.05, 0.05, 0.05, null);
+        Particles.emit(super.blockEntity.world, Particle.CLOUD, x, y, z, 2 * behavior.particleCount, 0.05, 0.05, 0.05, 0.05, null);
     }
 
     private static SlabType getSlabType(ImmutableBlockState state) {
