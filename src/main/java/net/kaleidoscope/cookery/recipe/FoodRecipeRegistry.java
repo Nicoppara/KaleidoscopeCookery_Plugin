@@ -355,7 +355,28 @@ public final class FoodRecipeRegistry {
     }
 
     void registerAllowed(ApplianceType type, Key key) { atomicUpdate(() -> state().allowed.computeIfAbsent(type, ignored -> new LinkedHashSet<>()).add(key)); }
+    void registerAllowedAll(ApplianceType type, Collection<Key> keys) {
+        Set<Key> additions = withoutNulls(keys);
+        if (additions.isEmpty()) return;
+        atomicUpdate(() -> state().allowed.computeIfAbsent(type, ignored -> new LinkedHashSet<>()).addAll(additions));
+    }
     void unregisterAllowed(ApplianceType type, Key key) { atomicUpdate(() -> { Set<Key> allowed = state().allowed.get(type); if (allowed != null) allowed.remove(key); }); }
+    void unregisterAllowedAll(ApplianceType type, Collection<Key> keys) {
+        Set<Key> removals = withoutNulls(keys);
+        if (removals.isEmpty()) return;
+        atomicUpdate(() -> {
+            Set<Key> allowed = state().allowed.get(type);
+            if (allowed != null) allowed.removeAll(removals);
+        });
+    }
+    private static Set<Key> withoutNulls(Collection<Key> keys) {
+        if (keys == null || keys.isEmpty()) return Set.of();
+        Set<Key> out = new LinkedHashSet<>(keys.size());
+        for (Key key : keys) {
+            if (key != null) out.add(key);
+        }
+        return out;
+    }
     void clearAllowed(ApplianceType type) { atomicUpdate(() -> state().allowed.remove(type)); }
     boolean isAllowed(ApplianceType type, Key key) {
         State view = state();

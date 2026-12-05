@@ -2,6 +2,7 @@ package net.kaleidoscope.cookery.api;
 
 import net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin;
 import net.kaleidoscope.cookery.recipe.ApplianceFoodRegistry;
+import net.kaleidoscope.cookery.recipe.FoodGroups;
 import net.kaleidoscope.cookery.recipe.FoodRecipeRegistry;
 import net.kaleidoscope.cookery.api.ui.RecipeMenuHooks;
 import net.kaleidoscope.cookery.api.ui.RecipeMenuStyle;
@@ -128,5 +129,24 @@ public final class KaleidoscopeCookeryAPI {
      */
     public static SoupBaseRegistry soupBases() {
         return SoupBaseRegistry.instance();
+    }
+
+    /**
+     * Returns the food group registry: the equivalent-food and seasoning tag lists used by flexible
+     * recipes. Integrations can register tags so their items can substitute for another plugin's items.
+     *
+     * @return the food group registry
+     */
+    public static FoodGroups foodGroups() {
+        return FoodGroups.instance();
+    }
+
+    /**
+     * Returns the custom heat-source registry used by every Kaleidoscope cookware block.
+     *
+     * @return the heat source registry
+     */
+    public static HeatSourceRegistry heatSources() {
+        return HeatSourceRegistry.instance();
     }
 }

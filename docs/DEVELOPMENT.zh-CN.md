@@ -104,6 +104,8 @@ public void onStockpotMatch(StockpotMatchRecipeEvent.Post event) {
 | `KaleidoscopeCookeryAPI.foodRecipes()` | `FoodRecipeRegistry` | 查已加载的全部烹饪配方 |
 | `KaleidoscopeCookeryAPI.applianceFoods()` | `ApplianceFoodRegistry` | 查 / 改各厨具的可下锅食材白名单 |
 | `KaleidoscopeCookeryAPI.soupBases()` | `SoupBaseRegistry` | 查 / 改高汤锅的汤底表 |
+| `KaleidoscopeCookeryAPI.heatSources()` | `HeatSourceRegistry` | 给不使用 `lit` 状态属性的自定义方块注册热源 |
+| `KaleidoscopeCookeryAPI.foodGroups()` | `FoodGroups` | 查 / 改等效食材与调味品分组 |
 | `KaleidoscopeCookeryAPI.recipeMenuStyle()` | `RecipeMenuStyle` | 换食谱菜单的按钮材质 / 标题 / 厨具名 |
 | `KaleidoscopeCookeryAPI.recipeMenuHooks()` | `RecipeMenuHooks` | 用自己的界面整个接管食谱菜单 |
 
@@ -124,6 +126,22 @@ KaleidoscopeCookeryAPI.millstoneAnimals()
 KaleidoscopeCookeryAPI.entityProperties().register(
         "myplugin:is_special",
         entity -> entity.getScoreboardTags().contains("special"));
+
+// 把带 fire 状态的自定义灶台声明为热源；不写状态属性表示该方块任何时候都算热源
+KaleidoscopeCookeryAPI.heatSources().register(Key.of("myplugin:stove"), "fire", true);
+
+// 让两边的食材互相顶替：先在物品标签里建组，再把这个标签声明为等效食材
+KaleidoscopeCookeryAPI.itemTags().add(
+        Key.of("kaleidoscopecookery:my_proteins"),
+        java.util.List.of("minecraft:beef", "craftengine:myplugin:steak"));
+KaleidoscopeCookeryAPI.foodGroups().put(
+        Key.of("kaleidoscopecookery:my_proteins"),
+        net.kaleidoscope.cookery.recipe.FoodGroups.Kind.EQUIVALENT);
+
+// 大批量食材一次登记：比逐条 register 少很多次白名单状态复制
+KaleidoscopeCookeryAPI.applianceFoods().registerAll(
+        net.kaleidoscope.cookery.recipe.ApplianceType.STOCKPOT,
+        java.util.List.of(Key.of("minecraft:beef"), Key.of("myplugin:steak")));
 ```
 
 实体状态条件使用本插件命名空间，未写命名空间的 flag 按 `minecraft` 处理：
@@ -139,6 +157,10 @@ KaleidoscopeCookeryAPI.entityProperties().register(
 内置 flag 包括燃烧、潜行、疾跑、游泳、幼年/成年、着地、水下、岩浆、雨中、细雪、冰冻、隐身、发光、无敌、静音、重力、乘坐、死亡、有效、持久化、视觉火焰、滑翔、激流、睡眠、攀爬、AI、碰撞、拴绳、跳跃、使用物品、繁殖、年龄锁定、感知、攻击性、左利手、拾取物品、日光、驯服、坐下、飞行与格挡状态。未知 flag 会在配置解析期直接报错。
 
 > `itemTags()` 与配置文件里的 `item_tags` 段共用同一个注册表。执行 `/ce reload all` 会先清空再按配置重建，**代码里注册的内容会被冲掉**——所以要在重载后重新注册，或干脆写进 `configuration/tag/` 的 yml 里。
+>
+> `heatSources()` 注册的规则会覆盖该方块的内置检测（原版热源与 `lit` 属性），未注册的方块保持原行为。`foodGroups()` 与 `configuration/tag/food_groups.yml` 共用分组表；重载内容后同样需要重新注册代码添加的分组。
+>
+> `applianceFoods()` 的 `registerAll` / `unregisterAll` 把一批食材合并成一次原子更新；白名单很大时优先用批量方法，避免逐条复制配方状态。
 
 <a id="recipe-menu"></a>
 
