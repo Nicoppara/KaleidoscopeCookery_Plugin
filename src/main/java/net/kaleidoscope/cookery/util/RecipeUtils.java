@@ -29,6 +29,7 @@ import net.kaleidoscope.cookery.item.ItemIcons;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.StringTokenizer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -61,24 +62,22 @@ public final class RecipeUtils {
     // 按厨具中的最大容量限长 具体厨具仍会在 addIngredient 中执行自己的上限
     private static final int MAX_AUTO_FILL_INGREDIENTS = 9;
 
-    public static boolean tryAutoFill(Player player, ItemStack recipeStack,
-                                      Predicate<Item> addIngredient) {
+    public static List<Key> recordedIngredients(ItemStack recipeStack) {
         ItemMeta meta = recipeStack.getItemMeta();
         if (meta == null) {
-            return false;
+            return List.of();
         }
 
         // 读持久化的实际食材列表 大乱炖食谱也能精准还原当时丢了哪些材料
         String ingStr = meta.getPersistentDataContainer().get(RECIPE_INGREDIENTS_KEY, PersistentDataType.STRING);
         if (ingStr == null || ingStr.isEmpty()) {
-            return false;
+            return List.of();
         }
         // PDC 可被玩家伪造 必须限长并容忍非法段 否则一次右键能触发几十万次背包扫描
         List<Key> needed = new ArrayList<>();
-        for (String segment : ingStr.split(",")) {
-            if (needed.size() >= MAX_AUTO_FILL_INGREDIENTS) {
-                break;
-            }
+        StringTokenizer segments = new StringTokenizer(ingStr, ",");
+        while (segments.hasMoreTokens() && needed.size() < MAX_AUTO_FILL_INGREDIENTS) {
+            String segment = segments.nextToken();
             if (segment.isBlank()) {
                 continue;
             }
@@ -89,6 +88,12 @@ public final class RecipeUtils {
             }
         }
 
+        return needed;
+    }
+
+    public static boolean tryAutoFill(Player player, ItemStack recipeStack,
+                                      Predicate<Item> addIngredient) {
+        List<Key> needed = recordedIngredients(recipeStack);
         boolean creative = player.getGameMode() == GameMode.CREATIVE;
         boolean any = false;
         for (Key ingredientKey : needed) {

@@ -37,6 +37,9 @@ bin/
 !/Kaleidoscope/kaleidoscopecookery/configuration/advancements.yml
 !/Kaleidoscope/kaleidoscopecookery/configuration/fruit_skewers.yml
 !/Kaleidoscope/kaleidoscopecookery/configuration/fruit_skewer_languages.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/kitchen_shelf.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/skewer_displays.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/kitchen_storage.yml
 !/Kaleidoscope/asset_sources/recipe_quality_hint.svg
 !/Kaleidoscope/kaleidoscopecookery/configuration/gui/
 /Kaleidoscope/kaleidoscopecookery/configuration/gui/*
@@ -46,6 +49,12 @@ bin/
 !/Kaleidoscope/kaleidoscopecookery/resourcepack/**/
 !/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/gui/recipe_quality_hint.png
 !/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/item/skewers/*.png
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/kitchen_shelf/*.json
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/candied_skewers/*/*.json
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/item/kitchen_shelf.json
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/block/kitchen_shelf.png
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/block/candied_skewers.png
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/item/steamer_has_items.png
 
 # 本地配置 / 凭据
 .claude/settings.local.json

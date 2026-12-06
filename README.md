@@ -43,6 +43,8 @@ Reports from servers with bStats enabled. Data updates every 30 minutes; image c
 | --- | --- |
 | 🍳 Chinese cooking | Woks, stockpots, steamers, shawarma spits, millstones, chopping boards and teapots |
 | Candied skewers | Craft five kinds of skewers, cook sugar in a stockpot and dip different flavours into the same batch. The candied skewers attract bees, foxes, chickens or endermen. |
+| Kitchen shelves | Store up to 256 matching items. Join shelves in a row and use a recorded recipe to dispense one ingredient from each matching shelf. |
+| Kitchen displays | Sneak to stand candied skewers on a block or hang them from its side. Look at a steamer to see each ingredient and its cooking progress. |
 | 🥕 Flexible recipes | Exact recipes, ingredient groups, equivalent ingredients, seasonings, ingredient ratios and dish quality |
 | ⏱️ Per-recipe processing | Cooking time, stir-fry count, chopping stages and grinding rotations; edits apply to the next batch |
 | 📖 Recipe browser | Cookware categories and pagination; results keep their original CE item Lore, with quality advice on a separate hover icon |
@@ -53,6 +55,8 @@ Reports from servers with bStats enabled. Data updates every 30 minutes; image c
 | 🌐 Localization & extensions | Multilingual console messages, PlaceholderAPI variables, gameplay events and recipe-menu APIs |
 
 ### Cookware
+
+Right-click a kitchen shelf to move one item, or sneak and right-click to move a stack. An empty hand withdraws items from the front of the shelf. To carry up to four occupied steamer slots, look at the steamer with an empty basket in your main hand, sneak and press the swap-hands key (F by default). Repeat on an empty steamer to return the food and resume cooking.
 
 | Cookware | Processing | Recipe setting |
 | --- | --- | --- |
@@ -85,7 +89,7 @@ These versions describe the server adaptation range. Not every Minecraft patch o
 
 1. Prepare a supported Paper or Folia server, the matching Java version and CraftEngine. Put the plugin JAR in `plugins/`.
 2. Manually install a **matching, complete Kaleidoscope content pack** in `plugins/CraftEngine/resources/`. Its root `pack.yml` must declare `namespace: kaleidoscopecookery`.
-3. The matching full pack includes the skewer recipes, textures and translations. To upgrade a customized 1.3.0 pack, merge the supplementary files from the [content directory](Kaleidoscope/kaleidoscopecookery/).
+3. For this development branch, start with the complete 1.4.0 pack and merge the branch’s configuration and resource pack files into it. Keep any server-specific recipe edits when merging `fruit_skewers.yml`. [Content directory](Kaleidoscope/kaleidoscopecookery/)
 4. Install any optional dependencies you need, start the server and check that CraftEngine loads the content.
 5. Generate and distribute the client resource pack through CraftEngine. Players can accept it and browse recipes with `/kcrecipe`.
 

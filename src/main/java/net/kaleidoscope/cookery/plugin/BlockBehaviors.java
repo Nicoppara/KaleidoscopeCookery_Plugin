@@ -11,6 +11,8 @@ import net.kaleidoscope.cookery.block.behavior.EnamelBasinBehavior;
 import net.kaleidoscope.cookery.block.behavior.OilPotBehavior;
 import net.kaleidoscope.cookery.block.behavior.ShawarmaSpitBehavior;
 import net.kaleidoscope.cookery.block.behavior.KitchenwareRacksBehavior;
+import net.kaleidoscope.cookery.block.behavior.KitchenShelfBehavior;
+import net.kaleidoscope.cookery.block.behavior.CandiedSkewerBlockBehavior;
 import net.kaleidoscope.cookery.block.behavior.ChoppingBoardBehavior;
 import net.kaleidoscope.cookery.block.behavior.StackedExtraDropBehavior;
 import net.kaleidoscope.cookery.block.behavior.FruitBasketBehavior;
@@ -27,6 +29,8 @@ public final class BlockBehaviors {
     public static BlockBehaviorType<OilPotBehavior> OIL_POT;
     public static BlockBehaviorType<StoveBehavior> STOVE;
     public static BlockBehaviorType<KitchenwareRacksBehavior> KITCHENWARE_RACKS;
+    public static BlockBehaviorType<KitchenShelfBehavior> KITCHEN_SHELF;
+    public static BlockBehaviorType<CandiedSkewerBlockBehavior> CANDIED_SKEWER;
     public static BlockBehaviorType<SteamerBehavior> STEAMER;
     public static BlockBehaviorType<StockpotBehavior> STOCKPOT;
     public static BlockBehaviorType<ShawarmaSpitBehavior> SHAWARMA_SPIT;
@@ -66,6 +70,12 @@ public final class BlockBehaviors {
                     Key.of("kaleidoscopecookery:stove"),
                     StoveBehavior.FACTORY
             );
+        }
+        if (KITCHEN_SHELF == null) {
+            KITCHEN_SHELF = RegistryUtils.registerBlockBehavior(Key.of("kaleidoscopecookery:kitchen_shelf"), KitchenShelfBehavior.FACTORY);
+        }
+        if (CANDIED_SKEWER == null) {
+            CANDIED_SKEWER = RegistryUtils.registerBlockBehavior(Key.of("kaleidoscopecookery:candied_skewer"), CandiedSkewerBlockBehavior.FACTORY);
         }
         if (KITCHENWARE_RACKS == null) {
             KITCHENWARE_RACKS = RegistryUtils.registerBlockBehavior(

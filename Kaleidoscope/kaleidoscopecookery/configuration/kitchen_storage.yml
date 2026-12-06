@@ -1,0 +1,39 @@
+items:
+  kaleidoscopecookery:packed_steamer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/steamer_has_items
+    data:
+      item_name: '<!i><lang:item.kaleidoscopecookery.packed_steamer>'
+      max_stack_size: 1
+
+lang#kitchen_storage:
+  en_us:
+    item.kaleidoscopecookery.kitchen_shelf: "Kitchen Shelf"
+    item.kaleidoscopecookery.packed_steamer: "Filled Steamer"
+    kaleidoscopecookery.shelf.empty: "Empty shelf"
+    kaleidoscopecookery.steamer.empty: "Empty steamer"
+    kaleidoscopecookery.steamer.exchange_hint: "Carry up to four slots. Empty the receiving steamer first."
+  zh_cn:
+    item.kaleidoscopecookery.kitchen_shelf: "储物厨架"
+    item.kaleidoscopecookery.packed_steamer: "装有食物的蒸笼"
+    kaleidoscopecookery.shelf.empty: "空厨架"
+    kaleidoscopecookery.steamer.empty: "空蒸笼"
+    kaleidoscopecookery.steamer.exchange_hint: "一个手持蒸笼能装四格，装回前请先清空目标蒸笼。"
+  zh_hk:
+    item.kaleidoscopecookery.kitchen_shelf: "儲物廚架"
+    item.kaleidoscopecookery.packed_steamer: "裝有食物的蒸籠"
+    kaleidoscopecookery.shelf.empty: "空廚架"
+    kaleidoscopecookery.steamer.empty: "空蒸籠"
+    kaleidoscopecookery.steamer.exchange_hint: "一個手持蒸籠可裝四格，裝回前請先清空目標蒸籠。"
+  zh_tw:
+    item.kaleidoscopecookery.kitchen_shelf: "儲物廚架"
+    item.kaleidoscopecookery.packed_steamer: "裝有食物的蒸籠"
+    kaleidoscopecookery.shelf.empty: "空廚架"
+    kaleidoscopecookery.steamer.empty: "空蒸籠"
+    kaleidoscopecookery.steamer.exchange_hint: "一個手持蒸籠可裝四格，裝回前請先清空目標蒸籠。"
+  fr_fr:
+    item.kaleidoscopecookery.kitchen_shelf: "Étagère de cuisine"
+    item.kaleidoscopecookery.packed_steamer: "Panier vapeur rempli"
+    kaleidoscopecookery.shelf.empty: "Étagère vide"
+    kaleidoscopecookery.steamer.empty: "Panier vapeur vide"
+    kaleidoscopecookery.steamer.exchange_hint: "Transportez jusqu’à quatre piles. Videz d’abord le panier de destination."

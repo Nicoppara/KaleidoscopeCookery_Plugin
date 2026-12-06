@@ -21,6 +21,8 @@ import net.kaleidoscope.cookery.block.entity.render.ItemDisplaySet;
 import net.kaleidoscope.cookery.entity.cat.FruitBasketCatGoal;
 import net.kaleidoscope.cookery.entity.cat.FruitBasketCatListener;
 import net.kaleidoscope.cookery.entity.SkewerTemptGoal;
+import net.kaleidoscope.cookery.item.listener.FruitSkewerListener;
+import net.kaleidoscope.cookery.block.listener.SteamerPreviewListener;
 import net.kaleidoscope.cookery.item.listener.CaterpillarListener;
 import net.kaleidoscope.cookery.item.listener.BaoziThrowListener;
 import net.kaleidoscope.cookery.item.listener.DishCarrierListener;
@@ -93,10 +95,12 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new MillstoneAnimalListener(), this);
         getServer().getPluginManager().registerEvents(new MillstonePlaceListener(), this);
         getServer().getPluginManager().registerEvents(new SteamerFallingBlockListener(), this);
+        getServer().getPluginManager().registerEvents(new SteamerPreviewListener(this), this);
         steamerTransients = new SteamerTransientBlockListener(this);
         getServer().getPluginManager().registerEvents(new CustomBlockPlaceProtectionListener(), this);
         getServer().getPluginManager().registerEvents(new FruitBasketCatListener(this), this);
         getServer().getPluginManager().registerEvents(SkewerTemptGoal.listener(this), this);
+        getServer().getPluginManager().registerEvents(new FruitSkewerListener(), this);
         getServer().getPluginManager().registerEvents(new TrashCanListener(), this);
         if (UniverseSpigotUtil.isUniverseSpigot()) {
             getServer().getPluginManager().registerEvents(new TrashCanLandListener(), this);

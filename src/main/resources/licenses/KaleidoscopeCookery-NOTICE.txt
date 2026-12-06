@@ -11,3 +11,7 @@ Fruit skewer item textures and translated item names are from KaleidoscopeCooker
 Source commit: 4ea0dea201001d7afb2741a92d3f057a3383cd0f
 The ten textures retain the original pixels and are distributed under CC BY-NC-SA 4.0.
 The CraftEngine configuration, stockpot integration and mob goals are implemented here.
+
+Kitchen shelf and candied skewer models, their textures and the filled steamer icon are from the same
+1.7.0 commit and licensed under CC BY-NC-SA 4.0. The model references use the
+plugin resource namespace. Texture pixels and geometry are unchanged.

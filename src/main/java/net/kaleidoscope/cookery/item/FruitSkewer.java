@@ -38,11 +38,19 @@ public enum FruitSkewer {
         return raw;
     }
 
+    public Key candied() {
+        return candied;
+    }
+
     public static Key candied(Key raw) {
         return COATINGS.get(raw);
     }
 
     public static boolean attracts(Key held, EntityType mob) {
         return LURES.get(held) == mob;
+    }
+
+    public static boolean isCandied(Key item) {
+        return LURES.containsKey(item);
     }
 }

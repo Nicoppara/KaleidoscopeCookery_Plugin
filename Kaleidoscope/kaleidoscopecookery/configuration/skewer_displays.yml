@@ -1,0 +1,531 @@
+# Each instance shares the state, loot and display definitions for its maximum count.
+templates:
+  kaleidoscopecookery:appearance/skewer:
+    state: minecraft:structure_void
+    transparent: true
+    entity_renderer:
+      item: 'show:${skewer}_${pose}_${count}'
+      yaw: ${yaw}
+  kaleidoscopecookery:loot/skewer_count:
+    type: item
+    item: 'kaleidoscopecookery:${skewer}'
+    conditions:
+      - type: match_block_property
+        properties: {count: '${count}'}
+    functions:
+      - type: set_count
+        count: ${count}
+
+config_factory#skewer_displays_4:
+  instances:
+    - {skewer: candied_apple_skewer, pose: side, side: true, light: 0}
+    - {skewer: candied_chorus_fruit_skewer, pose: side, side: true, light: 0}
+  blueprint:
+    items:
+      'show:${skewer}_${pose}_1':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_1'
+      'show:${skewer}_${pose}_2':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_2'
+      'show:${skewer}_${pose}_3':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_3'
+      'show:${skewer}_${pose}_4':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_4'
+    blocks:
+      'kaleidoscopecookery:${skewer}_${pose}':
+        settings:
+          template: kaleidoscopecookery:settings/wood_appliance
+          arguments: {hardness: 0, resistance: 0}
+          overrides:
+            item: 'kaleidoscopecookery:${skewer}'
+            luminance: ${light}
+            push_reaction: destroy
+        behaviors:
+          - type: kaleidoscopecookery:candied_skewer
+            item: 'kaleidoscopecookery:${skewer}'
+            side: ${side}
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 1}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 2}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 3}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 4}
+        states:
+          properties:
+            facing: {type: 4-direction, default: north}
+            count: {type: int, min: 1, max: 4, default: 1}
+          appearances:
+            north_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 180}
+            south_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 0}
+            east_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: -90}
+            west_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 90}
+            north_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 180}
+            south_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 0}
+            east_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: -90}
+            west_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 90}
+            north_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 180}
+            south_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 0}
+            east_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: -90}
+            west_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 90}
+            north_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 180}
+            south_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 0}
+            east_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: -90}
+            west_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 90}
+          variants:
+            count=1,facing=north: {appearance: north_1}
+            count=1,facing=south: {appearance: south_1}
+            count=1,facing=east: {appearance: east_1}
+            count=1,facing=west: {appearance: west_1}
+            count=2,facing=north: {appearance: north_2}
+            count=2,facing=south: {appearance: south_2}
+            count=2,facing=east: {appearance: east_2}
+            count=2,facing=west: {appearance: west_2}
+            count=3,facing=north: {appearance: north_3}
+            count=3,facing=south: {appearance: south_3}
+            count=3,facing=east: {appearance: east_3}
+            count=3,facing=west: {appearance: west_3}
+            count=4,facing=north: {appearance: north_4}
+            count=4,facing=south: {appearance: south_4}
+            count=4,facing=east: {appearance: east_4}
+            count=4,facing=west: {appearance: west_4}
+
+config_factory#skewer_displays_5:
+  instances:
+    - {skewer: candied_apple_skewer, pose: upright, side: false, light: 0}
+    - {skewer: candied_chorus_fruit_skewer, pose: upright, side: false, light: 0}
+    - {skewer: candied_sweet_berry_skewer, pose: side, side: true, light: 0}
+    - {skewer: candied_glow_berry_skewer, pose: side, side: true, light: 8}
+    - {skewer: candied_caterpillar_skewer, pose: side, side: true, light: 0}
+  blueprint:
+    items:
+      'show:${skewer}_${pose}_1':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_1'
+      'show:${skewer}_${pose}_2':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_2'
+      'show:${skewer}_${pose}_3':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_3'
+      'show:${skewer}_${pose}_4':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_4'
+      'show:${skewer}_${pose}_5':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_5'
+    blocks:
+      'kaleidoscopecookery:${skewer}_${pose}':
+        settings:
+          template: kaleidoscopecookery:settings/wood_appliance
+          arguments: {hardness: 0, resistance: 0}
+          overrides:
+            item: 'kaleidoscopecookery:${skewer}'
+            luminance: ${light}
+            push_reaction: destroy
+        behaviors:
+          - type: kaleidoscopecookery:candied_skewer
+            item: 'kaleidoscopecookery:${skewer}'
+            side: ${side}
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 1}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 2}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 3}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 4}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 5}
+        states:
+          properties:
+            facing: {type: 4-direction, default: north}
+            count: {type: int, min: 1, max: 5, default: 1}
+          appearances:
+            north_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 180}
+            south_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 0}
+            east_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: -90}
+            west_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 90}
+            north_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 180}
+            south_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 0}
+            east_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: -90}
+            west_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 90}
+            north_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 180}
+            south_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 0}
+            east_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: -90}
+            west_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 90}
+            north_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 180}
+            south_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 0}
+            east_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: -90}
+            west_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 90}
+            north_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: 180}
+            south_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: 0}
+            east_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: -90}
+            west_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: 90}
+          variants:
+            count=1,facing=north: {appearance: north_1}
+            count=1,facing=south: {appearance: south_1}
+            count=1,facing=east: {appearance: east_1}
+            count=1,facing=west: {appearance: west_1}
+            count=2,facing=north: {appearance: north_2}
+            count=2,facing=south: {appearance: south_2}
+            count=2,facing=east: {appearance: east_2}
+            count=2,facing=west: {appearance: west_2}
+            count=3,facing=north: {appearance: north_3}
+            count=3,facing=south: {appearance: south_3}
+            count=3,facing=east: {appearance: east_3}
+            count=3,facing=west: {appearance: west_3}
+            count=4,facing=north: {appearance: north_4}
+            count=4,facing=south: {appearance: south_4}
+            count=4,facing=east: {appearance: east_4}
+            count=4,facing=west: {appearance: west_4}
+            count=5,facing=north: {appearance: north_5}
+            count=5,facing=south: {appearance: south_5}
+            count=5,facing=east: {appearance: east_5}
+            count=5,facing=west: {appearance: west_5}
+
+config_factory#skewer_displays_12:
+  instances:
+    - {skewer: candied_sweet_berry_skewer, pose: upright, side: false, light: 0}
+    - {skewer: candied_glow_berry_skewer, pose: upright, side: false, light: 8}
+    - {skewer: candied_caterpillar_skewer, pose: upright, side: false, light: 0}
+  blueprint:
+    items:
+      'show:${skewer}_${pose}_1':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_1'
+      'show:${skewer}_${pose}_2':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_2'
+      'show:${skewer}_${pose}_3':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_3'
+      'show:${skewer}_${pose}_4':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_4'
+      'show:${skewer}_${pose}_5':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_5'
+      'show:${skewer}_${pose}_6':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_6'
+      'show:${skewer}_${pose}_7':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_7'
+      'show:${skewer}_${pose}_8':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_8'
+      'show:${skewer}_${pose}_9':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_9'
+      'show:${skewer}_${pose}_10':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_10'
+      'show:${skewer}_${pose}_11':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_11'
+      'show:${skewer}_${pose}_12':
+        model: 'kaleidoscopecookery:block/candied_skewers/${skewer}/${pose}_12'
+    blocks:
+      'kaleidoscopecookery:${skewer}_${pose}':
+        settings:
+          template: kaleidoscopecookery:settings/wood_appliance
+          arguments: {hardness: 0, resistance: 0}
+          overrides:
+            item: 'kaleidoscopecookery:${skewer}'
+            luminance: ${light}
+            push_reaction: destroy
+        behaviors:
+          - type: kaleidoscopecookery:candied_skewer
+            item: 'kaleidoscopecookery:${skewer}'
+            side: ${side}
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 1}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 2}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 3}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 4}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 5}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 6}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 7}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 8}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 9}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 10}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 11}
+                - template: kaleidoscopecookery:loot/skewer_count
+                  arguments: {skewer: '${skewer}', count: 12}
+        states:
+          properties:
+            facing: {type: 4-direction, default: north}
+            count: {type: int, min: 1, max: 12, default: 1}
+          appearances:
+            north_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 180}
+            south_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 0}
+            east_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: -90}
+            west_1:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 1, yaw: 90}
+            north_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 180}
+            south_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 0}
+            east_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: -90}
+            west_2:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 2, yaw: 90}
+            north_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 180}
+            south_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 0}
+            east_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: -90}
+            west_3:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 3, yaw: 90}
+            north_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 180}
+            south_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 0}
+            east_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: -90}
+            west_4:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 4, yaw: 90}
+            north_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: 180}
+            south_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: 0}
+            east_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: -90}
+            west_5:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 5, yaw: 90}
+            north_6:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 6, yaw: 180}
+            south_6:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 6, yaw: 0}
+            east_6:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 6, yaw: -90}
+            west_6:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 6, yaw: 90}
+            north_7:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 7, yaw: 180}
+            south_7:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 7, yaw: 0}
+            east_7:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 7, yaw: -90}
+            west_7:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 7, yaw: 90}
+            north_8:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 8, yaw: 180}
+            south_8:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 8, yaw: 0}
+            east_8:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 8, yaw: -90}
+            west_8:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 8, yaw: 90}
+            north_9:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 9, yaw: 180}
+            south_9:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 9, yaw: 0}
+            east_9:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 9, yaw: -90}
+            west_9:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 9, yaw: 90}
+            north_10:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 10, yaw: 180}
+            south_10:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 10, yaw: 0}
+            east_10:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 10, yaw: -90}
+            west_10:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 10, yaw: 90}
+            north_11:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 11, yaw: 180}
+            south_11:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 11, yaw: 0}
+            east_11:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 11, yaw: -90}
+            west_11:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 11, yaw: 90}
+            north_12:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 12, yaw: 180}
+            south_12:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 12, yaw: 0}
+            east_12:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 12, yaw: -90}
+            west_12:
+              template: kaleidoscopecookery:appearance/skewer
+              arguments: {skewer: '${skewer}', pose: '${pose}', count: 12, yaw: 90}
+          variants:
+            count=1,facing=north: {appearance: north_1}
+            count=1,facing=south: {appearance: south_1}
+            count=1,facing=east: {appearance: east_1}
+            count=1,facing=west: {appearance: west_1}
+            count=2,facing=north: {appearance: north_2}
+            count=2,facing=south: {appearance: south_2}
+            count=2,facing=east: {appearance: east_2}
+            count=2,facing=west: {appearance: west_2}
+            count=3,facing=north: {appearance: north_3}
+            count=3,facing=south: {appearance: south_3}
+            count=3,facing=east: {appearance: east_3}
+            count=3,facing=west: {appearance: west_3}
+            count=4,facing=north: {appearance: north_4}
+            count=4,facing=south: {appearance: south_4}
+            count=4,facing=east: {appearance: east_4}
+            count=4,facing=west: {appearance: west_4}
+            count=5,facing=north: {appearance: north_5}
+            count=5,facing=south: {appearance: south_5}
+            count=5,facing=east: {appearance: east_5}
+            count=5,facing=west: {appearance: west_5}
+            count=6,facing=north: {appearance: north_6}
+            count=6,facing=south: {appearance: south_6}
+            count=6,facing=east: {appearance: east_6}
+            count=6,facing=west: {appearance: west_6}
+            count=7,facing=north: {appearance: north_7}
+            count=7,facing=south: {appearance: south_7}
+            count=7,facing=east: {appearance: east_7}
+            count=7,facing=west: {appearance: west_7}
+            count=8,facing=north: {appearance: north_8}
+            count=8,facing=south: {appearance: south_8}
+            count=8,facing=east: {appearance: east_8}
+            count=8,facing=west: {appearance: west_8}
+            count=9,facing=north: {appearance: north_9}
+            count=9,facing=south: {appearance: south_9}
+            count=9,facing=east: {appearance: east_9}
+            count=9,facing=west: {appearance: west_9}
+            count=10,facing=north: {appearance: north_10}
+            count=10,facing=south: {appearance: south_10}
+            count=10,facing=east: {appearance: east_10}
+            count=10,facing=west: {appearance: west_10}
+            count=11,facing=north: {appearance: north_11}
+            count=11,facing=south: {appearance: south_11}
+            count=11,facing=east: {appearance: east_11}
+            count=11,facing=west: {appearance: west_11}
+            count=12,facing=north: {appearance: north_12}
+            count=12,facing=south: {appearance: south_12}
+            count=12,facing=east: {appearance: east_12}
+            count=12,facing=west: {appearance: west_12}

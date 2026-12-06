@@ -4,6 +4,9 @@ import net.kaleidoscope.cookery.block.behavior.SteamerBehavior;
 
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.kaleidoscope.cookery.util.BlockEntityNbt;
+import net.kaleidoscope.cookery.util.InventoryUtils;
+import net.momirealms.craftengine.core.util.Key;
+import net.momirealms.craftengine.libraries.adventure.text.Component;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
@@ -15,7 +18,6 @@ import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.block.property.type.SlabType;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
-import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.world.WorldPosition;
@@ -44,6 +46,9 @@ import java.util.function.Consumer;
 import java.util.Random;
 
 public class SteamerController extends BlockEntityController {
+    public static final Key BASKET = Key.of("kaleidoscopecookery:steamer");
+    public static final Key PACKED = Key.of("kaleidoscopecookery:packed_steamer");
+    private static final String PACKED_CONTENTS = "kaleidoscopecookery:packed_steamer";
     public static final String DATA_KEY = "kaleidoscopecookery:steamer";
     private static final String K_BLOCK_ENTITY_TAG = "BlockEntityTag";
     private static final String K_DATA_VERSION = "data_version";
@@ -326,6 +331,17 @@ public class SteamerController extends BlockEntityController {
         }
 
         Item taken = items[target].copyWithCount(1);
+        if (items[target].count() > 1) {
+            items[target] = items[target].copyWithCount(items[target].count() - 1);
+        } else {
+            removeSlot(target);
+        }
+        refreshElementState();
+        super.blockEntity.world.blockEntityChanged(super.blockEntity.pos);
+        return taken;
+    }
+
+    private void removeSlot(int target) {
         for (int i = target; i < itemCount - 1; i++) {
             items[i] = items[i + 1];
             cookingProgress[i] = cookingProgress[i + 1];
@@ -339,10 +355,6 @@ public class SteamerController extends BlockEntityController {
         cookingPlans[itemCount - 1] = null;
         completionBlocked[itemCount - 1] = false;
         itemCount--;
-
-        refreshElementState();
-        super.blockEntity.world.blockEntityChanged(super.blockEntity.pos);
-        return taken;
     }
 
     private void makeCookingParticles() {
@@ -467,11 +479,15 @@ public class SteamerController extends BlockEntityController {
 
     @Override
     public void saveCustomData(CompoundTag tag) {
-        CompoundTag data = new CompoundTag();
-        data.putInt(K_DATA_VERSION, VersionHelper.WORLD_VERSION);
+        CompoundTag data = saveContents();
         data.putLong(K_SEED, this.seed);
         data.putBoolean(K_HAS_LID, hasLid);
         data.putInt(K_LIT_LEVEL, litLevel);
+        tag.put(DATA_KEY, data);
+    }
+
+    private CompoundTag saveContents() {
+        CompoundTag data = BlockEntityNbt.newData();
         data.put(K_ITEMS, BlockEntityNbt.saveItems(items, itemCount));
         // CE serializes this tag later on its storage worker; detach mutable slot arrays now.
         data.putIntArray(K_COOKING_PROGRESS, cookingProgress.clone());
@@ -484,23 +500,31 @@ public class SteamerController extends BlockEntityController {
         }
         data.put(K_COOKING_PLANS, plans);
         data.putIntArray(K_BLOCKED, blocked);
-        tag.put(DATA_KEY, data);
+        return data;
     }
 
     @Override
     public void loadCustomData(CompoundTag tag) {
-        Arrays.fill(cookingProgress, 0);
-        Arrays.fill(cookingTime, 0);
-        Arrays.fill(cookingPlans, null);
-        Arrays.fill(completionBlocked, false);
-        needsPlanHydration = false;
-        progressDirty = false;
         environmentInitialized = false;
         CompoundTag data = tag.getCompound(DATA_KEY);
         if (data != null) {
             this.seed = data.getLong(K_SEED, System.currentTimeMillis());
             this.hasLid = data.getBoolean(K_HAS_LID, false);
             this.litLevel = data.getInt(K_LIT_LEVEL, 0);
+        }
+        loadContents(data);
+    }
+
+    private void loadContents(CompoundTag data) {
+        itemCount = 0;
+        Arrays.fill(items, Item.empty());
+        Arrays.fill(cookingProgress, 0);
+        Arrays.fill(cookingTime, 0);
+        Arrays.fill(cookingPlans, null);
+        Arrays.fill(completionBlocked, false);
+        needsPlanHydration = false;
+        progressDirty = false;
+        if (data != null) {
             this.itemCount = BlockEntityNbt.loadItems(data.getList(K_ITEMS), BlockEntityNbt.dataVersion(data), this.items);
             int[] progress = data.getIntArray(K_COOKING_PROGRESS);
             if (progress != null && progress.length == SLOTS) {
@@ -528,6 +552,53 @@ public class SteamerController extends BlockEntityController {
 
     public boolean hasLid() {
         return hasLid;
+    }
+
+    public List<Component> previewLines() {
+        List<Component> lines = new ArrayList<>(itemCount);
+        for (int i = 0; i < itemCount; i++) {
+            Item food = items[i];
+            Component name = food.hoverNameComponent().orElseGet(
+                    () -> Component.translatable(ItemStackUtils.getBukkitStack(food).translationKey()));
+            if (food.count() > 1) name = name.append(Component.text(" ×" + food.count()));
+            if (completionBlocked[i]) name = name.append(Component.text(" ⏸"));
+            else if (cookingTime[i] < 0) name = name.append(Component.text(" ✓"));
+            else if (cookingTime[i] > 0) name = name.append(Component.text(" " + (100L * cookingProgress[i] / cookingTime[i]) + "%"));
+            lines.add(name);
+        }
+        return lines;
+    }
+
+    public Item exchangeBasket(Item held, Player player) {
+        Item result;
+        if (held.id().equals(BASKET) && itemCount > 0 && itemCount <= SLOTS / 2) {
+            result = InventoryUtils.createOrEmpty(PACKED, player);
+            if (result.isEmpty()) return Item.empty();
+            CompoundTag data = saveContents();
+            if (data.getList(K_ITEMS).size() != itemCount) return Item.empty();
+            BlockEntityNbt.putItem(data, "basket", held.copyWithCount(1));
+            if (!data.containsKey("basket")) return Item.empty();
+            result.setSparrowTag(data, PACKED_CONTENTS);
+            result.loreComponent(previewLines());
+            loadContents(null);
+        } else if (held.id().equals(PACKED) && itemCount == 0
+                && held.getSparrowTag(PACKED_CONTENTS) instanceof CompoundTag data) {
+            var list = data.getList(K_ITEMS);
+            if (list == null || list.isEmpty() || list.size() > SLOTS / 2) return Item.empty();
+            result = BlockEntityNbt.getItem(data, "basket", BlockEntityNbt.dataVersion(data));
+            if (result.isEmpty() || !result.id().equals(BASKET)) return Item.empty();
+            loadContents(data);
+            if (itemCount != list.size()) {
+                loadContents(null);
+                return Item.empty();
+            }
+            result = result.copyWithCount(1);
+        } else {
+            return Item.empty();
+        }
+        refreshElementState();
+        blockEntity.world.blockEntityChanged(blockEntity.pos);
+        return result;
     }
 
     public void setHasLid(boolean hasLid) {

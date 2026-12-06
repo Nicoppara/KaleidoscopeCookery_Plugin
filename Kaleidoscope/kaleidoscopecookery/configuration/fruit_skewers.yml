@@ -11,6 +11,18 @@ stock_flex_foods:
     cooking_time: 300
 
 templates:
+  kaleidoscopecookery:item/candied_skewer:
+    template: kaleidoscopecookery:item/skewer
+    merges:
+      behavior:
+        type: kaleidoscopecookery:candied_skewer
+      data:
+        attribute_modifiers:
+          - type: minecraft:generic.attack_knockback
+            id: kaleidoscopecookery:skewer_knockback
+            slot: mainhand
+            amount: 3
+            operation: add_value
   kaleidoscopecookery:item/skewer:
     material: minecraft:paper
     texture: 'kaleidoscopecookery:item/skewers/${__ID__}'
@@ -37,11 +49,11 @@ items:
       nutrition: 4
       saturation: 0.8
   kaleidoscopecookery:candied_glow_berry_skewer:
-    template: kaleidoscopecookery:item/skewer
+    template: kaleidoscopecookery:item/candied_skewer
     arguments:
       nutrition: 10
       saturation: 1.6
-    overrides:
+    merges:
       data:
         components:
           $$>=1.21.2:
@@ -59,7 +71,7 @@ items:
       nutrition: 4
       saturation: 0.8
   kaleidoscopecookery:candied_sweet_berry_skewer:
-    template: kaleidoscopecookery:item/skewer
+    template: kaleidoscopecookery:item/candied_skewer
     arguments:
       nutrition: 10
       saturation: 1.6
@@ -69,7 +81,7 @@ items:
       nutrition: 8
       saturation: 4.8
   kaleidoscopecookery:candied_chorus_fruit_skewer:
-    template: kaleidoscopecookery:item/skewer
+    template: kaleidoscopecookery:item/candied_skewer
     arguments:
       nutrition: 16
       saturation: 9.6
@@ -79,7 +91,7 @@ items:
       nutrition: 8
       saturation: 4.8
   kaleidoscopecookery:candied_apple_skewer:
-    template: kaleidoscopecookery:item/skewer
+    template: kaleidoscopecookery:item/candied_skewer
     arguments:
       nutrition: 16
       saturation: 9.6
@@ -88,7 +100,7 @@ items:
     arguments:
       nutrition: 18
       saturation: 7
-    overrides:
+    merges:
       data:
         components:
           $$>=1.21.2:
@@ -101,7 +113,7 @@ items:
               effects:
                 - effect: {id: minecraft:nausea, duration: 300}
   kaleidoscopecookery:candied_caterpillar_skewer:
-    template: kaleidoscopecookery:item/skewer
+    template: kaleidoscopecookery:item/candied_skewer
     arguments:
       nutrition: 36
       saturation: 14

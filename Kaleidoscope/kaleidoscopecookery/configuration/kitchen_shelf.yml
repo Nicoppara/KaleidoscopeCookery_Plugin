@@ -1,0 +1,118 @@
+templates:
+  kaleidoscopecookery:appearance/kitchen_shelf:
+    state: minecraft:barrier
+    transparent: true
+    entity_renderer:
+      item: 'show:kitchen_shelf_${part}'
+      yaw: ${yaw}
+
+items:
+  kaleidoscopecookery:kitchen_shelf:
+    material: minecraft:nether_brick
+    data:
+      item_name: '<!i><lang:item.kaleidoscopecookery.kitchen_shelf>'
+    model: kaleidoscopecookery:item/kitchen_shelf
+    behavior:
+      type: block_item
+      block: kaleidoscopecookery:kitchen_shelf
+
+blocks:
+  kaleidoscopecookery:kitchen_shelf:
+    settings:
+      template: kaleidoscopecookery:settings/wood_furniture
+      arguments: {item: 'kaleidoscopecookery:kitchen_shelf'}
+    behaviors:
+      - type: kaleidoscopecookery:kitchen_shelf
+    loot:
+      template: default:loot_table/self
+    states:
+      properties:
+        facing: {type: 4-direction, default: north}
+        isolated: {type: boolean, default: false}
+        part: {type: int, min: 0, max: 3, default: 0}
+      appearances:
+        single_north:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: single, yaw: 180}
+        single_south:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: single, yaw: 0}
+        single_east:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: single, yaw: -90}
+        single_west:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: single, yaw: 90}
+        left_north:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: left, yaw: 180}
+        left_south:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: left, yaw: 0}
+        left_east:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: left, yaw: -90}
+        left_west:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: left, yaw: 90}
+        right_north:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: right, yaw: 180}
+        right_south:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: right, yaw: 0}
+        right_east:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: right, yaw: -90}
+        right_west:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: right, yaw: 90}
+        middle_north:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: middle, yaw: 180}
+        middle_south:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: middle, yaw: 0}
+        middle_east:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: middle, yaw: -90}
+        middle_west:
+          template: kaleidoscopecookery:appearance/kitchen_shelf
+          arguments: {part: middle, yaw: 90}
+      variants:
+        facing=north,part=0: {appearance: single_north}
+        facing=south,part=0: {appearance: single_south}
+        facing=east,part=0: {appearance: single_east}
+        facing=west,part=0: {appearance: single_west}
+        facing=north,part=1: {appearance: left_north}
+        facing=south,part=1: {appearance: left_south}
+        facing=east,part=1: {appearance: left_east}
+        facing=west,part=1: {appearance: left_west}
+        facing=north,part=2: {appearance: right_north}
+        facing=south,part=2: {appearance: right_south}
+        facing=east,part=2: {appearance: right_east}
+        facing=west,part=2: {appearance: right_west}
+        facing=north,part=3: {appearance: middle_north}
+        facing=south,part=3: {appearance: middle_south}
+        facing=east,part=3: {appearance: middle_east}
+        facing=west,part=3: {appearance: middle_west}
+
+config_factory#kitchen_shelf_displays:
+  instances:
+    - part: single
+    - part: left
+    - part: right
+    - part: middle
+  blueprint:
+    items:
+      'show:kitchen_shelf_${part}':
+        model: 'kaleidoscopecookery:block/kitchen_shelf/${part}'
+
+
+recipes:
+  kaleidoscopecookery:kitchen_shelf:
+    type: shaped
+    category: misc
+    pattern: [' B ', 'BCB', ' B ']
+    ingredients: {B: 'minecraft:barrel', C: 'minecraft:dispenser'}
+    result: {id: 'kaleidoscopecookery:kitchen_shelf', count: 1}
