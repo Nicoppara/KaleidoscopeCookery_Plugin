@@ -36,6 +36,10 @@ public final class FruitBasketBehavior extends BukkitBlockBehavior implements En
     private static final Key TAKE_SOUND = Key.of("minecraft:entity.item_frame.remove_item");
 
     private int controllerId;
+
+    public FruitBasketController controller(BlockEntity block) {
+        return block.controller.get(FruitBasketController.class, controllerId);
+    }
     private Property<Direction> facingProperty;
 
     private FruitBasketBehavior(BlockDefinition blockDefinition) {
@@ -68,6 +72,18 @@ public final class FruitBasketBehavior extends BukkitBlockBehavior implements En
             }
         }
         return args[2];
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(Object self, Object[] args) { return true; }
+
+    @Override
+    public int getAnalogOutputSignal(Object self, Object[] args) {
+        var level = BukkitWorldManager.instance().getWorld(LevelProxy.INSTANCE.getWorld(args[1]).getUID());
+        if (level == null) return 0;
+        var tile = level.storageWorld().getBlockEntityAtIfLoaded(LocationUtils.fromBlockPos(args[2]));
+        var basket = tile == null ? null : controller(tile);
+        return basket == null ? 0 : basket.signal();
     }
 
     private static boolean isCreativePlayer(Object nmsPlayer) {

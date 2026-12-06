@@ -1,5 +1,10 @@
 # KaleidoscopeCookery 配置文件
 
+# 新服按品质增加模糊配方的份数；旧配置沿用原食物属性，直到主动切换。
+# servings: 极佳 ×3、优秀 ×2、普通和生疏 ×1。nutrition: 原品质营养倍率。
+cooking:
+  quality-mode: servings
+
 # 控制台日志语言
 # 支持：zh_cn, zh_tw, zh_hk, lzh, en_us, es_es, ja_jp, ko_kr, fr_fr, ru_ru, it_it, de_de
 # 修改后可重启服务器生效；执行 /ce reload all 时，本插件的 CraftEngine 自检日志也会重新读取该配置。

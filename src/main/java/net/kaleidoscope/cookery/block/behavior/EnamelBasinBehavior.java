@@ -199,13 +199,8 @@ public class EnamelBasinBehavior extends BukkitBlockBehavior implements EntityBl
             return InteractionResult.PASS;
         }
         // 先写铲子再动盆 换铲失败时不能扣掉油却不换铲
-        if (KitchenShovel.isLegacy(shovel)) {
-            if (!KitchenShovel.migrateLegacy(player, handOf(slot), shovel, shovelItem, shovelOilModel, dipping)) {
-                return InteractionResult.PASS;
-            }
-        } else {
-            KitchenShovel.setHasOil(shovel, dipping, shovelItem, shovelOilModel);
-            bukkitPlayer.getInventory().setItem(slot, ItemStackUtils.getBukkitStack(shovel));
+        if (!KitchenShovel.updateHeld(player, handOf(slot), shovel, shovelItem, shovelOilModel, dipping)) {
+            return InteractionResult.PASS;
         }
         if (dipping) {
             controller.removeOil(1);

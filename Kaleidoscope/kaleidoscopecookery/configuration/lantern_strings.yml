@@ -1,0 +1,49 @@
+items:
+  kaleidoscopecookery:red_lantern:
+    material: minecraft:paper
+    model: kaleidoscopecookery:block/red_lantern
+    data:
+      item_name: '<!i><lang:item.kaleidoscopecookery.red_lantern>'
+  kaleidoscopecookery:red_lantern_string:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/red_lantern_string
+    data:
+      item_name: '<!i><lang:item.kaleidoscopecookery.red_lantern_string>'
+
+recipes:
+  kaleidoscopecookery:red_lantern:
+    type: shaped
+    pattern: [PCP, DLD, PDP]
+    ingredients:
+      P: minecraft:paper
+      C:
+        "$$<=1.21.10": minecraft:chain
+        "$$>=1.21.11": minecraft:iron_chain
+      L: minecraft:candle
+      D: minecraft:red_dye
+    result: {id: 'kaleidoscopecookery:red_lantern', count: 1}
+  kaleidoscopecookery:red_lantern_string:
+    type: shaped
+    pattern: [L, R]
+    ingredients:
+      L: minecraft:lead
+      R: kaleidoscopecookery:red_lantern
+    result: {id: 'kaleidoscopecookery:red_lantern_string', count: 1}
+
+lang#lantern_strings:
+  en_us:
+    enchantment.kaleidoscopecookery.quick_knife: Quick Knife
+    enchantment.kaleidoscopecookery.sweep: Sweeping Harvest
+    entity.kaleidoscopecookery.chef: Chef
+    item.kaleidoscopecookery.red_lantern: Red Lantern
+    item.kaleidoscopecookery.red_lantern_string: Red Lantern String
+    kaleidoscopecookery.lantern.second: Choose the other end of the string.
+    kaleidoscopecookery.lantern.distance: The anchors must be 1 to 16 blocks apart.
+  zh_cn:
+    enchantment.kaleidoscopecookery.quick_knife: 快刀手
+    enchantment.kaleidoscopecookery.sweep: 清扫
+    entity.kaleidoscopecookery.chef: 厨师
+    item.kaleidoscopecookery.red_lantern: 红灯笼
+    item.kaleidoscopecookery.red_lantern_string: 红灯笼串
+    kaleidoscopecookery.lantern.second: 请点击灯笼串的另一个固定点
+    kaleidoscopecookery.lantern.distance: 两个固定点的距离须在 1 至 16 格之间

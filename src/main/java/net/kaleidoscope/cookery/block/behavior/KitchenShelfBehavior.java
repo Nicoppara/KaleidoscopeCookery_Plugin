@@ -149,6 +149,27 @@ public final class KitchenShelfBehavior extends BukkitBlockBehavior implements E
         }
     }
 
+    public void pulse(BlockEntity source) {
+        var level = source.world.world();
+        org.bukkit.World world = (org.bukkit.World) level.platformWorld();
+        java.util.List<KitchenShelfController> row = new java.util.ArrayList<>();
+        row.add(controller(source));
+        Direction front = source.blockState.get(facing);
+        if (!source.blockState.get(isolated)) {
+            for (Direction step : java.util.List.of(front.clockWise(), front.counterClockWise())) {
+                for (BlockPos p = source.pos.relative(step); readable(world, p); p = p.relative(step)) {
+                    var neighbor = source.world.getBlockEntityAtIfLoaded(p);
+                    if (neighbor == null || !connects(neighbor.blockState, front)) break;
+                    var block = world.getBlockAt(p.x(), p.y(), p.z());
+                    if ((p.x() < source.pos.x() || p.z() < source.pos.z())
+                            && (block.isBlockPowered() || block.isBlockIndirectlyPowered())) return;
+                    row.add(controller(neighbor));
+                }
+            }
+        }
+        row.forEach(shelf -> shelf.dispense(1));
+    }
+
     private static boolean readable(org.bukkit.World world, BlockPos pos) {
         return Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4) && world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4);
     }

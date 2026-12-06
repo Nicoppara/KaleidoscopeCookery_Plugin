@@ -55,9 +55,13 @@ public final class LunchBagContents {
         return target;
     }
 
-    // 当前仅接收熟牛肉
+    public static boolean isPotion(Item item) {
+        return ItemStackUtils.getBukkitStack(item).getType() == org.bukkit.Material.POTION;
+    }
+
     public static boolean canAdd(Item food) {
-        return ItemMatch.is(food, ItemKeys.COOKED_BEEF);
+        if (ItemUtils.isEmpty(food) || isLunchBag(food) || isEatingForm(food)) return false;
+        return isPotion(food) || food.hasComponent(DataComponentTypes.byId(net.momirealms.craftengine.core.item.component.DataComponentKeys.FOOD));
     }
 
     // 底材是原版 minecraft:bundle 原版有多条塞入路径 逐个事件去拦容易漏
@@ -67,7 +71,7 @@ public final class LunchBagContents {
         List<Item> removed = new ArrayList<>();
         List<Item> kept = new ArrayList<>(items.size());
         for (Item item : items) {
-            if (canAdd(item)) {
+            if (kept.size() < MAX_SLOTS && canAdd(item)) {
                 kept.add(item);
             } else {
                 removed.add(item);
@@ -129,7 +133,7 @@ public final class LunchBagContents {
             if (remaining <= 0) {
                 break;
             }
-            if (!stored.id().equals(food.id()) || stored.count() >= max) {
+            if (!stored.isSimilar(food) || stored.count() >= max) {
                 continue;
             }
             int toAdd = Math.min(max - stored.count(), remaining);
@@ -150,7 +154,7 @@ public final class LunchBagContents {
         return added;
     }
 
-    // 从末尾扣掉指定数量 供装填失败时回滚
+    // 从末尾按数量取出；保留旧调用接口。
     public static void remove(Item bag, int amount) {
         if (amount <= 0) {
             return;

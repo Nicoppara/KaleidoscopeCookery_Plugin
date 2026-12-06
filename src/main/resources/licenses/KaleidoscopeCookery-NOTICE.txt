@@ -15,3 +15,7 @@ The CraftEngine configuration, stockpot integration and mob goals are implemente
 Kitchen shelf and candied skewer models, their textures and the filled steamer icon are from the same
 1.7.0 commit and licensed under CC BY-NC-SA 4.0. The model references use the
 plugin resource namespace. Texture pixels and geometry are unchanged.
+
+Chef trade and food effect rules reference KaleidoscopeCookery commit
+a86030b374aae3cece9496204c3e1b6273285ccf. The lantern models, textures and
+village kitchen structures were created for this plugin.

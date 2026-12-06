@@ -1,0 +1,434 @@
+[
+  {
+    "level": 1,
+    "buy": "kaleidoscopecookery:tomato",
+    "count": 12,
+    "uses": 16,
+    "xp": 2,
+    "price": 0.05,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 1,
+    "buy": "kaleidoscopecookery:lettuce",
+    "count": 16,
+    "uses": 16,
+    "xp": 2,
+    "price": 0.05,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 1,
+    "buy": "kaleidoscopecookery:rice",
+    "count": 20,
+    "uses": 16,
+    "xp": 2,
+    "price": 0.05,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 1,
+    "buy": "kaleidoscopecookery:red_chili",
+    "count": 12,
+    "uses": 16,
+    "xp": 2,
+    "price": 0.05,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 1,
+    "buy": "kaleidoscopecookery:green_chili",
+    "count": 8,
+    "uses": 12,
+    "xp": 2,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 1,
+    "buy": "kaleidoscopecookery:caterpillar",
+    "count": 1,
+    "uses": 12,
+    "xp": 2,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 2,
+    "buy": "minecraft:emerald",
+    "count": 4,
+    "uses": 12,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:kitchen_shovel_no_oil",
+    "amount": 1
+  },
+  {
+    "level": 2,
+    "buy": "minecraft:emerald",
+    "count": 8,
+    "uses": 12,
+    "xp": 4,
+    "price": 0.2,
+    "sell": "kaleidoscopecookery:iron_kitchen_knife",
+    "amount": 1
+  },
+  {
+    "level": 2,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:scramble_egg_with_tomatoes",
+    "ingredients": [
+      "kaleidoscopecookery:fried_egg",
+      "kaleidoscopecookery:fried_egg",
+      "kaleidoscopecookery:fried_egg",
+      "kaleidoscopecookery:tomato",
+      "kaleidoscopecookery:tomato",
+      "kaleidoscopecookery:tomato"
+    ]
+  },
+  {
+    "level": 2,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:braised_beef",
+    "ingredients": [
+      "kaleidoscopecookery:raw_cow_offal",
+      "kaleidoscopecookery:raw_cow_offal",
+      "kaleidoscopecookery:green_chili",
+      "kaleidoscopecookery:green_chili"
+    ]
+  },
+  {
+    "level": 2,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:sweet_and_sour_pork",
+    "ingredients": [
+      "minecraft:sugar",
+      "minecraft:sugar",
+      "minecraft:sugar",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "minecraft:porkchop"
+    ]
+  },
+  {
+    "level": 2,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:fish_flavored_shredded_pork",
+    "ingredients": [
+      "minecraft:brown_mushroom",
+      "minecraft:brown_mushroom",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "kaleidoscopecookery:green_chili"
+    ]
+  },
+  {
+    "level": 3,
+    "buy": "kaleidoscopecookery:dark_cuisine",
+    "count": 5,
+    "uses": 16,
+    "xp": 5,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 2
+  },
+  {
+    "level": 3,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "stockpot",
+    "dish": "kaleidoscopecookery:pufferfish_soup",
+    "ingredients": [
+      "minecraft:pufferfish",
+      "minecraft:pufferfish",
+      "minecraft:pufferfish",
+      "minecraft:seagrass",
+      "minecraft:seagrass"
+    ]
+  },
+  {
+    "level": 3,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "stockpot",
+    "dish": "kaleidoscopecookery:borscht",
+    "ingredients": [
+      "minecraft:beef",
+      "minecraft:beef",
+      "kaleidoscopecookery:tomato",
+      "kaleidoscopecookery:tomato",
+      "kaleidoscopecookery:lettuce"
+    ]
+  },
+  {
+    "level": 3,
+    "buy": "minecraft:emerald",
+    "count": 3,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "stockpot",
+    "dish": "kaleidoscopecookery:braised_beef_with_potatoes",
+    "ingredients": [
+      "minecraft:beef",
+      "minecraft:beef",
+      "minecraft:beef",
+      "minecraft:potato",
+      "minecraft:potato",
+      "minecraft:potato",
+      "minecraft:potato"
+    ]
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:pork_bone_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:pufferfish_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 4
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:seafood_miso_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 1
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:lamb_and_radish_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 2
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:braised_beef_with_potatoes",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 2
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:wild_mushroom_rabbit_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 3
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:borscht",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 2
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:beef_meatball_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 3
+  },
+  {
+    "level": 4,
+    "buy": "kaleidoscopecookery:fearsome_thick_soup",
+    "count": 1,
+    "uses": 16,
+    "xp": 10,
+    "price": 0.1,
+    "sell": "minecraft:emerald",
+    "amount": 5
+  },
+  {
+    "level": 4,
+    "buy": "minecraft:emerald",
+    "count": 5,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:dongpo_pork",
+    "ingredients": [
+      "minecraft:bamboo",
+      "minecraft:bamboo",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "minecraft:porkchop",
+      "minecraft:porkchop"
+    ]
+  },
+  {
+    "level": 4,
+    "buy": "minecraft:emerald",
+    "count": 5,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:stargazy_pie",
+    "ingredients": [
+      "minecraft:cod",
+      "minecraft:cod",
+      "minecraft:cod",
+      "minecraft:cod",
+      "minecraft:cod",
+      "minecraft:pumpkin_pie"
+    ]
+  },
+  {
+    "level": 4,
+    "buy": "minecraft:emerald",
+    "count": 5,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:nether_style_sashimi",
+    "ingredients": [
+      "minecraft:crimson_fungus",
+      "minecraft:crimson_fungus",
+      "minecraft:warped_fungus",
+      "minecraft:warped_fungus",
+      "minecraft:tropical_fish",
+      "minecraft:tropical_fish",
+      "minecraft:tropical_fish",
+      "minecraft:tropical_fish"
+    ]
+  },
+  {
+    "level": 4,
+    "buy": "minecraft:emerald",
+    "count": 5,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:slime_ball_meal",
+    "ingredients": [
+      "minecraft:slime_ball",
+      "minecraft:slime_ball",
+      "minecraft:slime_ball",
+      "minecraft:slime_ball"
+    ]
+  },
+  {
+    "level": 4,
+    "buy": "minecraft:emerald",
+    "count": 5,
+    "uses": 16,
+    "xp": 4,
+    "price": 0.1,
+    "sell": "kaleidoscopecookery:recipe_item_has_recipe",
+    "amount": 1,
+    "station": "pot",
+    "dish": "kaleidoscopecookery:spicy_chicken",
+    "ingredients": [
+      "kaleidoscopecookery:red_chili",
+      "kaleidoscopecookery:red_chili",
+      "kaleidoscopecookery:red_chili",
+      "kaleidoscopecookery:red_chili",
+      "kaleidoscopecookery:red_chili",
+      "minecraft:chicken",
+      "minecraft:chicken",
+      "minecraft:chicken",
+      "minecraft:chicken"
+    ]
+  },
+  {
+    "level": 5,
+    "buy": "minecraft:emerald",
+    "count": 8,
+    "sell": "kaleidoscopecookery:diamond_kitchen_knife",
+    "amount": 1,
+    "uses": 3,
+    "xp": 30,
+    "price": 0.2
+  }
+]

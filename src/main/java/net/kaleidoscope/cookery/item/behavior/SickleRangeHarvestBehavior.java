@@ -85,9 +85,11 @@ public final class SickleRangeHarvestBehavior extends ItemBehavior {
         Sweep sweep = new Sweep(context.getLevel(), (org.bukkit.World) context.getLevel().platformWorld(),
                 player, bukkitPlayer, heldStack, new LongOpenHashSet());
         BlockPos origin = context.getClickedPos();
+        int sweepLevel = net.kaleidoscope.cookery.item.KitchenEnchantments.level(heldStack, net.kaleidoscope.cookery.item.KitchenEnchantments.SWEEP);
+        int radius = horizontalRadius + sweepLevel;
         int harvested = 0;
-        for (int x = -this.horizontalRadius; x <= this.horizontalRadius; x++) {
-            for (int z = -this.horizontalRadius; z <= this.horizontalRadius; z++) {
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
                 harvested += harvestColumn(sweep, origin.x() + x, origin.y(), origin.z() + z);
             }
         }
@@ -101,7 +103,7 @@ public final class SickleRangeHarvestBehavior extends ItemBehavior {
         bukkitPlayer.swingMainHand();
         // 按次扣不按格扣 照格扣一挥就是几十点耐久
         if (this.damageItem && held != null && !player.canInstabuild()) {
-            held.hurtAndBreak(this.durabilityPerUse, player, null);
+            held.hurtAndBreak(this.durabilityPerUse * (1 << sweepLevel), player, null);
         }
         if (this.cooldownTicks > 0 && heldStack != null) {
             bukkitPlayer.setCooldown(heldStack, this.cooldownTicks);

@@ -144,8 +144,48 @@ public final class FruitBasketController extends BlockEntityController {
     }
 
     // 放入 先合并到相同物品 再填空槽
+    public Item peekOne() {
+        for (int i = SLOTS - 1; i >= 0; i--) if (!items[i].isEmpty()) return items[i].copyWithCount(1);
+        return Item.empty();
+    }
+
+    public void removeOne() {
+        for (int i = SLOTS - 1; i >= 0; i--) {
+            if (items[i].isEmpty()) continue;
+            items[i] = items[i].count() == 1 ? Item.empty() : items[i].copyWithCount(items[i].count() - 1);
+            refresh();
+            return;
+        }
+    }
+
+    public int signal() {
+        double used = 0;
+        for (Item item : items) if (!item.isEmpty()) used += (double) item.count() / item.maxStackSize();
+        return used == 0 ? 0 : 1 + (int) (14 * used / SLOTS);
+    }
+
+    @Override
+    public <C extends BlockEntityController> net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker<C>
+            createBlockEntityTicker(net.momirealms.craftengine.core.world.CEWorld world, net.momirealms.craftengine.core.block.ImmutableBlockState state) {
+        return createTickerHelper((w, pos, current, controller) -> {
+            KitchenAutomation.hoppers(blockEntity, this);
+            var block = KitchenAutomation.block(blockEntity);
+            if ((block.getWorld().getFullTime() + pos.x() + pos.z()) % 8 != 0) return;
+            var center = block.getLocation().add(.5, .55, .5);
+            for (var drop : block.getWorld().getNearbyEntitiesByType(org.bukkit.entity.Item.class, center, .49, .55, .49)) {
+                if (!org.bukkit.Bukkit.isOwnedByCurrentRegion(drop) || !drop.isValid()) continue;
+                var stack = drop.getItemStack();
+                Item input = net.momirealms.craftengine.bukkit.item.BukkitItemManager.instance().wrap(stack);
+                if (!KitchenAutomation.canPack(input)) continue;
+                int added = putOn(input);
+                if (added == stack.getAmount()) drop.remove();
+                else if (added > 0) drop.setItemStack(stack.asQuantity(stack.getAmount() - added));
+            }
+        });
+    }
+
     public int putOn(Item held) {
-        if (held.isEmpty()) {
+        if (!KitchenAutomation.canPack(held)) {
             return 0;
         }
         int remaining = held.count();
@@ -206,6 +246,9 @@ public final class FruitBasketController extends BlockEntityController {
         }
         if (super.blockEntity.world != null) {
             super.blockEntity.world.blockEntityChanged(super.blockEntity.pos);
+            var pos = blockEntity.pos;
+            net.kaleidoscope.cookery.nms.NmsBridgeProvider.bridge().notifyComparators(
+                    blockEntity.world.world().minecraftWorld(), pos.x(), pos.y(), pos.z());
         }
         System.arraycopy(items, 0, lastItems, 0, SLOTS);
     }

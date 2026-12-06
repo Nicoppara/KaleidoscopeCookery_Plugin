@@ -1,9 +1,8 @@
 package net.kaleidoscope.cookery.item.behavior;
 
-import net.kaleidoscope.cookery.item.ItemKeys;
+import net.momirealms.craftengine.bukkit.item.BukkitItemManager;
 import net.kaleidoscope.cookery.item.LunchBagContents;
 import net.kaleidoscope.cookery.item.LunchBagEating;
-import net.kaleidoscope.cookery.util.InventoryUtils;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -12,7 +11,6 @@ import net.momirealms.craftengine.core.item.behavior.ItemBehavior;
 import net.momirealms.craftengine.core.item.behavior.ItemBehaviorFactory;
 import net.momirealms.craftengine.core.pack.Pack;
 import net.momirealms.craftengine.core.plugin.config.ConfigSection;
-import net.momirealms.craftengine.core.util.ItemUtils;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.World;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
@@ -21,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
 
-// 嬗变饭袋 右键换成进食态由原版播放进食动画 潜行右键把背包里的熟牛肉装进去
+// 嬗变饭袋 右键换成进食态由原版播放进食动画 潜行右键把背包里的食物和普通药水装进去
 public class TransmutationLunchBagBehavior extends ItemBehavior {
     public static final ItemBehaviorFactory<TransmutationLunchBagBehavior> FACTORY = new Factory();
 
@@ -55,26 +53,20 @@ public class TransmutationLunchBagBehavior extends ItemBehavior {
     }
 
     private InteractionResult fill(Player player, InteractionHand hand, Item bag) {
-        int owned = InventoryUtils.countItem(player, ItemKeys.COOKED_BEEF);
-        if (owned <= 0) {
-            return InteractionResult.PASS;
-        }
-        Item beef = InventoryUtils.createOrEmpty(ItemKeys.COOKED_BEEF);
-        if (ItemUtils.isEmpty(beef)) {
-            return InteractionResult.PASS;
-        }
-        int added = LunchBagContents.add(bag, beef.copyWithCount(owned));
-        if (added <= 0) {
-            return InteractionResult.PASS;
-        }
-        // 扣失败说明数量对不上 回滚已装入的部分 别让袋里凭空多出货
-        if (!InventoryUtils.consumeItem(player, ItemKeys.COOKED_BEEF, added)) {
-            LunchBagContents.remove(bag, added);
-            return InteractionResult.PASS;
-        }
-        // Item 是包装对象 改完必须写回手上槽位 与 TeapotItemBehavior 的约定一致
-        player.setItemInHand(hand, bag);
         org.bukkit.entity.Player bukkitPlayer = (org.bukkit.entity.Player) player.platformPlayer();
+        var inventory = bukkitPlayer.getInventory();
+        boolean changed = false;
+        for (int slot = 0; slot < inventory.getStorageContents().length; slot++) {
+            var stack = inventory.getItem(slot);
+            if (stack == null || stack.getType().isAir()) continue;
+            Item item = BukkitItemManager.instance().wrap(stack);
+            int added = LunchBagContents.add(bag, item);
+            if (added == 0) continue;
+            inventory.setItem(slot, stack.getAmount() == added ? null : stack.asQuantity(stack.getAmount() - added));
+            changed = true;
+        }
+        if (!changed) return InteractionResult.PASS;
+        player.setItemInHand(hand, bag);
         bukkitPlayer.playSound(bukkitPlayer.getLocation(), Sound.ITEM_BUNDLE_INSERT, INSERT_VOLUME, INSERT_PITCH);
         player.swingHand(hand);
         return InteractionResult.SUCCESS_AND_CANCEL;

@@ -1,0 +1,60 @@
+{
+  "pools": [
+    {
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "name": "kaleidoscopecookery:chicken_and_mushroom_stew",
+          "weight": 5,
+          "functions": [
+            {
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "minecraft:coal",
+          "weight": 5,
+          "functions": [
+            {
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "kaleidoscopecookery:egg_fried_rice",
+          "weight": 4,
+          "functions": [
+            {
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "kaleidoscopecookery:red_lantern_string",
+          "weight": 2,
+          "functions": [
+            {
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "kaleidoscopecookery:iron_kitchen_knife",
+          "weight": 2,
+          "functions": [
+            {
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

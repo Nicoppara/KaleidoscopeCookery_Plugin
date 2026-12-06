@@ -119,7 +119,9 @@ public final class ChoppingBoardBehavior extends BukkitBlockBehavior implements 
         BlockPos pos = context.getClickedPos();
         Vec3d center = Vec3d.atCenterOf(pos);
 
-        ChoppingBoardController.CutResult result = controller.cut();
+        ChoppingBoardController.CutResult result = controller.cut(1 << net.kaleidoscope.cookery.item.KitchenEnchantments.level(
+                net.momirealms.craftengine.bukkit.util.ItemStackUtils.getBukkitStack(player.getItemInHand(hand)),
+                net.kaleidoscope.cookery.item.KitchenEnchantments.QUICK));
         if (result == ChoppingBoardController.CutResult.NOTHING) {
             return InteractionResult.PASS;
         }

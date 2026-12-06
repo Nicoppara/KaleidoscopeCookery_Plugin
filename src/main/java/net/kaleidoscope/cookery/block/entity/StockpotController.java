@@ -181,7 +181,19 @@ public class StockpotController extends BlockEntityController {
         }
     }
 
+    private boolean powered;
+    private boolean automaticLid;
+
     public void tick() {
+        boolean signal = KitchenAutomation.powered(blockEntity);
+        if (signal != powered) {
+            powered = signal;
+            automaticLid = !signal && lidItem.isEmpty();
+            var next = BlockStates.with(blockEntity.blockState, behavior.getHasLidProperty(), !signal);
+            if (next != blockEntity.blockState) BlockStates.sync(blockEntity, next);
+            blockEntity.world.blockEntityChanged(blockEntity.pos);
+        }
+        KitchenAutomation.hoppers(blockEntity, this);
         if (stage == StockpotStage.COOKING && cookingPlan == null) {
             cookingPlan = matchCookingPlan(behavior.cookingTime)
                     .withWorkRequired(Math.max(1, currentTick));
@@ -388,7 +400,7 @@ public class StockpotController extends BlockEntityController {
     }
 
     public boolean addLid(Item lidItem) {
-        if (hasLid()) return false;
+        if (hasLid() || !this.lidItem.isEmpty()) return false;
         this.lidItem = lidItem.copyWithCount(1);
         this.refreshRendering();
         super.blockEntity.world.blockEntityChanged(super.blockEntity.pos);
@@ -399,7 +411,7 @@ public class StockpotController extends BlockEntityController {
     }
 
     public Item removeLid() {
-        if (!hasLid()) return null;
+        if (automaticLid || !hasLid()) return null;
         Item lid = this.lidItem.isEmpty()
                 ? InventoryUtils.createOrEmpty(behavior.lidItem)
                 : this.lidItem.copy();
@@ -608,6 +620,8 @@ public class StockpotController extends BlockEntityController {
         CompoundTag data = new CompoundTag();
         data.putInt(K_DATA_VERSION, VersionHelper.WORLD_VERSION);
         data.putInt(K_STATUS, this.stage.ordinal());
+        data.putBoolean("powered", powered);
+        data.putBoolean("automatic_lid", automaticLid);
         data.putInt(K_CURRENT_TICK, this.currentTick);
         if (cookingPlan != null) data.put(K_PLAN, cookingPlan.save());
         data.putBoolean(K_BLOCKED, completionBlocked);
@@ -635,6 +649,8 @@ public class StockpotController extends BlockEntityController {
         heatCacheInitialized = false;
         CompoundTag data = tag.getCompound(DATA_KEY);
         if (data == null) return;
+        powered = data.getBoolean("powered", false);
+        automaticLid = data.getBoolean("automatic_lid", false);
 
         int dataVersion = data.getInt(K_DATA_VERSION, Config.itemDataFixerUpperFallbackVersion());
 

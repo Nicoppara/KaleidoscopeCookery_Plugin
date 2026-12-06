@@ -63,6 +63,7 @@ public class PotController extends BlockEntityController {
     private static final String K_CURRENT_TICK = "current_tick";
     private static final String K_INGREDIENTS = "ingredients";
     private static final String K_RESULTS = "results";
+    private static final String K_PORTIONS = "remaining_portions";
     private static final String K_CARRIER = "carrier";
     private static final String K_COOKED_ING = "cooked_ing";
     private static final String K_COOKED_DISH = "cooked_dish";
@@ -77,6 +78,7 @@ public class PotController extends BlockEntityController {
     private int currentTick = 0;
     // 一锅只出一种成品 count 为可盛出的份数
     private Item result = Item.empty();
+    private int remainingPortions;
     // 这锅成品的盛装容器 null 表示空手就能取 出锅提示与盛出判定都看它
     private Key resultCarrier = null;
     private final List<Item> ingredients = new ArrayList<>();
@@ -120,7 +122,16 @@ public class PotController extends BlockEntityController {
         TrackedPlayers.forEach(blockEntity, player -> consumer.accept(element, player));
     }
 
+    private boolean powered;
+
     public void tick() {
+        boolean signal = KitchenAutomation.powered(blockEntity);
+        if (signal != powered) {
+            powered = signal;
+            blockEntity.world.blockEntityChanged(blockEntity.pos);
+            if (signal) stirFry(hasHeatBelow(), null);
+        }
+        KitchenAutomation.hoppers(blockEntity, this);
         if (stage == PotStage.IDLE) return;
 
         // 翻炒逻辑随已加载厨具 tick，展示任务/玩家追踪不能取消出锅判定。
@@ -173,12 +184,11 @@ public class PotController extends BlockEntityController {
 
     // 盛出窗口过点烧焦成黑暗料理
     private void burnDish() {
-        int prevCount = result.isEmpty() ? 0 : result.count();
-        Item dark = InventoryUtils.createOrEmpty(behavior.burntResultItem);
-        result = ItemUtils.isEmpty(dark) ? Item.empty() : dark.count(Math.max(1, prevCount));
+        result = InventoryUtils.createOrEmpty(behavior.burntResultItem);
+        remainingPortions = result.isEmpty() ? 0 : Math.max(1, remainingPortions);
         resultCarrier = result.isEmpty() ? null : behavior.burntResultCarrier;
         cookedIngredientCount = ingredients.size();
-        cookedDishCount = Math.max(1, prevCount);
+        cookedDishCount = remainingPortions;
 
         stage = PotStage.BURNT;
         currentTick = behavior.burntToCharcoalTime;
@@ -319,7 +329,8 @@ public class PotController extends BlockEntityController {
         this.hasOil = false;
 
         if (fr != null) {
-            result = fr.item().count(fr.count());
+            result = fr.item().copyWithCount(1);
+            remainingPortions = fr.count();
             resultCarrier = fr.carrier();
             stage = PotStage.DONE;
             currentTick = behavior.cookDoneTime;
@@ -331,7 +342,8 @@ public class PotController extends BlockEntityController {
                                 ItemNames.displayName(resultCarrier)));
             }
         } else {
-            result = failed.count(1);
+            result = failed.copyWithCount(1);
+            remainingPortions = result.isEmpty() ? 0 : 1;
             resultCarrier = result.isEmpty() ? null : behavior.failedResultCarrier;
             stage = PotStage.BURNT;
             currentTick = behavior.burntToCharcoalTime;
@@ -340,7 +352,7 @@ public class PotController extends BlockEntityController {
         }
         cookingPlan = null;
         cookedIngredientCount = ingredients.size();
-        cookedDishCount = result.isEmpty() ? 0 : result.count();
+        cookedDishCount = remainingPortions;
         heated = hasHeatBelow();
 
         updateBlockState();
@@ -409,6 +421,7 @@ public class PotController extends BlockEntityController {
         hasOil = false;
         stirFryCount = 0;
         result = Item.empty();
+        remainingPortions = 0;
         resultCarrier = null;
         stage = PotStage.IDLE;
         currentTick = 0;
@@ -426,13 +439,12 @@ public class PotController extends BlockEntityController {
     // 盛出后按剩余份数等比例回收食材 无论食材有没有跟着减都必须落盘
     // 只在 changed 时标脏会漏掉部分取出 区块卸载后成品数回滚可无限盛
     private void syncIngredientsToResult() {
-        if (result.isEmpty()) {
+        if (remainingPortions == 0) {
             resetPot();
             return;
         }
-        int remainingDishes = result.count();
         int target = cookedDishCount <= 0 ? ingredients.size()
-                : Math.round((float) cookedIngredientCount * remainingDishes / cookedDishCount);
+                : Math.round((float) cookedIngredientCount * remainingPortions / cookedDishCount);
 
         boolean changed = false;
         while (ingredients.size() > target && !ingredients.isEmpty()) {
@@ -509,20 +521,20 @@ public class PotController extends BlockEntityController {
     }
 
     public int resultCount() {
-        return result.isEmpty() ? 0 : result.count();
+        return remainingPortions;
     }
 
     // 只看不扣 供调用方在发可取消事件前预览
     public Item peekResult() {
-        return result.isEmpty() ? Item.empty() : result.copyWithCount(1);
+        return remainingPortions == 0 ? Item.empty() : result.copyWithCount(1);
     }
 
     // 盛出后统一扣份数并落盘 别把 result 暴露出去让调用方自己改
     public void consumeResult(int amount) {
-        if (amount <= 0 || result.isEmpty()) {
+        if (amount <= 0 || remainingPortions == 0) {
             return;
         }
-        result.shrink(Math.min(amount, result.count()));
+        remainingPortions = Math.max(0, remainingPortions - amount);
         syncIngredientsToResult();
     }
 
@@ -578,6 +590,7 @@ public class PotController extends BlockEntityController {
         data.putInt(K_DATA_VERSION, VersionHelper.WORLD_VERSION);
         data.putLong(K_SEED, seed);
         data.putBoolean(K_HAS_OIL, hasOil);
+        data.putBoolean("powered", powered);
         data.putInt(K_STIR_FRY_COUNT, stirFryCount);
         data.putInt(K_COOKING_STATUS, stage.ordinal());
         data.putInt(K_CURRENT_TICK, currentTick);
@@ -587,6 +600,7 @@ public class PotController extends BlockEntityController {
         data.put(K_INGREDIENTS, BlockEntityNbt.saveItems(ingredients));
         // 继续使用列表格式以兼容旧存档中的多成品数据
         data.put(K_RESULTS, BlockEntityNbt.saveItems(result.isEmpty() ? List.of() : List.of(result)));
+        data.putInt(K_PORTIONS, remainingPortions);
         if (resultCarrier != null) {
             data.putString(K_CARRIER, resultCarrier.asString());
         }
@@ -599,12 +613,15 @@ public class PotController extends BlockEntityController {
     public void loadCustomData(CompoundTag tag) {
         CompoundTag data = tag.getCompound(DATA_KEY);
         if (data == null) return;
+        powered = data.getBoolean("powered", false);
 
         int dataVersion = data.getInt(K_DATA_VERSION, Config.itemDataFixerUpperFallbackVersion());
         BlockEntityNbt.loadItems(data, K_INGREDIENTS, dataVersion, ingredients);
         List<Item> loadedResults = new ArrayList<>(1);
         BlockEntityNbt.loadItems(data, K_RESULTS, dataVersion, loadedResults);
-        result = loadedResults.isEmpty() ? Item.empty() : loadedResults.get(0);
+        Item stored = loadedResults.isEmpty() ? Item.empty() : loadedResults.getFirst();
+        remainingPortions = stored.isEmpty() ? 0 : Math.max(0, data.getInt(K_PORTIONS, stored.count()));
+        result = remainingPortions == 0 ? Item.empty() : stored.copyWithCount(1);
         String carrier = data.getString(K_CARRIER, null);
         resultCarrier = carrier == null || carrier.isEmpty() ? null : Key.of(carrier);
 

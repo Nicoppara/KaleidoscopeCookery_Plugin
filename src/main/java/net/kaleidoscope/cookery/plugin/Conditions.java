@@ -14,7 +14,7 @@ public final class Conditions {
 
     private static volatile CommonConditionType<?> wearing;
     private static volatile CommonConditionType<?> entityProperties;
-    private static volatile Object returnCarrier;
+    private static volatile Object returnCarrier, cuisineEffect;
 
     private Conditions() {}
 
@@ -24,6 +24,10 @@ public final class Conditions {
         }
         if (entityProperties == null) {
             entityProperties = RegistryUtils.registerCondition(ENTITY_PROPERTIES_ID, EntityPropertiesCondition.factory());
+        }
+        if (cuisineEffect == null) {
+            cuisineEffect = RegistryUtils.registerFunction(Key.of("kaleidoscopecookery:cuisine_effect"),
+                    net.kaleidoscope.cookery.item.condition.CuisineEffectFunction.factory());
         }
         if (returnCarrier == null) {
             returnCarrier = RegistryUtils.registerFunction(RETURN_CARRIER_ID, ReturnCarrierFunction.factory());

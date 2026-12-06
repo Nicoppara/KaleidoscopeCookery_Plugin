@@ -66,6 +66,9 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
     private Metrics metrics;
     private Object placeholderExpansion;
     private volatile AdvancementTracker advancementTracker;
+    private net.kaleidoscope.cookery.decoration.LanternStrings lanterns;
+    private net.kaleidoscope.cookery.item.CuisineEffects cuisineEffects;
+    public net.kaleidoscope.cookery.item.CuisineEffects cuisineEffects() { return cuisineEffects; }
     private BaoziThrowListener baoziThrows;
     private SteamerTransientBlockListener steamerTransients;
 
@@ -96,6 +99,14 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new MillstonePlaceListener(), this);
         getServer().getPluginManager().registerEvents(new SteamerFallingBlockListener(), this);
         getServer().getPluginManager().registerEvents(new SteamerPreviewListener(this), this);
+        getServer().getPluginManager().registerEvents(new net.kaleidoscope.cookery.block.entity.KitchenAutomation(), this);
+        net.kaleidoscope.cookery.village.KitchenDataPack.install(this);
+        getServer().getPluginManager().registerEvents(new net.kaleidoscope.cookery.village.VillageKitchens(this), this);
+        cuisineEffects = new net.kaleidoscope.cookery.item.CuisineEffects(this);
+        getServer().getPluginManager().registerEvents(cuisineEffects, this);
+        getServer().getPluginManager().registerEvents(new net.kaleidoscope.cookery.item.KitchenEnchantments(), this);
+        lanterns = new net.kaleidoscope.cookery.decoration.LanternStrings(this);
+        getServer().getPluginManager().registerEvents(lanterns, this);
         steamerTransients = new SteamerTransientBlockListener(this);
         getServer().getPluginManager().registerEvents(new CustomBlockPlaceProtectionListener(), this);
         getServer().getPluginManager().registerEvents(new FruitBasketCatListener(this), this);
@@ -132,6 +143,7 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (lanterns != null) lanterns.close();
         net.kaleidoscope.cookery.recipe.edit.RecipeEditService.close();
         net.kaleidoscope.cookery.recipe.RecipeLoadRecovery.close();
         net.kaleidoscope.cookery.recipe.FoodRecipeRegistry.instance().close();

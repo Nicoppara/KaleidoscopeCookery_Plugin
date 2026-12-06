@@ -58,6 +58,14 @@ Reports from servers with bStats enabled. Data updates every 30 minutes; image c
 
 Right-click a kitchen shelf to move one item, or sneak and right-click to move a stack. An empty hand withdraws items from the front of the shelf. To carry up to four occupied steamer slots, look at the steamer with an empty basket in your main hand, sneak and press the swap-hands key (F by default). Repeat on an empty steamer to return the food and resume cooking.
 
+A redstone pulse dispenses one item from each connected shelf or stirs an oiled pan over heat. Power opens a stockpot lid. Cutting power closes it. Aim a hopper at an appliance to add ingredients. A dispenser facing a finished dish uses its carrier and sends the serving to the far side of the pot. A dispenser can also place a packed fruit basket.
+
+Sneak and use the lunch bag to pack food and drinkable potions. Eating from it follows slot order until you are full. At full hunger a use drinks one potion. Attach a red lantern string to two solid faces up to 16 blocks apart. Sneak and left-click an endpoint to take down its strings.
+
+New kitchens can generate in plains, desert, savanna, snowy and taiga villages. An unemployed adult villager can claim a stove as a workstation and become a chef. Quick Knife I–II speeds up chopping. Sweeping Harvest I–III expands the sickle's radius. The plugin installs the village and enchantment data pack on first startup. Restart once to load its registries. Existing villages retain their buildings.
+
+Fresh installations use `cooking.quality-mode: servings`. A superb flexible recipe yields three times its base servings, and an excellent one yields twice as many. Servers with an older configuration keep their nutrition settings until the administrator selects `servings`. A batch already in progress finishes under the rule it started with.
+
 | Cookware | Processing | Recipe setting |
 | --- | --- | --- |
 | Wok | Add oil and ingredients, stir-fry, then serve | `stir_fry_count` — stir-fry count |

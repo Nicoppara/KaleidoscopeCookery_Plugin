@@ -16,7 +16,11 @@ import java.util.Map;
 public final class FlexMatcher {
     private FlexMatcher() {}
 
-    public record Match(FlexFoodRecipe recipe, DishQuality quality, int portions) {}
+    public record Match(FlexFoodRecipe recipe, DishQuality quality, int portions, boolean legacyNutrition) {
+        public Match(FlexFoodRecipe recipe, DishQuality quality, int portions) {
+            this(recipe, quality, portions, true);
+        }
+    }
 
     // 必需食材齐全后优先覆盖种类最多的配方 同组再按理想比例取最近邻
     public static Match bestMatch(List<FlexFoodRecipe> recipes, double minScore,
@@ -74,7 +78,17 @@ public final class FlexMatcher {
 
         int portions = portions(bestView, bestIdeal);
         int deviation = requiredDeviation(bestView, bestIdeal, portions) + extraIngredientCount(bestView, bestIdeal);
-        return new Match(best, DishQuality.fromDeviation(deviation), portions);
+        DishQuality quality = DishQuality.fromDeviation(deviation);
+        var plugin = net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin.instance();
+        boolean legacy = plugin == null || !plugin.getConfig().contains("cooking.quality-mode", true)
+                || !"servings".equalsIgnoreCase(
+                plugin.getConfig().getString("cooking.quality-mode", "nutrition"));
+        int multiplier = switch (quality) {
+            case SUPERB -> 3;
+            case EXCELLENT -> 2;
+            default -> 1;
+        };
+        return new Match(best, quality, legacy ? portions : Math.multiplyExact(portions, multiplier), legacy);
     }
 
     // 调味品已剔除 等效开启时键已归一成标签
@@ -175,7 +189,8 @@ public final class FlexMatcher {
 
     // 品质写进成品 改名字颜色 挂一行档位 lore 并按倍率缩放食物属性
     public static Item buildDish(Match match) {
-        return buildDish(match.recipe().result(), match.quality());
+        return match.legacyNutrition() ? buildDish(match.recipe().result(), match.quality())
+                : InventoryUtils.createOrEmpty(match.recipe().result());
     }
 
     static Item buildDish(Key result, DishQuality quality) {

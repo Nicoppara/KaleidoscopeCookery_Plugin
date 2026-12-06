@@ -441,7 +441,7 @@ public final class FoodRecipeRegistry {
             FlexFoodRecipe recipe = match.recipe();
             int configured = type == ApplianceType.POT ? recipe.stirFryCount() : recipe.cookingTime();
             return new CookingPlan(true, true, recipe.id(), configured > 0 ? configured : Math.max(1, defaultWork),
-                    1, recipe.carrier(), List.of(new CookingPlan.Output(recipe.result(), match.portions(), List.of(), match.quality())), List.of());
+                    1, recipe.carrier(), List.of(new CookingPlan.Output(recipe.result(), match.portions(), List.of(), match.legacyNutrition() ? match.quality() : null)), List.of());
 
         } catch (RuntimeException malformedRecipe) {
             return CookingPlan.invalid();

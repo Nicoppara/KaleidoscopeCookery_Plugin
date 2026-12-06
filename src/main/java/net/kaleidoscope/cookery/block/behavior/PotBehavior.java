@@ -68,6 +68,10 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
     private static final Key SOUND_ADD_INGREDIENT = Key.of("minecraft:block.lantern.place");
 
     private int controllerId;
+
+    public PotController controller(BlockEntity block) {
+        return block.controller.get(PotController.class, controllerId);
+    }
     private Property<Boolean> hasBaseProperty;
     private Property<Boolean> hasOilProperty;
     private Property<Direction> facingProperty;
@@ -228,17 +232,11 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
             player.sendActionBar(Localization.component(MessageKeys.POT_OCCUPIED));
         } else if (!hasHeatSource) {
             player.sendActionBar(Localization.component(MessageKeys.POT_NEED_HEAT));
-        } else {
+        } else if (KitchenShovel.updateHeld(player, hand, shovel, shovelItem, shovelOilModel, false)) {
             controller.setHasOil(true);
             KaleidoscopeAdvancements.recordEvent(player, "put_oil_in_pot");
-            if (!KitchenShovel.isLegacy(shovel)) {
-                KitchenShovel.setHasOil(shovel, false, shovelItem, shovelOilModel);
-            }
             context.getLevel().playSound(Vec3d.atCenterOf(context.getClickedPos()), SOUND_ADD_OIL, DEFAULT_VOLUME, 1.0f, SoundSource.BLOCK);
             player.swingHand(hand);
-        }
-        if (KitchenShovel.isLegacy(shovel)) {
-            KitchenShovel.migrateLegacy(player, hand, shovel, shovelItem, shovelOilModel, false);
         }
         return InteractionResult.SUCCESS_AND_CANCEL;
     }

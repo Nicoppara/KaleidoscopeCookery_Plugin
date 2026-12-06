@@ -3,29 +3,19 @@ package net.kaleidoscope.cookery.item;
 import net.kaleidoscope.cookery.api.KaleidoscopeAdvancements;
 
 import net.kaleidoscope.cookery.util.FoliaUtil;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import net.kaleidoscope.cookery.util.InventoryUtils;
 import net.momirealms.craftengine.bukkit.item.BukkitItemManager;
-import net.momirealms.craftengine.bukkit.item.DataComponentTypes;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
-import net.momirealms.craftengine.core.item.component.DataComponentKeys;
 import net.momirealms.craftengine.core.util.ItemUtils;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 // 饭袋进食态的生命周期
 // 原版收纳袋没有进食动画 所以右键时把手里的物品临时换成可食用的进食态 由原版驱动动画与中断 吃完再换回收纳态
@@ -33,20 +23,14 @@ public final class LunchBagEating {
     private LunchBagEating() {}
 
     private static final int MAX_FOOD_LEVEL = 20;
-    private static final float BURP_VOLUME = 0.5f;
-    private static final float BURP_PITCH = 1.0f;
     private static final float DROP_VOLUME = 1.0f;
     private static final float DROP_PITCH = 1.0f;
     // 换成进食态后客户端要隔一两 tick 才会重新发起使用 超过这个宽限还没抬手就说明只是点了一下 换回收纳态
     private static final int START_GRACE_TICKS = 20;
-    // CE 的 DataComponentTypes 没暴露 FOOD/CONSUMABLE 走 byId 查一次缓存
-    private static final Object FOOD_COMPONENT = DataComponentTypes.byId(DataComponentKeys.FOOD);
-    private static final Object CONSUMABLE_COMPONENT = DataComponentTypes.byId(DataComponentKeys.CONSUMABLE);
-    private static final String APPLY_EFFECTS_TYPE = "minecraft:apply_effects";
-    private static final int DEFAULT_EFFECT_TICKS = 20;
-
     // 换成进食态 玩家按住右键时客户端会自行重新发起使用 原版据 consumable 组件播放进食动画
     public static void begin(Player player, InteractionHand hand, Item bag) {
+        if (((org.bukkit.entity.Player) player.platformPlayer()).getFoodLevel() >= MAX_FOOD_LEVEL
+                && LunchBagContents.read(bag).stream().noneMatch(LunchBagContents::isPotion)) return;
         Item eating = LunchBagContents.toEatingForm(bag);
         if (ItemUtils.isEmpty(eating)) {
             return;
@@ -61,9 +45,32 @@ public final class LunchBagEating {
     // 吃完一口 扣掉第一格的一个并结算营养 直接把收纳态写回手上
     // 不走 restore 扫背包 免得和原版正在进行的物品栏改动抢同一个物品
     public static void finish(org.bukkit.entity.Player bukkitPlayer, EquipmentSlot hand, Item eating) {
-        Item food = LunchBagContents.removeOne(eating);
-        if (!ItemUtils.isEmpty(food)) {
-            applyNutrition(bukkitPlayer, food);
+        List<Item> items = LunchBagContents.read(eating);
+        boolean full = bukkitPlayer.getFoodLevel() >= MAX_FOOD_LEVEL;
+        boolean consumed = false;
+        outer: for (Item stored : items) {
+            if (!LunchBagContents.canAdd(stored) || (full && !LunchBagContents.isPotion(stored))) continue;
+            while (stored.count() > 0) {
+                ItemStack one = ItemStackUtils.getBukkitStack(stored.copyWithCount(1));
+                var event = new org.bukkit.event.player.PlayerItemConsumeEvent(bukkitPlayer, one, hand);
+                if (!event.callEvent()) break outer;
+                Item actual = BukkitItemManager.instance().wrap(event.getItem());
+                if (!LunchBagContents.canAdd(actual)) break outer;
+                Object remainder = net.kaleidoscope.cookery.nms.NmsBridgeProvider.bridge()
+                        .finishFood(actual.copyWithCount(1).minecraftItem(), bukkitPlayer);
+                ItemStack returned = event.getReplacement() != null ? event.getReplacement()
+                        : ItemStackUtils.getBukkitStack(remainder);
+                if (bukkitPlayer.getGameMode() != org.bukkit.GameMode.CREATIVE && returned != null && !returned.getType().isAir()) {
+                    InventoryUtils.give(net.momirealms.craftengine.bukkit.api.BukkitAdaptor.adapt(bukkitPlayer),
+                            BukkitItemManager.instance().wrap(returned));
+                }
+                stored.shrink(1);
+                consumed = true;
+                if (full || bukkitPlayer.getFoodLevel() >= MAX_FOOD_LEVEL) break outer;
+            }
+        }
+        if (consumed) {
+            LunchBagContents.write(eating, items);
             KaleidoscopeAdvancements.recordEvent(bukkitPlayer, "use_transmutation_lunch_bag");
         }
         Item bag = LunchBagContents.toBagForm(eating);
@@ -108,77 +115,6 @@ public final class LunchBagEating {
         if (bukkitPlayer.isOnline() && !bukkitPlayer.isHandRaised()) {
             restore(bukkitPlayer);
         }
-    }
-
-    // food 组件里的 saturation 是饱和度绝对值 不是倍率 结算方式与原版 FoodData.eat 一致
-    private static void applyNutrition(org.bukkit.entity.Player bukkitPlayer, Item food) {
-        JsonElement json = food.getComponentAsJson(FOOD_COMPONENT);
-        if (!(json instanceof JsonObject properties)) {
-            return;
-        }
-        bukkitPlayer.playSound(bukkitPlayer.getLocation(), Sound.ENTITY_PLAYER_BURP, BURP_VOLUME, BURP_PITCH);
-        int nutrition = properties.has("nutrition") ? properties.get("nutrition").getAsInt() : 0;
-        float saturation = properties.has("saturation") ? properties.get("saturation").getAsFloat() : 0f;
-        int level = Math.min(bukkitPlayer.getFoodLevel() + nutrition, MAX_FOOD_LEVEL);
-        bukkitPlayer.setFoodLevel(level);
-        bukkitPlayer.setSaturation(Math.min(bukkitPlayer.getSaturation() + saturation, level));
-        applyConsumeEffects(bukkitPlayer, food);
-    }
-
-    // 1.21.2 起进食附带的效果从 food.effects 移到了 consumable.on_consume_effects
-    // 当前仅支持 apply_effects，其他原版消费效果不在支持范围内
-    private static void applyConsumeEffects(org.bukkit.entity.Player bukkitPlayer, Item food) {
-        if (CONSUMABLE_COMPONENT == null) {
-            return;
-        }
-        if (!(food.getComponentAsJson(CONSUMABLE_COMPONENT) instanceof JsonObject consumable)) {
-            return;
-        }
-        JsonElement onConsume = consumable.get("on_consume_effects");
-        if (!(onConsume instanceof JsonArray entries)) {
-            return;
-        }
-        for (JsonElement entry : entries) {
-            if (!(entry instanceof JsonObject effectEntry)) {
-                continue;
-            }
-            if (!APPLY_EFFECTS_TYPE.equals(asString(effectEntry.get("type")))) {
-                continue;
-            }
-            float probability = effectEntry.has("probability") ? effectEntry.get("probability").getAsFloat() : 1f;
-            if (probability < 1f && ThreadLocalRandom.current().nextFloat() >= probability) {
-                continue;
-            }
-            if (effectEntry.get("effects") instanceof JsonArray effects) {
-                effects.forEach(e -> applySingleEffect(bukkitPlayer, e));
-            }
-        }
-    }
-
-    private static void applySingleEffect(org.bukkit.entity.Player bukkitPlayer, JsonElement element) {
-        if (!(element instanceof JsonObject effect)) {
-            return;
-        }
-        String id = asString(effect.get("id"));
-        if (id == null) {
-            return;
-        }
-        NamespacedKey key = NamespacedKey.fromString(id);
-        PotionEffectType type = key == null ? null : Registry.EFFECT.get(key);
-        if (type == null) {
-            return;
-        }
-        // duration 单位是 tick 缺省取原版默认的 1 秒
-        int duration = effect.has("duration") ? effect.get("duration").getAsInt() : DEFAULT_EFFECT_TICKS;
-        int amplifier = effect.has("amplifier") ? effect.get("amplifier").getAsInt() : 0;
-        boolean ambient = !effect.has("ambient") || effect.get("ambient").getAsBoolean();
-        boolean particles = !effect.has("show_particles") || effect.get("show_particles").getAsBoolean();
-        boolean icon = !effect.has("show_icon") || effect.get("show_icon").getAsBoolean();
-        bukkitPlayer.addPotionEffect(new PotionEffect(type, duration, amplifier, ambient, particles, icon));
-    }
-
-    private static String asString(JsonElement element) {
-        return element != null && element.isJsonPrimitive() ? element.getAsString() : null;
     }
 
     // 倒出全部 供潜行左键用

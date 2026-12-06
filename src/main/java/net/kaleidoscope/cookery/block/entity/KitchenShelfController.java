@@ -29,6 +29,35 @@ public final class KitchenShelfController extends BlockEntityController {
     // Vanilla item counts have a smaller range. Store the full components once and the quantity separately.
     private Item sample = Item.empty();
     private int count;
+    private boolean powered;
+    private int pulseDelay;
+
+    public Item peekOne() { return count == 0 ? Item.empty() : sample.copyWithCount(1); }
+    public void removeOne() {
+        if (count == 0) return;
+        if (--count == 0) sample = Item.empty();
+        changed();
+    }
+
+    @Override
+    public <C extends BlockEntityController> net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker<C>
+            createBlockEntityTicker(net.momirealms.craftengine.core.world.CEWorld world, ImmutableBlockState state) {
+        return createTickerHelper((w, pos, current, controller) -> tick());
+    }
+
+    private void tick() {
+        KitchenAutomation.hoppers(blockEntity, this);
+        var source = KitchenAutomation.block(blockEntity);
+        boolean signal = source.isBlockPowered() || source.isBlockIndirectlyPowered();
+        if (signal != powered) {
+            powered = signal;
+            pulseDelay = signal ? 4 : 0;
+            blockEntity.world.blockEntityChanged(blockEntity.pos);
+        } else if (pulseDelay > 0 && --pulseDelay == 0) {
+            var behavior = blockEntity.blockState.behavior().getFirst(net.kaleidoscope.cookery.block.behavior.KitchenShelfBehavior.class);
+            if (behavior != null) behavior.pulse(blockEntity);
+        }
+    }
 
     public KitchenShelfController(BlockEntity block, Property<Direction> facing) {
         super(block);
@@ -108,9 +137,11 @@ public final class KitchenShelfController extends BlockEntityController {
 
     @Override
     public void saveCustomData(CompoundTag tag) {
-        if (count == 0) return;
+        if (count == 0 && !powered) return;
         CompoundTag data = BlockEntityNbt.newData();
-        BlockEntityNbt.putItem(data, "item", sample);
+        if (count > 0) BlockEntityNbt.putItem(data, "item", sample);
+        data.putBoolean("powered", powered);
+        data.putInt("delay", pulseDelay);
         data.putInt("count", count);
         tag.put(DATA, data);
     }
@@ -118,6 +149,8 @@ public final class KitchenShelfController extends BlockEntityController {
     @Override
     public void loadCustomData(CompoundTag tag) {
         CompoundTag data = tag.getCompound(DATA);
+        powered = data != null && data.getBoolean("powered", false);
+        pulseDelay = data == null ? 0 : Math.clamp(data.getInt("delay", 0), 0, 4);
         sample = data == null ? Item.empty() : BlockEntityNbt.getItem(data, "item", BlockEntityNbt.dataVersion(data));
         count = sample.isEmpty() ? 0 : Math.clamp(data.getInt("count", 0), 0, CAPACITY);
         sample = count == 0 ? Item.empty() : sample.copyWithCount(1);

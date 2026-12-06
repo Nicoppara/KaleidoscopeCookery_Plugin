@@ -68,3 +68,15 @@ Thumbs.db
 *.tmp
 *.bak
 hs_err_pid*
+
+!/Kaleidoscope/kaleidoscopecookery/configuration/lantern_strings.yml
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/red_lantern.json
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/block/red_lantern.png
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/item/red_lantern_string.png
+
+!/Kaleidoscope/kaleidoscopecookery/configuration/template/
+/Kaleidoscope/kaleidoscopecookery/configuration/template/*
+!/Kaleidoscope/kaleidoscopecookery/configuration/template/dish.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/furniture/
+/Kaleidoscope/kaleidoscopecookery/configuration/furniture/*
+!/Kaleidoscope/kaleidoscopecookery/configuration/furniture/fruit_basket.yml

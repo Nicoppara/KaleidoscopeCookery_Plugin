@@ -138,7 +138,9 @@ public class ChoppingBoardController extends BlockEntityController {
         return true;
     }
 
-    public CutResult cut() {
+    public CutResult cut() { return cut(1); }
+
+    public CutResult cut(int cuts) {
         if (isEmpty() || processingBlocked) {
             return CutResult.NOTHING;
         }
@@ -152,7 +154,7 @@ public class ChoppingBoardController extends BlockEntityController {
         }
 
         if (currentStage < cookingPlan.workRequired()) {
-            currentStage++;
+            currentStage = Math.min(cookingPlan.workRequired(), currentStage + Math.clamp(cuts, 1, 4));
             refreshElementState();
             super.blockEntity.world.blockEntityChanged(super.blockEntity.pos);
             return CutResult.ADVANCED;

@@ -68,6 +68,10 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     private static final AtomicBoolean CHAIN_SUPPORT_WARNED = new AtomicBoolean();
     public static final BlockBehaviorFactory<StockpotBehavior> FACTORY = new Factory();
     private int controllerId;
+
+    public StockpotController controller(BlockEntity block) {
+        return block.controller.get(StockpotController.class, controllerId);
+    }
     private Property<Boolean> hasLidProperty;
     private Property<Boolean> hasBaseProperty;
     private Property<Boolean> hasChainsProperty;

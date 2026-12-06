@@ -1,0 +1,183 @@
+{
+  "barley_tea": {
+    "vitality": 9600
+  },
+  "beef_meatball_soup": {
+    "warmth": 9600
+  },
+  "beef_noodle": {
+    "vitality": 9600
+  },
+  "biluochun": {
+    "projectile_dodge": 7200
+  },
+  "borscht": {
+    "flatulence": 3600
+  },
+  "braised_beef": {
+    "vigor": 1800
+  },
+  "braised_beef_rice_bowl": {
+    "satiated_shield": 3600
+  },
+  "braised_beef_with_potatoes": {
+    "warmth": 9600
+  },
+  "braised_pork_ribs": {
+    "warmth": 1600
+  },
+  "brown_mushroom_pot_soup": {
+    "warmth": 6000
+  },
+  "buddha_jumps_over_the_wall": {
+    "satiated_shield": 3600
+  },
+  "butter_tea": {
+    "projectile_dodge": 900
+  },
+  "candied_potato": {
+    "warmth": 1600
+  },
+  "chicken_and_mushroom_stew": {
+    "warmth": 9600
+  },
+  "chorus_fried_egg": {
+    "flatulence": 700
+  },
+  "cold_style_sashimi": {
+    "mustard": 6000
+  },
+  "desert_style_sashimi": {
+    "mustard": 6000
+  },
+  "dongpo_pork": {
+    "satiated_shield": 1600
+  },
+  "donkey_burger": {
+    "satiated_shield": 900
+  },
+  "dough_drop_soup": {
+    "warmth": 1600
+  },
+  "dumpling": {
+    "warmth": 1600
+  },
+  "end_style_sashimi": {
+    "mustard": 6000
+  },
+  "fearsome_thick_soup": {
+    "sulfur": 9600
+  },
+  "fish_flavored_shredded_pork": {
+    "vigor": 1800
+  },
+  "fish_flavored_shredded_pork_rice_bowl": {
+    "satiated_shield": 3600
+  },
+  "fondant_pie": {
+    "satiated_shield": 1600
+  },
+  "fondant_spider_eye": {
+    "flatulence": 700
+  },
+  "four_joy_meatball_soup": {
+    "warmth": 1600
+  },
+  "fried_caterpillar": {
+    "flatulence": 200
+  },
+  "fried_spring_roll": {
+    "warmth": 1600
+  },
+  "frost_lamb_chop": {
+    "tundra_strider": 1600
+  },
+  "hot_dry_noodles": {
+    "vitality": 9600
+  },
+  "hui_noodle": {
+    "vitality": 9600
+  },
+  "laba_congee": {
+    "warmth": 6000
+  },
+  "lamb_and_radish_soup": {
+    "tundra_strider": 6000
+  },
+  "meat_pie": {
+    "warmth": 1600
+  },
+  "nether_style_sashimi": {
+    "mustard": 6000
+  },
+  "oil_splashed_fish": {
+    "warmth": 1600
+  },
+  "pan_seared_knight_steak": {
+    "satiated_shield": 1800,
+    "warmth": 800
+  },
+  "pork_bone_soup": {
+    "vigor": 6000
+  },
+  "pufferfish_soup": {
+    "mustard": 12000
+  },
+  "red_mushroom_pot_soup": {
+    "warmth": 6000
+  },
+  "sakura_fubuki": {
+    "hinder": 7200
+  },
+  "scramble_egg_with_tomatoes": {
+    "vigor": 1800
+  },
+  "scramble_egg_with_tomatoes_rice_bowl": {
+    "satiated_shield": 3600
+  },
+  "shengjian_mantou": {
+    "warmth": 1600
+  },
+  "slime_ball_meal": {
+    "flatulence": 700
+  },
+  "spicy_chicken": {
+    "satiated_shield": 1600
+  },
+  "spicy_rabbit_head": {
+    "warmth": 1600
+  },
+  "stargazy_pie": {
+    "flatulence": 600
+  },
+  "stir_fried_pork_with_peppers": {
+    "vigor": 1800
+  },
+  "stir_fried_pork_with_peppers_rice_bowl": {
+    "satiated_shield": 3600
+  },
+  "stuffed_tiger_skin_pepper": {
+    "warmth": 1600
+  },
+  "sweet_and_sour_ender_pearls": {
+    "flatulence": 700
+  },
+  "sweet_and_sour_pork": {
+    "vigor": 1800
+  },
+  "sweet_and_sour_pork_rice_bowl": {
+    "satiated_shield": 3600
+  },
+  "tea_egg": {
+    "sulfur": 1200
+  },
+  "tieguanyin": {
+    "instant_smelting": 7200
+  },
+  "tundra_style_sashimi": {
+    "mustard": 6000
+  },
+  "udon_noodle": {
+    "vitality": 9600
+  }
+}

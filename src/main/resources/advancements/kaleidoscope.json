@@ -664,10 +664,11 @@
       "title": "氮气加速",
       "descriptionKey": "advancements.kaleidoscope_cookery.nitrogen_100.description",
       "description": "在获得胀气效果的情况下爬升100格高度",
-      "unsupportedReason": "插件尚未实现氮气飞行",
+      "unsupportedReason": null,
       "criteria": {
         "climb_100": {
-          "type": "unsupported",
+          "type": "event",
+          "event": "nitrogen_100",
           "items": [],
           "entities": []
         }
@@ -690,10 +691,11 @@
       "title": "反冲天体",
       "descriptionKey": "advancements.kaleidoscope_cookery.nitrogen_1000.description",
       "description": "在获得胀气效果的情况下爬升1000格高度",
-      "unsupportedReason": "插件尚未实现氮气飞行",
+      "unsupportedReason": null,
       "criteria": {
         "climb_1000": {
-          "type": "unsupported",
+          "type": "event",
+          "event": "nitrogen_1000",
           "items": [],
           "entities": []
         }
@@ -716,10 +718,11 @@
       "title": "云层突破者",
       "descriptionKey": "advancements.kaleidoscope_cookery.nitrogen_300.description",
       "description": "在获得胀气效果的情况下爬升300格高度",
-      "unsupportedReason": "插件尚未实现氮气飞行",
+      "unsupportedReason": null,
       "criteria": {
         "climb_300": {
-          "type": "unsupported",
+          "type": "event",
+          "event": "nitrogen_300",
           "items": [],
           "entities": []
         }
@@ -742,10 +745,11 @@
       "title": "近地轨道排放",
       "descriptionKey": "advancements.kaleidoscope_cookery.nitrogen_3000.description",
       "description": "在获得胀气效果的情况下爬升3000格高度",
-      "unsupportedReason": "插件尚未实现氮气飞行",
+      "unsupportedReason": null,
       "criteria": {
         "climb_3000": {
-          "type": "unsupported",
+          "type": "event",
+          "event": "nitrogen_3000",
           "items": [],
           "entities": []
         }
