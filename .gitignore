@@ -80,3 +80,10 @@ hs_err_pid*
 !/Kaleidoscope/kaleidoscopecookery/configuration/furniture/
 /Kaleidoscope/kaleidoscopecookery/configuration/furniture/*
 !/Kaleidoscope/kaleidoscopecookery/configuration/furniture/fruit_basket.yml
+
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/red_lantern_knot.json
+!/Kaleidoscope/kaleidoscopecookery/configuration/bamboo_tray.yml
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/bamboo_tray_base.json
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/bamboo_tray_stand.json
+!/Kaleidoscope/kaleidoscopecookery/configuration/tea_garden.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/tea_furniture.yml

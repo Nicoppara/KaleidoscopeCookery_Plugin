@@ -1,0 +1,447 @@
+# Tea crops, tea bags and recipes for the bamboo tray, pot, teapot and stockpot.
+items:
+  kaleidoscopecookery:barley_tea_bag:
+    model: minecraft:item/paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.barley_tea_bag>
+  kaleidoscopecookery:biluochun_tea_bag:
+    model: minecraft:item/paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.biluochun_tea_bag>
+  kaleidoscopecookery:oolong_tea_bag:
+    model: minecraft:item/paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.oolong_tea_bag>
+  kaleidoscopecookery:sakura_fubuki_tea_bag:
+    model: minecraft:item/paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.sakura_fubuki_tea_bag>
+  kaleidoscopecookery:tieguanyin_tea_bag:
+    model: minecraft:item/paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.tieguanyin_tea_bag>
+  kaleidoscopecookery:butter_tea_bag:
+    model: minecraft:item/paper
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.butter_tea_bag>
+  kaleidoscopecookery:fresh_tea_leaves:
+    model: minecraft:item/kelp
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.fresh_tea_leaves>
+  kaleidoscopecookery:dried_tea_leaves:
+    model: minecraft:item/dried_kelp
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.dried_tea_leaves>
+  kaleidoscopecookery:tea_seed:
+    model: minecraft:item/wheat_seeds
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.tea_seed>
+    behavior:
+      type: block_item
+      block: kaleidoscopecookery:tea_tree
+  kaleidoscopecookery:tea_egg:
+    model: minecraft:item/brown_egg
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.tea_egg>
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 4.0
+          can_always_eat: true
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+  kaleidoscopecookery:butter_tea:
+    model: minecraft:item/honey_bottle
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.butter_tea>
+      components:
+        minecraft:food:
+          nutrition: 0
+          saturation: 0.0
+          can_always_eat: true
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:item.honey_bottle.drink
+        minecraft:max_stack_size: 16
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+  kaleidoscopecookery:clay_pot_milk_tea:
+    model: minecraft:item/flower_pot
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.clay_pot_milk_tea>
+      components:
+        minecraft:food:
+          nutrition: 0
+          saturation: 0.0
+          can_always_eat: true
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:item.honey_bottle.drink
+        minecraft:max_stack_size: 16
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_four
+      furniture:
+        template: kaleidoscopecookery:furniture/wood_base
+        arguments:
+          item: kaleidoscopecookery:clay_pot_milk_tea
+          hit_times: 1
+        merges:
+          behaviors:
+            - type: kaleidoscopecookery:pick_up_drink
+          variants:
+            ground:
+              elements:
+                - item: show:clay_pot_milk_tea
+                  position: 0,0.5,0
+              hitboxes:
+                - type: interaction
+                  width: 0.625
+                  height: 0.625
+                  interactive: true
+  show:clay_pot_milk_tea:
+    model: minecraft:block/flower_pot
+  show:butter_tea:
+    model: minecraft:item/honey_bottle
+  show:tea_tree_0:
+    model: minecraft:block/oak_sapling
+  show:tea_tree_1:
+    model: minecraft:block/oak_sapling
+  show:tea_tree_2:
+    model: minecraft:block/oak_sapling
+  show:tea_tree_3:
+    model: minecraft:block/oak_sapling
+  show:tea_tree_4:
+    model: minecraft:block/oak_sapling
+  show:tea_tree_5:
+    model: minecraft:block/oak_sapling
+
+recipes:
+  kaleidoscopecookery:barley_tea_bag:
+    type: shaped
+    pattern: [LLL, LCL, LLL]
+    ingredients:
+      C: minecraft:wheat_seeds
+      L: kaleidoscopecookery:dried_tea_leaves
+    result:
+      id: kaleidoscopecookery:barley_tea_bag
+      count: 1
+  kaleidoscopecookery:biluochun_tea_bag:
+    type: shaped
+    pattern: [LLL, LCL, LLL]
+    ingredients:
+      C: minecraft:nautilus_shell
+      L: kaleidoscopecookery:dried_tea_leaves
+    result:
+      id: kaleidoscopecookery:biluochun_tea_bag
+      count: 1
+  kaleidoscopecookery:oolong_tea_bag:
+    type: shaped
+    pattern: [LLL, LCL, LLL]
+    ingredients:
+      C: minecraft:dragon_breath
+      L: kaleidoscopecookery:dried_tea_leaves
+    result:
+      id: kaleidoscopecookery:oolong_tea_bag
+      count: 1
+  kaleidoscopecookery:sakura_fubuki_tea_bag:
+    type: shaped
+    pattern: [LLL, LCL, LLL]
+    ingredients:
+      C: minecraft:pink_petals
+      L: kaleidoscopecookery:dried_tea_leaves
+    result:
+      id: kaleidoscopecookery:sakura_fubuki_tea_bag
+      count: 1
+  kaleidoscopecookery:tieguanyin_tea_bag:
+    type: shaped
+    pattern: [LLL, LCL, LLL]
+    ingredients:
+      C: minecraft:iron_nugget
+      L: kaleidoscopecookery:dried_tea_leaves
+    result:
+      id: kaleidoscopecookery:tieguanyin_tea_bag
+      count: 1
+  kaleidoscopecookery:butter_tea_bag:
+    type: shaped
+    pattern: [LLL, LCL, LLL]
+    ingredients:
+      C: kaleidoscopecookery:oil
+      L: kaleidoscopecookery:dried_tea_leaves
+    result:
+      id: kaleidoscopecookery:butter_tea_bag
+      count: 1
+  kaleidoscopecookery:dried_tea_leaves_from_smelting:
+    type: smelting
+    category: food
+    ingredients: ['kaleidoscopecookery:fresh_tea_leaves']
+    result:
+      id: kaleidoscopecookery:dried_tea_leaves
+      count: 1
+    time: 200
+    experience: 0.1
+  kaleidoscopecookery:dried_tea_leaves_from_campfire_cooking:
+    type: campfire_cooking
+    category: food
+    ingredients: ['kaleidoscopecookery:fresh_tea_leaves']
+    result:
+      id: kaleidoscopecookery:dried_tea_leaves
+      count: 1
+    time: 600
+    experience: 0.1
+
+item_tags:
+  kaleidoscopecookery:tea_bags:
+    - craftengine:kaleidoscopecookery:barley_tea_bag
+    - craftengine:kaleidoscopecookery:biluochun_tea_bag
+    - craftengine:kaleidoscopecookery:oolong_tea_bag
+    - craftengine:kaleidoscopecookery:sakura_fubuki_tea_bag
+    - craftengine:kaleidoscopecookery:tieguanyin_tea_bag
+    - craftengine:kaleidoscopecookery:butter_tea_bag
+
+equivalent_foods:
+  tea_bags:
+    - '#kaleidoscopecookery:tea_bags'
+
+stock_food_raw:
+  liquid:
+    - item: minecraft:milk_bucket
+      show: show:stove_water
+
+stock_flex_foods:
+  kaleidoscopecookery:clay_pot_milk_tea:
+    result: kaleidoscopecookery:clay_pot_milk_tea
+    liquid: ['minecraft:milk_bucket']
+    carrier: minecraft:flower_pot
+    perfect:
+      kaleidoscopecookery:barley_tea_bag: 1
+    exact_ratio: true
+    use_seasonings: false
+    cooking_time: 300
+  kaleidoscopecookery:tea_egg:
+    result: kaleidoscopecookery:tea_egg
+    liquid: ['minecraft:water_bucket']
+    perfect:
+      kaleidoscopecookery:dried_tea_leaves: 1
+      minecraft:egg: 1
+    exact_ratio: true
+    use_seasonings: false
+    use_equivalent_foods: false
+    cooking_time: 300
+
+pot_flex_foods:
+  kaleidoscopecookery:dry_fresh_tea_leaves:
+    result: kaleidoscopecookery:dried_tea_leaves
+    perfect:
+      kaleidoscopecookery:fresh_tea_leaves: 1
+    exact_ratio: true
+    use_seasonings: false
+    use_equivalent_foods: false
+    stir_fry_count: 3
+
+dish_carrier:
+  kaleidoscopecookery:butter_tea: kaleidoscopecookery:empty_cup
+
+teapot_liquid:
+  minecraft:milk:
+    display_name: kaleidoscopecookery.message.teapot.liquid.milk
+    bar_left: kaleidoscopecookery:tea_left
+    bar_right: kaleidoscopecookery:tea_right
+    bar_empty: kaleidoscopecookery:tea_empty
+    bar_milk: kaleidoscopecookery:tea_water_full
+
+tea_cup:
+  kaleidoscopecookery:butter_tea:
+    item: kaleidoscopecookery:butter_tea
+    display_model:
+      - show:butter_tea
+
+teapot_result:
+  kaleidoscopecookery:barley_tea_brewed_from_barley_tea_bag:
+    fluid: minecraft:water
+    require: kaleidoscopecookery:barley_tea_bag 1
+    result: kaleidoscopecookery:barley_tea
+    time: 240
+  kaleidoscopecookery:biluochun_brewed_from_biluochun_tea_bag:
+    fluid: minecraft:water
+    require: kaleidoscopecookery:biluochun_tea_bag 1
+    result: kaleidoscopecookery:biluochun
+    time: 240
+  kaleidoscopecookery:butter_tea_brewed_from_butter_tea_bag:
+    fluid: minecraft:milk
+    require: kaleidoscopecookery:butter_tea_bag 1
+    result: kaleidoscopecookery:butter_tea
+    time: 240
+  kaleidoscopecookery:oolong_brewed_from_oolong_tea_bag:
+    fluid: minecraft:water
+    require: kaleidoscopecookery:oolong_tea_bag 1
+    result: kaleidoscopecookery:oolong
+    time: 240
+  kaleidoscopecookery:sakura_fubuki_brewed_from_sakura_fubuki_tea_bag:
+    fluid: minecraft:water
+    require: kaleidoscopecookery:sakura_fubuki_tea_bag 1
+    result: kaleidoscopecookery:sakura_fubuki
+    time: 240
+  kaleidoscopecookery:tieguanyin_brewed_from_tieguanyin_tea_bag:
+    fluid: minecraft:water
+    require: kaleidoscopecookery:tieguanyin_tea_bag 1
+    result: kaleidoscopecookery:tieguanyin
+    time: 240
+
+blocks:
+  kaleidoscopecookery:tea_tree:
+    settings:
+      template: kaleidoscopecookery:settings/crop
+      arguments:
+        seed: kaleidoscopecookery:tea_seed
+    behaviors:
+      - type: liquid_flowable_block
+      - type: bush_block
+        bottom_blocks: ['#minecraft:dirt']
+      - type: crop_block
+        grow_speed: 0.2
+        light_requirement: 9
+        is_bone_meal_target: true
+        bone_meal_age_bonus: 1
+      - type: kaleidoscopecookery:crop_harvest
+        reset_age: 3
+        blacklist: ['#kaleidoscopecookery:range_harvest_tool']
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscopecookery:fresh_tea_leaves
+    loot:
+      template: default:loot_table/seed_crop
+      arguments:
+        crop_item: kaleidoscopecookery:fresh_tea_leaves
+        crop_seed: kaleidoscopecookery:tea_seed
+        ripe_age: 5
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 5
+          default: 0
+      appearances:
+        shrub:
+          state: minecraft:short_grass
+          transparent: true
+          entity_renderer:
+            item: show:tea_tree_0
+            scale: 1,1,1
+        leaf_1:
+          state: minecraft:short_grass
+          transparent: true
+          entity_renderer:
+            item: show:tea_tree_1
+        leaf_2:
+          state: minecraft:short_grass
+          transparent: true
+          entity_renderer:
+            item: show:tea_tree_2
+        leaf_3:
+          state: minecraft:short_grass
+          transparent: true
+          entity_renderer:
+            item: show:tea_tree_3
+        leaf_4:
+          state: minecraft:short_grass
+          transparent: true
+          entity_renderer:
+            item: show:tea_tree_4
+        leaf_5:
+          state: minecraft:short_grass
+          transparent: true
+          entity_renderer:
+            item: show:tea_tree_5
+      variants:
+        age=0:
+          appearance: shrub
+        age=1:
+          appearance: leaf_1
+        age=2:
+          appearance: leaf_2
+        age=3:
+          appearance: leaf_3
+        age=4:
+          appearance: leaf_4
+        age=5:
+          appearance: leaf_5
+
+loot_sources:
+  kaleidoscopecookery:straw_hat_tea_seed:
+    type: block_break
+    target:
+      - minecraft:short_grass
+    conditions:
+      - type: kaleidoscopecookery:wearing
+        slot: head
+        items:
+          - kaleidoscopecookery:straw_hat
+          - kaleidoscopecookery:straw_hat_flower
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: random
+              value: 0.125
+          entries:
+            - type: item
+              item: kaleidoscopecookery:tea_seed
+              functions:
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 2
+                    probability: 0.5714286
+
+lang#tea_garden:
+  en_us:
+    item.kaleidoscopecookery.barley_tea_bag: Wheat Aroma Oolong Tea Bag
+    item.kaleidoscopecookery.biluochun_tea_bag: Biluochun Tea Bag
+    item.kaleidoscopecookery.oolong_tea_bag: Dong Ding Oolong Tea Bag
+    item.kaleidoscopecookery.sakura_fubuki_tea_bag: Sakura Fubuki Tea Bag
+    item.kaleidoscopecookery.tieguanyin_tea_bag: Tieguanyin Tea Bag
+    item.kaleidoscopecookery.butter_tea_bag: Butter Tea Bag
+    item.kaleidoscopecookery.fresh_tea_leaves: Fresh Tea Leaves
+    item.kaleidoscopecookery.dried_tea_leaves: Dried Tea Leaves
+    item.kaleidoscopecookery.tea_seed: Tea Seed
+    item.kaleidoscopecookery.tea_egg: Tea Egg
+    item.kaleidoscopecookery.butter_tea: Butter Tea
+    item.kaleidoscopecookery.clay_pot_milk_tea: Clay Pot Milk Tea
+    kaleidoscopecookery.message.teapot.liquid.milk: Milk
+  zh_cn:
+    item.kaleidoscopecookery.barley_tea_bag: 麦香乌龙茶包
+    item.kaleidoscopecookery.biluochun_tea_bag: 碧螺春茶包
+    item.kaleidoscopecookery.oolong_tea_bag: 冻顶乌龙茶包
+    item.kaleidoscopecookery.sakura_fubuki_tea_bag: 樱吹雪茶包
+    item.kaleidoscopecookery.tieguanyin_tea_bag: 铁观音茶包
+    item.kaleidoscopecookery.butter_tea_bag: 酥油茶茶包
+    item.kaleidoscopecookery.fresh_tea_leaves: 鲜茶叶
+    item.kaleidoscopecookery.dried_tea_leaves: 干茶叶
+    item.kaleidoscopecookery.tea_seed: 茶籽
+    item.kaleidoscopecookery.tea_egg: 茶叶蛋
+    item.kaleidoscopecookery.butter_tea: 酥油茶
+    item.kaleidoscopecookery.clay_pot_milk_tea: 瓦罐奶茶
+    kaleidoscopecookery.message.teapot.liquid.milk: 牛奶

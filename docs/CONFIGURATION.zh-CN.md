@@ -1255,6 +1255,39 @@ pot_flex_foods:
 
 **开发接口**：精准和模糊配方保留原构造器及 `FlexFoodRecipe.of(...)` 重载，新参数的内部 `0` 表示继承。读配方使用已发布的不可变快照；批次使用 `CookingPlan`，完成时才在厨具所属线程创建物品。YAML 读写与纯配置处理走串行异步队列，重载整代完成后再一次发布，不为每条配方新增定时任务。
 
+### 固定产量的模糊配方
+
+炒锅和高汤锅的配方支持 `exact_ratio: true`。每批食材必须完整符合 `perfect` 的整数倍，成品按基础批数结算。奶茶按茶包数量产出，茶叶蛋按一份干茶叶配一份鸡蛋产出。这个字段也会随食谱编辑器保存。
+
+### 竹筛配方
+
+编辑 `plugins/KaleidoscopeCookeryPlugin/bamboo-tray.yml`，然后执行 `/ce reload all`。每条规则包含 `weather`（`drying` 或 `wetting`）、`input`、`output` 和 `ticks`。输入支持完整物品 ID 和在 `item_tags` 声明的标签。规则按文件顺序匹配，20 tick 等于 1 秒。
+
+```yaml
+recipes:
+  - weather: drying
+    input: kaleidoscopecookery:fresh_tea_leaves
+    output: kaleidoscopecookery:dried_tea_leaves
+    ticks: 1800
+```
+
+### 料理效果
+
+编辑 `plugins/KaleidoscopeCookeryPlugin/cuisine-effects.yml` 并执行 `/ce reload all`。例如让苹果吃下后获得 30 秒胀气。
+
+```yaml
+use-defaults: true
+foods:
+  "minecraft:apple":
+    flatulence:
+      duration: 30s
+      chance: 1.0
+```
+
+`foods` 接受原版和 CraftEngine 物品 ID，也接受 `"#namespace:tag"` 形式的 `item_tags` 标签。规则依次应用内置效果、匹配的标签和具体物品。后写的标签规则覆盖同一个效果，具体物品规则拥有最高优先级。把某项效果设为 `false` 可禁用它，`use-defaults: false` 可停用内置附加规则。纯数字按秒计算，后缀 `t`、`s`、`m` 分别表示 tick、秒和分钟。
+
+`flatulence-boost` 调整按下潜行键时的竖直速度增量。 `satiated-shield` 可以调整饱腹代偿的最低饥饿值、减伤比例、减伤上限与疲劳值。完整字段见插件首次启动生成的 YAML。
+
 <a id="exact-recipes"></a>
 
 ### 🎯 精准配方 `accurate_foods`

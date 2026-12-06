@@ -1,6 +1,12 @@
 package net.kaleidoscope.cookery.block.entity;
 
+import java.util.function.Predicate;
 import net.kaleidoscope.cookery.api.ItemTags;
+import net.kaleidoscope.cookery.block.behavior.BambooTrayBehavior;
+import net.kaleidoscope.cookery.block.behavior.ChoppingBoardBehavior;
+import net.kaleidoscope.cookery.block.behavior.OilPotBehavior;
+import net.kaleidoscope.cookery.block.behavior.TeapotBehavior;
+import net.kaleidoscope.cookery.item.KitchenEnchantments;
 import net.kaleidoscope.cookery.block.behavior.FruitBasketBehavior;
 import net.kaleidoscope.cookery.block.behavior.KitchenShelfBehavior;
 import net.kaleidoscope.cookery.block.behavior.PotBehavior;
@@ -44,6 +50,9 @@ public final class KitchenAutomation implements Listener {
     };
     static final Key BASKET = Key.of("kaleidoscopecookery:fruit_basket");
 
+    private static final Key TEAPOT = Key.of("kaleidoscopecookery:teapot");
+    private static final Key OIL_POT = Key.of("kaleidoscopecookery:oil_pot");
+
     static boolean readable(Block block) {
         var world = block.getWorld();
         int x = block.getX() >> 4, z = block.getZ() >> 4;
@@ -67,7 +76,15 @@ public final class KitchenAutomation implements Listener {
         var basket = behavior.getFirst(FruitBasketBehavior.class);
         if (basket != null) return basket.controller(tile);
         var shelf = behavior.getFirst(KitchenShelfBehavior.class);
-        return shelf == null ? null : shelf.controller(tile);
+        if (shelf != null) return shelf.controller(tile);
+        var tray = behavior.getFirst(BambooTrayBehavior.class);
+        if (tray != null) return tray.controller(tile);
+        var teapot = behavior.getFirst(TeapotBehavior.class);
+        if (teapot != null) return teapot.controller(tile);
+        var oil = behavior.getFirst(OilPotBehavior.class);
+        if (oil != null) return oil.controller(tile);
+        var board = behavior.getFirst(ChoppingBoardBehavior.class);
+        return board == null ? null : board.controller(tile);
     }
 
     static Block block(BlockEntity tile) {
@@ -102,6 +119,10 @@ public final class KitchenAutomation implements Listener {
         if (target instanceof KitchenShelfController shelf) return shelf.insert(one, 1) == 1;
         if (target instanceof FruitBasketController basket)
             return canPack(one) && basket.putOn(one) == 1;
+        if (target instanceof BambooTrayController tray) return tray.insertOne(one);
+        if (target instanceof OilPotController oilPot) return oilPot.acceptsOil(one) && oilPot.addOil(1) == 1;
+        if (target instanceof TeapotController teapot) return teapot.addIngredient(one) == 1;
+        if (target instanceof ChoppingBoardController board) return board.canChop(one) && board.place(one);
         if (target instanceof StockpotController stock) {
             return stock.stage() == StockpotStage.PUT_INGREDIENT
                     && ApplianceFoodRegistry.instance().isAllowed(ApplianceType.STOCKPOT, one.id())
@@ -124,9 +145,12 @@ public final class KitchenAutomation implements Listener {
      * Vanilla hoppers cannot address a CraftEngine virtual inventory. Transfer on the appliance's
      * owning tick.
      */
-    static void hoppers(BlockEntity tile, BlockEntityController target) {
-        Block block = block(tile);
-        if ((block.getWorld().getFullTime() + block.getX() + block.getZ()) % 8 != 0) return;
+    private static boolean transferTick(Block block) {
+        return (block.getWorld().getFullTime() + block.getX() + block.getZ()) % 8 == 0;
+    }
+
+    static void feedHoppers(Block block, Predicate<Item> accept) {
+        if (!transferTick(block)) return;
         for (BlockFace face : INPUTS) {
             Block neighbor = block.getRelative(face);
             if (!readable(neighbor) || neighbor.getType() != Material.HOPPER) continue;
@@ -138,12 +162,18 @@ public final class KitchenAutomation implements Listener {
             for (int slot = 0; slot < inventory.getSize(); slot++) {
                 ItemStack stack = inventory.getItem(slot);
                 if (stack == null || stack.getType().isAir()) continue;
-                if (!insert(tile, target, wrap(stack.asOne()))) continue;
+                if (!accept.test(wrap(stack.asOne()))) continue;
                 debit(inventory, slot);
                 hopper.setTransferCooldown(8);
                 break;
             }
         }
+    }
+
+    static void hoppers(BlockEntity tile, BlockEntityController target) {
+        Block block = block(tile);
+        if (!transferTick(block)) return;
+        feedHoppers(block, one -> insert(tile, target, one));
         if (target instanceof PotController || target instanceof StockpotController) {
             var center = block.getLocation().add(.5, .8, .5);
             for (var drop :
@@ -168,16 +198,42 @@ public final class KitchenAutomation implements Listener {
                 || !((org.bukkit.block.data.type.Hopper) below.getBlockData()).isEnabled()) return;
         Hopper hopper = (Hopper) below.getState(false);
         if (hopper.getTransferCooldown() > 0) return;
-        Item item =
-                target instanceof KitchenShelfController shelf
-                        ? shelf.peekOne()
-                        : ((FruitBasketController) target).peekOne();
-        if (item.isEmpty()
-                || !hopper.getInventory().addItem(ItemStackUtils.getBukkitStack(item)).isEmpty())
-            return;
-        if (target instanceof KitchenShelfController shelf) shelf.removeOne();
-        else ((FruitBasketController) target).removeOne();
-        hopper.setTransferCooldown(8);
+        if (pullOutput(target, hopper.getInventory())) hopper.setTransferCooldown(8);
+    }
+
+    private static boolean pullOutput(BlockEntityController target, Inventory inventory) {
+        if (target instanceof KitchenShelfController shelf && output(inventory, shelf.peekOne())) {
+            shelf.removeOne();
+            return true;
+        }
+        if (target instanceof FruitBasketController basket && output(inventory, basket.peekOne())) {
+            basket.removeOne();
+            return true;
+        }
+        if (target instanceof BambooTrayController tray) {
+            int slot = tray.completedSlot();
+            if (slot >= 0 && output(inventory, tray.item(slot))) {
+                tray.take(slot, false);
+                return true;
+            }
+        }
+        if (target instanceof OilPotController pot && pot.oilCount() > 0
+                && output(inventory, pot.oilItem())) {
+            pot.removeOil(1);
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean output(Inventory inventory, Item item) {
+        return !item.isEmpty() && inventory.addItem(ItemStackUtils.getBukkitStack(item.copyWithCount(1))).isEmpty();
+    }
+
+    private static Key applianceBlock(Item item) {
+        Key id = item.id();
+        if (id.equals(ItemKeys.OIL_POT_EMPTY)) return OIL_POT;
+        return id.equals(BASKET) || id.equals(BambooTrayController.TRAY) || id.equals(TEAPOT) || id.equals(OIL_POT)
+                ? id : null;
     }
 
     private static Item wrap(ItemStack stack) {
@@ -198,8 +254,8 @@ public final class KitchenAutomation implements Listener {
         Block target = source.getRelative(facing);
         if (!readable(target)) return;
         ItemStack sample = event.getItem().asOne();
-        boolean placing = wrap(sample).id().equals(BASKET) && target.getType().isAir();
-        if (!placing && controller(entity(target)) == null) return;
+        Key placement = target.getType().isAir() ? applianceBlock(wrap(sample)) : null;
+        if (placement == null && controller(entity(target)) == null) return;
         event.setCancelled(true);
         // Vanilla restores its selected slot when the cancelled event returns.
         Bukkit.getRegionScheduler()
@@ -216,13 +272,12 @@ public final class KitchenAutomation implements Listener {
                                 ItemStack stack = inventory.getItem(i);
                                 if (stack == null || !stack.isSimilar(sample)) continue;
                                 Item one = wrap(stack.asOne());
-                                if (placing) {
-                                    if (!target.getType().isAir()
-                                            || !CraftEngineBlocks.place(
-                                                    target.getLocation(), BASKET, true)) return;
+                                if (placement != null) {
+                                    if (!target.getType().isAir() || !place(target, placement, facing)) return;
                                     BlockEntity tile = entity(target);
-                                    if (controller(tile) instanceof FruitBasketController basket) {
-                                        basket.loadCustomDataFromItem(one);
+                                    BlockEntityController placed = controller(tile);
+                                    if (placed != null) {
+                                        placed.loadCustomDataFromItem(one);
                                         tile.world.blockEntityChanged(tile.pos);
                                         debit(inventory, i);
                                     } else CraftEngineBlocks.remove(target);
@@ -237,6 +292,21 @@ public final class KitchenAutomation implements Listener {
                         });
     }
 
+    private static boolean place(Block target, Key id, BlockFace facing) {
+        var definition = CraftEngineBlocks.byId(id);
+        if (definition == null) return false;
+        var state = definition.defaultState();
+        if (id.equals(TEAPOT)) {
+            net.momirealms.craftengine.core.block.property.Property<net.momirealms.craftengine.core.util.Direction> property =
+                    state.getProperty("facing");
+            var direction = facing.getModY() == 0
+                    ? net.momirealms.craftengine.core.util.Direction.valueOf(facing.name())
+                    : net.momirealms.craftengine.core.util.Direction.NORTH;
+            if (property != null) state = state.with(property, direction);
+        }
+        return CraftEngineBlocks.place(target.getLocation(), state, true);
+    }
+
     private static void operate(
             BlockEntity tile,
             BlockEntityController machine,
@@ -245,6 +315,14 @@ public final class KitchenAutomation implements Listener {
             int slot,
             Block target,
             BlockFace facing) {
+        if (machine instanceof ChoppingBoardController board) {
+            var behavior = tile.blockState.behavior().getFirst(ChoppingBoardBehavior.class);
+            if (behavior.isKnife(one)) {
+                int level = KitchenEnchantments.level(inventory.getItem(slot), KitchenEnchantments.QUICK);
+                board.cut(1 << level);
+                return;
+            }
+        }
         Block output = target.getRelative(facing);
         if (!readable(output)) return;
         if (machine instanceof StockpotController stock) {

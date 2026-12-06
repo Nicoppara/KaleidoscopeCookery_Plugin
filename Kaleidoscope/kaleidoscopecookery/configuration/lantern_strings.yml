@@ -4,11 +4,38 @@ items:
     model: kaleidoscopecookery:block/red_lantern
     data:
       item_name: '<!i><lang:item.kaleidoscopecookery.red_lantern>'
+    behavior:
+      type: block_item
+      block: kaleidoscopecookery:red_lantern
   kaleidoscopecookery:red_lantern_string:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/red_lantern_string
     data:
       item_name: '<!i><lang:item.kaleidoscopecookery.red_lantern_string>'
+
+  show:red_lantern_hanging:
+    material: minecraft:paper
+    model: kaleidoscopecookery:block/red_lantern
+  show:red_lantern_knot:
+    material: minecraft:paper
+    model: kaleidoscopecookery:block/red_lantern_knot
+
+blocks:
+  kaleidoscopecookery:red_lantern:
+    settings:
+      template: kaleidoscopecookery:settings/wood_furniture
+      arguments: {item: 'kaleidoscopecookery:red_lantern'}
+      overrides:
+        hardness: 0.3
+        luminance: 14
+        push_reaction: destroy
+    loot:
+      template: default:loot_table/self
+    state:
+      state: minecraft:barrier
+      transparent: true
+      entity_renderer:
+        item: show:red_lantern_hanging
 
 recipes:
   kaleidoscopecookery:red_lantern:

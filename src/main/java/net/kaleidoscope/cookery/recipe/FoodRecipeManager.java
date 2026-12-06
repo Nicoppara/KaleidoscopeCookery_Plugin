@@ -429,7 +429,8 @@ public final class FoodRecipeManager {
             throw new IllegalArgumentException(section.path() + " has a processing field for a different appliance");
         }
         FlexFoodRecipe recipe = FlexFoodRecipe.of(id, result, cook, perfect, liquids, carrier,
-                useEquivalent, useSeasonings, cookingTime, stirFryCount, allowExtra);
+                useEquivalent, useSeasonings, cookingTime, stirFryCount, allowExtra,
+                section.getBoolean(new String[]{"exact_ratio", "exact-ratio"}, false));
         FoodRecipeRegistry.instance().registerMenuFlex(recipe);
         RecipeSourceIndex.instance().put(kind, id, path, target, recipe, duplicate);
         if (duplicate) {

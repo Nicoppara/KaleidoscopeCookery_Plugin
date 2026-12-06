@@ -1,0 +1,67 @@
+items:
+  kaleidoscopecookery:bamboo_tray:
+    material: minecraft:bamboo_trapdoor
+    model: kaleidoscopecookery:block/bamboo_tray_base
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.bamboo_tray>
+    behavior:
+      type: block_item
+      block: kaleidoscopecookery:bamboo_tray
+  show:bamboo_tray_base:
+    material: minecraft:paper
+    model: kaleidoscopecookery:block/bamboo_tray_base
+  show:bamboo_tray_stand:
+    material: minecraft:paper
+    model: kaleidoscopecookery:block/bamboo_tray_stand
+blocks:
+  kaleidoscopecookery:bamboo_tray:
+    settings:
+      template: kaleidoscopecookery:settings/wood_furniture
+      arguments:
+        item: kaleidoscopecookery:bamboo_tray
+      overrides:
+        hardness: 0.5
+        push_reaction: destroy
+    behaviors:
+    - type: kaleidoscopecookery:bamboo_tray
+    loot:
+      template: default:loot_table/self
+    states:
+      properties:
+        stand:
+          type: boolean
+          default: false
+      appearances:
+        base:
+          state: minecraft:bamboo_trapdoor[half=bottom,open=false,powered=false,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:bamboo_tray_base
+        stand:
+          state: minecraft:bamboo_trapdoor[half=bottom,open=false,powered=false,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:bamboo_tray_stand
+      variants:
+        stand=false:
+          appearance: base
+        stand=true:
+          appearance: stand
+recipes:
+  kaleidoscopecookery:bamboo_tray:
+    type: shaped
+    pattern:
+    - ' S '
+    - STS
+    - ' S '
+    ingredients:
+      S: minecraft:string
+      T: minecraft:bamboo_trapdoor
+    result:
+      id: kaleidoscopecookery:bamboo_tray
+      count: 1
+lang#cookery_bamboo_tray:
+  en_us:
+    item.kaleidoscopecookery.bamboo_tray: Bamboo Tray
+  zh_cn:
+    item.kaleidoscopecookery.bamboo_tray: 竹筛

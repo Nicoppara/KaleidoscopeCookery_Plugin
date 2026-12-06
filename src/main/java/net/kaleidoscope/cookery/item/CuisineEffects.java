@@ -1,7 +1,5 @@
 package net.kaleidoscope.cookery.item;
 
-import com.google.gson.JsonParser;
-
 import net.kaleidoscope.cookery.api.KaleidoscopeAdvancements;
 import net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin;
 import net.momirealms.craftengine.bukkit.api.CraftEngineItems;
@@ -20,8 +18,6 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.*;
 import org.bukkit.util.Vector;
 
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
@@ -30,6 +26,7 @@ public final class CuisineEffects implements Listener {
     private static final NamespacedKey ACTIVE = key("food_effects"),
             ORIGIN = key("climb_origin"),
             HEIGHT = key("climb_height");
+    private static final Key MILK_TEA = Key.of("kaleidoscopecookery:clay_pot_milk_tea");
     private static final int[] TARGETS = {100, 300, 1000, 3000};
     private static final Set<String> WEAK =
             Set.of(
@@ -42,36 +39,25 @@ public final class CuisineEffects implements Listener {
                     "explosion",
                     "player_explosion",
                     "lightning_bolt");
-    private final Map<String, Map<String, Integer>> dishes = new HashMap<>();
+    private final CuisineEffectRules defaults;
+    private volatile CuisineEffectRules rules;
     private final Set<UUID> ticking = ConcurrentHashMap.newKeySet();
     private final KaleidoscopeCookeryPlugin plugin;
 
     public CuisineEffects(KaleidoscopeCookeryPlugin plugin) {
         this.plugin = plugin;
-        try (var reader =
-                new InputStreamReader(
-                        Objects.requireNonNull(plugin.getResource("cuisine-effects.json")),
-                        StandardCharsets.UTF_8)) {
-            JsonParser.parseReader(reader)
-                    .getAsJsonObject()
-                    .entrySet()
-                    .forEach(
-                            entry -> {
-                                Map<String, Integer> effects = new HashMap<>();
-                                entry.getValue()
-                                        .getAsJsonObject()
-                                        .entrySet()
-                                        .forEach(
-                                                e ->
-                                                        effects.put(
-                                                                e.getKey(),
-                                                                e.getValue().getAsInt()));
-                                dishes.put(entry.getKey(), Map.copyOf(effects));
-                            });
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException(e);
-        }
+        this.defaults = CuisineEffectRules.defaults(plugin);
+        this.rules = defaults;
+        reloadRules();
         Bukkit.getOnlinePlayers().forEach(this::resume);
+    }
+
+    public void reloadRules() {
+        try {
+            rules = defaults.configured(plugin);
+        } catch (java.io.IOException | org.bukkit.configuration.InvalidConfigurationException | IllegalArgumentException invalid) {
+            plugin.getLogger().warning("Keeping previous cuisine rules: " + CuisineEffectRules.FILE + " " + invalid.getMessage());
+        }
     }
 
     private static NamespacedKey key(String id) {
@@ -85,16 +71,18 @@ public final class CuisineEffects implements Listener {
     }
 
     public void eat(Player player, Key dish) {
-        if (!"kaleidoscopecookery".equals(dish.namespace())) return;
-        Map<String, Integer> effects = dishes.get(dish.value());
-        if (effects == null) return;
+        var effects = rules.match(dish);
+        if (effects.isEmpty()) return;
         var pdc = player.getPersistentDataContainer();
         var state =
                 pdc.getOrDefault(
                         ACTIVE,
                         PersistentDataType.TAG_CONTAINER,
                         pdc.getAdapterContext().newPersistentDataContainer());
+        boolean applied = false;
         for (var entry : effects.entrySet()) {
+            if (!entry.getValue().rolls()) continue;
+            applied = true;
             var id = key(entry.getKey());
             if (entry.getKey().equals("flatulence") && !state.has(id, PersistentDataType.INTEGER)) {
                 pdc.set(ORIGIN, PersistentDataType.DOUBLE, player.getY());
@@ -104,9 +92,10 @@ public final class CuisineEffects implements Listener {
                     id,
                     PersistentDataType.INTEGER,
                     Math.max(
-                            entry.getValue(),
+                            entry.getValue().ticks(),
                             state.getOrDefault(id, PersistentDataType.INTEGER, 0)));
         }
+        if (!applied) return;
         pdc.set(ACTIVE, PersistentDataType.TAG_CONTAINER, state);
         resume(player);
     }
@@ -174,19 +163,27 @@ public final class CuisineEffects implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void consumed(PlayerItemConsumeEvent e) {
-        if (e.getItem().getType() == Material.MILK_BUCKET) {
-            reset(e.getPlayer());
-            return;
-        }
         var id = CraftEngineItems.getCustomItemId(e.getItem());
-        if (id != null) eat(e.getPlayer(), id);
+        if (id == null) {
+            if (e.getItem().getType() == Material.MILK_BUCKET) reset(e.getPlayer());
+            id = Key.of(e.getItem().getType().getKey().toString());
+        }
+        if (MILK_TEA.equals(id)) {
+            var player = e.getPlayer();
+            for (var effect : player.getActivePotionEffects()) {
+                if (effect.getType().getCategory().name().equals("HARMFUL")) {
+                    player.removePotionEffect(effect.getType());
+                }
+            }
+        }
+        eat(e.getPlayer(), id);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void thrust(PlayerToggleSneakEvent e) {
         Player p = e.getPlayer();
         if (!e.isSneaking() || remaining(p, "flatulence") <= 0) return;
-        p.setVelocity(p.getVelocity().add(new Vector(0, .75, 0)));
+        p.setVelocity(p.getVelocity().add(new Vector(0, rules.flatulenceBoost(), 0)));
         p.getWorld()
                 .spawnParticle(
                         Particle.CLOUD, p.getLocation().add(0, .25, 0), 10, .25, .25, .25, .1);
@@ -262,22 +259,32 @@ public final class CuisineEffects implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void damage(EntityDamageEvent e) {
-        if (!(e.getEntity() instanceof Player p)
-                || remaining(p, "satiated_shield") == 0
-                || p.getFoodLevel() < 4
-                || p.hasPotionEffect(PotionEffectType.HUNGER)
-                || e.getCause() == EntityDamageEvent.DamageCause.VOID) return;
-        double reduced = Math.min(64, e.getDamage());
+        var shield = rules.shield();
+        if (!shield.enabled() || !(e.getEntity() instanceof Player p)
+                || remaining(p, "satiated_shield") == 0 || p.getFoodLevel() < shield.minimumFood()
+                || shield.disabledByHunger() && p.hasPotionEffect(PotionEffectType.HUNGER)
+                || e.getCause() == EntityDamageEvent.DamageCause.VOID
+                || e.getCause() == EntityDamageEvent.DamageCause.KILL) return;
+        double damage = e.getDamage();
+        double reduced = Math.min(shield.maximumReduction(), damage * shield.reductionFraction());
+        if (damage > shield.minimumDamage()) reduced = Math.min(reduced, damage - shield.minimumDamage());
         boolean weak = WEAK.contains(e.getDamageSource().getDamageType().getKey().getKey());
-        p.setExhaustion((float) (p.getExhaustion() + reduced * 2 * (weak ? 2 : 1)));
-        e.setDamage(e.getDamage() - reduced);
+        double weakness = weak ? shield.weaknessMultiplier() : 1;
+        if (!shield.absorbExcess() && shield.reductionFraction() > 0) {
+            double available = p.getFoodLevel() * 4 / shield.reductionFraction() / weakness;
+            reduced = Math.min(reduced, available);
+        }
+        double exhaustion = Math.round(reduced * shield.exhaustionPerDamage()) * weakness;
+        p.setExhaustion((float) (p.getExhaustion() + exhaustion));
+        e.setDamage(damage - reduced);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void hinder(EntityDamageByEntityEvent e) {
-        if (e.getDamager() instanceof Player p
+        Object attacker = e.getDamager() instanceof Projectile shot ? shot.getShooter() : e.getDamager();
+        if (attacker instanceof Player player
                 && e.getEntity() instanceof LivingEntity target
-                && remaining(p, "hinder") > 0)
+                && remaining(player, "hinder") > 0)
             target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 100, 1));
     }
 

@@ -1,5 +1,6 @@
 package net.kaleidoscope.cookery.block.entity;
 
+import net.kaleidoscope.cookery.api.ItemTags;
 import net.kaleidoscope.cookery.block.behavior.OilPotBehavior;
 import net.kaleidoscope.cookery.util.BlockStates;
 import net.kaleidoscope.cookery.util.DropUtils;
@@ -7,6 +8,8 @@ import net.kaleidoscope.cookery.util.InventoryUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
+import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
+import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.core.block.property.Property;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.ItemUtils;
@@ -24,6 +27,24 @@ public final class OilPotController extends BlockEntityController {
     public OilPotController(BlockEntity blockEntity, OilPotBehavior behavior) {
         super(blockEntity);
         this.behavior = behavior;
+    }
+
+    @Override
+    public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world, ImmutableBlockState state) {
+        return createTickerHelper((w, pos, block, controller) -> KitchenAutomation.hoppers(blockEntity, this));
+    }
+
+    @Override
+    public void loadCustomDataFromItem(Item item) {
+        if (item.id().equals(behavior.potItem)) setOilCount(behavior.maxOil - item.damage().orElse(0));
+    }
+
+    boolean acceptsOil(Item item) {
+        return item.id().equals(behavior.oilItem) || ItemTags.instance().matches(behavior.oilItem, item);
+    }
+
+    Item oilItem() {
+        return InventoryUtils.createOrEmpty(behavior.oilItem);
     }
 
     public int oilCount() {

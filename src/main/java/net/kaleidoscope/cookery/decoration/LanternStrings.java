@@ -15,13 +15,17 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.block.*;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.*;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.io.IOException;
@@ -32,13 +36,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class LanternStrings implements Listener {
     private static final String DISPLAY_TAG = "kaleidoscopecookery.lantern_string";
     private static final Key STRING = Key.of("kaleidoscopecookery:red_lantern_string");
-    private static final Key LAMP = Key.of("kaleidoscopecookery:red_lantern");
+    private static final Key LAMP = Key.of("show:red_lantern_hanging");
+    private static final Key KNOT = Key.of("show:red_lantern_knot");
+    private static final NamespacedKey ANCHOR = new NamespacedKey("kaleidoscopecookery", "lantern_anchor");
     private static final NamespacedKey MARK =
             new NamespacedKey("kaleidoscopecookery", "lantern_start");
     private final KaleidoscopeCookeryPlugin plugin;
     private final Path file;
     private final Map<UUID, Link> links = new LinkedHashMap<>();
-    private final Map<ChunkKey, List<Display>> visible = new ConcurrentHashMap<>();
+    private final Map<ChunkKey, List<Entity>> visible = new ConcurrentHashMap<>();
 
     private record End(UUID world, int x, int y, int z, BlockFace face) {
         Block support(World level) {
@@ -172,6 +178,34 @@ public final class LanternStrings implements Listener {
                 || e.useItemInHand() == Event.Result.DENY
                 || !STRING.equals(CraftEngineItems.getCustomItemId(held))) return;
         e.setCancelled(true);
+        connect(p, end, held, e.getHand());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void useAnchor(PlayerInteractEntityEvent event) {
+        End end = anchor(event.getRightClicked());
+        if (end == null) return;
+        ItemStack held = event.getPlayer().getInventory().getItem(event.getHand());
+        if (held == null || !STRING.equals(CraftEngineItems.getCustomItemId(held))) return;
+        event.setCancelled(true);
+        connect(event.getPlayer(), end, held, event.getHand());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void breakAnchor(EntityDamageByEntityEvent event) {
+        End end = anchor(event.getEntity());
+        if (end == null || !(event.getDamager() instanceof Player player)) return;
+        event.setCancelled(true);
+        if (accessible(player, end)) remove(end.support(player.getWorld()), end, player.getGameMode() != GameMode.CREATIVE);
+    }
+
+    private static End anchor(Entity entity) {
+        if (!(entity instanceof Interaction)) return null;
+        String value = entity.getPersistentDataContainer().get(ANCHOR, PersistentDataType.STRING);
+        return value == null ? null : End.read(value);
+    }
+
+    private void connect(Player p, End end, ItemStack held, EquipmentSlot hand) {
         if (!accessible(p, end)) return;
         var meta = held.getItemMeta();
         String marker = meta.getPersistentDataContainer().get(MARK, PersistentDataType.STRING);
@@ -183,7 +217,7 @@ public final class LanternStrings implements Listener {
         if (start == null || !start.world.equals(end.world) || !accessible(p, start)) {
             meta.getPersistentDataContainer().set(MARK, PersistentDataType.STRING, end.write());
             held.setItemMeta(meta);
-            p.getInventory().setItem(e.getHand(), held);
+            p.getInventory().setItem(hand, held);
             p.sendActionBar(
                     net.kyori.adventure.text.Component.translatable(
                             "kaleidoscopecookery.lantern.second"));
@@ -210,9 +244,9 @@ public final class LanternStrings implements Listener {
         meta.getPersistentDataContainer().remove(MARK);
         held.setItemMeta(meta);
         if (p.getGameMode() != GameMode.CREATIVE) held.setAmount(held.getAmount() - 1);
-        p.getInventory().setItem(e.getHand(), held);
+        p.getInventory().setItem(hand, held);
         refresh(link);
-        p.getWorld().playSound(block.getLocation(), "minecraft:entity.leash_knot.place", 1, 1);
+        p.getWorld().playSound(end.support(p.getWorld()).getLocation(), "minecraft:entity.leash_knot.place", 1, 1);
     }
 
     private boolean remove(Block support, End exact, boolean drop) {
@@ -312,8 +346,7 @@ public final class LanternStrings implements Listener {
                             if (!w.isChunkLoaded(key.x, key.z)) return;
                             clear(key);
                             for (Entity entity : w.getChunkAt(key.x, key.z).getEntities()) {
-                                if (entity instanceof Display
-                                        && entity.getScoreboardTags().contains(DISPLAY_TAG))
+                                if (entity.getScoreboardTags().contains(DISPLAY_TAG))
                                     entity.remove();
                             }
                             List<Link> snapshot;
@@ -324,14 +357,20 @@ public final class LanternStrings implements Listener {
                                                 .toList();
                             }
                             if (snapshot.isEmpty()) return;
-                            List<Display> rendered = new ArrayList<>();
-                            snapshot.forEach(l -> draw(w, key, l, rendered));
+                            List<Entity> rendered = new ArrayList<>();
+                            Set<End> ends = new LinkedHashSet<>();
+                            for (Link link : snapshot) {
+                                ends.add(link.first());
+                                ends.add(link.last());
+                                draw(w, key, link, rendered);
+                            }
+                            for (End end : ends) drawAnchor(w, key, end, rendered);
                             visible.put(key, rendered);
                         });
     }
 
     private void clear(ChunkKey key) {
-        List<Display> entities = visible.remove(key);
+        List<Entity> entities = visible.remove(key);
         if (entities != null) entities.forEach(Entity::remove);
     }
 
@@ -350,7 +389,32 @@ public final class LanternStrings implements Listener {
         return (pos.getBlockX() >> 4) == key.x && (pos.getBlockZ() >> 4) == key.z;
     }
 
-    private void draw(World w, ChunkKey key, Link l, List<Display> out) {
+    private void drawAnchor(World world, ChunkKey chunk, End end, List<Entity> out) {
+        var model = InventoryUtils.createOrEmpty(KNOT);
+        if (model.isEmpty()) return;
+        Vector normal = new Vector(end.face().getModX(), end.face().getModY(), end.face().getModZ());
+        Vector center = end.point().add(normal.clone().multiply(.065));
+        if (!in(chunk, center)) return;
+        var location = center.toLocation(world);
+        var rotation = new Quaternionf().rotationTo(0, 1, 0, normal.toVector3f().x, normal.toVector3f().y, normal.toVector3f().z);
+        out.add(world.spawn(location, ItemDisplay.class, display -> {
+            display.setPersistent(false);
+            display.addScoreboardTag(DISPLAY_TAG);
+            display.setItemStack(ItemStackUtils.getBukkitStack(model));
+            display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
+            display.setTransformationMatrix(new Matrix4f().rotate(rotation).translate(0, .40625f, 0));
+        }));
+        out.add(world.spawn(location.clone().subtract(0, .14, 0), Interaction.class, hitbox -> {
+            hitbox.setPersistent(false);
+            hitbox.setInteractionHeight(.28f);
+            hitbox.setInteractionWidth(.28f);
+            hitbox.setResponsive(true);
+            hitbox.addScoreboardTag(DISPLAY_TAG);
+            hitbox.getPersistentDataContainer().set(ANCHOR, PersistentDataType.STRING, end.write());
+        }));
+    }
+
+    private void draw(World w, ChunkKey key, Link l, List<Entity> out) {
         Vector start = l.first.point(), delta = l.last.point().subtract(start);
         double h = Math.hypot(delta.getX(), delta.getZ()),
                 sag = h < .05 ? 0 : Math.min(2.4, h * .12 + .15);
@@ -368,7 +432,8 @@ public final class LanternStrings implements Listener {
         }
         int lamps = Math.max(1, (int) (length / 1.25));
         double next = (length - (lamps - 1) * 1.25) * .5, walked = 0;
-        var model = InventoryUtils.createOrEmpty(LAMP);
+        var hanging = InventoryUtils.createOrEmpty(LAMP);
+        var model = hanging.isEmpty() ? InventoryUtils.createOrEmpty(Key.of("kaleidoscopecookery:red_lantern")) : hanging;
         for (int i = 1; i < points.size(); i++) {
             Vector a = points.get(i - 1), direction = points.get(i).clone().subtract(a);
             float distance = (float) direction.length();

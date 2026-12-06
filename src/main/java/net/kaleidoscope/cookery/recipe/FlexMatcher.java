@@ -61,6 +61,10 @@ public final class FlexMatcher {
             if (!recipe.allowExtraIngredients() && view.counts().size() != ideal.weights().size()) {
                 continue;
             }
+            if (recipe.exactRatio() && (view.counts().size() != ideal.weights().size()
+                    || requiredDeviation(view, ideal, portions(view, ideal)) != 0)) {
+                continue;
+            }
             double cos = cosine(view, ideal);
             int specificity = ideal.weights().size();
             // 同分时按注册顺序取先者 配置顺序就是最终优先级
@@ -77,6 +81,7 @@ public final class FlexMatcher {
         }
 
         int portions = portions(bestView, bestIdeal);
+        if (best.exactRatio()) return new Match(best, DishQuality.STANDARD, portions, false);
         int deviation = requiredDeviation(bestView, bestIdeal, portions) + extraIngredientCount(bestView, bestIdeal);
         DishQuality quality = DishQuality.fromDeviation(deviation);
         var plugin = net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin.instance();

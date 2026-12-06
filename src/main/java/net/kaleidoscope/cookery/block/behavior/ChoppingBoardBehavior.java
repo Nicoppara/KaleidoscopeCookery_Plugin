@@ -52,6 +52,10 @@ public final class ChoppingBoardBehavior extends BukkitBlockBehavior implements 
     private static final Key TAKE_SOUND = Key.of("minecraft:entity.item_frame.remove_item");
 
     private int controllerId;
+
+    public ChoppingBoardController controller(BlockEntity tile) {
+        return tile.controller.get(ChoppingBoardController.class, controllerId);
+    }
     private Property<Direction> facingProperty;
 
     private ChoppingBoardBehavior(BlockDefinition blockDefinition) {
@@ -105,7 +109,7 @@ public final class ChoppingBoardBehavior extends BukkitBlockBehavior implements 
         return handlePlaceRaw(context, controller, mainItem);
     }
 
-    private boolean isKnife(Item item) {
+    public boolean isKnife(Item item) {
         if (item.isEmpty()) {
             return false;
         }

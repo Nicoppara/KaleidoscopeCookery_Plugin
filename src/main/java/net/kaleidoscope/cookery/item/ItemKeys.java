@@ -37,6 +37,8 @@ public final class ItemKeys {
     public static final Key CHARCOAL = Key.of("minecraft:charcoal");
     public static final Key BUCKET = Key.of("minecraft:bucket");
     public static final Key LEAD = Key.of("minecraft:lead");
+    public static final Key MILK = Key.of("minecraft:milk");
+    public static final Key MILK_BUCKET = Key.of("minecraft:milk_bucket");
     public static final Key WATER = Key.of("minecraft:water");
     public static final Key LAVA = Key.of("minecraft:lava");
     public static final Key WATER_BUCKET = Key.of("minecraft:water_bucket");

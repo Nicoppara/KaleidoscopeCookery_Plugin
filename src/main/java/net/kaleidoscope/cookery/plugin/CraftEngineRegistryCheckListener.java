@@ -43,6 +43,9 @@ public final class CraftEngineRegistryCheckListener implements Listener {
         ItemNames.clearCache();
         // 顺带重读 config.yml 的菜单外观 改完图标标题不必重启
         plugin.reloadConfig();
+        net.kaleidoscope.cookery.recipe.BambooTrayRecipes.reload(plugin);
+        var cuisine = plugin.cuisineEffects();
+        if (cuisine != null) cuisine.reloadRules();
         RecipeMenuConfig.load();
         plugin.reloadAdvancements();
         checkLoadedBlocks(event.isFirstReload());

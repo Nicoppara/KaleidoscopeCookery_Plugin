@@ -1,0 +1,32 @@
+# 森罗厨房料理效果。/ce reload all 重新加载改动。
+use-defaults: true
+
+# 每次按下潜行键时因胀气增加的竖直速度。
+flatulence-boost: 0.75
+
+# 饱腹代偿、伤害减免和饥饿消耗。
+satiated-shield:
+  enabled: true
+  absorb-excess: true
+  disable-with-hunger: true
+  minimum-food: 4
+  exhaustion-per-damage: 2
+  reduction-fraction: 1
+  maximum-reduction: 64
+  minimum-damage: 0
+  weakness-multiplier: 2
+
+# foods 支持原版、任意 CraftEngine 命名空间，以及已定义的 item_tags。
+# 同一个效果按默认、标签、单个物品的顺序覆盖。标签和物品 ID 建议用引号。
+# 时长支持 t、s、m。纯数字代表秒。false 移除指定效果。
+foods: {}
+# 示例。将上面的 foods: {} 替换为以下内容。
+# foods:
+#   "minecraft:apple":
+#     flatulence: 20s
+#   "mypack:pepper_soup":
+#     flatulence:
+#       duration: 1m
+#       chance: 0.5
+#   "kaleidoscopecookery:borscht":
+#     flatulence: false

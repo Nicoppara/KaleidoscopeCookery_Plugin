@@ -48,6 +48,10 @@ public final class OilPotBehavior extends BukkitBlockBehavior implements EntityB
 
     private int controllerId;
 
+    public OilPotController controller(BlockEntity tile) {
+        return tile.controller.get(OilPotController.class, controllerId);
+    }
+
     private OilPotBehavior(BlockDefinition blockDefinition) {
         super(blockDefinition);
     }

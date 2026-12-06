@@ -33,6 +33,8 @@ public interface NmsBridge {
         }
     }
 
+    boolean rainingAt(Object level, int x, int y, int z);
+
     void notifyComparators(Object level, int x, int y, int z);
 
     Object finishFood(Object singleItem, Player player);

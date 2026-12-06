@@ -597,6 +597,11 @@ public class MillstoneController extends FurnitureController {
 
     public void tick() {
         if (!loaded) return;
+        var location = position();
+        var center = ((World) location.world().platformWorld()).getBlockAt(
+                org.bukkit.util.NumberConversions.floor(location.x), org.bukkit.util.NumberConversions.floor(location.y),
+                org.bukkit.util.NumberConversions.floor(location.z));
+        KitchenAutomation.feedHoppers(center, one -> canGrind(one) && tryAddGrind(one));
         if (animating && pullingAnimal == null && pendingAnimalUUID != null) {
             if (rawTick++ % IDLE_FEED_INTERVAL == 0) restoreAnimal();
             return;

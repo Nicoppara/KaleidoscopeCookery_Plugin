@@ -21,6 +21,7 @@ import net.kaleidoscope.cookery.block.behavior.TeacupCoasterBehavior;
 import net.kaleidoscope.cookery.block.behavior.RiceCropBehavior;
 import net.kaleidoscope.cookery.block.behavior.CropHarvestBehavior;
 import net.kaleidoscope.cookery.block.behavior.TableBehavior;
+import net.kaleidoscope.cookery.block.behavior.BambooTrayBehavior;
 
 // 方块行为注册
 public final class BlockBehaviors {
@@ -30,6 +31,7 @@ public final class BlockBehaviors {
     public static BlockBehaviorType<StoveBehavior> STOVE;
     public static BlockBehaviorType<KitchenwareRacksBehavior> KITCHENWARE_RACKS;
     public static BlockBehaviorType<KitchenShelfBehavior> KITCHEN_SHELF;
+    public static BlockBehaviorType<BambooTrayBehavior> BAMBOO_TRAY;
     public static BlockBehaviorType<CandiedSkewerBlockBehavior> CANDIED_SKEWER;
     public static BlockBehaviorType<SteamerBehavior> STEAMER;
     public static BlockBehaviorType<StockpotBehavior> STOCKPOT;
@@ -70,6 +72,10 @@ public final class BlockBehaviors {
                     Key.of("kaleidoscopecookery:stove"),
                     StoveBehavior.FACTORY
             );
+        }
+        if (BAMBOO_TRAY == null) {
+            BAMBOO_TRAY = RegistryUtils.registerBlockBehavior(
+                    Key.of("kaleidoscopecookery:bamboo_tray"), BambooTrayBehavior.FACTORY);
         }
         if (KITCHEN_SHELF == null) {
             KITCHEN_SHELF = RegistryUtils.registerBlockBehavior(Key.of("kaleidoscopecookery:kitchen_shelf"), KitchenShelfBehavior.FACTORY);

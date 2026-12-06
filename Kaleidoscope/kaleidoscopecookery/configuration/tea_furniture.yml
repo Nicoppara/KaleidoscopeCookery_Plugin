@@ -1,0 +1,264 @@
+# Tea banner, connectable benches and a four-part table.
+items:
+  show:long_bench_single:
+    model: minecraft:block/oak_slab
+  show:long_bench_left:
+    model: minecraft:block/oak_slab
+  show:long_bench_middle:
+    model: minecraft:block/oak_slab
+  show:long_bench_right:
+    model: minecraft:block/oak_slab
+  kaleidoscopecookery:long_bench:
+    material: minecraft:paper
+    model: minecraft:block/oak_slab
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.long_bench>
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_four
+      furniture:
+        template: kaleidoscopecookery:furniture/wood_base
+        arguments:
+          item: kaleidoscopecookery:long_bench
+        merges:
+          behaviors:
+            - type: kaleidoscopecookery:long_bench
+          variants:
+            ground:
+              elements:
+                - item: show:long_bench_single
+                  display_transform: none
+                  position: 0,0.5,0
+                  shadow_strength: 0
+              hitboxes:
+                - template: kaleidoscopecookery:hitbox/shulker_seat
+                  arguments:
+                    scale: 0.68
+                    position: 0,0,0
+                    blocks_building: true
+                    seat: 0,0.02,0
+            left:
+              elements:
+                - item: show:long_bench_left
+                  display_transform: none
+                  position: 0,0.5,0
+                  shadow_strength: 0
+              hitboxes:
+                - template: kaleidoscopecookery:hitbox/shulker_seat
+                  arguments:
+                    scale: 0.68
+                    position: 0,0,0
+                    blocks_building: true
+                    seat: 0,0.02,0
+            middle:
+              elements:
+                - item: show:long_bench_middle
+                  display_transform: none
+                  position: 0,0.5,0
+                  shadow_strength: 0
+              hitboxes:
+                - template: kaleidoscopecookery:hitbox/shulker_seat
+                  arguments:
+                    scale: 0.68
+                    position: 0,0,0
+                    blocks_building: true
+                    seat: 0,0.02,0
+            right:
+              elements:
+                - item: show:long_bench_right
+                  display_transform: none
+                  position: 0,0.5,0
+                  shadow_strength: 0
+              hitboxes:
+                - template: kaleidoscopecookery:hitbox/shulker_seat
+                  arguments:
+                    scale: 0.68
+                    position: 0,0,0
+                    blocks_building: true
+                    seat: 0,0.02,0
+  show:eight_immortals_table_right_bottom:
+    model: minecraft:block/oak_planks
+  show:eight_immortals_table_left_bottom:
+    model: minecraft:block/oak_planks
+  show:eight_immortals_table_right_top:
+    model: minecraft:block/oak_planks
+  show:eight_immortals_table_left_top:
+    model: minecraft:block/oak_planks
+  kaleidoscopecookery:eight_immortals_table:
+    material: minecraft:paper
+    model: minecraft:block/oak_planks
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.eight_immortals_table>
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_four
+      furniture:
+        template: kaleidoscopecookery:furniture/wood_base
+        arguments:
+          item: kaleidoscopecookery:eight_immortals_table
+        merges:
+          variants:
+            ground:
+              elements:
+                - item: show:eight_immortals_table_right_bottom
+                  display_transform: none
+                  position: 0,0.5,0
+                  shadow_strength: 0
+                - item: show:eight_immortals_table_left_bottom
+                  display_transform: none
+                  position: -1,0.5,0
+                  shadow_strength: 0
+                - item: show:eight_immortals_table_right_top
+                  display_transform: none
+                  position: 0,0.5,-1
+                  shadow_strength: 0
+                - item: show:eight_immortals_table_left_top
+                  display_transform: none
+                  position: -1,0.5,-1
+                  shadow_strength: 0
+              hitboxes:
+                - template: kaleidoscopecookery:hitbox/shulker
+                  arguments:
+                    scale: 1
+                    position: 0,0,0
+                    blocks_building: true
+                - template: kaleidoscopecookery:hitbox/shulker
+                  arguments:
+                    scale: 1
+                    position: -1,0,0
+                    blocks_building: true
+                - template: kaleidoscopecookery:hitbox/shulker
+                  arguments:
+                    scale: 1
+                    position: 0,0,-1
+                    blocks_building: true
+                - template: kaleidoscopecookery:hitbox/shulker
+                  arguments:
+                    scale: 1
+                    position: -1,0,-1
+                    blocks_building: true
+  show:tea_banner:
+    model: minecraft:item/red_banner
+  show:tea_banner_white:
+    model: minecraft:item/white_banner
+  show:tea_banner_orange:
+    model: minecraft:item/orange_banner
+  show:tea_banner_magenta:
+    model: minecraft:item/magenta_banner
+  show:tea_banner_light_blue:
+    model: minecraft:item/light_blue_banner
+  show:tea_banner_yellow:
+    model: minecraft:item/yellow_banner
+  show:tea_banner_lime:
+    model: minecraft:item/lime_banner
+  show:tea_banner_pink:
+    model: minecraft:item/pink_banner
+  show:tea_banner_gray:
+    model: minecraft:item/gray_banner
+  show:tea_banner_light_gray:
+    model: minecraft:item/light_gray_banner
+  show:tea_banner_cyan:
+    model: minecraft:item/cyan_banner
+  show:tea_banner_purple:
+    model: minecraft:item/purple_banner
+  show:tea_banner_blue:
+    model: minecraft:item/blue_banner
+  show:tea_banner_brown:
+    model: minecraft:item/brown_banner
+  show:tea_banner_green:
+    model: minecraft:item/green_banner
+  show:tea_banner_red:
+    model: minecraft:item/red_banner
+  show:tea_banner_black:
+    model: minecraft:item/black_banner
+  show:tea_banner_pattern_creeper:
+    model: minecraft:item/creeper_banner_pattern
+  show:tea_banner_pattern_skull:
+    model: minecraft:item/skull_banner_pattern
+  show:tea_banner_pattern_flower:
+    model: minecraft:item/flower_banner_pattern
+  show:tea_banner_pattern_mojang:
+    model: minecraft:item/mojang_banner_pattern
+  show:tea_banner_pattern_globe:
+    model: minecraft:item/globe_banner_pattern
+  show:tea_banner_pattern_piglin:
+    model: minecraft:item/piglin_banner_pattern
+  kaleidoscopecookery:tea_banner:
+    material: minecraft:paper
+    model: minecraft:item/red_banner
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.tea_banner>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: center
+      furniture:
+        template: kaleidoscopecookery:furniture/wood_base
+        arguments:
+          item: kaleidoscopecookery:tea_banner
+        merges:
+          loot:
+            pools: []
+          behaviors:
+            - type: kaleidoscopecookery:tea_banner
+          variants:
+            ground:
+              hitboxes:
+                - type: interaction
+                  position: 0,0,0
+                  width: 0.75
+                  height: 2
+                  interactive: true
+            wall:
+              hitboxes:
+                - type: interaction
+                  position: 0,-0.5,0.05
+                  width: 0.75
+                  height: 2
+                  interactive: true
+
+recipes:
+  kaleidoscopecookery:tea_banner:
+    type: shaped
+    pattern: [WWW, WWW, 'S  ']
+    ingredients:
+      S: minecraft:stick
+      W: minecraft:red_wool
+    result:
+      id: kaleidoscopecookery:tea_banner
+      count: 1
+  kaleidoscopecookery:long_bench:
+    type: shaped
+    pattern: [PPP, FSF]
+    ingredients:
+      F: minecraft:oak_fence
+      P: minecraft:oak_planks
+      S: minecraft:stick
+    result:
+      id: kaleidoscopecookery:long_bench
+      count: 1
+  kaleidoscopecookery:eight_immortals_table:
+    type: shaped
+    pattern: [FPF, PPP, FPF]
+    ingredients:
+      F: minecraft:oak_fence
+      P: minecraft:oak_planks
+    result:
+      id: kaleidoscopecookery:eight_immortals_table
+      count: 1
+
+lang#tea_furniture:
+  en_us:
+    item.kaleidoscopecookery.tea_banner: Tea Banner
+    item.kaleidoscopecookery.long_bench: Long Bench
+    item.kaleidoscopecookery.eight_immortals_table: Eight Immortals Table
+  zh_cn:
+    item.kaleidoscopecookery.tea_banner: 茶旗
+    item.kaleidoscopecookery.long_bench: 长板凳
+    item.kaleidoscopecookery.eight_immortals_table: 八仙桌

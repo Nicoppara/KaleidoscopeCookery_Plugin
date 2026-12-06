@@ -77,6 +77,7 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
         instance = this;
         warmUpShutdownClasses();
         saveDefaultConfig();
+        net.kaleidoscope.cookery.recipe.BambooTrayRecipes.reload(this);
         ConsoleMessages.load(this);
         RecipeMenuConfig.load();
         ItemIcons.generate();

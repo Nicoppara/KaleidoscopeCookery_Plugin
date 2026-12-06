@@ -42,6 +42,11 @@ public final class NmsV1_21_R7 implements NmsBridge {
     }
 
     @Override
+    public boolean rainingAt(Object level, int x, int y, int z) {
+        return ((net.minecraft.world.level.Level) level).isRainingAt(new net.minecraft.core.BlockPos(x, y, z));
+    }
+
+    @Override
     public void notifyComparators(Object world, int x, int y, int z) {
         var level = (net.minecraft.world.level.Level) world;
         var pos = new net.minecraft.core.BlockPos(x, y, z);

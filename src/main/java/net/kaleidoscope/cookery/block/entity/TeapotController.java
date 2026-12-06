@@ -165,6 +165,8 @@ public final class TeapotController extends BlockEntityController {
             back = ItemKeys.WATER_BUCKET;
         } else if (fluid.equals(ItemKeys.LAVA)) {
             back = ItemKeys.LAVA_BUCKET;
+        } else if (fluid.equals(ItemKeys.MILK)) {
+            back = ItemKeys.MILK_BUCKET;
         } else {
             return false;
         }
@@ -183,23 +185,25 @@ public final class TeapotController extends BlockEntityController {
     }
 
     public boolean addIngredient(Player player, Item held) {
-        if (status != PUT_INGREDIENT || fluid == null || !input.isEmpty()) {
-            return false;
-        }
+        int added = addIngredient(held);
+        if (added == 0) return false;
+        InventoryUtils.shrinkHeld(player, held, added);
+        return true;
+    }
+
+    public int addIngredient(Item held) {
+        if (held.isEmpty() || status != PUT_INGREDIENT || fluid == null || !input.isEmpty()) return 0;
         CookingPlan plan = FoodRecipeRegistry.instance().planTeapot(fluid, held.id());
-        if (!plan.valid() || !plan.matched()) {
-            return false;
-        }
+        if (!plan.valid() || !plan.matched()) return 0;
         // 模糊配方 放多少算多少 上限为配方要求量 产量随后按比例
         int added = Math.min(held.count(), Math.max(1, plan.ingredientCount()));
         input = held.copyWithCount(added);
         cookingPlan = plan;
         completionBlocked = false;
         currentTick = INGREDIENT_TIME;
-        InventoryUtils.shrinkHeld(player, held, added);
         markChanged();
         refreshDisplay();
-        return true;
+        return added;
     }
 
     public boolean removeIngredient(Player player, InteractionHand hand) {
@@ -248,6 +252,7 @@ public final class TeapotController extends BlockEntityController {
     }
 
     private void tick() {
+        KitchenAutomation.hoppers(blockEntity, this);
         if ((status == PUT_INGREDIENT || status == PROCESSING) && !input.isEmpty()
                 && cookingPlan == null && (status == PUT_INGREDIENT || result.isEmpty())) {
             cookingPlan = FoodRecipeRegistry.instance().planTeapot(fluid, input.id());
