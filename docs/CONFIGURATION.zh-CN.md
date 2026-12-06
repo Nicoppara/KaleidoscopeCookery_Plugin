@@ -677,7 +677,6 @@ behaviors:
 ```yaml
 behaviors:
   - type: kaleidoscopecookery:stove
-    lit_on_placement: true       # 新放置的炉灶自动点燃，设为 false 可改为手动点火
     extinguish_kitchen_shovel_item: kaleidoscopecookery:kitchen_shovel_no_oil  # 原版各种铲子始终可熄火，沾了油的锅铲不能
     shovel_oil_model: kaleidoscopecookery:kitchen_shovel_has_oil               # 判断锅铲沾没沾油，与锅保持一致
     particle_interval: 20        # 每隔多少 tick 出一次火焰/烟雾 越大发包越少
@@ -1117,7 +1116,6 @@ stock_flex_foods:
 | `liquid` | | 仅高汤锅。当前汤底桶 id 须命中列表里的其一，不写表示任何汤底都行 |
 | `use_equivalent_foods` | | 这道菜认不认[等效食物表](#food-groups)，默认 `true` |
 | `use_seasonings` | | 这道菜认不认[调味品表](#food-groups)，默认 `true` |
-| `allow_extra_ingredients` | | 默认 `true`。设为 `false` 时，匹配只允许配方声明的食材种类。开启的等效食材与调味品规则先行生效。 |
 
 `perfect` 也可以写成字符串列表（老写法，等价）：
 

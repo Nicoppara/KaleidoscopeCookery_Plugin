@@ -30,7 +30,6 @@ public final class MessageKeys {
     public static final String STOCKPOT_USE_BOWL = "kaleidoscopecookery.message.stockpot.use_bowl";
     // 空手就能盛的汤用这条 不提容器
     public static final String STOCKPOT_USE_HAND = "kaleidoscopecookery.message.stockpot.use_hand";
-    public static final String STOCKPOT_USE_SKEWER = "kaleidoscopecookery.message.stockpot.use_skewer";
 
     public static final String STEAMER_MAX_LAYERS = "kaleidoscopecookery.message.steamer.max_layers";
     public static final String STEAMER_FULL = "kaleidoscopecookery.message.steamer.full";

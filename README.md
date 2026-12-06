@@ -42,7 +42,6 @@ Reports from servers with bStats enabled. Data updates every 30 minutes; image c
 | Feature | Included |
 | --- | --- |
 | 🍳 Chinese cooking | Woks, stockpots, steamers, shawarma spits, millstones, chopping boards and teapots |
-| Candied skewers | Craft five kinds of skewers, cook sugar in a stockpot and dip different flavours into the same batch. The candied skewers attract bees, foxes, chickens or endermen. |
 | 🥕 Flexible recipes | Exact recipes, ingredient groups, equivalent ingredients, seasonings, ingredient ratios and dish quality |
 | ⏱️ Per-recipe processing | Cooking time, stir-fry count, chopping stages and grinding rotations; edits apply to the next batch |
 | 📖 Recipe browser | Cookware categories and pagination; results keep their original CE item Lore, with quality advice on a separate hover icon |
@@ -85,7 +84,7 @@ These versions describe the server adaptation range. Not every Minecraft patch o
 
 1. Prepare a supported Paper or Folia server, the matching Java version and CraftEngine. Put the plugin JAR in `plugins/`.
 2. Manually install a **matching, complete Kaleidoscope content pack** in `plugins/CraftEngine/resources/`. Its root `pack.yml` must declare `namespace: kaleidoscopecookery`.
-3. The matching full pack includes the skewer recipes, textures and translations. To upgrade a customized 1.3.0 pack, merge the supplementary files from the [content directory](Kaleidoscope/kaleidoscopecookery/).
+3. For advancements and the newer menu hints, merge the supplementary files from [`Kaleidoscope/kaleidoscopecookery/`](Kaleidoscope/kaleidoscopecookery/) into that complete pack. This repository directory contains only pack metadata, advancement text and the quality-hint icon; it does not replace a complete pack.
 4. Install any optional dependencies you need, start the server and check that CraftEngine loads the content.
 5. Generate and distribute the client resource pack through CraftEngine. Players can accept it and browse recipes with `/kcrecipe`.
 

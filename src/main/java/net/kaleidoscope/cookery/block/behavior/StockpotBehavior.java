@@ -49,7 +49,6 @@ import net.kaleidoscope.cookery.util.InventoryUtils;
 import net.kaleidoscope.cookery.util.Localization;
 import net.kaleidoscope.cookery.util.MessageKeys;
 import net.kaleidoscope.cookery.item.ItemKeys;
-import net.kaleidoscope.cookery.item.FruitSkewer;
 import net.kaleidoscope.cookery.item.ItemMatch;
 import net.kaleidoscope.cookery.item.ItemNames;
 import net.kaleidoscope.cookery.recipe.ApplianceType;
@@ -335,20 +334,10 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
         if (controller.stage() != StockpotStage.FINISHED || state.get(hasLidProperty)) {
             return InteractionResult.PASS;
         }
-        Item preview = controller.peekResult();
-        if (preview.isEmpty()) return InteractionResult.PASS;
-
+        // 盛装容器由配方的 carrier 决定 carrier 为空表示空手就能盛
         Key carrier = controller.resultCarrier();
-        if (ItemMatch.is(preview, FruitSkewer.SYRUP)) {
-            Key candied = itemInHand.isEmpty() ? null : FruitSkewer.candied(itemInHand.id());
-            if (candied == null) {
-                player.sendActionBar(Localization.component(MessageKeys.STOCKPOT_USE_SKEWER));
-                return InteractionResult.SUCCESS_AND_CANCEL;
-            }
-            preview = InventoryUtils.createOrEmpty(candied);
-            if (preview.isEmpty()) return InteractionResult.SUCCESS_AND_CANCEL;
-            carrier = itemInHand.id();
-        } else if (carrier == null ? !itemInHand.isEmpty() : !ItemMatch.is(itemInHand, carrier)) {
+        boolean holding = carrier == null ? itemInHand.isEmpty() : ItemMatch.is(itemInHand, carrier);
+        if (!holding) {
             player.sendActionBar(carrier == null
                     ? Localization.component(MessageKeys.STOCKPOT_USE_HAND)
                     : Localization.componentWithReplacement(MessageKeys.STOCKPOT_USE_BOWL, "%s",
@@ -356,6 +345,11 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
         // 先预览再发事件 事件取消时不能已经扣掉份数 否则监听器一取消这份汤就没了
+        Item preview = controller.peekResult();
+        if (preview.isEmpty()) {
+            return InteractionResult.PASS;
+        }
+
         ItemStack dish = ItemStackUtils.getBukkitStack(preview.minecraftItem());
         Location loc = new Location((org.bukkit.World) world.world().platformWorld(), pos.x, pos.y, pos.z);
         StockpotExtractDishEvent event = new StockpotExtractDishEvent(
@@ -364,13 +358,11 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
         // 事件已经发出去了 监听器可能已有副作用 这里不能再返回 PASS 让原版接管
-        Item held = player.getItemInHand(hand);
-        if ((carrier == null ? !held.isEmpty() : !ItemMatch.is(held, carrier))
-                || controller.takeOutResult().isEmpty()) return InteractionResult.SUCCESS_AND_CANCEL;
+        controller.takeOutResult();
         Item finalResult = BukkitItemManager.instance().wrap(event.dish());
         // 空手盛出的菜不扣任何东西
         if (carrier != null) {
-            InventoryUtils.shrinkHeld(player, held, 1);
+            InventoryUtils.shrinkHeld(player, itemInHand, 1);
         }
         InventoryUtils.giveOrHold(player, hand, finalResult);
         player.swingHand(hand);

@@ -54,9 +54,6 @@ public final class FlexMatcher {
             if (ideal.norm() <= 0 || !hasAllRequired(view, ideal)) {
                 continue;
             }
-            if (!recipe.allowExtraIngredients() && view.counts().size() != ideal.weights().size()) {
-                continue;
-            }
             double cos = cosine(view, ideal);
             int specificity = ideal.weights().size();
             // 同分时按注册顺序取先者 配置顺序就是最终优先级

@@ -11,8 +11,6 @@ import net.kaleidoscope.cookery.recipe.ApplianceType;
 import net.kaleidoscope.cookery.recipe.ChoppingBoardRecipe;
 import net.kaleidoscope.cookery.recipe.ChoppingResult;
 import net.kaleidoscope.cookery.recipe.FlexFoodRecipe;
-import net.kaleidoscope.cookery.item.FruitSkewer;
-import net.kaleidoscope.cookery.util.MessageKeys;
 import net.kaleidoscope.cookery.recipe.TeapotRecipe;
 import net.kaleidoscope.cookery.recipe.WeightedResult;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -80,7 +78,7 @@ public final class RecipeDetailMenu {
 
         openTitled(viewer, RecipeMenuStyle.instance().title(MenuScreen.DETAIL_FLEX, "recipe",
                 MenuIcons.itemNameText(recipe.result())), inputs, results,
-                recipe.carrier(), recipe.liquids(), !FruitSkewer.SYRUP.equals(recipe.result()), back);
+                recipe.carrier(), recipe.liquids(), true, back);
     }
 
 
@@ -149,10 +147,7 @@ public final class RecipeDetailMenu {
         layout.addIngredient('R', MenuIcons.button(result, () -> {}));
         layout.addIngredient('H', showQualityHint ? MenuIcons.qualityHint(viewer) : MenuIcons.filler(viewer));
 
-        Item utensil = FruitSkewer.SYRUP.equals(result.id())
-                ? MenuIcons.icon(FruitSkewer.APPLE.raw(), viewer, Component.translatable(MessageKeys.STOCKPOT_USE_SKEWER))
-                : carrierIcon(viewer, carrier);
-        layout.addIngredient('C', MenuIcons.button(utensil, () -> {}));
+        layout.addIngredient('C', MenuIcons.button(carrierIcon(viewer, carrier), () -> {}));
         layout.addIngredient('L', MenuIcons.button(liquidIcon(viewer, liquids), () -> {}));
         layout.addIngredient('B', MenuIcons.back(viewer, back));
 

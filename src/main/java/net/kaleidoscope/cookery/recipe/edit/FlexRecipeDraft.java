@@ -116,11 +116,7 @@ public final class FlexRecipeDraft {
 
     public FlexFoodRecipe toRecipe() {
         return FlexFoodRecipe.of(id, result, cook, perfect, liquids, carrier,
-                useEquivalentFoods, useSeasonings, cookingTime, stirFryCount, allowExtraIngredients());
-    }
-
-    public boolean allowExtraIngredients() {
-        return originalRecipe == null || originalRecipe.allowExtraIngredients();
+                useEquivalentFoods, useSeasonings, cookingTime, stirFryCount);
     }
 
     public int cookingTime() { return cookingTime; }

@@ -27,7 +27,7 @@ bin/
 # VS Code
 .vscode/
 
-# CraftEngine 基础内容随完整包发布，仓库保留插件更新所需的增补文件
+# CraftEngine 资源包内容；只分发包元数据、成就文本和自有菜单图标
 /Kaleidoscope/*
 !/Kaleidoscope/*/
 /Kaleidoscope/*/*
@@ -35,8 +35,6 @@ bin/
 !/Kaleidoscope/kaleidoscopecookery/configuration/
 /Kaleidoscope/kaleidoscopecookery/configuration/*
 !/Kaleidoscope/kaleidoscopecookery/configuration/advancements.yml
-!/Kaleidoscope/kaleidoscopecookery/configuration/fruit_skewers.yml
-!/Kaleidoscope/kaleidoscopecookery/configuration/fruit_skewer_languages.yml
 !/Kaleidoscope/asset_sources/recipe_quality_hint.svg
 !/Kaleidoscope/kaleidoscopecookery/configuration/gui/
 /Kaleidoscope/kaleidoscopecookery/configuration/gui/*
@@ -45,7 +43,6 @@ bin/
 /Kaleidoscope/kaleidoscopecookery/resourcepack/**
 !/Kaleidoscope/kaleidoscopecookery/resourcepack/**/
 !/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/gui/recipe_quality_hint.png
-!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/textures/item/skewers/*.png
 
 # 本地配置 / 凭据
 .claude/settings.local.json
