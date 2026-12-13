@@ -368,7 +368,7 @@ public class StockpotController extends BlockEntityController {
             EventUtils.fire(event);
             plan = event.output() != null
                     ? FoodRecipeRegistry.instance().planExplicit(ApplianceType.STOCKPOT, event.output(),
-                    event.portions(), defaultWork)
+                    event.portions(), defaultWork, ids.size())
                     : FoodRecipeRegistry.instance().planFlex(ApplianceType.STOCKPOT, ids, this.soupBaseId, defaultWork);
         } else {
             plan = FoodRecipeRegistry.instance().planFlex(ApplianceType.STOCKPOT, ids, this.soupBaseId, defaultWork);
@@ -379,7 +379,7 @@ public class StockpotController extends BlockEntityController {
             EventUtils.fire(event);
             if (event.output() != null) {
                 plan = FoodRecipeRegistry.instance().planExplicit(ApplianceType.STOCKPOT, event.output(),
-                        event.portions(), defaultWork);
+                        event.portions(), defaultWork, ids.size());
             }
         }
         return plan;

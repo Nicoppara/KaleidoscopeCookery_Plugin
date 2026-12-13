@@ -774,6 +774,7 @@ public final class RecipeEditService {
         }
         if (!draft.allowExtraIngredients()) node.put("allow_extra_ingredients", false);
         if (draft.exactRatio()) node.put("exact_ratio", true);
+        if (draft.timePerIngredient()) node.put("time_per_ingredient", true);
         if (draft.cookingTime() > 0) node.put("cooking_time", draft.cookingTime());
         if (draft.stirFryCount() > 0) node.put("stir_fry_count", draft.stirFryCount());
         return node;
@@ -843,7 +844,8 @@ public final class RecipeEditService {
                     section.getBoolean(new String[]{"use_seasonings", "use-seasonings"}, true),
                     savedInt(expanded, "cooking_time", 0), savedInt(expanded, "stir_fry_count", 0),
                     section.getBoolean(new String[]{"allow_extra_ingredients", "allow-extra-ingredients"}, true),
-                    section.getBoolean(new String[]{"exact_ratio", "exact-ratio"}, false));
+                    section.getBoolean(new String[]{"exact_ratio", "exact-ratio"}, false),
+                    section.getBoolean(new String[]{"time_per_ingredient", "time-per-ingredient"}, false));
         }
         if (recipe instanceof TeapotRecipe value) {
             String[] input = section.getNonNullString("require").trim().split("\\s+", 2);

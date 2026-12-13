@@ -1,0 +1,32 @@
+# Keep the original green chili and rice panicle recipes available to existing kitchens.
+pot_flex_foods:
+  kaleidoscopecookery:stir_fried_pork_with_red_chili:
+    result: kaleidoscopecookery:stir_fried_pork_with_peppers
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:red_chili: 3
+      minecraft:porkchop: 3
+    stir_fry_count: 3
+
+stock_flex_foods:
+  kaleidoscopecookery:steamed_rice_from_grain:
+    result: kaleidoscopecookery:cooked_rice
+    liquid: [minecraft:water_bucket]
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:rice: 1
+    exact_ratio: true
+    use_equivalent_foods: false
+    use_seasonings: false
+    cooking_time: 100
+    time_per_ingredient: true
+  # Equal amounts make borscht. Keep the existing 3:4 tomato beef soup.
+  kaleidoscopecookery:borscht_equal_parts:
+    result: kaleidoscopecookery:borscht
+    liquid: [minecraft:water_bucket]
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:beef: 1
+      kaleidoscopecookery:tomato: 1
+    exact_ratio: true
+    cooking_time: 300

@@ -2,6 +2,7 @@ package net.kaleidoscope.cookery.block.behavior;
 
 import net.kaleidoscope.cookery.block.entity.KitchenShelfController;
 import net.kaleidoscope.cookery.item.ItemKeys;
+import net.kaleidoscope.cookery.item.RecipeBinder;
 import net.kaleidoscope.cookery.item.ItemMatch;
 import net.kaleidoscope.cookery.util.InteractGuard;
 import net.kaleidoscope.cookery.util.InventoryUtils;
@@ -9,7 +10,6 @@ import net.kaleidoscope.cookery.util.RecipeUtils;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.util.DirectionUtils;
-import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.BlockDefinition;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.behavior.BlockBehaviorFactory;
@@ -115,8 +115,10 @@ public final class KitchenShelfBehavior extends BukkitBlockBehavior implements E
         KitchenShelfController shelf = controller(world.storageWorld().getBlockEntityAtIfLoaded(pos));
         if (shelf == null) return InteractionResult.PASS;
 
-        if (ItemMatch.is(hand, ItemKeys.RECIPE_ITEM_HAS_RECIPE)) {
-            Set<Key> ingredients = new HashSet<>(RecipeUtils.recordedIngredients(ItemStackUtils.getBukkitStack(hand)));
+        if (ItemMatch.is(hand, ItemKeys.RECIPE_ITEM_HAS_RECIPE) || ItemMatch.is(hand, ItemKeys.RECIPE_BINDER)) {
+            var card = RecipeBinder.resolve(hand);
+            if (card == null) return InteractionResult.SUCCESS_AND_CANCEL;
+            Set<Key> ingredients = new HashSet<>(RecipeUtils.recordedIngredients(card));
             if (!ingredients.isEmpty()) {
                 shelf.dispenseMatching(ingredients);
                 if (!state.get(isolated)) {

@@ -1,0 +1,25 @@
+items:
+  kaleidoscopecookery:recipe_binder:
+    material: minecraft:paper
+    model: kaleidoscopecookery:item/recipe_binder
+    data:
+      item_name: "<!i><lang:item.kaleidoscopecookery.recipe_binder>"
+      max_stack_size: 1
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.recipe_binder>"
+
+recipes:
+  kaleidoscopecookery:recipe_binder:
+    type: shaped
+    category: misc
+    pattern: ['SB', 'IB', 'SB']
+    ingredients: {B: 'minecraft:book', S: 'minecraft:string', I: 'minecraft:iron_nugget'}
+    result: {id: 'kaleidoscopecookery:recipe_binder', count: 1}
+
+lang#recipe_binder:
+  en_us:
+    item.kaleidoscopecookery.recipe_binder: Recipe Binder
+    tooltip.kaleidoscopecookery.recipe_binder: Right-click to store or retrieve a recipe. Left-click air to select one.
+  zh_cn:
+    item.kaleidoscopecookery.recipe_binder: 菜谱夹
+    tooltip.kaleidoscopecookery.recipe_binder: 在背包里右键存取菜谱，主手对空左键选择菜谱。

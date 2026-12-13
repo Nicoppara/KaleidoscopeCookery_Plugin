@@ -49,12 +49,12 @@ public final class FlexMatcher {
             if (!recipe.liquids().isEmpty() && (liquid == null || !recipe.liquids().contains(liquid))) {
                 continue;
             }
-            View view = view(views, ingredientIds, recipe, groups);
+            Ideal ideal = compiled.get(recipe);
+            if (ideal == null) ideal = compile(recipe, groups);
+            View view = view(views, ingredientIds, recipe, groups, ideal);
             if (view == null) {
                 continue;
             }
-            Ideal ideal = compiled.get(recipe);
-            if (ideal == null) ideal = ideal(recipe, view.canonical(), groups);
             if (ideal.norm() <= 0 || !hasAllRequired(view, ideal)) {
                 continue;
             }
@@ -97,7 +97,7 @@ public final class FlexMatcher {
     }
 
     // 调味品已剔除 等效开启时键已归一成标签
-    private record View(Map<Key, Integer> counts, double norm, boolean canonical) {}
+    private record View(Map<Key, Integer> counts, double norm) {}
 
     // 与 View 同一套键下的理想配比 等效关闭时就是 perfect 本身
     static record Ideal(Map<Key, Integer> weights, double norm) {
@@ -108,24 +108,35 @@ public final class FlexMatcher {
         return ideal(recipe, recipe.useEquivalentFoods() && groups.hasEquivalents(), groups);
     }
 
-    private static View view(View[] cache, List<Key> ingredientIds, FlexFoodRecipe recipe, FoodGroupView groups) {
+    private static View view(View[] cache, List<Key> ingredientIds, FlexFoodRecipe recipe,
+                             FoodGroupView groups, Ideal ideal) {
         boolean equivalent = recipe.useEquivalentFoods() && groups.hasEquivalents();
         boolean seasoning = recipe.useSeasonings() && groups.hasSeasonings();
         int index = (equivalent ? 1 : 0) | (seasoning ? 2 : 0);
-        if (cache[index] != null) {
+        // A seasoning can also be a required ingredient (e.g. sugar in candied potatoes).
+        // Such a view depends on the recipe and must not be shared with other candidates.
+        boolean specific = false;
+        if (seasoning) {
+            for (Key input : ingredientIds) {
+                if (groups.isSeasoning(input) && ideal.weights().containsKey(equivalent ? groups.canonical(input) : input)) {
+                    specific = true;
+                    break;
+                }
+            }
+        }
+        if (!specific && cache[index] != null) {
             return cache[index];
         }
         Map<Key, Integer> counts = new HashMap<>();
         for (Key ingredient : ingredientIds) {
-            if (seasoning && groups.isSeasoning(ingredient)) {
-                continue;
-            }
-            counts.merge(equivalent ? groups.canonical(ingredient) : ingredient, 1, Integer::sum);
+            Key key = equivalent ? groups.canonical(ingredient) : ingredient;
+            if (seasoning && groups.isSeasoning(ingredient) && !ideal.weights().containsKey(key)) continue;
+            counts.merge(key, 1, Integer::sum);
         }
         double norm = norm(counts.values());
         // 一锅全是调味品 这条视图下没有有效食材 用它的配方一律不成立
-        View built = norm <= 0 ? null : new View(counts, norm, equivalent);
-        cache[index] = built;
+        View built = norm <= 0 ? null : new View(counts, norm);
+        if (!specific) cache[index] = built;
         return built;
     }
 

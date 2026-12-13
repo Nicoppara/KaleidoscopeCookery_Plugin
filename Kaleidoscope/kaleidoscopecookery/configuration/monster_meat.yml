@@ -1,0 +1,133 @@
+pot_flex_foods:
+  kaleidoscopecookery:pan_seared_monster_meat:
+    result: kaleidoscopecookery:pan_seared_monster_meat
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:chorus_fruit: 1
+      minecraft:rotten_flesh: 1
+    stir_fry_count: 3
+
+recipes:
+  kaleidoscopecookery:cold_cut_ham_slices:
+    type: shapeless
+    category: misc
+    ingredients:
+      - kaleidoscopecookery:cold_roasted_meat
+      - kaleidoscopecookery:cold_roasted_meat
+      - kaleidoscopecookery:cold_roasted_meat
+      - kaleidoscopecookery:cold_roasted_meat
+    result: {id: 'kaleidoscopecookery:cold_cut_ham_slices', count: 1}
+  kaleidoscopecookery:hercules_ham_bat:
+    type: shapeless
+    category: misc
+    ingredients:
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+      - kaleidoscopecookery:pan_seared_monster_meat
+    result: {id: 'kaleidoscopecookery:hercules_ham_bat', count: 1}
+
+items:
+  kaleidoscopecookery:pan_seared_monster_meat:
+    template: kaleidoscopecookery:dish/stages_4
+    arguments:
+      texture: minecraft:item/cooked_mutton
+      color: "#CA846C"
+      hit_times: 3
+      food: 2
+      saturation: 0
+      leftover: minecraft:bowl
+      width: 0.875
+      h0: 0.375
+      h1: 0.375
+      h2: 0.3125
+      h3: 0.1875
+      extra_effects: []
+      eaten_pools: []
+      broken_pools: []
+    merges:
+      data:
+        components:
+          minecraft:food:
+            nutrition: 6
+            saturation: 0.0
+            can_always_eat: true
+          $$>=1.21.2:
+            minecraft:consumable: {}
+  kaleidoscopecookery:hercules_ham_bat:
+    template: kaleidoscopecookery:dish/eight_bites
+    arguments:
+      texture: minecraft:item/cooked_porkchop
+      color: "#E0A476"
+      hit_times: 1
+      food: 6
+      saturation: 0
+      leftover: minecraft:bowl
+      width: 2.5
+      h0: 0.5
+      h1: 0.5
+      h2: 0.5
+      h3: 0.5
+      h4: 0.5
+      h5: 0.5
+      h6: 0.5
+      h7: 0.5
+      h8: 0.1875
+      extra_effects: []
+      eaten_pools:
+        - template: kaleidoscopecookery:dish/byproduct
+          arguments:
+            byproduct: minecraft:bowl
+      broken_pools: []
+    merges:
+      data:
+        components:
+          minecraft:max_stack_size: 1
+        attribute_modifiers:
+          - type: minecraft:movement_speed
+            id: kaleidoscopecookery:ham_mainhand
+            slot: mainhand
+            amount: -0.3
+            operation: add_multiplied_total
+          - type: minecraft:movement_speed
+            id: kaleidoscopecookery:ham_offhand
+            slot: offhand
+            amount: -0.3
+            operation: add_multiplied_total
+
+config_factory#monster_meat_models:
+  instances:
+    - {dish: pan_seared_monster_meat, stage: 0}
+    - {dish: pan_seared_monster_meat, stage: 1}
+    - {dish: pan_seared_monster_meat, stage: 2}
+    - {dish: pan_seared_monster_meat, stage: 3}
+    - {dish: hercules_ham_bat, stage: 0}
+    - {dish: hercules_ham_bat, stage: 1}
+    - {dish: hercules_ham_bat, stage: 2}
+    - {dish: hercules_ham_bat, stage: 3}
+    - {dish: hercules_ham_bat, stage: 4}
+    - {dish: hercules_ham_bat, stage: 5}
+    - {dish: hercules_ham_bat, stage: 6}
+    - {dish: hercules_ham_bat, stage: 7}
+    - {dish: hercules_ham_bat, stage: 8}
+  blueprint:
+    items:
+      kaleidoscopecookery:${dish}_display_${stage}:
+        template: kaleidoscopecookery:dish/display
+        arguments:
+          path: "kaleidoscopecookery:block/feast/${dish}_${stage}"
+
+lang#monster_meat:
+  en_us:
+    item.kaleidoscopecookery.pan_seared_monster_meat: Pan-Seared Monster Meat
+    item.kaleidoscopecookery.hercules_ham_bat: Hercules Ham Bat
+    tooltip.kaleidoscopecookery.hercules_ham_bat: Place on a table to share eight portions.
+  zh_cn:
+    item.kaleidoscopecookery.pan_seared_monster_meat: 香煎怪物肉
+    item.kaleidoscopecookery.hercules_ham_bat: 大力神火腿棒
+    tooltip.kaleidoscopecookery.hercules_ham_bat: 放下后可以分八口吃完。

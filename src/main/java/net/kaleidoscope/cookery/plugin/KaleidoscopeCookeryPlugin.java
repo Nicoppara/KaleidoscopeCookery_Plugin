@@ -26,7 +26,10 @@ import net.kaleidoscope.cookery.block.listener.SteamerPreviewListener;
 import net.kaleidoscope.cookery.item.listener.CaterpillarListener;
 import net.kaleidoscope.cookery.item.listener.BaoziThrowListener;
 import net.kaleidoscope.cookery.item.listener.DishCarrierListener;
+import net.kaleidoscope.cookery.item.listener.HamBatListener;
+import net.kaleidoscope.cookery.item.listener.HamCraftListener;
 import net.kaleidoscope.cookery.item.listener.LunchBagListener;
+import net.kaleidoscope.cookery.item.listener.RecipeBinderListener;
 import net.kaleidoscope.cookery.api.BlockTags;
 import net.kaleidoscope.cookery.api.ItemTags;
 import net.kaleidoscope.cookery.api.MillstoneAnimals;
@@ -121,6 +124,9 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PaddyTillListener(), this);
         getServer().getPluginManager().registerEvents(new DisplayTrackingListener(), this);
         getServer().getPluginManager().registerEvents(new LunchBagListener(), this);
+        getServer().getPluginManager().registerEvents(new RecipeBinderListener(), this);
+        getServer().getPluginManager().registerEvents(new HamCraftListener(), this);
+        getServer().getPluginManager().registerEvents(new HamBatListener(), this);
         getServer().getPluginManager().registerEvents(new CraftEngineRegistryCheckListener(this), this);
         if (FoliaUtil.isFolia()) {
             TrashCanRespawnListener.registerFoliaPackets(this);

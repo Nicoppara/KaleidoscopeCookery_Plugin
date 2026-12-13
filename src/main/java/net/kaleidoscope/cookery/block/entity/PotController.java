@@ -137,20 +137,28 @@ public class PotController extends BlockEntityController {
         // 翻炒逻辑随已加载厨具 tick，展示任务/玩家追踪不能取消出锅判定。
         if (stage == PotStage.COOKING) {
             if (processingBlocked) return;
-            if (stirAnimationTicks > 0 && --stirAnimationTicks > 0) return;
-            if (animating) {
+            if (animating && --stirAnimationTicks <= 0) {
                 animating = false;
                 blockEntity.world.blockEntityChanged(blockEntity.pos);
             }
-            if (stirFryCount > 0) {
-                ensureCookingPlan();
-                if (!cookingPlan.valid()) {
-                    blockProcessing();
-                } else if (stirFryCount >= cookingPlan.workRequired()) {
-                    completeCooking(stirringPlayer);
-                }
+            boolean timed = currentTick > 0;
+            if (timed) {
+                if (!hasHeatBelow()) return;
+                currentTick--;
+                if (currentTick % 20 == 0) blockEntity.world.blockEntityChanged(blockEntity.pos);
+                if (currentTick > 0) return;
+                animating = false;
+                stirAnimationTicks = 0;
+            } else if (animating) return;
+            ensureCookingPlan();
+            if (!cookingPlan.valid()) {
+                blockProcessing();
+                return;
             }
-            stirringPlayer = null;
+            if (timed || stirFryCount >= cookingPlan.workRequired()) {
+                completeCooking(stirringPlayer);
+                stirringPlayer = null;
+            }
             return;
         }
 
@@ -272,7 +280,10 @@ public class PotController extends BlockEntityController {
         }
         boolean firstStir = stirFryCount == 0;
         stirFryCount++;
-        if (stage == PotStage.IDLE) stage = PotStage.COOKING;
+        if (stage == PotStage.IDLE) {
+            stage = PotStage.COOKING;
+            currentTick = behavior.cookingTime;
+        }
         if (firstStir && player != null) player.sendActionBar(Localization.component(MessageKeys.POT_START_COOKING));
 
         element.refreshPackets();
@@ -307,8 +318,9 @@ public class PotController extends BlockEntityController {
             blockProcessing();
             return;
         }
-        FoodRecipeResult fr = cookingPlan.matched() ? cookingPlan.buildResult().orElse(null) : null;
-        if (cookingPlan.matched() && fr == null) {
+        boolean success = cookingPlan.matched() && stirFryCount >= cookingPlan.workRequired();
+        FoodRecipeResult fr = success ? cookingPlan.buildResult().orElse(null) : null;
+        if (success && fr == null) {
             blockProcessing();
             return;
         }
@@ -345,10 +357,9 @@ public class PotController extends BlockEntityController {
             result = failed.copyWithCount(1);
             remainingPortions = result.isEmpty() ? 0 : 1;
             resultCarrier = result.isEmpty() ? null : behavior.failedResultCarrier;
-            stage = PotStage.BURNT;
-            currentTick = behavior.burntToCharcoalTime;
-            lastSentBrightness = -1;
-            if (triggerPlayer != null) notifyCooker(triggerPlayer, Localization.component(MessageKeys.POT_ALL_BURNT));
+            stage = PotStage.DONE;
+            currentTick = behavior.cookDoneTime;
+            if (triggerPlayer != null) notifyCooker(triggerPlayer, Localization.component(MessageKeys.POT_MIXED_NO_RECIPE));
         }
         cookingPlan = null;
         cookedIngredientCount = ingredients.size();
@@ -375,7 +386,7 @@ public class PotController extends BlockEntityController {
             if (player != null) player.sendActionBar(Localization.component(MessageKeys.POT_NOT_INGREDIENT));
             return false;
         }
-        if (stage == PotStage.DONE || stage == PotStage.BURNT || animating || ingredients.size() >= MAX_INGREDIENTS) {
+        if (stage != PotStage.IDLE || animating || ingredients.size() >= MAX_INGREDIENTS) {
             return false;
         }
         stirFryCount = 0;
@@ -390,7 +401,7 @@ public class PotController extends BlockEntityController {
     }
 
     public Item extractItem(Player player) {
-        if (stage == PotStage.DONE || stage == PotStage.BURNT || animating || ingredients.isEmpty()) return null;
+        if ((stage != PotStage.IDLE && !processingBlocked) || animating || ingredients.isEmpty()) return null;
         if (this.hasOil && player != null) {
             org.bukkit.entity.Player bukkitPlayer = (org.bukkit.entity.Player) player.platformPlayer();
             double health = bukkitPlayer.getHealth() + bukkitPlayer.getAbsorptionAmount();
@@ -398,6 +409,10 @@ public class PotController extends BlockEntityController {
             if (bukkitPlayer.getHealth() + bukkitPlayer.getAbsorptionAmount() < health) {
                 KaleidoscopeAdvancements.recordEvent(player, "hurt_when_takeout_from_pot");
             }
+        }
+        if (processingBlocked) {
+            stage = PotStage.IDLE;
+            currentTick = 0;
         }
         stirFryCount = 0;
         cookingPlan = null;
@@ -570,10 +585,11 @@ public class PotController extends BlockEntityController {
         animating = false;
         stirAnimationTicks = 0;
         stirringPlayer = null;
-        if (!ingredients.isEmpty()) {
+        // Finished pots keep ingredient copies solely for rendering and recipe cards.
+        if (stage == PotStage.IDLE || stage == PotStage.COOKING) {
             ingredients.forEach(item -> DropUtils.dropOnRemove(blockEntity, item));
-            ingredients.clear();
         }
+        ingredients.clear();
         super.onRemove();
     }
 

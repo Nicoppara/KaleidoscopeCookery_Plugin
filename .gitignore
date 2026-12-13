@@ -87,3 +87,8 @@ hs_err_pid*
 !/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/bamboo_tray_stand.json
 !/Kaleidoscope/kaleidoscopecookery/configuration/tea_garden.yml
 !/Kaleidoscope/kaleidoscopecookery/configuration/tea_furniture.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/monster_meat.yml
+!/Kaleidoscope/kaleidoscopecookery/configuration/recipe_binder.yml
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/block/feast/*.json
+!/Kaleidoscope/kaleidoscopecookery/resourcepack/assets/kaleidoscopecookery/models/item/recipe_binder.json
+!/Kaleidoscope/kaleidoscopecookery/configuration/kitchen_recipes.yml

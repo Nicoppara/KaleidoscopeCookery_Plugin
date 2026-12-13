@@ -13,6 +13,10 @@ items:
     data:
       item_name: '<!i><lang:item.kaleidoscopecookery.red_lantern_string>'
 
+  # Placed lanterns and string lights can use different models.
+  show:red_lantern_placed:
+    material: minecraft:paper
+    model: kaleidoscopecookery:block/red_lantern
   show:red_lantern_hanging:
     material: minecraft:paper
     model: kaleidoscopecookery:block/red_lantern
@@ -35,7 +39,7 @@ blocks:
       state: minecraft:barrier
       transparent: true
       entity_renderer:
-        item: show:red_lantern_hanging
+        item: show:red_lantern_placed
 
 recipes:
   kaleidoscopecookery:red_lantern:

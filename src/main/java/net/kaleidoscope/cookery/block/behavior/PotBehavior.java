@@ -44,6 +44,7 @@ import net.kaleidoscope.cookery.util.InventoryUtils;
 import net.kaleidoscope.cookery.util.Localization;
 import net.kaleidoscope.cookery.util.MessageKeys;
 import net.kaleidoscope.cookery.item.ItemKeys;
+import net.kaleidoscope.cookery.item.RecipeBinder;
 import net.kaleidoscope.cookery.item.ItemMatch;
 import net.kaleidoscope.cookery.item.ItemNames;
 import net.kaleidoscope.cookery.item.KitchenShovel;
@@ -77,8 +78,9 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
     private Property<Direction> facingProperty;
 
     public int animChunkRadius = TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS;
-    public int stirFryCount = 6;
-    public int cookDoneTime = 200;
+    public int stirFryCount = 3;
+    public int cookingTime = 200;
+    public int cookDoneTime = 800;
     public int burntToCharcoalTime = 400;
     // 每次翻炒按此概率掉一点锅铲耐久 0 即不磨损
     public double stirFryDamageChance = 0.25;
@@ -141,7 +143,8 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
             toolResult = handleAddOilWithPot(context, controller, player, toolHand, toolItem, hasHeatSource);
         } else if (ItemMatch.is(toolItem, oilItem)) {
             toolResult = handleAddOil(context, controller, player, toolHand, toolItem, hasHeatSource);
-        } else if (ItemMatch.is(toolItem, recipeItemNoRecipe) || ItemMatch.is(toolItem, recipeItemHasRecipe)) {
+        } else if (ItemMatch.is(toolItem, recipeItemNoRecipe) || ItemMatch.is(toolItem, recipeItemHasRecipe)
+                || ItemMatch.is(toolItem, ItemKeys.RECIPE_BINDER)) {
             toolResult = handleRecipe(context, controller, player, toolHand, toolItem, hasHeatSource);
         }
         if (toolResult != InteractionResult.PASS) {
@@ -174,7 +177,8 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
                 || ItemMatch.is(item, oilPotItem)
                 || ItemMatch.is(item, oilItem)
                 || ItemMatch.is(item, recipeItemNoRecipe)
-                || ItemMatch.is(item, recipeItemHasRecipe);
+                || ItemMatch.is(item, recipeItemHasRecipe)
+                || ItemMatch.is(item, ItemKeys.RECIPE_BINDER);
     }
 
     // 用碗盛出成品 有多少碗盛多少份
@@ -312,7 +316,8 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
 
     // 食谱书 自动投料或记录食谱
     private InteractionResult handleRecipe(UseOnContext context, PotController controller, Player player, InteractionHand hand, Item itemInHand, boolean hasHeatSource) {
-        ItemStack bukkitStack = ItemStackUtils.getBukkitStack(itemInHand.minecraftItem());
+        ItemStack bukkitStack = RecipeBinder.resolve(itemInHand);
+        if (bukkitStack == null) return InteractionResult.SUCCESS_AND_CANCEL;
         if (RecipeUtils.hasRecipe(bukkitStack)) {
             if (controller.stage() == PotStage.IDLE && controller.ingredients().isEmpty()) {
                 PotCookConditions.Verdict verdict = controller.cookVerdict(hasHeatSource, player);
@@ -321,7 +326,7 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
                         player.sendActionBar(Localization.component(verdict.message()));
                     }
                 } else if (!RecipeUtils.tryAutoFill((org.bukkit.entity.Player) player.platformPlayer(), bukkitStack,
-                        item -> controller.addIngredient(item, hasHeatSource, player))) {
+                        ApplianceType.POT, null, item -> controller.addIngredient(item, hasHeatSource, player))) {
                     player.sendActionBar(Localization.component(MessageKeys.POT_NOT_ENOUGH_INGREDIENTS));
                 } else {
                     player.swingHand(hand);
@@ -335,7 +340,8 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
             player.sendActionBar(Localization.component(MessageKeys.POT_BURNT_NO_RECIPE));
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
-        if (controller.stage() != PotStage.DONE) {
+        if (controller.stage() != PotStage.DONE
+                && (controller.stage() != PotStage.IDLE || controller.ingredients().isEmpty())) {
             player.sendActionBar(Localization.component(MessageKeys.POT_NOT_DONE_YET));
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
@@ -431,6 +437,7 @@ public final class PotBehavior extends BukkitBlockBehavior implements EntityBloc
 
             b.animChunkRadius = BehaviorConfig.getInt(section, b.animChunkRadius, "animation_view_distance", "animation-view-distance");
             b.stirFryCount = BehaviorConfig.getInt(section, b.stirFryCount, "stir_fry_count", "stir-fry-count");
+            b.cookingTime = Math.max(0, BehaviorConfig.getInt(section, b.cookingTime, "cooking_time", "cooking-time"));
             b.cookDoneTime = BehaviorConfig.getInt(section, b.cookDoneTime, "cook_done_time", "cook-done-time");
             b.burntToCharcoalTime = BehaviorConfig.getInt(section, b.burntToCharcoalTime, "burnt_to_charcoal_time", "burnt-to-charcoal-time");
             b.stirFryDamageChance = BehaviorConfig.getDouble(section, b.stirFryDamageChance, "stir_fry_damage_chance", "stir-fry-damage-chance");

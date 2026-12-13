@@ -73,7 +73,9 @@ public final class BambooTrayController extends BlockEntityController {
     }
 
     public boolean insertOne(Item item) {
-        for (int i = 0; i < SLOTS; i++) if (insert(i, item) == 1) return true;
+        if (item.isEmpty()) return false;
+        Item one = item.copyWithCount(1);
+        for (int i = 0; i < SLOTS; i++) if (insert(i, one) == 1) return true;
         return false;
     }
 

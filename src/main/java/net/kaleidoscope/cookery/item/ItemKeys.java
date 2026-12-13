@@ -56,6 +56,7 @@ public final class ItemKeys {
     public static final Key NEW_MILLSTONE_STICK2 = Key.of("show:new_millstone_stick2");
     public static final Key NEW_MILLSTONE_STONE = Key.of("show:new_millstone_stone");
 
+    public static final Key RECIPE_BINDER = Key.of("kaleidoscopecookery:recipe_binder");
     public static final Key RECIPE_ITEM_NO_RECIPE = Key.of("kaleidoscopecookery:recipe_item_no_recipe");
     public static final Key RECIPE_ITEM_HAS_RECIPE = Key.of("kaleidoscopecookery:recipe_item_has_recipe");
 

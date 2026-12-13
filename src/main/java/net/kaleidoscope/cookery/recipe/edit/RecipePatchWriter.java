@@ -175,6 +175,8 @@ final class RecipePatchWriter {
             case "result_count" -> new String[]{"result_count", "result-count"};
             case "use_equivalent_foods" -> new String[]{"use_equivalent_foods", "use-equivalent-foods"};
             case "use_seasonings" -> new String[]{"use_seasonings", "use-seasonings"};
+            case "exact_ratio" -> new String[]{"exact_ratio", "exact-ratio"};
+            case "time_per_ingredient" -> new String[]{"time_per_ingredient", "time-per-ingredient"};
             case "allow_extra_ingredients" -> new String[]{"allow_extra_ingredients", "allow-extra-ingredients"};
             default -> new String[]{key};
         };

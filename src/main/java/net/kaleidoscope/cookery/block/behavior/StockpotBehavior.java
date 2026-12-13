@@ -49,6 +49,7 @@ import net.kaleidoscope.cookery.util.InventoryUtils;
 import net.kaleidoscope.cookery.util.Localization;
 import net.kaleidoscope.cookery.util.MessageKeys;
 import net.kaleidoscope.cookery.item.ItemKeys;
+import net.kaleidoscope.cookery.item.RecipeBinder;
 import net.kaleidoscope.cookery.item.FruitSkewer;
 import net.kaleidoscope.cookery.item.ItemMatch;
 import net.kaleidoscope.cookery.item.ItemNames;
@@ -80,7 +81,7 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     public int animChunkRadius = TrackedPlayers.DEFAULT_ANIM_CHUNK_RADIUS;
     public int particleInterval = 20;
     public int particleCount = 3;
-    public int cookingTime = 400;
+    public int cookingTime = 300;
     public Key lidItem = ItemKeys.STOCKPOT_LID;
     public Key bowlItem = ItemKeys.BOWL;
     public Key recipeItemNoRecipe = ItemKeys.RECIPE_ITEM_NO_RECIPE;
@@ -175,7 +176,8 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     private boolean isStockpotTool(Item item) {
         return ItemMatch.is(item, lidItem)
                 || ItemMatch.is(item, recipeItemNoRecipe)
-                || ItemMatch.is(item, recipeItemHasRecipe);
+                || ItemMatch.is(item, recipeItemHasRecipe)
+                || ItemMatch.is(item, ItemKeys.RECIPE_BINDER);
     }
 
     // 盖上锅盖
@@ -249,18 +251,20 @@ public final class StockpotBehavior extends BukkitBlockBehavior implements Entit
     private InteractionResult handleRecipe(StockpotController controller,
                                            Player player,
                                            InteractionHand hand, Item itemInHand) {
-        if (!ItemMatch.is(itemInHand, recipeItemNoRecipe) && !ItemMatch.is(itemInHand, recipeItemHasRecipe)) {
+        if (!ItemMatch.is(itemInHand, recipeItemNoRecipe) && !ItemMatch.is(itemInHand, recipeItemHasRecipe)
+                && !ItemMatch.is(itemInHand, ItemKeys.RECIPE_BINDER)) {
             return InteractionResult.PASS;
         }
 
-        ItemStack bukkitStack = ItemStackUtils.getBukkitStack(itemInHand.minecraftItem());
+        ItemStack bukkitStack = RecipeBinder.resolve(itemInHand);
+        if (bukkitStack == null) return InteractionResult.SUCCESS_AND_CANCEL;
 
         if (RecipeUtils.hasRecipe(bukkitStack)) {
             // 一键投料
             if (controller.stage() == StockpotStage.PUT_INGREDIENT && controller.ingredients().isEmpty()) {
                 boolean filled = RecipeUtils.tryAutoFill(
                         (org.bukkit.entity.Player) player.platformPlayer(),
-                        bukkitStack,
+                        bukkitStack, ApplianceType.STOCKPOT, controller.soupBaseId(),
                         controller::addIngredient
                 );
                 if (filled) {

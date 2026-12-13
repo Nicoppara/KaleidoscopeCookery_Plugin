@@ -424,13 +424,14 @@ public final class FoodRecipeManager {
         boolean allowExtra = section.getBoolean(new String[]{"allow_extra_ingredients", "allow-extra-ingredients"}, true);
         int cookingTime = RecipeProcessingFields.optionalPositive(section, "cooking_time", "cooking-time");
         int stirFryCount = RecipeProcessingFields.optionalPositive(section, "stir_fry_count", "stir-fry-count");
-        if (cookingTime > 0 && cook != ApplianceType.STOCKPOT
+        boolean perIngredient = section.getBoolean(new String[]{"time_per_ingredient", "time-per-ingredient"}, false);
+        if ((cookingTime > 0 || perIngredient) && cook != ApplianceType.STOCKPOT
                 || stirFryCount > 0 && cook != ApplianceType.POT) {
             throw new IllegalArgumentException(section.path() + " has a processing field for a different appliance");
         }
         FlexFoodRecipe recipe = FlexFoodRecipe.of(id, result, cook, perfect, liquids, carrier,
                 useEquivalent, useSeasonings, cookingTime, stirFryCount, allowExtra,
-                section.getBoolean(new String[]{"exact_ratio", "exact-ratio"}, false));
+                section.getBoolean(new String[]{"exact_ratio", "exact-ratio"}, false), perIngredient);
         FoodRecipeRegistry.instance().registerMenuFlex(recipe);
         RecipeSourceIndex.instance().put(kind, id, path, target, recipe, duplicate);
         if (duplicate) {

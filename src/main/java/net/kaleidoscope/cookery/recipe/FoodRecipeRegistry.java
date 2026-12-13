@@ -440,7 +440,9 @@ public final class FoodRecipeRegistry {
             if (match == null) return CookingPlan.unmatched(defaultWork);
             FlexFoodRecipe recipe = match.recipe();
             int configured = type == ApplianceType.POT ? recipe.stirFryCount() : recipe.cookingTime();
-            return new CookingPlan(true, true, recipe.id(), configured > 0 ? configured : Math.max(1, defaultWork),
+            int work = configured > 0 ? configured : Math.max(1, defaultWork);
+            if (type == ApplianceType.STOCKPOT && recipe.timePerIngredient()) work = Math.multiplyExact(work, inputs.size());
+            return new CookingPlan(true, true, recipe.id(), work,
                     1, recipe.carrier(), List.of(new CookingPlan.Output(recipe.result(), match.portions(), List.of(), match.legacyNutrition() ? match.quality() : null)), List.of());
 
         } catch (RuntimeException malformedRecipe) {
@@ -459,12 +461,18 @@ public final class FoodRecipeRegistry {
      * @return a matched plan, or an invalid plan when the recipe cannot be used
      */
     public CookingPlan planExplicit(ApplianceType type, FlexFoodRecipe recipe, int portions, int defaultWork) {
-        if (recipe == null || portions < 1) {
+        return planExplicit(type, recipe, portions, defaultWork, 1);
+    }
+
+    public CookingPlan planExplicit(ApplianceType type, FlexFoodRecipe recipe, int portions, int defaultWork, int inputs) {
+        if (recipe == null || portions < 1 || inputs < 1) {
             return CookingPlan.invalid();
         }
         try {
             int configured = type == ApplianceType.POT ? recipe.stirFryCount() : recipe.cookingTime();
-            return new CookingPlan(true, true, recipe.id(), configured > 0 ? configured : Math.max(1, defaultWork),
+            int work = configured > 0 ? configured : Math.max(1, defaultWork);
+            if (type == ApplianceType.STOCKPOT && recipe.timePerIngredient()) work = Math.multiplyExact(work, inputs);
+            return new CookingPlan(true, true, recipe.id(), work,
                     1, recipe.carrier(), List.of(new CookingPlan.Output(recipe.result(), portions, List.of(), null)),
                     List.of());
         } catch (RuntimeException malformedRecipe) {

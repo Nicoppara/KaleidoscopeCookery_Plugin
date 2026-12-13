@@ -7,10 +7,9 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.momirealms.craftengine.bukkit.item.BukkitItemManager;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.util.AdventureHelper;
-import net.momirealms.craftengine.core.util.ItemUtils;
+import net.kaleidoscope.cookery.recipe.ApplianceFoodRegistry;
 import net.momirealms.craftengine.core.util.Key;
 import org.bukkit.GameMode;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -29,7 +28,6 @@ import net.kaleidoscope.cookery.item.ItemIcons;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.StringTokenizer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -70,65 +68,69 @@ public final class RecipeUtils {
 
         // 读持久化的实际食材列表 大乱炖食谱也能精准还原当时丢了哪些材料
         String ingStr = meta.getPersistentDataContainer().get(RECIPE_INGREDIENTS_KEY, PersistentDataType.STRING);
-        if (ingStr == null || ingStr.isEmpty()) {
+        if (ingStr == null || ingStr.isEmpty() || ingStr.length() > 4096) {
             return List.of();
         }
-        // PDC 可被玩家伪造 必须限长并容忍非法段 否则一次右键能触发几十万次背包扫描
-        List<Key> needed = new ArrayList<>();
-        StringTokenizer segments = new StringTokenizer(ingStr, ",");
-        while (segments.hasMoreTokens() && needed.size() < MAX_AUTO_FILL_INGREDIENTS) {
-            String segment = segments.nextToken();
-            if (segment.isBlank()) {
-                continue;
-            }
+        // Reject the whole card if it is incomplete, rather than auto-filling a different dish.
+        String[] segments = ingStr.split(",", MAX_AUTO_FILL_INGREDIENTS + 1);
+        if (segments.length > MAX_AUTO_FILL_INGREDIENTS) return List.of();
+        List<Key> needed = new ArrayList<>(segments.length);
+        for (String segment : segments) {
+            if (segment.isBlank()) return List.of();
             try {
                 needed.add(Key.of(segment));
-            } catch (Exception ignored) {
-                // 伪造的段直接跳过 别让整次交互抛异常
+            } catch (RuntimeException invalidKey) {
+                return List.of();
             }
         }
-
         return needed;
     }
 
-    public static boolean tryAutoFill(Player player, ItemStack recipeStack,
+    public static boolean tryAutoFill(Player player, ItemStack recipeStack, ApplianceType appliance, Key liquid,
                                       Predicate<Item> addIngredient) {
+        if (!hasRecipe(recipeStack)) return false;
+        var data = recipeStack.getItemMeta().getPersistentDataContainer();
+        String id = data.get(RECIPE_ID_KEY, PersistentDataType.STRING);
+        if (id == null || !"flex".equals(data.get(RECIPE_TYPE_KEY, PersistentDataType.STRING))) return false;
         List<Key> needed = recordedIngredients(recipeStack);
-        boolean creative = player.getGameMode() == GameMode.CREATIVE;
-        boolean any = false;
-        for (Key ingredientKey : needed) {
-            ItemStack found = findInInventory(player, ingredientKey);
-            if (found == null) {
-                continue;
-            }
-            // 先建物品再扣材料 食谱记录的 id 因资源包改动失效时不能把材料吞掉
-            Item ceItem = InventoryUtils.createOrEmpty(ingredientKey);
-            if (ItemUtils.isEmpty(ceItem)) {
-                continue;
-            }
-            // 厨具可能拒收(满了/状态不对/不是该厨具的食材) 收下了才扣材料
-            if (!addIngredient.test(ceItem)) {
-                continue;
-            }
-            if (!creative) {
-                found.setAmount(found.getAmount() - 1);
-            }
-            any = true;
+        var recipe = FoodRecipeRegistry.instance().findBestFlexRecipe(appliance, needed, liquid);
+        if (recipe.isEmpty() || !recipe.get().id().asString().equals(id)) return false;
+        for (Key key : needed) {
+            if (!ApplianceFoodRegistry.instance().isAllowed(appliance, key)) return false;
         }
-        return any;
+        return tryAutoFill(player, recipeStack, addIngredient);
     }
 
-    private static ItemStack findInInventory(Player player, Key key) {
-        for (ItemStack item : player.getInventory().getContents()) {
-            if (item == null || item.getType() == Material.AIR) {
-                continue;
+    public static boolean tryAutoFill(Player player, ItemStack recipeStack, Predicate<Item> addIngredient) {
+        List<Key> needed = recordedIngredients(recipeStack);
+        if (needed.isEmpty()) return false;
+        // Reserve the entire recipe before touching either inventory, counting repeated ingredients.
+        ItemStack[] storage = player.getInventory().getStorageContents();
+        int[] reserved = new int[storage.length];
+        int[] slots = new int[needed.size()];
+        for (int i = 0; i < needed.size(); i++) {
+            int slot = 0;
+            while (slot < storage.length) {
+                ItemStack stack = storage[slot];
+                if (stack != null && stack.getAmount() > reserved[slot]
+                        && BukkitItemManager.instance().wrap(stack).id().equals(needed.get(i))) break;
+                slot++;
             }
-            Item wrapped = BukkitItemManager.instance().wrap(item);
-            if (wrapped.id().equals(key)) {
-                return item;
+            if (slot == storage.length) return false;
+            reserved[slot]++;
+            slots[i] = slot;
+        }
+        boolean creative = player.getGameMode() == GameMode.CREATIVE;
+        for (int slot : slots) {
+            ItemStack found = storage[slot];
+            Item portion = BukkitItemManager.instance().wrap(found).copyWithCount(1);
+            if (!addIngredient.test(portion)) return false;
+            if (!creative) {
+                found.setAmount(found.getAmount() - 1);
+                player.getInventory().setItem(slot, found);
             }
         }
-        return null;
+        return true;
     }
 
     public static void setRecipeItem(ItemStack stack, Key recipeId, String recipeType, List<Key> actualIngredients, Key liquid) {
@@ -172,7 +174,7 @@ public final class RecipeUtils {
         if ("flex".equals(recipeType)) {
             Optional<FoodRecipeResult> res = FoodRecipeRegistry.instance()
                     .cookFlex(applianceType, actualIngredients,
-                            recipeLiquids.isEmpty() ? null : recipeLiquids.get(0));
+                            liquid != null ? liquid : recipeLiquids.isEmpty() ? null : recipeLiquids.get(0));
 
             if (res.isPresent()) {
                 FoodRecipeResult fr = res.get();

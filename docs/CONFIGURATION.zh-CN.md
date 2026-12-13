@@ -648,8 +648,9 @@ dish_carrier:
 ```yaml
 behaviors:
   - type: kaleidoscopecookery:cooking_pot
-    stir_fry_count: 6            # 出锅所需翻炒次数
-    cook_done_time: 200          # 出锅后多少 tick 进入烧焦阶段（-1 = 永不烧焦）
+    stir_fry_count: 3            # 配方可单独指定所需翻炒次数
+    cooking_time: 200            # 首次翻炒后需要加热的 tick 数，0 表示按次数直接出锅
+    cook_done_time: 800          # 出锅后多少 tick 进入烧焦阶段（-1 = 永不烧焦）
     burnt_to_charcoal_time: 400  # 烧焦后多少 tick 变成木炭
     animation_view_distance: 1   # 翻炒动画发包视距（区块）
     stir_fry_damage_chance: 0.25 # 每次翻炒磨损锅铲的概率（0 = 不磨损，创造模式恒不磨损）
@@ -669,6 +670,16 @@ behaviors:
     recipe_item_has_recipe: kaleidoscopecookery:recipe_item_has_recipe
     bowl_item: minecraft:bowl    # 只是默认盛具 每道菜实际用什么由配方的 carrier 决定
 ```
+
+默认从第一次翻炒开始加热 200 tick，离火暂停。时间到时，翻炒次数不足会得到 `failed_result_item`。在炉上再放 800 tick 会烧焦。若要沿用旧版的即时出锅节奏，可在炒锅行为中设置 `cooking_time: 0`、`stir_fry_count: 6` 和 `cook_done_time: 200`。
+
+#### 菜谱夹与投料
+
+菜谱夹用两根线、一个铁粒和三本书合成。左列从上到下是线、铁粒、线，右列放三本书。在玩家背包里用写好的菜谱右键菜谱夹即可存入，空光标右键从第一格取出。最多可以存 32 格，空白菜谱不能存入。
+
+主手拿菜谱夹对空左键，左键选中菜谱，右键或关闭菜单取消。右键厨架按选中的菜谱取料。在已加油、有热源的空炒锅或已加汤底的空高汤锅上右键可投料。缺少食材、用错厨具或汤底不匹配时保留背包里的食材。记录炒锅配方可以在放入食材后、首次翻炒前完成。
+
+冷切火腿片用四份冷肉炙无序合成，返还三个碗。手动升级旧内容包时，从 `recipe/generated_crafting_shapeless.yml` 移除旧条目 `cold_cut_ham_slices_from_cooked_pork_belly_bowl`。新条目由 `monster_meat.yml` 提供。香煎怪物肉用紫颂果和腐肉翻炒，拿碗盛出。九份香煎怪物肉可合成大力神火腿棒，摆放后可以分八口食用。
 
 ### 🔥 炉灶 `kaleidoscopecookery:stove`
 
@@ -708,7 +719,7 @@ behaviors:
 ```yaml
 behaviors:
   - type: kaleidoscopecookery:stockpot
-    cooking_time: 400            # 盖盖后多少 tick 炖煮完成
+    cooking_time: 300            # 盖盖后多少 tick 炖煮完成
     particle_interval: 20
     particle_count: 3
     animation_view_distance: 1
@@ -1177,7 +1188,7 @@ seasonings:                  # 只占位 不参与任何计算
 
 **等效食物**：配方 `perfect` 里照常写具体物品。开着这个开关时，写牛肉的菜用猪肉羊肉一样能做出来，且同组食材的数量**合并计算**——牛肉 1 块加猪肉 1 块，对只要 2 份红肉的配方来说就是刚好齐了。一个食材落在多个等效标签里时取 `equivalent_foods` 里**先声明**的那个。
 
-**调味品**：加进锅里只占一格，不进理想配比、不算杂料、不影响品质，也不参与选菜。
+**调味品**通常只占一格。若配方在 `perfect` 中明确写入糖等调味品，该食材也会参与选菜、计算配比和品质。例如拔丝土豆必须有糖，普通烤土豆仍可忽略额外调味。
 
 两类食材都**不需要**手动加进[下锅白名单](#ingredient-whitelist)：调味品进了表就能下锅；等效组里只要有一个成员已在白名单里（通常是被某条配方的 `perfect` 带进去的），整组都能下锅。所以给 `minecraft:egg` 加上棕蛋蓝蛋这种事，只改标签就够了，配方和白名单都不用动。
 
@@ -1232,8 +1243,10 @@ pot_flex_foods:
     result: minecraft:cooked_beef
     perfect:
       minecraft:beef: 1
-    stir_fry_count: 3                # 翻炒 3 次，不额外添加秒数门槛
+    stir_fry_count: 3                # 在炒锅设置的加热时间内翻炒至少 3 次
 ```
+
+高汤锅配方设置 `time_per_ingredient: true` 后，总时间为 `cooking_time` 乘以实际投入的食材件数。例如一份稻米煮 100 tick，九份煮 900 tick。默认按整锅计算。此选项只适用于 `stock_flex_foods`。
 
 茶壶的时间字段只控制**熬煮段**。投料后原有的 200 tick 准备段仍然存在；例如 `time: 47` 表示准备 200 tick，再熬煮 47 tick。断火、开盖、冷却等条件继续按各厨具原有规则处理，时间不是脱离这些条件的现实时间倒计时。
 
