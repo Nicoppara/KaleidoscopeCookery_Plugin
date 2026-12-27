@@ -46,7 +46,7 @@ public final class ChineseFoodModule implements KaleidoscopeModule {
                 .toList());
         host.context().recipeMenus().register(new net.kaleidoscope.lib.api.recipe.RecipeMenuService.Category(
                 "chinesefood:recipes", "国味配方", "kaleidoscopecookery.recipe.browse",
-                "kaleidoscope_chinesefood.admin", viewer -> previews.get()));
+                "", viewer -> previews.get()));
         host.context().own(new Festival(host));
         var shapes=new JarShape();
         host.context().registerListener(shapes);

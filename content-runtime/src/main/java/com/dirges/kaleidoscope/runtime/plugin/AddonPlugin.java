@@ -172,6 +172,10 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
             public void reload(net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent event){contentGeneration++;}
         });
         recipes = new RecipeBook(this);
+        boolean editableStations = Set.of("grilling", "tavern").contains(context().id());
+        if (editableStations) context().gui().register(new net.kaleidoscope.lib.api.gui.MenuSchema(context().id()+":result_editor",
+                "<dark_gray>配方管理 · 成品", 4, Map.of("current",List.of(4), "previous",List.of(11),
+                "result",List.of(13), "next",List.of(15), "cancel",List.of(27), "reset",List.of(30), "save",List.of(35))));
         var previews = RecipePreviews.catalog(context(), List.of());
         context().recipeMenus().register(new net.kaleidoscope.lib.api.recipe.RecipeMenuService.Category(
                 context().id()+":recipes", switch(context().id()) {
@@ -182,7 +186,7 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
                     default -> "酒馆配方";
                 },
                 namespace()+".recipe.browse",
-                namespace()+".admin",viewer->recipeEntries(previews.get())));
+                editableStations ? namespace()+".admin" : "",viewer->recipeEntries(previews.get())));
         effectProfiles = new EffectProfiles(this, legacySecondProfiles());
         CraftEngine.instance().packManager().registerConfigSectionParser(recipes);
         CraftEngine.instance().packManager().registerConfigSectionParser(effectProfiles);
@@ -284,7 +288,8 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
 
     private List<RecipeMenuService.Entry> recipeEntries(List<RecipeMenuService.Entry> previews) {
         List<RecipeMenuService.Entry> entries = new ArrayList<>(previews);
-        for (StationRecipe recipe : recipes.all()) {
+        var snapshot = recipes.all();
+        for (StationRecipe recipe : snapshot) {
             String method = switch (recipe.station()) {
                 case "shaker" -> "摇壶调酒";
                 case "grill" -> "烧烤架烤制";
@@ -300,11 +305,70 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
             if (recipe.station().equals("shaker") && containers.isEmpty()) {
                 containers = Set.of("kaleidoscope_tavern:empty_glassware");
             }
-            entries.add(recipeEntry(recipe.id(), method, recipe.ingredients(), containers,
-                    recipe.result(), recipe.count(), instructions));
+            var entry = recipeEntry(recipe.id(), method, recipe.ingredients(), containers,
+                    recipe.result(), recipe.count(), instructions);
+            if (com.dirges.kaleidoscope.runtime.recipe.StationOverrides.supported(recipe)) {
+                var preview = entry.preview();
+                entry = new RecipeMenuService.Entry(recipe.id(),
+                        p -> recipeIcon(recipe.result(), 1, List.of(method, recipe.id(), "原料 · "+recipe.ingredients().stream()
+                                .map(group -> group.stream().sorted().findFirst().orElse("?")).collect(java.util.stream.Collectors.joining(" + ")))), entry.browse(),
+                        p -> editResult(p, snapshot, recipe, recipe.result()), preview);
+            }
+            entries.add(entry);
         }
         entries.addAll(additionalRecipeEntries());
         return List.copyOf(entries);
+    }
+
+    private void editResult(Player player, List<StationRecipe> snapshot, StationRecipe recipe, String selected) {
+        if (!context().active() || !player.hasPermission(namespace()+".admin")) return;
+        var choices = recipes.overrides().choices(recipe);
+        int index = choices.indexOf(selected);
+        if (snapshot != recipes.all() || index < 0) {
+            player.closeInventory();
+            player.sendMessage("配方已更新，请重新打开管理菜单。");
+            return;
+        }
+        var window = context().gui().create(context().id()+":result_editor", player, Map.of());
+        window.item("current", recipeIcon(recipe.result(), 1, List.of("当前成品", recipe.id())), click -> {});
+        window.item("result", recipeIcon(selected, 1, List.of("新成品 "+(index+1)+" / "+choices.size(), selected)), click -> {});
+        var arrow = new ItemStack(org.bukkit.Material.ARROW);
+        window.item("previous", recipeLabel(arrow.clone(), "上一个成品", List.of()), click ->
+                editResult(player, snapshot, recipe, choices.get(Math.floorMod(index - 1, choices.size()))));
+        window.item("next", recipeLabel(arrow, "下一个成品", List.of()), click ->
+                editResult(player, snapshot, recipe, choices.get((index + 1) % choices.size())));
+        window.item("cancel", recipeLabel(new ItemStack(org.bukkit.Material.OAK_DOOR), "取消并返回", List.of()),
+                click -> player.performCommand("ksrecipes edit"));
+        window.item("reset", recipeLabel(new ItemStack(org.bukkit.Material.MILK_BUCKET), "恢复 CE 默认成品", List.of("点击立即恢复")),
+                click -> saveResult(player, snapshot, recipe, null));
+        window.item("save", recipeLabel(new ItemStack(org.bukkit.Material.LIME_DYE), "保存成品", List.of(selected)),
+                click -> saveResult(player, snapshot, recipe, selected));
+        window.open();
+    }
+
+    private void saveResult(Player player, List<StationRecipe> snapshot, StationRecipe recipe, String selected) {
+        if (!context().active() || !player.hasPermission(namespace()+".admin")) return;
+        if (selected != null && Items.create(selected, 1) == null) {
+            player.sendMessage("此成品当前不可用。");
+            return;
+        }
+        player.closeInventory();
+        var author = player.getUniqueId();
+        context().scheduler().async(() -> {
+            String message;
+            try {
+                recipes.overrides().save(snapshot, recipe, selected);
+                getLogger().info(author+" updated "+recipe.id()+" -> "+Objects.toString(selected, "CE default"));
+                message = "已保存配方 "+recipe.id()+"，新制作将使用更新后的成品。";
+            } catch (IllegalStateException stale) {
+                message = "配方已更新，本次修改未保存，请重新打开管理菜单。";
+            } catch (IOException | RuntimeException failure) {
+                getLogger().log(java.util.logging.Level.WARNING, "Cannot save "+recipe.id(), failure);
+                message = "配方保存失败，请查看控制台。";
+            }
+            String feedback = message;
+            context().scheduler().entity(player, () -> player.sendMessage(feedback), () -> {});
+        });
     }
 
     protected final RecipeMenuService.Entry recipeEntry(String id, String method, List<Set<String>> ingredients,

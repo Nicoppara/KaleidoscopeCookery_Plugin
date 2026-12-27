@@ -35,6 +35,11 @@ public final class SharedKitchenMenus {
     private SharedKitchenMenus() { }
     public static void register(ModuleContext owner) {
         context = owner;
+        owner.recipeMenus().register(new net.kaleidoscope.lib.api.recipe.RecipeMenuService.Category(
+                "cookery:recipes", "厨房配方", "kaleidoscopecookery.recipe.browse", "kaleidoscopecookery.recipe.edit",
+                player -> List.of(new net.kaleidoscope.lib.api.recipe.RecipeMenuService.Entry(
+                        "cookery:stations", p -> new ItemStack(Material.CAMPFIRE),
+                        p -> openHome(p, false), p -> openHome(p, true)))));
         owner.gui().register(KitchenHomeLayout.prepare(owner.dataDirectory(), template(MenuScreen.HOME_BROWSE)));
         owner.gui().register(new MenuSchema("cookery:home_edit", template(MenuScreen.HOME_EDIT), 3,
                 Map.of("appliances", List.of(10,11,12,13,14,15,16), "soup", List.of(21), "groups", List.of(23))));

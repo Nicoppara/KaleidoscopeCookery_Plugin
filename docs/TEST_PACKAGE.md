@@ -5,7 +5,7 @@
 1. 停服并备份旧模块设置和 `plugins/CraftEngine/resources/`。移走旧厨房、烧烤、酒馆三个独立插件 JAR。
 2. 将 ZIP 的 `plugins/` 复制到服务端根目录。唯一 Bukkit 入口是 `plugins/KaleidoscopeLib.jar`，三个模块 JAR 在 `plugins/KaleidoscopeLib/modules/`。
 3. 酒馆和烟火使用 content-packs 下的完整目录，放入 plugins/CraftEngine/resources。已有厨房包请按 content-pack-patches/kaleidoscopecookery/MIGRATION_OLD_PLUGIN.md 使用 tools/migrate_cookery_pack.py 生成独立副本，避免直接覆盖旧配置。
-4. 启动后检查 `/kaleidoscope modules`、`/kaleidoscope status`、`/kcstatus`、`/kg status`、`/kt status`。配方入口为 `/kcrecipe`、`/kg recipes`、`/kt recipes`。
+4. 启动后检查 `/kaleidoscope modules`、`/kaleidoscope status`、`/kcstatus`、`/kg status`、`/kt status`。配方入口为 `/ksrecipes`、`/kg recipes`、`/kt recipes`。
 5. Minecraft 26.2 玩家可将 `client-mods/` 里的 HUD 模组和同版本 Fabric API 放进客户端的 `mods/`。酒馆和烟火的特殊效果会显示在原版 HUD 和背包的药水效果列表里。资源包提供图标和译名。未安装 HUD 模组的玩家继续通过 BossBar 查看效果。
 
 配套模组从 1.1.0 起在客户端逐 tick 倒计时。服务端每 100 tick 校准一次，续时、扣时、等级变化和移除会立即同步。微醺时，模组按原版酒馆的三段波形让镜头左右侧倾。未安装模组时，服务端通过原版旋转包让视角左右摇晃，并伴随轻微的上下起伏。原版协议不支持镜头侧倾。升级时请移走旧版客户端模组。

@@ -56,7 +56,7 @@
 
 ## 迁移与客户端同步
 
-厨房的 `/kcrecipe` 与 `/kcfood` 保留。首次加载复制旧 `plugins/KaleidoscopeCookeryPlugin/` 中尚未存在的配置文件到 `plugins/KaleidoscopeLib/modules/cookery/`，保留原文件和既有持久化键。先移走独立厨房插件 JAR，再启动或加载厨房模块；同时存在会明确拒绝。完整 CE 厨房内容包仍由服主安装。请先在测试服使用，见迁移验收清单。
+Lib 统一注册 /ksrecipes 与 /ksrecipes edit。首次加载复制旧 `plugins/KaleidoscopeCookeryPlugin/` 中尚未存在的配置文件到 `plugins/KaleidoscopeLib/modules/cookery/`，保留原文件和既有持久化键。先移走独立厨房插件 JAR，再启动或加载厨房模块；同时存在会明确拒绝。完整 CE 厨房内容包仍由服主安装。请先在测试服使用，见迁移验收清单。
 
 需要客户端同步的加载会关闭打开的容器，让玩家短暂进入配置阶段，然后返回游戏，可能触发正常退出/加入事件。只有失败或超时时才断开受影响连接，避免一直停在配置页面。
 

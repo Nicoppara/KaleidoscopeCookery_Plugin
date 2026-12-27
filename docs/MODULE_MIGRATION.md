@@ -4,7 +4,7 @@
 
 | 模块 | 必需模块 | 已具备 |
 | --- | --- | --- |
-| cookery | 无 | 厨房玩法、九套 NMS、配方浏览编辑、`CookeryService`、`/kcrecipe`、`/kcfood`、`/kcstatus` |
+| cookery | 无 | 厨房玩法、九套 NMS、配方浏览编辑、`CookeryService`、`/ksrecipes`、`/kcstatus` |
 | grilling | cookery | 烧烤架、串签、调味、原生油、花椒生成、厨房联动、`/kg`、`/kgrack` |
 | tavern | cookery | 压汁、酿造、调酒、容器、家具、灯串、葡萄生成、配方解锁、`/kt` |
 

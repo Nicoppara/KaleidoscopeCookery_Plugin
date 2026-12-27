@@ -19,11 +19,14 @@ public final class RecipeBook extends RetainingSectionParser implements Listener
     private final LoadingStage stage;
     private final Map<Key, StationRecipe> pending = new LinkedHashMap<>();
     private boolean failed;
-    private volatile List<StationRecipe> recipes = List.of();
+    private final StationOverrides overrides;
+    public StationOverrides overrides() { return overrides; }
     private volatile List<StationRecipe> sources = List.of();
 
     public RecipeBook(AddonPlugin plugin) {
         this.plugin = plugin;
+        try { overrides = new StationOverrides(plugin.context().dataDirectory()); }
+        catch (java.io.IOException failure) { throw new java.io.UncheckedIOException(failure); }
         this.stage = new LoadingStage(plugin.namespace() + " workstation recipes");
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(plugin,this);
     }
@@ -49,7 +52,7 @@ public final class RecipeBook extends RetainingSectionParser implements Listener
     }
 
     @Override public void postProcess() {
-        if (!failed) {var source=List.copyOf(pending.values());var resolved=resolve(source);sources=source;recipes=resolved;}
+        if (!failed) {var source=List.copyOf(pending.values());var resolved=resolve(source);sources=source;overrides.publish(resolved);}
         else plugin.getLogger().warning("CE recipe reload failed; retaining previous workstation recipes.");
     }
     private static List<StationRecipe> resolve(List<StationRecipe> source) {
@@ -61,18 +64,18 @@ public final class RecipeBook extends RetainingSectionParser implements Listener
     @EventHandler(priority=EventPriority.MONITOR)
     public void nativeReload(ServerResourcesReloadedEvent event) {
         if(CraftEngine.instance().isReloading())return;
-        try{recipes=resolve(sources);}catch(RuntimeException error){plugin.getLogger().log(java.util.logging.Level.WARNING,"Workstation tags failed to reload; previous recipes retained",error);}
+        try{overrides.publish(resolve(sources));}catch(RuntimeException error){plugin.getLogger().log(java.util.logging.Level.WARNING,"Workstation tags failed to reload; previous recipes retained",error);}
     }
 
-    public List<StationRecipe> all() { return recipes; }
+    public List<StationRecipe> all() { return overrides.all(); }
 
     public StationRecipe match(String station, List<String> items) {
-        return recipes.stream().filter(recipe -> recipe.station().equals(station) && recipe.matches(items))
+        return all().stream().filter(recipe -> recipe.station().equals(station) && recipe.matches(items))
                 .sorted(Comparator.comparingInt(recipe -> recipe.ingredients().stream().mapToInt(Set::size).sum()))
                 .findFirst().orElse(null);
     }
 
     public boolean accepts(String station, String item) {
-        return recipes.stream().anyMatch(recipe -> recipe.station().equals(station) && recipe.accepts(item));
+        return all().stream().anyMatch(recipe -> recipe.station().equals(station) && recipe.accepts(item));
     }
 }

@@ -1,4 +1,4 @@
-"""Build /kcfood menu data from the shipped 26.2 CraftEngine packs."""
+"""Build /ksrecipes menu data from the shipped 26.2 CraftEngine packs."""
 import argparse
 import json
 from pathlib import Path

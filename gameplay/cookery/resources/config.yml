@@ -13,7 +13,7 @@ advancements:
   enabled: true
   disabled: []
 
-# 食谱菜单外观（/kcrecipe 打开的那套界面）
+# 食谱菜单外观（/ksrecipes 打开的那套界面）
 # 下面所有项都可以整段删掉或留空，删掉即使用内置默认值。
 # 改完执行 /ce reload all 即可生效，不用重启。
 # 注意：如果有插件通过 API 设置了同一项，以插件设置的为准，这里的值不会覆盖它。
