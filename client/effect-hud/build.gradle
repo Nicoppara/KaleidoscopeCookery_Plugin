@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.13'
 }
 
-version = '1.7.4'
+version = '1.7.5'
 def minecraftVersion = '26.2'
 
 repositories {
@@ -31,7 +31,7 @@ sourceSets.main.java {
     include 'net/kaleidoscope/lib/api/client/OilSection.java'
     include 'net/kaleidoscope/lib/api/client/FriendsDrinkPacket.java'
     srcDir rootProject.file('KaleidoscopeLib-Bukkit/api/src/main/java')
-    include 'net/kaleidoscope/client/**', 'net/kaleidoscope/lib/api/client/EffectHudPacket.java', 'net/kaleidoscope/lib/api/client/FastBlockRender.java'
+    include 'net/kaleidoscope/lib/api/client/ClientProtocol.java', 'net/kaleidoscope/client/**', 'net/kaleidoscope/lib/api/client/EffectHudPacket.java', 'net/kaleidoscope/lib/api/client/FastBlockRender.java'
     include 'net/kaleidoscope/lib/api/client/TipsyMotion.java', 'net/kaleidoscope/lib/api/client/PreviewPacket.java'
 }
 

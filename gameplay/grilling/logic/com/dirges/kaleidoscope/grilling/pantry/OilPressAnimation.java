@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.grilling.pantry;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
@@ -27,7 +29,7 @@ public final class OilPressAnimation {
     }
 
     private static void send(org.bukkit.plugin.Plugin owner, Player viewer, net.kaleidoscope.lib.api.client.ClientPayload packet, org.bukkit.Location hit) {
-        if(viewer.getListeningPluginChannels().contains(CHANNEL))
+        if(ClientProtocol.supports(viewer.getListeningPluginChannels(), CHANNEL))
             net.kaleidoscope.lib.api.client.ClientPayloads.send(owner,viewer,packet);
         else viewer.spawnParticle(org.bukkit.Particle.CRIT,hit,5,.12,.1,.12,.035);
     }

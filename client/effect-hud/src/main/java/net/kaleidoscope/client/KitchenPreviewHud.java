@@ -6,7 +6,6 @@ import java.util.*;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.*;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.kaleidoscope.lib.api.client.PreviewPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -14,19 +13,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.*;
 
 final class KitchenPreviewHud {
-    private record Payload(byte[] bytes) implements CustomPacketPayload {
-        static final Type<Payload> ID=new Type<>(Identifier.parse(PreviewPacket.CHANNEL));
-        public Type<Payload> type(){return ID;}
-    }
     record Slot(ItemStack icon, String name, String decoration, String amount) {
         static Slot from(PreviewPacket.Row row) {
             var key=Identifier.tryParse(row.material());
@@ -126,25 +118,17 @@ final class KitchenPreviewHud {
 
     static void invalidateResources() { preview.invalidateResources(); }
 
+    static void receive(byte[] data) {
+        try {
+            if (target==null || level!=Minecraft.getInstance().level || !preview.accept(data,token)) return;
+            age=0;
+            if(preview.title().isEmpty())wait=40;
+        } catch (IOException ignored) { clear(); }
+    }
     static void register() {
-        StreamCodec<RegistryFriendlyByteBuf,Payload> codec=StreamCodec.of((buf,p)->buf.writeBytes(p.bytes),buf->{
-            if(buf.readableBytes()>PreviewPacket.LIMIT) throw new IllegalArgumentException("Oversized kitchen preview");
-            byte[] bytes=new byte[buf.readableBytes()];
-            buf.readBytes(bytes);
-            return new Payload(bytes);
-        });
-        PayloadTypeRegistry.clientboundPlay().register(Payload.ID,codec);
-        PayloadTypeRegistry.serverboundPlay().register(Payload.ID,codec);
-        ClientPlayNetworking.registerGlobalReceiver(Payload.ID,(msg,ctx)->{
-            try {
-                if(target==null || level!=ctx.client().level || !preview.accept(msg.bytes, token)) return;
-                age=0;
-                if(preview.title().isEmpty()) wait=40;
-            } catch(IOException ignored) { clear(); }
-        });
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->clear());
         ClientTickEvents.END_CLIENT_TICK.register(KitchenPreviewHud::tick);
-        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR,Payload.ID.id(),(graphics,delta)->draw(graphics));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR,Identifier.parse(PreviewPacket.CHANNEL),(graphics,delta)->draw(graphics));
     }
     private static void clear() {
         target=null;
@@ -158,7 +142,7 @@ final class KitchenPreviewHud {
     }
     private static void tick(Minecraft client) {
         var pos=aim(client);
-        if(pos==null || client.level==null || client.player==null || !ClientPlayNetworking.canSend(Payload.ID)) {
+        if(pos==null || client.level==null || client.player==null || !FabricPlay.canSend(PreviewPacket.CHANNEL)) {
             if(target!=null) clear();
             return;
         }
@@ -173,8 +157,8 @@ final class KitchenPreviewHud {
         if (age <= 25) age++;
         if(--wait>0) return;
         wait=6;
-        ClientPlayNetworking.send(new Payload(ByteBuffer.allocate(20).putLong(token)
-                .putInt(pos.getX()).putInt(pos.getY()).putInt(pos.getZ()).array()));
+        FabricPlay.send(PreviewPacket.CHANNEL,ByteBuffer.allocate(20).putLong(token)
+                .putInt(pos.getX()).putInt(pos.getY()).putInt(pos.getZ()).array());
     }
     private static void draw(GuiGraphicsExtractor g) {
         var client=Minecraft.getInstance();

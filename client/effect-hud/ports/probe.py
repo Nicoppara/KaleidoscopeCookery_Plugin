@@ -25,7 +25,7 @@ def probe(v, named):
                     z.writestr(name, nz.read(name))
             z.writestr(
                 "fabric.mod.json",
-                json.dumps(dict(id=ident, schemaVersion=1, version="1.7.4", mixins=[config])),
+                json.dumps(dict(id=ident, schemaVersion=1, version="1.7.5", mixins=[config])),
             )
     else:
         shutil.copyfile(jarpath(v, "fabric"), pathmod)

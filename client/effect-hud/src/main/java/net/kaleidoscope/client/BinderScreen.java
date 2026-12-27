@@ -2,34 +2,16 @@ package net.kaleidoscope.client;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
 final class BinderScreen extends Screen {
-    private record Packet(byte[] data) implements CustomPacketPayload {
-        static final Type<Packet> ID = new Type<>(Identifier.parse("kaleidoscope:binder"));
-        public Type<Packet> type() { return ID; }
-    }
-    static void register() {
-        StreamCodec<RegistryFriendlyByteBuf,Packet> codec = StreamCodec.of((buf,msg)->buf.writeBytes(msg.data), buf->{
-            if (buf.readableBytes()>8192) throw new IllegalArgumentException("Oversized binder");
-            byte[] data = new byte[buf.readableBytes()];
-            buf.readBytes(data);
-            return new Packet(data);
-        });
-        PayloadTypeRegistry.clientboundPlay().register(Packet.ID,codec);
-        PayloadTypeRegistry.serverboundPlay().register(Packet.ID,codec);
-        ClientPlayNetworking.registerGlobalReceiver(Packet.ID,(msg,ctx)->{
-            var bytes=ByteBuffer.wrap(msg.data);
-            if(bytes.remaining()<10 || ctx.client().gui.screen()!=null)return;
+    static void receive(byte[] data){
+            var bytes=ByteBuffer.wrap(data);
+            if(bytes.remaining()<10 || net.minecraft.client.Minecraft.getInstance().gui.screen()!=null)return;
             long token=bytes.getLong();
             int index=bytes.get(), count=bytes.get();
             if(index<0 || index>=count || count>32)return;
@@ -38,7 +20,7 @@ final class BinderScreen extends Screen {
                 if(!bytes.hasRemaining())return;
                 int length=Byte.toUnsignedInt(bytes.get());
                 if(length>bytes.remaining())return;
-                names[i]=new String(msg.data,bytes.position(),length,StandardCharsets.UTF_8);
+                names[i]=new String(data,bytes.position(),length,StandardCharsets.UTF_8);
                 if(names[i].startsWith("@")) names[i]=Component.translatable(names[i].substring(1)).getString();
                 bytes.position(bytes.position()+length);
             }
@@ -60,8 +42,7 @@ final class BinderScreen extends Screen {
                 }
                 screen.icons[i]=icon;
             }
-            ctx.client().gui.setScreen(screen);
-        });
+            net.minecraft.client.Minecraft.getInstance().gui.setScreen(screen);
     }
     private final long token;
     private final String[] names;
@@ -81,8 +62,8 @@ final class BinderScreen extends Screen {
         return true;
     }
     @Override public boolean mouseClicked(MouseButtonEvent event,boolean twice){
-        if(event.button()==0 && ClientPlayNetworking.canSend(Packet.ID))
-            ClientPlayNetworking.send(new Packet(ByteBuffer.allocate(9).putLong(token).put((byte)index).array()));
+        if(event.button()==0 && FabricPlay.canSend("kaleidoscope:binder"))
+            FabricPlay.send("kaleidoscope:binder",ByteBuffer.allocate(9).putLong(token).put((byte)index).array());
         onClose();
         return true;
     }

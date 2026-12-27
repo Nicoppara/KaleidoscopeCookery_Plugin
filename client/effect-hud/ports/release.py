@@ -71,7 +71,7 @@ subprocess.run(
 subprocess.run([java / "java", "-cp", os.pathsep.join(asm + [str(cache)]), "Links", *args], check=True)
 groups["all"] = sum(groups.values(), [])
 for loader, files in groups.items():
-    out = dist / f"KaleidoscopeEffectHud-1.7.4-{loader}.zip"
+    out = dist / f"KaleidoscopeEffectHud-1.7.5-{loader}.zip"
     with zipfile.ZipFile(out, "w", 8) as z:
         for f in files:
             z.write(f, f.relative_to(output).as_posix())

@@ -24,7 +24,7 @@ def sources(v):
     files = {
         p.stem: p.read_text(encoding="utf8")
         for p in src.rglob("*.java")
-        if not p.stem.startswith(("BlockDisplay", "Oil", "FastBlock"))
+        if not p.stem.startswith(("BlockDisplay", "Oil", "FastBlock", "FabricPlay"))
     }
     for name in ["DecoderMixin", "TickMixin", "PlayChannels"]:
         files[name] = (base / (name + ".java")).read_text().replace("PLAY_PAYLOAD_ID", str(index))
@@ -37,7 +37,7 @@ def sources(v):
     s = cut(
         s,
         "    @Override public void onInitializeClient",
-        "    private static void receive",
+        "    static void receive",
         """    public static void tick(Minecraft client) {
         Visuals.tick(client);
         KitchenPreviewHud.tick(client);
@@ -54,7 +54,7 @@ def sources(v):
         dirty = false;
     }
 """,
-    ).replace("private static void receive", "static void receive")
+    ).replace("static void receive", "static void receive")
     if n < 5:
         s = cut(
             s,
@@ -68,50 +68,15 @@ def sources(v):
     if n < 6:
         s = s.replace('id.withPrefix("mob_effect/")', "id").replace('"mob_effect/luck"', '"luck"')
     files["EffectHudClient"] = s
-    s = cut(files["KitchenPreviewHud"], "    private record Payload", "    record Slot")
-    s = cut(
-        s,
-        "    static void register()",
-        "    private static void clear()",
-        """    static void receive(byte[] data) {
-        try {
-            if (target==null || level!=Minecraft.getInstance().level || !preview.accept(data,token)) return;
-            age=0;
-            if(preview.title().isEmpty())wait=40;
-        } catch (IOException ignored) { clear(); }
-    }
-""",
-    )
     files["KitchenPreviewHud"] = (
-        s.replace("final class KitchenPreviewHud", "public final class KitchenPreviewHud")
+        cut(files["KitchenPreviewHud"], "    static void register()", "    private static void clear()")
+        .replace("final class KitchenPreviewHud", "public final class KitchenPreviewHud")
         .replace("private static void draw", "public static void draw")
         .replace("private static void clear", "static void clear")
         .replace("private static void tick", "static void tick")
-        .replace(
-            "ClientPlayNetworking.canSend(Payload.ID)", "PlayChannels.canSend(PreviewPacket.CHANNEL)"
-        )
-        .replace("ClientPlayNetworking.send(new Payload(", "PlayChannels.send(PreviewPacket.CHANNEL,")
-        .replace(".array()));", ".array());")
+        .replace("FabricPlay.", "PlayChannels.")
     )
-    s = cut(
-        files["BinderScreen"],
-        "    private record Packet",
-        "            var bytes=ByteBuffer",
-        """    static void receive(byte[] data){
-""",
-    )
-    s = cut(
-        s, "        });\n    }\n    private final long token", "    private final long token", "    }\n"
-    )
-    s = (
-        s.replace("msg.data", "data")
-        .replace("ctx.client()", "net.minecraft.client.Minecraft.getInstance()")
-        .replace(
-            "ClientPlayNetworking.canSend(Packet.ID)", 'PlayChannels.canSend("kaleidoscope:binder")'
-        )
-        .replace("ClientPlayNetworking.send(new Packet(", 'PlayChannels.send("kaleidoscope:binder",')
-        .replace(".array()));", ".array());")
-    )
+    s = files["BinderScreen"].replace("FabricPlay.", "PlayChannels.")
     if n < 9:
         s = (
             s.replace("import net.minecraft.client.input.MouseButtonEvent;", "")
@@ -130,24 +95,7 @@ def sources(v):
         )
     files["BinderScreen"] = s
     s = cut(
-        files["FriendsDrinkClient"],
-        "    private record Update",
-        "    private static final IntOpenHashSet",
-    )
-    files["FriendsDrinkClient"] = cut(
-        s,
-        "    static void register()",
-        "    private static void useLevel",
-        """    static void receive(FriendsDrinkPacket snapshot) {
-        useLevel(Minecraft.getInstance());
-        sources=snapshot.targets();
-        received=tick;
-    }
-""",
-    )
-    s = cut(files["Visuals"], "    private record Cue", "    private record State")
-    s = cut(
-        s,
+        files["Visuals"],
         "    static void register()",
         "            if(world!=client.level)",
         """    static void clear(){reset(null);paintings=0;}
@@ -156,20 +104,7 @@ def sources(v):
     ).replace(
         "        });\n    }\n    private static void reset", "    }\n    private static void reset"
     )
-    files["Visuals"] = cut(
-        s,
-        "    private static void bind",
-        "    private static void receive",
-        """    static void message(String path,byte[] data){
-        switch(path){
-            case "painting_shapes/v1" -> receive(Kind.PAINT,data);
-            case "skewer_eating/v1" -> receive(Kind.EAT,data);
-            case "oil_press_strike/v2" -> receive(Kind.PRESS,data);
-            case "numb_crosshair/self_v1" -> receive(Kind.NUMB,data);
-        }
-    }
-""",
-    )
+    files["Visuals"] = s
     s = (
         files["HudMixin"]
         .replace("gui.Hud;", f"gui.{gui};")

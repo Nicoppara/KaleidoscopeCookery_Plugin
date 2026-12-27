@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.worldliquor.consumption;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import com.dirges.kaleidoscope.runtime.plugin.AddonPlugin;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.util.*;
@@ -41,16 +43,16 @@ final class FriendsDrinkSync implements Listener, AutoCloseable {
         plugin.context().registerListener(this);
         // Also cover a module restart while the connection remains open.
         for (var player : Bukkit.getOnlinePlayers()) ModuleTasks.entity(player).run(plugin, task -> {
-            if (!closed && player.getListeningPluginChannels().contains(CHANNEL)) viewers.add(player.getUniqueId());
+            if (!closed && ClientProtocol.supports(player.getListeningPluginChannels(), CHANNEL)) viewers.add(player.getUniqueId());
         }, null);
         heartbeat = ModuleTasks.global().runAtFixedRate(plugin, task -> publish(), PERIOD, PERIOD);
     }
 
     @EventHandler public void subscribe(PlayerRegisterChannelEvent event) {
-        if (CHANNEL.equals(event.getChannel())) viewers.add(event.getPlayer().getUniqueId());
+        if (ClientProtocol.multiplexed(event.getChannel())) viewers.add(event.getPlayer().getUniqueId());
     }
     @EventHandler public void unsubscribe(PlayerUnregisterChannelEvent event) {
-        if (CHANNEL.equals(event.getChannel())) forget(event.getPlayer().getUniqueId());
+        if (ClientProtocol.multiplexed(event.getChannel())) forget(event.getPlayer().getUniqueId());
     }
     @EventHandler public void quit(PlayerQuitEvent event) { forget(event.getPlayer().getUniqueId()); }
     private void forget(UUID viewer) { viewers.remove(viewer); populated.remove(viewer); }
@@ -81,7 +83,7 @@ final class FriendsDrinkSync implements Listener, AutoCloseable {
     }
 
     private void deliver(Player player, List<Source> snapshot) {
-        if (closed || !player.isOnline() || !player.getListeningPluginChannels().contains(CHANNEL)) return;
+        if (closed || !player.isOnline() || !ClientProtocol.supports(player.getListeningPluginChannels(), CHANNEL)) return;
         var viewer = player.getUniqueId();
         var at = player.getLocation();
         var world = player.getWorld().getUID();

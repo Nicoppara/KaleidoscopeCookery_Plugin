@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.grilling.consumption;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -29,7 +31,7 @@ final class NumbProjection implements AutoCloseable {
     }
 
     void tick(Player actor,int tick) {
-        if(actor.getListeningPluginChannels().contains(CHANNEL)) {
+        if(ClientProtocol.supports(actor.getListeningPluginChannels(), CHANNEL)) {
             if(tick%30==0)update(actor,true,true);
             return;
         }
@@ -47,7 +49,7 @@ final class NumbProjection implements AutoCloseable {
     synchronized void departed(Player actor) { active.remove(actor.getUniqueId(), actor); }
 
     private void send(Player actor, net.kaleidoscope.lib.api.client.ClientPayload packet) {
-        if(actor.getListeningPluginChannels().contains(CHANNEL)) net.kaleidoscope.lib.api.client.ClientPayloads.send(owner,actor,packet);
+        if(ClientProtocol.supports(actor.getListeningPluginChannels(), CHANNEL)) net.kaleidoscope.lib.api.client.ClientPayloads.send(owner,actor,packet);
     }
 
     @Override public synchronized void close() {

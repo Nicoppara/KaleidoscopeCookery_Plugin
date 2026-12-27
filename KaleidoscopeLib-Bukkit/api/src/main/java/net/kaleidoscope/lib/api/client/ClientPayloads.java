@@ -10,10 +10,12 @@ public final class ClientPayloads {
         if(owner instanceof net.kaleidoscope.lib.api.runtime.ModulePlugin module)owner=module.owner();
         // Bukkit disables the host before invoking module shutdown callbacks.
         if(!owner.isEnabled() || !player.isOnline())return;
+        String channel = ClientProtocol.transport(player.getListeningPluginChannels(), payload.channel());
+        if (channel == null) return;
         var messenger=owner.getServer().getMessenger();
-        if(!messenger.isOutgoingChannelRegistered(owner,payload.channel()))synchronized(ClientPayloads.class){
-            if(!messenger.isOutgoingChannelRegistered(owner,payload.channel()))messenger.registerOutgoingPluginChannel(owner,payload.channel());
+        if(!messenger.isOutgoingChannelRegistered(owner,channel))synchronized(ClientPayloads.class){
+            if(!messenger.isOutgoingChannelRegistered(owner,channel))messenger.registerOutgoingPluginChannel(owner,channel);
         }
-        if(owner.isEnabled())player.sendPluginMessage(owner,payload.channel(),payload.bytes());
+        if(owner.isEnabled())player.sendPluginMessage(owner,channel,ClientProtocol.encode(payload.channel(),payload.bytes()));
     }
 }

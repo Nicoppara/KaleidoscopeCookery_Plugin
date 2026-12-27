@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.nio.ByteBuffer;
@@ -103,11 +105,12 @@ public final class KitchenPreview implements StationPreview.Output {
         public Channel(Plugin owner) {
             this.owner=owner;
             var messenger=owner.getServer().getMessenger();
-            messenger.registerIncomingPluginChannel(owner,PreviewPacket.CHANNEL,this);
-            messenger.registerOutgoingPluginChannel(owner,PreviewPacket.CHANNEL);
+            for (String wire : java.util.List.of(ClientProtocol.BASIC, ClientProtocol.FULL))
+                messenger.registerIncomingPluginChannel(owner, wire, this);
         }
-        @Override public void onPluginMessageReceived(String channel,Player player,byte[] request) {
-            if(request.length!=20 || !channel.equals(PreviewPacket.CHANNEL) || !owner.isEnabled()
+        @Override public void onPluginMessageReceived(String channel,Player player,byte[] frame) {
+            byte[] request = ClientProtocol.request(channel, PreviewPacket.CHANNEL, frame);
+            if(request == null || !owner.isEnabled()
                     || !Bukkit.isOwnedByCurrentRegion(player) || !player.isOnline()) return;
             var id=player.getUniqueId();
             long now=System.nanoTime();
@@ -127,7 +130,8 @@ public final class KitchenPreview implements StationPreview.Output {
             String title=hit!=null && hit.getX()==x && hit.getY()==y && hit.getZ()==z
                     ? view.inspect(player,new BlockPos(x,y,z)) : "";
             try {
-                player.sendPluginMessage(owner,channel,new PreviewPacket(token,title,view.rows).encode());
+                net.kaleidoscope.lib.api.client.ClientPayloads.send(owner, player,
+                    new net.kaleidoscope.lib.api.client.ClientPayload(PreviewPacket.CHANNEL, new PreviewPacket(token,title,view.rows).encode()));
             } catch(java.io.IOException ignored) { /* Oversized metadata must not interrupt gameplay. */ }
         }
         @EventHandler public void quit(org.bukkit.event.player.PlayerQuitEvent event) {
@@ -135,8 +139,8 @@ public final class KitchenPreview implements StationPreview.Output {
         }
         @Override public void close() {
             var messenger=owner.getServer().getMessenger();
-            messenger.unregisterIncomingPluginChannel(owner,PreviewPacket.CHANNEL,this);
-            messenger.unregisterOutgoingPluginChannel(owner,PreviewPacket.CHANNEL);
+            for (String wire : java.util.List.of(ClientProtocol.BASIC, ClientProtocol.FULL))
+                messenger.unregisterIncomingPluginChannel(owner, wire, this);
             last.clear();
         }
     }

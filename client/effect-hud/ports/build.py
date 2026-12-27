@@ -30,7 +30,7 @@ def compile_version(v):
         args.append(file)
     args.extend(
         api / (name + ".java")
-        for name in ("EffectHudPacket", "TipsyMotion", "FriendsDrinkPacket", "PreviewPacket")
+        for name in ("EffectHudPacket", "TipsyMotion", "FriendsDrinkPacket", "PreviewPacket", "ClientProtocol")
     )
     classes = d / "classes"
     classes.mkdir(exist_ok=True)

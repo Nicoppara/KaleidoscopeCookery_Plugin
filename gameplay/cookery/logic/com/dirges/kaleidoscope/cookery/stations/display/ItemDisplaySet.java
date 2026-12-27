@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.cookery.stations.display;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacketProxy;
@@ -142,7 +144,7 @@ public final class ItemDisplaySet {
 
     private boolean hideFallback(Player player){
         return previewFallback>=0 && player.platformPlayer() instanceof org.bukkit.entity.Player viewer
-                && viewer.getListeningPluginChannels().contains(net.kaleidoscope.lib.api.client.PreviewPacket.CHANNEL);
+                && ClientProtocol.supports(viewer.getListeningPluginChannels(), net.kaleidoscope.lib.api.client.PreviewPacket.CHANNEL);
     }
 
     public void show(Player player) {

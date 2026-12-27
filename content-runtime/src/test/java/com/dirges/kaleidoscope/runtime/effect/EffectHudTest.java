@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.runtime.effect;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import com.dirges.kaleidoscope.runtime.plugin.AddonPlugin;
 import java.util.*;
 import net.kaleidoscope.lib.api.client.*;
@@ -90,7 +92,7 @@ class EffectHudTest {
             verify(player).showBossBar(capture.capture());
             String json = GsonComponentSerializer.gson().serialize(capture.getValue().name());
             assertEquals(1, json.split("0:10", -1).length - 1);
-            when(player.getListeningPluginChannels()).thenReturn(Set.of(EffectHudPacket.CAMERA_CHANNEL));
+            when(player.getListeningPluginChannels()).thenReturn(Set.of(ClientProtocol.BASIC));
             firstHud.update(player, effects, null);
             secondHud.update(player, effects, null);
             verify(player).hideBossBar(same(capture.getValue()));
@@ -111,7 +113,7 @@ class EffectHudTest {
         when(player.getUniqueId()).thenReturn(UUID.randomUUID());
         var effects = mock(LivingEffects.class);
         when(effects.durations(player)).thenReturn(Map.of(TipsyMotion.EFFECT, 500));
-        var channels = new HashSet<>(Set.of(EffectHudPacket.CHANNEL));
+        var channels = Set.of(ClientProtocol.FULL);
         when(player.getListeningPluginChannels()).thenReturn(channels);
         var packets = new ArrayList<ClientPayload>();
         try (var bukkit = mockStatic(Bukkit.class);
@@ -124,29 +126,23 @@ class EffectHudTest {
             });
             hud.update(player, effects, null);
             hud.heartbeat(player, effects, null);
-            assertEquals(2, packets.size());
-            assertEquals(EffectHudPacket.CHANNEL, packets.getFirst().channel());
-            assertNull(EffectHudPacket.decode(packets.getFirst().bytes()).serverTick());
-            assertFalse(hud.clientCamera(player));
-
-            channels.add(EffectHudPacket.TIMED_CHANNEL);
-            hud.update(player, effects, null);
+            assertEquals(1, packets.size());
             assertTrue(hud.clientCamera(player));
             for (int tick = 20; tick <= 100; tick += 20) {
                 when(player.getTicksLived()).thenReturn(tick);
                 hud.heartbeat(player, effects, null);
             }
-            assertEquals(4, packets.size());
-            assertEquals(EffectHudPacket.TIMED_CHANNEL, packets.getLast().channel());
-            assertEquals(100, EffectHudPacket.decode(packets.getLast().bytes(), true).serverTick());
+            assertEquals(2, packets.size());
+            assertEquals(EffectHudPacket.CAMERA_CHANNEL, packets.getLast().channel());
+            assertEquals(100, EffectHudPacket.decode(packets.getLast().bytes(), EffectHudPacket.CAMERA_CHANNEL).serverTick());
 
             when(effects.durations(player)).thenReturn(Map.of(TipsyMotion.EFFECT, 1200));
             hud.update(player, effects, null);
-            assertEquals(1200, EffectHudPacket.decode(packets.getLast().bytes(), true).effects().getFirst().ticks());
+            assertEquals(1200, EffectHudPacket.decode(packets.getLast().bytes(), EffectHudPacket.CAMERA_CHANNEL).effects().getFirst().ticks());
             when(effects.durations(player)).thenReturn(Map.of());
             hud.update(player, effects, null);
-            assertEquals(6, packets.size());
-            assertTrue(EffectHudPacket.decode(packets.getLast().bytes(), true).effects().isEmpty());
+            assertEquals(4, packets.size());
+            assertTrue(EffectHudPacket.decode(packets.getLast().bytes(), EffectHudPacket.CAMERA_CHANNEL).effects().isEmpty());
             assertFalse(hud.clientCamera(player));
         }
     }
@@ -162,8 +158,7 @@ class EffectHudTest {
         var player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(UUID.randomUUID());
         when(player.isOnline()).thenReturn(true);
-        when(player.getListeningPluginChannels()).thenReturn(Set.of(EffectHudPacket.CHANNEL,
-                EffectHudPacket.TIMED_CHANNEL, EffectHudPacket.CAMERA_CHANNEL));
+        when(player.getListeningPluginChannels()).thenReturn(Set.of(ClientProtocol.BASIC));
         var effects = mock(LivingEffects.class);
         when(effects.durations(player)).thenReturn(Map.of(TipsyMotion.EFFECT, 300));
         var sent = new ArrayList<ClientPayload>();

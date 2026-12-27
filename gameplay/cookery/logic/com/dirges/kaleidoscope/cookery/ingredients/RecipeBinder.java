@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.cookery.ingredients;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import java.util.*;
 import com.dirges.kaleidoscope.cookery.interaction.RecipeUtils;
 import net.kyori.adventure.text.Component;
@@ -22,20 +24,21 @@ public final class RecipeBinder implements Listener, org.bukkit.plugin.messaging
     public RecipeBinder(org.bukkit.plugin.Plugin owner) {
         this.owner = owner;
         var messenger = owner.getServer().getMessenger();
-        messenger.registerIncomingPluginChannel(owner, CHANNEL, this);
-        messenger.registerOutgoingPluginChannel(owner, CHANNEL);
+        for (String wire : java.util.List.of(ClientProtocol.BASIC, ClientProtocol.FULL))
+                messenger.registerIncomingPluginChannel(owner, wire, this);
     }
     public void close() {
         var messenger = owner.getServer().getMessenger();
-        messenger.unregisterIncomingPluginChannel(owner, CHANNEL, this);
-        messenger.unregisterOutgoingPluginChannel(owner, CHANNEL);
+        for (String wire : java.util.List.of(ClientProtocol.BASIC, ClientProtocol.FULL))
+                messenger.unregisterIncomingPluginChannel(owner, wire, this);
         sessions.clear();
     }
     @EventHandler public void quit(org.bukkit.event.player.PlayerQuitEvent event) {
         sessions.remove(event.getPlayer().getUniqueId());
     }
-    @Override public void onPluginMessageReceived(String channel, org.bukkit.entity.Player player, byte[] bytes) {
-        if (!CHANNEL.equals(channel) || bytes.length != 9 || !org.bukkit.Bukkit.isOwnedByCurrentRegion(player)) return;
+    @Override public void onPluginMessageReceived(String channel, org.bukkit.entity.Player player, byte[] frame) {
+            byte[] bytes = ClientProtocol.request(channel, CHANNEL, frame);
+        if (bytes == null || !org.bukkit.Bukkit.isOwnedByCurrentRegion(player)) return;
         var data = java.nio.ByteBuffer.wrap(bytes);
         var session = sessions.get(player.getUniqueId());
         if (session == null || data.getLong() != session.token || System.nanoTime() > session.expiry
@@ -80,7 +83,8 @@ public final class RecipeBinder implements Listener, org.bukkit.plugin.messaging
         }
         sessions.put(player.getUniqueId(), new Session(token, System.nanoTime()+60_000_000_000L,
                 player.getInventory().getHeldItemSlot(), held.clone()));
-        player.sendPluginMessage(owner, CHANNEL, Arrays.copyOf(data.array(), data.position()));
+        net.kaleidoscope.lib.api.client.ClientPayloads.send(owner, player,
+                    new net.kaleidoscope.lib.api.client.ClientPayload(CHANNEL, Arrays.copyOf(data.array(), data.position())));
     }
 
     private static final String ID = "kaleidoscopecookery:recipe_binder";
@@ -183,7 +187,7 @@ public final class RecipeBinder implements Listener, org.bukkit.plugin.messaging
         if (!held.equals(event.getItem())) return;
         var list = pages(held);
         if (list == null || list.isEmpty()) return;
-        if (player.getListeningPluginChannels().contains(CHANNEL)) {
+        if (ClientProtocol.supports(player.getListeningPluginChannels(), CHANNEL)) {
             open(player, held, list);
             return;
         }

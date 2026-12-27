@@ -134,7 +134,7 @@ def targets(d, files):
 
 
 def jarpath(v, loader):
-    return output / loader / f"KaleidoscopeEffectHud-1.7.4-{loader}-mc{v}.jar"
+    return output / loader / f"KaleidoscopeEffectHud-1.7.5-{loader}-mc{v}.jar"
 
 
 def pack(v):
@@ -148,6 +148,7 @@ def pack(v):
             if f.stem.split("$")[0] in files or f.stem.split("$")[0] in [
                 "TipsyMotion",
                 "PreviewPacket",
+                "ClientProtocol",
                 "EffectHudPacket",
                 "FriendsDrinkPacket",
             ]:
@@ -167,7 +168,7 @@ def pack(v):
         path = jarpath(v, loader)
         path.parent.mkdir(parents=True, exist_ok=True)
         if v == "26.2" and loader == "fabric":
-            shutil.copyfile(base.parent / "build/libs/KaleidoscopeEffectHud-1.7.4-mc26.2.jar", path)
+            shutil.copyfile(base.parent / "build/libs/KaleidoscopeEffectHud-1.7.5-mc26.2.jar", path)
             continue
         inter = legacy and loader == "fabric"
         with zipfile.ZipFile(path, "w", 8) as out, zipfile.ZipFile(
@@ -211,7 +212,7 @@ def pack(v):
                             schemaVersion=1,
                             id=ident,
                             name="Kaleidoscope Effect HUD",
-                            version="1.7.4",
+                            version="1.7.5",
                             environment="client",
                             mixins=[config],
                             depends=dict(
@@ -231,7 +232,7 @@ loaderVersion="[1,)"
 license="All Rights Reserved"
 [[mods]]
 modId="{ident}"
-version="1.7.4"
+version="1.7.5"
 displayName="Kaleidoscope Effect HUD"
 description="Client effects, animations and kitchen preview for Kaleidoscope."
 [[dependencies.{ident}]]

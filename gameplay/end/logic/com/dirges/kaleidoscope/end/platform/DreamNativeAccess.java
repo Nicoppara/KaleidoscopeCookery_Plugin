@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.end.platform;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import com.dirges.kaleidoscope.end.consumption.EndEffectRules;
 import com.dirges.kaleidoscope.end.consumption.EndEffects;
 import net.minecraft.core.BlockPos;
@@ -102,7 +104,7 @@ final class DreamNativeAccess {
         if (actor == null) {
             return false;
         }
-        if (!actor.getListeningPluginChannels().contains("kaleidoscope:dream_motion_v1")) {
+        if (!ClientProtocol.supports(actor.getListeningPluginChannels(), "kaleidoscope:dream_motion_v1")) {
             return false;
         }
         actor.setSwimming(actor.isSprinting() && !actor.isInsideVehicle());
