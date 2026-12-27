@@ -1,0 +1,42 @@
+loot_sources:
+  kaleidoscope_grilling:village_pepper:
+    type: container
+    targets:
+      - minecraft:chests/village/village_armorer
+      - minecraft:chests/village/village_butcher
+      - minecraft:chests/village/village_cartographer
+      - minecraft:chests/village/village_desert_house
+      - minecraft:chests/village/village_fisher
+      - minecraft:chests/village/village_fletcher
+      - minecraft:chests/village/village_mason
+      - minecraft:chests/village/village_plains_house
+      - minecraft:chests/village/village_savanna_house
+      - minecraft:chests/village/village_shepherd
+      - minecraft:chests/village/village_snowy_house
+      - minecraft:chests/village/village_taiga_house
+      - minecraft:chests/village/village_tannery
+      - minecraft:chests/village/village_temple
+      - minecraft:chests/village/village_toolsmith
+      - minecraft:chests/village/village_weaponsmith
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: random
+              value: 0.4
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:sichuan_pepper
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 3
+                    max: 10
+        - rolls: 1
+          conditions:
+            - type: random
+              value: 0.2
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_sapling

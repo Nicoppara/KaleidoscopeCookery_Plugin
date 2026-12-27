@@ -1,0 +1,1475 @@
+# 本文件由插件在启动时自动生成 请勿手改 改了下次启动会被覆盖
+# 来源 资源包 textures/item/** 与各配置里引用到的原版物品 id
+# 图标尺寸改 ItemIcons 里的 HEIGHT / ASCENT
+
+images:
+  kaleidoscopecookery:icon_amethyst_shard:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/amethyst_shard.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_apple:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/apple.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_apple_platter:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/apple_platter.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_apple_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/apple_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_axolotl_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/axolotl_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_baked_potato:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/baked_potato.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_bamboo_tube_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/bamboo_tube_rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_baozi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/baozi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_baozi_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/baozi_plate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_barley_tea:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/barley_tea.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_barley_tea_bag:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/barley_tea_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_beef:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/beef.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_beef_meatball_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/beef_meatball_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_beef_noodle:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/beef_noodle.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_beetroot_seeds:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/beetroot_seeds.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_berry_platter:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/berry_platter.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_biluochun:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/biluochun.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_biluochun_tea_bag:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/biluochun_tea_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_blaze_lamb_chop:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/blaze_lamb_chop.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_blaze_powder:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/blaze_powder.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_blaze_rod:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/blaze_rod.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_blue_egg:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/blue_egg.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_bone:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/bone.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_bone_meal:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/bone_meal.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_book:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/book.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_borscht:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/borscht.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_braised_beef:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/braised_beef.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_braised_beef_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/braised_beef_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_braised_beef_with_potatoes:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/braised_beef_with_potatoes.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_braised_fish:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/braised_fish.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_braised_fish_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/braised_fish_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_braised_pork_ribs:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/braised_pork_ribs.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_brown_egg:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/brown_egg.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_brown_mushroom_pot_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/brown_mushroom_pot_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_buddha_jumps_over_the_wall:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/buddha_jumps_over_the_wall.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_butter_tea:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/butter_tea.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_butter_tea_bag:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/butter_tea_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_candied_apple_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/candied_apple_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_candied_caterpillar_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/candied_caterpillar_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_candied_chorus_fruit_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/candied_chorus_fruit_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_candied_glow_berry_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/candied_glow_berry_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_candied_potato:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/candied_potato.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_candied_sweet_berry_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/candied_sweet_berry_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_carrot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/carrot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_caterpillar:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/caterpillar.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_caterpillar_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/caterpillar_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chainmail_boots:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/chainmail_boots.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chainmail_chestplate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/chainmail_chestplate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chainmail_leggings:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/chainmail_leggings.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chicken:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/chicken.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chicken_and_mushroom_stew:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/chicken_and_mushroom_stew.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chili_ristra:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/chili_ristra.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chili_seed:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/chili_seed.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chorus_fried_egg:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/chorus_fried_egg.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chorus_fruit:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/chorus_fruit.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chorus_fruit_platter:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/chorus_fruit_platter.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_chorus_fruit_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/chorus_fruit_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_clay_pot_milk_tea:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/clay_pot_milk_tea.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cod:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cod.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cod_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cod_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cold_cut_ham_slices:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/cold_cut_ham_slices.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cold_roasted_meat:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cold_roasted_meat.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cold_style_sashimi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/cold_style_sashimi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_beef:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_beef.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_chicken:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_chicken.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_cod:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_cod.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_cow_offal:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_cow_offal.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_cut_small_meats:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_cut_small_meats.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_donkey_meat:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_donkey_meat.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_lamb_chops:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_lamb_chops.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_meatball:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_meatball.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_mutton:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_mutton.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_pork_belly:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_pork_belly.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_porkchop:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_porkchop.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_rabbit:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_rabbit.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/cooked_rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_cooked_salmon:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/cooked_salmon.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_copper_ingot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/copper_ingot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_country_style_mixed_vegetables:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/country_style_mixed_vegetables.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_crimson_fungus_pot_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/crimson_fungus_pot_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_crystal_lamb_chop:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/crystal_lamb_chop.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dark_cuisine:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/dark_cuisine.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_delicious_egg_fried_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/delicious_egg_fried_rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_desert_style_sashimi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/desert_style_sashimi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_diamond:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/diamond.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_diamond_kitchen_knife:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/diamond_kitchen_knife.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dongpo_pork:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/dongpo_pork.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_donkey_burger:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/donkey_burger.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_donkey_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/donkey_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dough_drop_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/dough_drop_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dragon_breath:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/dragon_breath.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dried_kelp:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/dried_kelp.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dried_tea_leaves:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/dried_tea_leaves.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_dumpling:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/dumpling.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_egg:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/egg.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_egg_fried_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/egg_fried_rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_empty_cup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/empty_cup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_enamel_basin:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/enamel_basin.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_end_style_sashimi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/end_style_sashimi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_ender_eye:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/ender_eye.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_ender_pearl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/ender_pearl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_farmer_boots:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/farmer_boots.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_farmer_chest_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/farmer_chest_plate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_farmer_leggings:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/farmer_leggings.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fearsome_thick_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fearsome_thick_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fish_flavored_shredded_pork:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fish_flavored_shredded_pork.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fish_flavored_shredded_pork_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fish_flavored_shredded_pork_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_flint:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/flint.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_flour:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/flour.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_flower_tea:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/flower_tea.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fondant_pie:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/fondant_pie.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fondant_spider_eye:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/fondant_spider_eye.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_four_joy_meatball_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/four_joy_meatball_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fresh_tea_leaves:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/fresh_tea_leaves.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fried_caterpillar:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fried_caterpillar.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fried_egg:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fried_egg.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fried_spring_roll:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fried_spring_roll.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_frogspawn_jelly:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/frogspawn_jelly.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_frost_lamb_chop:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/frost_lamb_chop.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fruit_basket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/fruit_basket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_fruit_platter:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/fruit_platter.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_glistering_melon_slice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/glistering_melon_slice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_glow_berries:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/glow_berries.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_glow_berry_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/glow_berry_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_gold_ingot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/gold_ingot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_gold_kitchen_knife:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/gold_kitchen_knife.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_golden_apple:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/golden_apple.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_golden_carrot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/golden_carrot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_golden_salad:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/golden_salad.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_green_chili:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/green_chili.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_hercules_ham_bat_gui:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/hercules_ham_bat_gui.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_honey:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/honey.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_hot_dry_noodles:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/hot_dry_noodles.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_hui_noodle:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/hui_noodle.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_iron_hoe:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/iron_hoe.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_iron_ingot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/iron_ingot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_iron_kitchen_knife:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/iron_kitchen_knife.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_iron_nugget:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/iron_nugget.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_kitchen_shovel_has_oil:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/kitchen_shovel_has_oil.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_kitchen_shovel_no_oil:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/kitchen_shovel_no_oil.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_kitchenware_racks:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/kitchenware_racks.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_laba_congee:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/laba_congee.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_lamb_and_radish_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/lamb_and_radish_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_lava_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/lava_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_lead:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/lead.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_leather:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/leather.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_leather_helmet:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/leather_helmet.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_lettuce:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/lettuce.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_lettuce_seed:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/lettuce_seed.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_mantou:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/mantou.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_meat_pie:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/meat_pie.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_melon_seeds:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/melon_seeds.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_melon_slice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/melon_slice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_milk_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/milk_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_millstone:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/millstone.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_millstone_stick:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/millstone_stick.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_mob:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/straw_hat/mob.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_mutton:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/mutton.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_nautilus_shell:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/nautilus_shell.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_nether_brick:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/nether_brick.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_nether_star:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/nether_star.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_nether_style_sashimi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/nether_style_sashimi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_netherite_ingot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/netherite_ingot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_netherite_kitchen_knife:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/netherite_kitchen_knife.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_numbing_spicy_chicken:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/numbing_spicy_chicken.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oil:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/oil.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oil_block:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/oil_block.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oil_in_millstone:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/oil_in_millstone.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oil_pot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/oil_pot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oil_pot_empty:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/oil_pot_empty.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oil_splashed_fish:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/oil_splashed_fish.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oolong:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/oolong.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_oolong_tea_bag:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/oolong_tea_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pan_seared_knight_steak:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/pan_seared_knight_steak.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pan_seared_monster_meat:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/pan_seared_monster_meat.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_paper:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/paper.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_phantom_membrane:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/phantom_membrane.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pitcher_pod:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/pitcher_pod.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_popped_chorus_fruit:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/popped_chorus_fruit.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pork_bone_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/pork_bone_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_porkchop:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/porkchop.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_potato:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/potato.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pufferfish:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/pufferfish.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pufferfish_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/pufferfish_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pufferfish_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/pufferfish_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pumpkin_pie:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/pumpkin_pie.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_pumpkin_seeds:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/pumpkin_seeds.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_qingtuan:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/qingtuan.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_qingtuan_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/qingtuan_plate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_rabbit:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/rabbit.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_bamboo_tube_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_bamboo_tube_rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_cow_offal:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_cow_offal.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_cut_small_meats:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_cut_small_meats.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_donkey_meat:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_donkey_meat.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_dough:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/raw_dough.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_dough_0:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_dough_0.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_dough_1:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_dough_1.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_dough_2:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_dough_2.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_dough_3:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_dough_3.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_dough_4:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_dough_4.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_lamb_chops:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_lamb_chops.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_meatball:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_meatball.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_noodles:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_noodles.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_pork_belly:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/raw_pork_belly.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_raw_zongzi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/raw_zongzi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_recipe_binder_normal:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/recipe_binder_normal.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_recipe_binder_selected:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/recipe_binder_selected.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_recipe_item_has_recipe:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/recipe_item_has_recipe.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_recipe_item_no_recipe:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/recipe_item_no_recipe.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_red_chili:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/red_chili.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_red_dye:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/red_dye.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_red_lantern:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/red_lantern.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_red_lantern_string:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/red_lantern_string.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_red_mushroom_pot_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/red_mushroom_pot_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_rice_panicle:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/rice_panicle.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_rotten_flesh:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/rotten_flesh.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sakura_fubuki:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/sakura_fubuki.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sakura_fubuki_tea_bag:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/sakura_fubuki_tea_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_salmon:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/salmon.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_salmon_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/salmon_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_samsa:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/samsa.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sashimi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sashimi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_scarecrow:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/scarecrow.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_scramble_egg_with_tomatoes:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/scramble_egg_with_tomatoes.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_scramble_egg_with_tomatoes_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/scramble_egg_with_tomatoes_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_seafood_miso_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/seafood_miso_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_shawarma_spit:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/shawarma_spit.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_shengjian_mantou:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/shengjian_mantou.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_shengjian_mantou_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/shengjian_mantou_plate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sickle:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/sickle.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_slime_ball:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/slime_ball.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_slime_ball_meal:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/slime_ball_meal.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_snowball:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/snowball.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_spicy_blood_stew:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/spicy_blood_stew.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_spicy_chicken:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/spicy_chicken.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_spicy_chicken_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/spicy_chicken_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_spicy_rabbit_head:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/spicy_rabbit_head.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_spider_eye:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/spider_eye.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stargazy_pie:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/stargazy_pie.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_steamer_no_items:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/steamer_no_items.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stick:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/stick.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sticky_candy:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sticky_candy.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sticky_candy_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sticky_candy_plate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sticky_rice_cake:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sticky_rice_cake.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sticky_rice_cake_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sticky_rice_cake_plate.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stir_fried_beef_offal:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/stir_fried_beef_offal.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stir_fried_beef_offal_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/stir_fried_beef_offal_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stir_fried_pork_with_peppers:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/stir_fried_pork_with_peppers.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stir_fried_pork_with_peppers_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/stir_fried_pork_with_peppers_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stockpot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/stockpot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_straw_block:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/straw_block.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_straw_hat:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/straw_hat.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_straw_hat_flower:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/straw_hat_flower.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_string:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/string.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_strung_mushrooms:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/strung_mushrooms.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stuffed_dough_food:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/stuffed_dough_food.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_stuffed_tiger_skin_pepper:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/stuffed_tiger_skin_pepper.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sugar:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/sugar.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_suspicious_stir_fry:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/suspicious_stir_fry.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_suspicious_stir_fry_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/suspicious_stir_fry_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sweet_and_sour_ender_pearls:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/sweet_and_sour_ender_pearls.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sweet_and_sour_pork:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sweet_and_sour_pork.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sweet_and_sour_pork_rice_bowl:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/sweet_and_sour_pork_rice_bowl.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sweet_berries:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/sweet_berries.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_sweet_berry_skewer:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/skewers/sweet_berry_skewer.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tadpole_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/tadpole_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tea_coaster:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea_coaster.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tea_egg:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/tea_egg.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tea_seed:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/tea_seed.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_teapot:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/teapot.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tieguanyin:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tea/tieguanyin.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tieguanyin_tea_bag:
+    font: kaleidoscopecookery:food
+    file: "kaleidoscopecookery:item/tieguanyin_tea_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tomato:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/tomato.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tomato_beef_brisket_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/tomato_beef_brisket_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tomato_platter:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/tomato_platter.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tomato_seed:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/tomato_seed.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_torchflower_seeds:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/torchflower_seeds.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_transmutation_lunch_bag:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/transmutation_lunch_bag.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tropical_fish:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/tropical_fish.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tropical_fish_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/tropical_fish_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_tundra_style_sashimi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/tundra_style_sashimi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_udon_noodle:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/udon_noodle.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_warped_fungus_pot_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/warped_fungus_pot_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_water_bucket:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/water_bucket.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_watermelon_platter:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/watermelon_platter.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_wheat_seeds:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/wheat_seeds.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_wild_mushroom_rabbit_soup:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/wild_mushroom_rabbit_soup.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_wild_rice:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/wild_rice.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_yakitori:
+    font: kaleidoscopecookery:food
+    file: "minecraft:block/custom/cook/block/food/item/yakitori.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_zongzi:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/zongzi.png"
+    height: 16
+    ascent: 13
+  kaleidoscopecookery:icon_zongzi_plate:
+    font: kaleidoscopecookery:food
+    file: "minecraft:item/custom/cook/food/zongzi_plate.png"
+    height: 16
+    ascent: 13

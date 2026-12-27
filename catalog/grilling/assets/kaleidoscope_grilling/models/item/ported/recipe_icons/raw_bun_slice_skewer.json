@@ -1,0 +1,41 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "icon": "kaleidoscope_grilling:item/fixed_skewer_gui_16/raw_bun_slice_skewer_raw"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        8
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#icon"
+        },
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#icon"
+        }
+      }
+    }
+  ]
+}

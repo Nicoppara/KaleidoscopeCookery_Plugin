@@ -1,0 +1,26 @@
+blocks:
+  kaleidoscope_grilling:oil_pot:
+    settings:
+      sounds:
+        break: minecraft:block.lantern.break
+        place: minecraft:block.lantern.place
+        hit: minecraft:block.lantern.hit
+        step: minecraft:block.lantern.step
+        fall: minecraft:block.lantern.fall
+      hardness: 0.5
+      resistance: 0.5
+      push_reaction: immoveable
+      item: kaleidoscope_grilling:oil_pot_empty
+    behavior:
+      type: kaleidoscope_grilling:oil_pot
+    states:
+      properties: {}
+      appearances:
+        device:
+          state: minecraft:oxidized_copper_lantern
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools: []

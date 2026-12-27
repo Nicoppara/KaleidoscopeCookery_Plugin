@@ -1,0 +1,7 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "kaleidoscope_tavern:block/light_mining_transparent"
+  },
+  "elements": []
+}

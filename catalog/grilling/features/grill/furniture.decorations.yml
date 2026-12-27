@@ -1,0 +1,105 @@
+items:
+  kaleidoscope_grilling:advanced_rack:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>高级厨具架
+    model: kaleidoscope_grilling:item/advanced_rack
+    behavior:
+      type: kaleidoscope_grilling:advanced_rack
+furniture:
+  kaleidoscope_grilling:pepper_log:
+    settings:
+      item: kaleidoscope_grilling:pepper_log
+      hit_times: 3
+    variants:
+      ground:
+        elements:
+          - item: kaleidoscope_grilling:pepper_log
+            display_transform: NONE
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: true
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_log
+  kaleidoscope_grilling:pepper_leaves:
+    settings:
+      item: kaleidoscope_grilling:pepper_leaves
+      hit_times: 3
+    variants:
+      ground:
+        elements:
+          - item: kaleidoscope_grilling:pepper_leaves
+            display_transform: NONE
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: true
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_leaves
+  kaleidoscope_grilling:pepper_sapling:
+    settings:
+      item: kaleidoscope_grilling:pepper_sapling
+      hit_times: 3
+    variants:
+      ground:
+        elements:
+          - item: kaleidoscope_grilling:pepper_sapling
+            display_transform: NONE
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: true
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_sapling
+  kaleidoscope_grilling:advanced_rack:
+    settings:
+      item: kaleidoscope_grilling:advanced_rack
+      hit_times: 3
+    variants:
+      ground:
+        elements:
+          - item: kaleidoscope_grilling:advanced_rack
+            display_transform: NONE
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: true
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:advanced_rack
+    behavior:
+      type: simple_storage_furniture
+      rows: 2
+      title: 高级厨具架

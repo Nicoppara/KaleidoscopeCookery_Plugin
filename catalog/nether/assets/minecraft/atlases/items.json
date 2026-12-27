@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "kaleidoscope_nether:chopping_board/ham"
+    }
+  ]
+}

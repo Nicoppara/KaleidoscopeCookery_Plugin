@@ -1,0 +1,17 @@
+recipes:
+  kaleidoscope_tavern:painting_reframe/tartaric_acid_painting:
+    type: shapeless
+    ingredients: [kaleidoscope_tavern:chen_painting]
+    result: {id: kaleidoscope_tavern:tartaric_acid_painting, count: 1}
+  kaleidoscope_tavern:painting_reframe/chen_painting:
+    type: shapeless
+    ingredients: [kaleidoscope_tavern:tartaric_acid_painting]
+    result: {id: kaleidoscope_tavern:chen_painting, count: 1}
+  kaleidoscope_tavern:painting_reframe/ysbb_painting:
+    type: shapeless
+    ingredients: [kaleidoscope_tavern:dream_painting]
+    result: {id: kaleidoscope_tavern:ysbb_painting, count: 1}
+  kaleidoscope_tavern:painting_reframe/dream_painting:
+    type: shapeless
+    ingredients: [kaleidoscope_tavern:ysbb_painting]
+    result: {id: kaleidoscope_tavern:dream_painting, count: 1}

@@ -1,0 +1,13 @@
+items:
+  show:kaleidoscope_end/chopping_board/chorus_fruit/0:
+    material: minecraft:paper
+    model: kaleidoscope_end:chopping_board/chorus_fruit/0
+  show:kaleidoscope_end/chopping_board/chorus_fruit/1:
+    material: minecraft:paper
+    model: kaleidoscope_end:chopping_board/chorus_fruit/1
+  show:kaleidoscope_end/chopping_board/chorus_fruit/2:
+    material: minecraft:paper
+    model: kaleidoscope_end:chopping_board/chorus_fruit/2
+  show:kaleidoscope_end/chopping_board/chorus_fruit/3:
+    material: minecraft:paper
+    model: kaleidoscope_end:chopping_board/chorus_fruit/2

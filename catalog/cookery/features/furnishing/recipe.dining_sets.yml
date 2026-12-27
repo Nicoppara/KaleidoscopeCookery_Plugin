@@ -1,0 +1,27 @@
+recipes:
+  kaleidoscopecookery:long_bench:
+    type: shaped
+    category: misc
+    ingredients:
+      F: minecraft:oak_fence
+      S: minecraft:stick
+      P: minecraft:oak_planks
+    pattern:
+      - 'PPP'
+      - 'FSF'
+    result:
+      id: kaleidoscopecookery:long_bench
+      count: 1
+  kaleidoscopecookery:eight_immortals_table:
+    type: shaped
+    category: misc
+    ingredients:
+      F: minecraft:oak_fence
+      P: minecraft:oak_planks
+    pattern:
+      - 'FPF'
+      - 'PPP'
+      - 'FPF'
+    result:
+      id: kaleidoscopecookery:eight_immortals_table
+      count: 1

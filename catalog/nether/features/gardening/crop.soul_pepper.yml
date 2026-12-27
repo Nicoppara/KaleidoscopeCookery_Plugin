@@ -1,0 +1,15 @@
+config_factory#nether_soul_pepper:
+  instances:
+    - {stage: "0"}
+    - {stage: "1"}
+    - {stage: "2"}
+    - {stage: "3"}
+    - {stage: "4"}
+    - {stage: "5"}
+    - {stage: "6"}
+    - {stage: "7"}
+  blueprint:
+    items:
+      show:kaleidoscope_nether/soul_pepper/${stage}:
+        material: minecraft:paper
+        model: kaleidoscope_nether:block/soul_pepper/stage${stage}

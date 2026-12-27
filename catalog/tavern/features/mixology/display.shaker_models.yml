@@ -1,0 +1,76 @@
+items:
+  show:kaleidoscope_tavern/shaker/idle:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:item/shaker_3d
+  show:kaleidoscope_tavern/shaker/put_1:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [0.99850499,0,-0.05466059,0,0,-1.0,0,-0.375,-0.05466059,0,-0.99850499,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [0.99850499,0,-0.05466059,0,0,-1.0,0,-0.03125,-0.05466059,0,-0.99850499,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [0.99850499,0.01041542,-0.0536591,-0.00184438,0,-0.98167804,-0.19054716,0.5145426,-0.05466059,0.19026229,-0.98021043,-0.03369188,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [0.99850499,0.01041542,-0.0536591,0.000434,0,-0.98167804,-0.19054716,0.29980053,-0.05466059,0.19026229,-0.98021043,0.00792799,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [0.99850499,0.01041542,-0.0536591,-0.00054245,0,-0.98167804,-0.19054716,0.39183285,-0.05466059,0.19026229,-0.98021043,-0.0099091,0,0,0,1]}
+  show:kaleidoscope_tavern/shaker/put_2:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [0.99743689,0,-0.07155167,0,0,-1.0,0,-0.375,-0.07155167,0,-0.99743689,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [0.99743689,0,-0.07155167,0,0,-1.0,0,-0.03125,-0.07155167,0,-0.99743689,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [0.99743689,0.0168059,-0.06955,-0.00297601,0,-0.97202491,-0.23487777,0.56144769,-0.07155167,0.23427576,-0.96953351,-0.04148584,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [0.99743689,0.0168059,-0.06955,0.00070028,0,-0.97202491,-0.23487777,0.34881724,-0.07155167,0.23427576,-0.96953351,0.00976198,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [0.99743689,0.0168059,-0.06955,-0.00087527,0,-0.97202491,-0.23487777,0.43994457,-0.07155167,0.23427576,-0.96953351,-0.01220137,0,0,0,1]}
+  show:kaleidoscope_tavern/shaker/put_3:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [0.99991267,0,-0.01321541,0,0,-1.0,0,-0.375,-0.01321541,0,-0.99991267,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [0.99991267,0,-0.01321541,0,0,-1.0,0,-0.03125,-0.01321541,0,-0.99991267,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [0.99991267,0.00061802,-0.01320095,-0.00010944,0,-0.99890592,-0.04676507,0.55677448,-0.01321541,0.04676098,-0.99881868,-0.00828049,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [0.99991267,0.00061802,-0.01320095,2.575e-05,0,-0.99890592,-0.04676507,0.33826381,-0.01321541,0.04676098,-0.99881868,0.00194847,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [0.99991267,0.00061802,-0.01320095,-3.219e-05,0,-0.99890592,-0.04676507,0.43191124,-0.01321541,0.04676098,-0.99881868,-0.00243537,0,0,0,1]}
+  show:kaleidoscope_tavern/shaker/put_4:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [1.0,0,0,0,0,-1.0,0,-0.375,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [1.0,0,0,0,0,-1.0,0,-0.03125,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [1.0,0,0,0,0,-0.9925164,0.12211143,0.53322568,0,-0.12211143,-0.9925164,0.02162365,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [1.0,0,0,0,0,-0.9925164,0.12211143,0.31611272,0,-0.12211143,-0.9925164,-0.00508823,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [1.0,0,0,0,0,-0.9925164,0.12211143,0.40916113,0,-0.12211143,-0.9925164,0.00635972,0,0,0,1]}
+  show:kaleidoscope_tavern/shaker/put_5:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [1.0,0,0,0,0,-1.0,0,-0.375,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [1.0,0,0,0,0,-1.0,0,-0.03125,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [1.0,0,0,0,0,-0.99986614,0.01636173,0.49997632,0,-0.01636173,-0.99986614,0.00289736,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [1.0,0,0,0,0,-0.99986614,0.01636173,0.2812556,0,-0.01636173,-0.99986614,-0.00068177,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [1.0,0,0,0,0,-0.99986614,0.01636173,0.37499305,0,-0.01636173,-0.99986614,0.00085214,0,0,0,1]}
+  show:kaleidoscope_tavern/shaker/put_6:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [1.0,0,0,0,0,-1.0,0,-0.375,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [1.0,0,0,0,0,-1.0,0,-0.03125,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [1.0,0,0,0,0,-0.99115108,-0.13273861,0.46266755,0,0.13273861,-0.99115108,-0.02350552,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [1.0,0,0,0,0,-0.99115108,-0.13273861,0.24585325,0,0.13273861,-0.99115108,0.00553105,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [1.0,0,0,0,0,-0.99115108,-0.13273861,0.33877366,0,0.13273861,-0.99115108,-0.00691319,0,0,0,1]}
+  show:kaleidoscope_tavern/shaker/put_7:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_0, transformation: [1.0,0,0,0,0,-1.0,0,-0.375,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/root_1, transformation: [1.0,0,0,0,0,-1.0,0,-0.03125,0,0,-1.0,0,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_0, transformation: [1.0,0,0,0,0,-0.99911638,-0.04202938,0.4434403,0,0.04202938,-0.99911638,-0.00744261,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_1, transformation: [1.0,0,0,0,0,-0.99911638,-0.04202938,0.22488359,0,0.04202938,-0.99911638,0.00175131,0,0,0,1]}
+        - {type: model, model: kaleidoscope_tavern:item/ported/shaker/bone2_2, transformation: [1.0,0,0,0,0,-0.99911638,-0.04202938,0.31855075,0,0.04202938,-0.99911638,-0.00218894,0,0,0,1]}

@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_tavern:block/deco/string_lights/colorless",
+  "textures": {
+    "0": "minecraft:block/destroy_stage_0",
+    "particle": "minecraft:block/destroy_stage_0"
+  }
+}

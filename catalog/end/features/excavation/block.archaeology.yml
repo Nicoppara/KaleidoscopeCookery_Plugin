@@ -1,0 +1,221 @@
+blocks:
+  kaleidoscope_end:suspicious_end_stone:
+    settings:
+      item: kaleidoscope_end:suspicious_end_stone
+      hardness: 0.25
+      resistance: 0.25
+      push_reaction: popped
+      can_occlude: true
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+    behavior:
+      type: kaleidoscope_end:archaeology
+      turns_into: minecraft:end_stone
+      brush_loot:
+        pools:
+          - rolls: 1.0
+            entries:
+              - type: item
+                item: minecraft:diamond
+                weight: 1
+                functions:
+                  - type: set_count
+                    count:
+                      type: uniform
+                      min: 1
+                      max: 3
+              - type: item
+                item: kaleidoscope_end:void_conch
+                weight: 1
+              - type: item
+                item: minecraft:enchanted_book
+                weight: 1
+                functions:
+                  - type: kaleidoscope_end:archaeology_enchantment
+                    enchantment: minecraft:sharpness
+                    level:
+                      type: uniform
+                      min: 1
+                      max: 3
+              - type: item
+                item: minecraft:enchanted_book
+                weight: 1
+                functions:
+                  - type: kaleidoscope_end:archaeology_enchantment
+                    enchantment: minecraft:protection
+                    level:
+                      type: uniform
+                      min: 1
+                      max: 3
+              - type: item
+                item: minecraft:enchanted_book
+                weight: 1
+                functions:
+                  - type: kaleidoscope_end:archaeology_enchantment
+                    enchantment: minecraft:unbreaking
+                    level:
+                      type: uniform
+                      min: 1
+                      max: 3
+              - type: item
+                item: minecraft:gold_ingot
+                weight: 1
+                functions:
+                  - type: set_count
+                    count:
+                      type: uniform
+                      min: 1
+                      max: 5
+    states:
+      properties:
+        dusted:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        '0':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_end_stone_0
+        '1':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_end_stone_1
+        '2':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_end_stone_2
+        '3':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_end_stone_3
+      variants:
+        dusted=0:
+          appearance: '0'
+        dusted=1:
+          appearance: '1'
+        dusted=2:
+          appearance: '2'
+        dusted=3:
+          appearance: '3'
+  kaleidoscope_end:suspicious_purpur_block:
+    settings:
+      item: kaleidoscope_end:suspicious_purpur_block
+      hardness: 0.25
+      resistance: 0.25
+      push_reaction: popped
+      can_occlude: true
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+    behavior:
+      type: kaleidoscope_end:archaeology
+      turns_into: minecraft:purpur_block
+      brush_loot:
+        pools:
+          - rolls: 1.0
+            entries:
+              - type: item
+                item: minecraft:chorus_fruit
+                weight: 4
+              - type: item
+                item: minecraft:ender_pearl
+                weight: 3
+              - type: item
+                item: minecraft:shulker_shell
+                weight: 1
+              - type: item
+                item: minecraft:purpur_block
+                weight: 4
+    states:
+      properties:
+        dusted:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        '0':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_purpur_block_0
+        '1':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_purpur_block_1
+        '2':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_purpur_block_2
+        '3':
+          auto_state: note_block
+          model:
+            path: kaleidoscope_end:block/suspicious_purpur_block_3
+      variants:
+        dusted=0:
+          appearance: '0'
+        dusted=1:
+          appearance: '1'
+        dusted=2:
+          appearance: '2'
+        dusted=3:
+          appearance: '3'
+  kaleidoscope_end:suspicious_dragon_egg:
+    settings:
+      item: kaleidoscope_end:suspicious_dragon_egg
+      hardness: 3
+      resistance: 9
+      push_reaction: popped
+      can_occlude: false
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      luminance: 1
+      is_suffocating: false
+      is_view_blocking: false
+    behavior:
+      type: kaleidoscope_end:archaeology
+      turns_into: minecraft:dragon_egg
+      brush_loot:
+        pools:
+          - rolls: 1.0
+            entries:
+              - type: item
+                item: kaleidoscope_end:dragon_egg_liquid
+                weight: 1
+                functions:
+                  - type: set_count
+                    count:
+                      type: uniform
+                      min: 1
+                      max: 2
+              - type: item
+                item: kaleidoscope_end:dragon_dust
+                weight: 1
+                functions:
+                  - type: set_count
+                    count:
+                      type: uniform
+                      min: 1
+                      max: 3
+    state:
+      state: minecraft:dragon_egg
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: minecraft:dragon_egg

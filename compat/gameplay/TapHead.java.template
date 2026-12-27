@@ -1,0 +1,16 @@
+var pos=new BlockPos(x,y,z);
+        var direction=net.minecraft.core.Direction.valueOf(facing.toUpperCase(Locale.ROOT));
+        var state=net.minecraft.world.level.block.Blocks.PLAYER_WALL_HEAD.defaultBlockState()
+            .setValue(net.minecraft.world.level.block.WallSkullBlock.FACING,direction);
+        var id=UUID.fromString("b74f1e6a-7fc1-4dac-a1e0-45133c340a92");
+        long hi=id.getMostSignificantBits(),lo=id.getLeastSignificantBits();
+        var raw=new net.minecraft.nbt.CompoundTag();
+        raw.putIntArray("id",new int[]{(int)(hi>>>32),(int)hi,(int)(lo>>>32),(int)lo});
+        raw.putString("name","KaleidoCarrier");
+        raw.putString("texture","kaleidoscope_tavern:entity/tap_carrier");
+        var codec=net.minecraft.world.item.component.ResolvableProfile.CODEC;
+        var ops=net.minecraft.nbt.NbtOps.INSTANCE;
+        var data=new net.minecraft.nbt.CompoundTag();
+        data.put("profile",codec.encodeStart(ops,codec.parse(ops,raw).getOrThrow()).getOrThrow());
+        return new Object[]{new ClientboundBlockUpdatePacket(pos,state),
+            new ClientboundBlockEntityDataPacket(pos,new net.minecraft.world.level.block.entity.SkullBlockEntity(pos,state).getType(),data)};

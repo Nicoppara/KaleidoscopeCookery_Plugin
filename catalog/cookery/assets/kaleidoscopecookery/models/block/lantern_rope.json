@@ -1,0 +1,1 @@
+{"textures": {"0": "minecraft:block/dark_oak_planks", "particle": "minecraft:block/dark_oak_planks"}, "elements": [{"from": [7.65, 0, 7.65], "to": [8.35, 16, 8.35], "faces": {"up": {"texture": "#0"}, "north": {"texture": "#0"}, "down": {"texture": "#0"}, "east": {"texture": "#0"}, "west": {"texture": "#0"}, "south": {"texture": "#0"}}}]}

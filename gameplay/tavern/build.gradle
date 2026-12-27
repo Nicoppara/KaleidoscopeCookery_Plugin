@@ -1,0 +1,23 @@
+dependencies {
+    testImplementation 'org.mockito:mockito-core:5.17.0'
+    // CE block behavior initialization reads /version.json from the native server jar.
+    testRuntimeOnly files(rootProject.file('.tmp/nms-codemc/v1_21_R2.jar'))
+    // CEWorld uses the shaded concurrent collections shipped in the complete CE plugin.
+    def ceRoot = rootProject.file(providers.gradleProperty('ceApiDirectory').getOrElse('.tmp/ce-api'))
+    def releasePlugin = new File(ceRoot, '26.12.1/runtime/craft-engine-paper-plugin-26.12.1.jar')
+    if (releasePlugin.isFile()) {
+        testRuntimeOnly files(releasePlugin)
+    } else {
+        testRuntimeOnly fileTree(new File(ceRoot, '26.12-SNAPSHOT')) { include 'craft-engine-paper-plugin-*.jar' }
+    }
+}
+test { systemProperty 'net.bytebuddy.experimental', 'true' }
+def packZip = tasks.register('bundlePack', Zip) {
+    // Read-only legacy duration schema; never installed into CraftEngine resources.
+    from(rootProject.file('catalog/tavern/features/drinking/effect.food_effects.yml')) {
+        into 'configuration/effect'
+        rename { 'food_effects.yml' }
+    }
+    destinationDirectory = layout.buildDirectory.dir('generated'); archiveFileName = 'pack.zip'
+}
+processResources { from(packZip.flatMap { it.archiveFile }) }

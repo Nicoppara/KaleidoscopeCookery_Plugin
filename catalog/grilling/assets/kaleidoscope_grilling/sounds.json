@@ -1,0 +1,122 @@
+{
+  "action_success": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:action_success",
+        "volume": 0.85
+      }
+    ]
+  },
+  "grill_flip": {
+    "sounds": [
+      "kaleidoscope_grilling:grill_flip_1",
+      "kaleidoscope_grilling:grill_flip_2",
+      "kaleidoscope_grilling:grill_flip_3"
+    ]
+  },
+  "grill_loop": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:grill_loop",
+        "stream": true
+      }
+    ]
+  },
+  "pickup_item": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:pickup_item",
+        "volume": 0.85
+      }
+    ]
+  },
+  "skewer_disassemble": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:pickup_item",
+        "volume": 0.85,
+        "pitch": 0.82
+      }
+    ]
+  },
+  "season": {
+    "sounds": [
+      "kaleidoscope_grilling:season"
+    ]
+  },
+  "shake_seasoning": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:shake_seasoning",
+        "stream": true
+      }
+    ]
+  },
+  "seasoning_bottle_place": {
+    "sounds": [
+      "kaleidoscope_grilling:glass_place_1",
+      "kaleidoscope_grilling:glass_place_2",
+      {
+        "name": "kaleidoscope_grilling:glass_place_3",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "seasoning_bottle_stack": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:glass_clink_1",
+        "weight": 3
+      },
+      {
+        "name": "kaleidoscope_grilling:glass_clink_2",
+        "weight": 3
+      },
+      {
+        "name": "kaleidoscope_grilling:glass_place_1",
+        "weight": 1
+      },
+      {
+        "name": "kaleidoscope_grilling:glass_place_2",
+        "weight": 1
+      },
+      {
+        "name": "kaleidoscope_grilling:glass_place_3",
+        "weight": 1,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "one_skewer_eat": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:one_skewer_eat",
+        "stream": true
+      }
+    ]
+  },
+  "two_skewer_eat": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:two_skewer_eat",
+        "stream": true
+      }
+    ]
+  },
+  "three_skewer_eat": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:three_skewer_eat",
+        "stream": true
+      }
+    ]
+  },
+  "four_skewer_eat": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_grilling:four_skewer_eat",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+items:
+  kaleidoscope_chinesefood:kongming_lantern:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>孔明灯
+    model: kaleidoscope_chinesefood:item/kongming_lantern
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:kongming_lantern
+blocks:
+  kaleidoscope_chinesefood:kongming_lantern:
+    settings:
+      item: kaleidoscope_chinesefood:kongming_lantern
+      hardness: 0.25
+      resistance: 1
+      push_reaction: block
+      can_occlude: false
+      is_suffocating: false
+      is_redstone_conductor: false
+      is_view_blocking: false
+      light_block: 0
+      tags: [minecraft:mineable/axe]
+    behavior:
+      type: kaleidoscope_chinesefood:kongming_lantern
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+      appearances:
+        facing=north:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/kongming_lantern
+        facing=east:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/kongming_lantern
+            y: 90
+        facing=south:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/kongming_lantern
+            y: 180
+        facing=west:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/kongming_lantern
+            y: 270
+      variants:
+        facing=north:
+          appearance: facing=north
+        facing=east:
+          appearance: facing=east
+        facing=south:
+          appearance: facing=south
+        facing=west:
+          appearance: facing=west
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:kongming_lantern

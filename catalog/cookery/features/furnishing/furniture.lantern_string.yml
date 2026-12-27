@@ -1,0 +1,19 @@
+furniture:
+  kaleidoscopecookery:red_lantern_string:
+    settings:
+      item: kaleidoscopecookery:red_lantern_string
+      hit_times: 1
+    behaviors:
+      - type: kaleidoscopecookery:lantern_anchor
+    variants:
+      default:
+        elements: []
+        hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments:
+              position: 0,-0.14,0
+              width: 0.28
+              height: 0.28
+              interactive: true
+    loot:
+      pools: []

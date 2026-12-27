@@ -1,0 +1,497 @@
+items:
+  kaleidoscope_grilling:canola_seeds:
+    material: minecraft:paper
+    settings:
+      compost_probability: 0.3
+    data:
+      item_name: <!i><white>油菜籽
+      lore:
+        - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.canola_seeds>
+    model: kaleidoscope_grilling:item/canola_seeds
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:canola_crop
+  kaleidoscope_grilling:houttuynia:
+    material: minecraft:apple
+    settings:
+      compost_probability: 0.65
+      tags:
+        - kaleidoscope_grilling:ingredients/houttuynia
+    data:
+      item_name: <!i><white>折耳根
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      lore:
+        - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.houttuynia>
+    model: kaleidoscope_grilling:item/houttuynia
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:houttuynia_crop
+    events:
+      - on: consume
+        functions:
+          - type: cancel_event
+            conditions:
+              - type: '!kaleidoscope_grilling:enabled'
+  kaleidoscope_grilling:onion:
+    material: minecraft:paper
+    settings:
+      compost_probability: 0.65
+    data:
+      item_name: <!i><white>洋葱
+      lore:
+        - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.onion>
+    model: kaleidoscope_grilling:item/onion
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:onion_crop
+  kaleidoscope_grilling:sweet_potato:
+    material: minecraft:apple
+    settings:
+      compost_probability: 0.65
+    data:
+      item_name: <!i><white>红薯
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 0.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      lore:
+        - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.sweet_potato>
+    model: kaleidoscope_grilling:item/sweet_potato
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:sweet_potato_crop
+    events:
+      - on: consume
+        functions:
+          - type: cancel_event
+            conditions:
+              - type: '!kaleidoscope_grilling:enabled'
+blocks:
+  kaleidoscope_grilling:canola_crop:
+    settings:
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        hit: minecraft:block.grass.hit
+        step: minecraft:block.grass.step
+        fall: minecraft:block.grass.fall
+      hardness: 0
+      push_reaction: popped
+      item: kaleidoscope_grilling:canola_seeds
+    behavior:
+      type: kaleidoscope_grilling:crop
+      light_requirement: 9
+      bone_meal_age_bonus:
+        type: uniform
+        min: 2
+        max: 5
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        age=0:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage0
+        age=1:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage1
+        age=2:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage2
+        age=3:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage3
+        age=4:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage4
+        age=5:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage5
+        age=6:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage6
+        age=7:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/canola_crop_stage7
+      variants:
+        age=0:
+          appearance: age=0
+        age=1:
+          appearance: age=1
+        age=2:
+          appearance: age=2
+        age=3:
+          appearance: age=3
+        age=4:
+          appearance: age=4
+        age=5:
+          appearance: age=5
+        age=6:
+          appearance: age=6
+        age=7:
+          appearance: age=7
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:canola_seeds
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:canola_seeds
+              functions:
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 2
+                    probability: 0.5714286
+          conditions:
+            - type: match_block_property
+              properties:
+                age: 7
+  kaleidoscope_grilling:houttuynia_crop:
+    settings:
+      sounds:
+        break: minecraft:block.nether_wart.break
+        place: minecraft:item.nether_wart.plant
+        hit: minecraft:block.stone.hit
+        step: minecraft:block.stone.step
+        fall: minecraft:block.stone.fall
+      hardness: 0
+      push_reaction: popped
+      item: kaleidoscope_grilling:houttuynia
+    behavior:
+      type: kaleidoscope_grilling:crop
+      light_requirement: 9
+      bone_meal_age_bonus:
+        type: uniform
+        min: 2
+        max: 5
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+        red_variant:
+          type: boolean
+          default: false
+      appearances:
+        age=0,red_variant=false:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage0
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage0
+        age=0,red_variant=true:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage0
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage0
+        age=1,red_variant=false:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage1
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage1
+        age=1,red_variant=true:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage1
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage1
+        age=2,red_variant=false:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage2
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage2
+        age=2,red_variant=true:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage2
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage2
+        age=3,red_variant=false:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage3
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage3
+        age=3,red_variant=true:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage3
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage3
+        age=4,red_variant=false:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage4
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage4
+        age=4,red_variant=true:
+          auto_state:
+            type: tripwire
+            id: kaleidoscope_grilling:houttuynia_crop/stage4
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage4
+        age=5,red_variant=false:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage5
+        age=5,red_variant=true:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage5_2
+        age=6,red_variant=false:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage6
+        age=6,red_variant=true:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage6_2
+        age=7,red_variant=false:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage7
+        age=7,red_variant=true:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/houttuynia_crop_stage7_2
+      variants:
+        age=0,red_variant=false:
+          appearance: age=0,red_variant=false
+        age=0,red_variant=true:
+          appearance: age=0,red_variant=true
+        age=1,red_variant=false:
+          appearance: age=1,red_variant=false
+        age=1,red_variant=true:
+          appearance: age=1,red_variant=true
+        age=2,red_variant=false:
+          appearance: age=2,red_variant=false
+        age=2,red_variant=true:
+          appearance: age=2,red_variant=true
+        age=3,red_variant=false:
+          appearance: age=3,red_variant=false
+        age=3,red_variant=true:
+          appearance: age=3,red_variant=true
+        age=4,red_variant=false:
+          appearance: age=4,red_variant=false
+        age=4,red_variant=true:
+          appearance: age=4,red_variant=true
+        age=5,red_variant=false:
+          appearance: age=5,red_variant=false
+        age=5,red_variant=true:
+          appearance: age=5,red_variant=true
+        age=6,red_variant=false:
+          appearance: age=6,red_variant=false
+        age=6,red_variant=true:
+          appearance: age=6,red_variant=true
+        age=7,red_variant=false:
+          appearance: age=7,red_variant=false
+        age=7,red_variant=true:
+          appearance: age=7,red_variant=true
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:houttuynia
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:houttuynia
+              functions:
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 1
+                    probability: 0.5714286
+          conditions:
+            - type: match_block_property
+              properties:
+                age: 7
+  kaleidoscope_grilling:onion_crop:
+    settings:
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        hit: minecraft:block.grass.hit
+        step: minecraft:block.grass.step
+        fall: minecraft:block.grass.fall
+      hardness: 0
+      push_reaction: popped
+      item: kaleidoscope_grilling:onion
+    behavior:
+      type: kaleidoscope_grilling:crop
+      light_requirement: 9
+      bone_meal_age_bonus:
+        type: uniform
+        min: 2
+        max: 5
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        age=0:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage0
+        age=1:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage1
+        age=2:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage2
+        age=3:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage3
+        age=4:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage4
+        age=5:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage5
+        age=6:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage6
+        age=7:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/onion_crop_stage7
+      variants:
+        age=0:
+          appearance: age=0
+        age=1:
+          appearance: age=1
+        age=2:
+          appearance: age=2
+        age=3:
+          appearance: age=3
+        age=4:
+          appearance: age=4
+        age=5:
+          appearance: age=5
+        age=6:
+          appearance: age=6
+        age=7:
+          appearance: age=7
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:onion
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:onion
+              functions:
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 2
+                    probability: 0.5714286
+          conditions:
+            - type: match_block_property
+              properties:
+                age: 7
+  kaleidoscope_grilling:sweet_potato_crop:
+    settings:
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        hit: minecraft:block.grass.hit
+        step: minecraft:block.grass.step
+        fall: minecraft:block.grass.fall
+      hardness: 0
+      push_reaction: popped
+      item: kaleidoscope_grilling:sweet_potato
+    behavior:
+      type: kaleidoscope_grilling:crop
+      light_requirement: 9
+      bone_meal_age_bonus:
+        type: uniform
+        min: 2
+        max: 5
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        age=0:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage0
+        age=1:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage1
+        age=2:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage2
+        age=3:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage3
+        age=4:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage4
+        age=5:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage5
+        age=6:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage6
+        age=7:
+          auto_state: tripwire
+          model: kaleidoscope_grilling:block/sweet_potato_crop_stage7
+      variants:
+        age=0:
+          appearance: age=0
+        age=1:
+          appearance: age=1
+        age=2:
+          appearance: age=2
+        age=3:
+          appearance: age=3
+        age=4:
+          appearance: age=4
+        age=5:
+          appearance: age=5
+        age=6:
+          appearance: age=6
+        age=7:
+          appearance: age=7
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:sweet_potato
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:sweet_potato
+              functions:
+                - type: set_count
+                  count: 2
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 3
+                    probability: 0.5714286
+          conditions:
+            - type: match_block_property
+              properties:
+                age: 7

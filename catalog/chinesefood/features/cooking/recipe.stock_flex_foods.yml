@@ -1,0 +1,152 @@
+stock_flex_foods:
+  kaleidoscope_chinesefood:stockpot_century_egg_congee:
+    result: kaleidoscope_chinesefood:century_egg_congee
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscope_chinesefood:century_egg: 2
+      minecraft:porkchop: 2
+      kaleidoscopecookery:rice_panicle: 2
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_douzhi:
+    result: kaleidoscope_chinesefood:douzhi
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:wheat_seeds: 3
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_four_joy_meatballs:
+    result: kaleidoscope_chinesefood:four_joy_meatballs
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:raw_meatball: 4
+      kaleidoscopecookery:lettuce: 1
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_lamb_pilaf:
+    result: kaleidoscope_chinesefood:lamb_pilaf
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:carrot: 1
+      minecraft:golden_carrot: 1
+      kaleidoscopecookery:rice_panicle: 1
+      minecraft:mutton: 1
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_maocai:
+    result: kaleidoscope_chinesefood:maocai
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:lettuce: 1
+      minecraft:potato: 1
+      minecraft:egg: 1
+      kaleidoscopecookery:raw_meatball: 1
+      minecraft:beef: 1
+    liquid:
+    - minecraft:lava_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_pumpkin_porridge:
+    result: kaleidoscope_chinesefood:pumpkin_porridge
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:rice_panicle: 3
+      minecraft:pumpkin: 2
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_sauerkraut_beef_noodles:
+    result: kaleidoscope_chinesefood:sauerkraut_beef_noodles
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscope_chinesefood:chinese_sauerkraut: 2
+      minecraft:beef: 2
+      kaleidoscopecookery:raw_noodles: 3
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_seaweed_egg_drop_soup:
+    result: kaleidoscope_chinesefood:seaweed_egg_drop_soup
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:egg: 3
+      minecraft:dried_kelp: 2
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_sichuan_boiled_fish:
+    result: kaleidoscope_chinesefood:sichuan_boiled_fish
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:cod: 3
+      kaleidoscopecookery:lettuce: 2
+    liquid:
+    - minecraft:lava_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_sichuan_boiled_pork_slices:
+    result: kaleidoscope_chinesefood:sichuan_boiled_pork_slices
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:porkchop: 3
+      kaleidoscopecookery:lettuce: 2
+    liquid:
+    - minecraft:lava_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_sichuan_wonton:
+    result: kaleidoscope_chinesefood:sichuan_wonton
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:stuffed_dough_food: 4
+      kaleidoscopecookery:lettuce: 1
+    liquid:
+    - minecraft:lava_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_tomato_egg_drop_soup:
+    result: kaleidoscope_chinesefood:tomato_egg_drop_soup
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:egg: 3
+      kaleidoscopecookery:tomato: 2
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_wonton_noodles:
+    result: kaleidoscope_chinesefood:wonton_noodles
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:stuffed_dough_food: 2
+      kaleidoscopecookery:raw_noodles: 3
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_yangrou_paomo:
+    result: kaleidoscope_chinesefood:yangrou_paomo
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:mutton: 4
+      kaleidoscopecookery:mantou: 3
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_yellow_croaker_soup:
+    result: kaleidoscope_chinesefood:yellow_croaker_soup
+    carrier: minecraft:flower_pot
+    perfect:
+      kaleidoscope_chinesefood:yellow_croaker: 2
+      kaleidoscopecookery:lettuce: 3
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_chinesefood:stockpot_yellow_croaker_tofu_soup:
+    result: kaleidoscope_chinesefood:yellow_croaker_tofu_soup
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscope_chinesefood:yellow_croaker: 2
+      kaleidoscopecookery:lettuce: 2
+      kaleidoscopecookery:flour: 2
+    liquid:
+    - minecraft:water_bucket
+    cooking_time: 300

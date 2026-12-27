@@ -1,0 +1,2574 @@
+items:
+  kaleidoscope_nether:black_apple_salad:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.black_apple_salad>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.black_apple_salad.maxim>
+    model: kaleidoscope_nether:item/black_apple_salad
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:blaze_heart:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.blaze_heart>
+      components:
+        minecraft:max_stack_size: 16
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 3000
+            speed_multiplier: 1.0
+    model: kaleidoscope_nether:item/blaze_heart
+    behavior:
+      type: kaleidoscope_nether:blaze_heart
+    settings:
+      $$<26.3:
+        fuel_time: 3000
+      projectile:
+        display:
+          item: kaleidoscope_nether:blaze_heart
+          display_transform: NONE
+          billboard: FIXED
+          scale: 0.5
+          rotation:
+          - -0.7071067811865476
+          - 0.7071067811865476
+          - 0
+          - 0
+      trigger_advancement: true
+  kaleidoscope_nether:blaze_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.blaze_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.blaze_soup.maxim>
+    model: kaleidoscope_nether:item/blaze_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:blazing_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.blazing_kabob>
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 14.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.blazing_kabob.maxim>
+    model: kaleidoscope_nether:item/blazing_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:blowgun:
+    material: minecraft:bow
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.blowgun>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:max_damage: 384
+        minecraft:enchantment_glint_override: false
+        minecraft:rarity: uncommon
+      $$>=1.21.2:
+        remove_components:
+        - minecraft:enchantable
+        - minecraft:repairable
+    model: kaleidoscope_nether:item/blowgun
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:braised_lion_head:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_nether.braised_lion_head>
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 25.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.braised_lion_head.maxim>
+    model: kaleidoscope_nether:item/braised_lion_head
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_nether:braised_lion_head
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_lion_head/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_lion_head/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_lion_head/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_lion_head/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_4:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_lion_head/4
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_5:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_lion_head/5
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_nether:braised_lion_head
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_5
+            functions:
+            - type: set_food
+              add: true
+              food: 4
+            - type: set_saturation
+              add: true
+              saturation: 6.4
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_nether:braised_lion_head
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: set_furniture_variant
+                variant: stage_4
+            - when: stage_4
+              functions:
+              - type: set_furniture_variant
+                variant: stage_5
+            - when: stage_5
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_nether:braised_pork_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_nether.braised_pork_rice>
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.886
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.braised_pork_rice.maxim>
+    model: kaleidoscope_nether:item/braised_pork_rice
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_nether:braised_pork_rice
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_pork_rice/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.75
+                height: 0.375
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_pork_rice/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.75
+                height: 0.375
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_pork_rice/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.75
+                height: 0.375
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_pork_rice/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.75
+                height: 0.375
+                interactive: true
+          stage_4:
+            elements:
+            - item: show:kaleidoscope_nether/dish/braised_pork_rice/4
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.75
+                height: 0.375
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_nether:braised_pork_rice
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_4
+            functions:
+            - type: set_food
+              add: true
+              food: 5
+            - type: set_saturation
+              add: true
+              saturation: 6.11
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_nether:braised_pork_rice
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: set_furniture_variant
+                variant: stage_4
+            - when: stage_4
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_nether:braised_strider:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.braised_strider>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.braised_strider.maxim>
+    model: kaleidoscope_nether:item/braised_strider
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:caramel_nether_caterpillar:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.caramel_nether_caterpillar>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 18
+          saturation: 12.96
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.caramel_nether_caterpillar.maxim>
+    model: kaleidoscope_nether:item/caramel_nether_caterpillar
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:caramel_nether_caterpillar_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.caramel_nether_caterpillar_rice>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 19
+          saturation: 26.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.caramel_nether_caterpillar_rice.maxim>
+    model: kaleidoscope_nether:item/caramel_nether_caterpillar_rice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:chongqing_noodles:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.chongqing_noodles>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.chongqing_noodles.maxim>
+    model: kaleidoscope_nether:item/chongqing_noodles
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:cooked_piglin_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.cooked_piglin_meat>
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 12.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/cooked_piglin_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:cooked_strider_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.cooked_strider_meat>
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 9.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/cooked_strider_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:corn_carrot_pork_rib_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_nether.corn_carrot_pork_rib_soup>
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 22.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:flower_pot
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.corn_carrot_pork_rib_soup.maxim>
+    model: kaleidoscope_nether:item/corn_carrot_pork_rib_soup
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_nether:corn_carrot_pork_rib_soup
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_nether:corn_carrot_pork_rib_soup
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:flower_pot
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 6
+            - type: set_saturation
+              add: true
+              saturation: 6.6
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_nether:corn_carrot_pork_rib_soup
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:flower_pot
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_nether:couples_lung_slice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.couples_lung_slice>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.886
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.couples_lung_slice.maxim>
+    model: kaleidoscope_nether:item/couples_lung_slice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:crimson_fruit:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.crimson_fruit>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
+        minecraft:rarity: common
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+    model: kaleidoscope_nether:item/crimson_fruit
+    behavior:
+      type: kaleidoscope_nether:weeping_cave_vines
+    settings:
+      compost_probability: 0.65
+      trigger_advancement: true
+  kaleidoscope_nether:crimson_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.crimson_kabob>
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 4.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.crimson_kabob.maxim>
+    model: kaleidoscope_nether:item/crimson_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:crimson_magma_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.crimson_magma_stew>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.crimson_magma_stew.maxim>
+    model: kaleidoscope_nether:item/crimson_magma_stew
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:crimson_salad:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.crimson_salad>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.crimson_salad.maxim>
+    model: kaleidoscope_nether:item/crimson_salad
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:everlasting_flame_steak:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.everlasting_flame_steak>
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 19.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:use_cooldown:
+          seconds: 15
+          cooldown_group: kaleidoscope_nether:everlasting_flame_steak
+        minecraft:rarity: epic
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.everlasting_flame_steak.maxim>
+      - <gray><!i><lang:tooltip.kaleidoscope_nether.ported.everlasting_flame_steak.line1.0>
+    model: kaleidoscope_nether:item/everlasting_flame_steak
+    behavior:
+      type: kaleidoscope_nether:everlasting_food
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:forgetfulness_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.forgetfulness_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 16.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.forgetfulness_soup.maxim>
+      - <gray><!i><lang:tooltip.kaleidoscope_nether.ported.forgetfulness_soup.line1.0>
+    model: kaleidoscope_nether:item/forgetfulness_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:fruit_platter:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.fruit_platter>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 13.34
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.fruit_platter.maxim>
+    model: kaleidoscope_nether:item/fruit_platter
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:garlic_oysters:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.garlic_oysters>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.886
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.garlic_oysters.maxim>
+    model: kaleidoscope_nether:item/garlic_oysters
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ghast_hide:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ghast_hide>
+    model: kaleidoscope_nether:item/ghast_hide
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ghast_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ghast_kabob>
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 14.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.ghast_kabob.maxim>
+    model: kaleidoscope_nether:item/ghast_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ghast_pasta:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ghast_pasta>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.ghast_pasta.maxim>
+    model: kaleidoscope_nether:item/ghast_pasta
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ghast_pendant:
+    material: minecraft:leather_chestplate
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ghast_pendant>
+      $$>=1.21.2:
+        remove_components:
+        - minecraft:max_damage
+        - minecraft:damage
+        - minecraft:enchantable
+      $$<1.21.2:
+        remove_components:
+        - minecraft:max_damage
+        - minecraft:damage
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:rarity: uncommon
+    model: kaleidoscope_nether:item/ghast_pendant
+    settings:
+      enchantable: false
+      dyeable: false
+      trigger_advancement: true
+  kaleidoscope_nether:ghast_pudding:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ghast_pudding>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.ghast_pudding.maxim>
+    model: kaleidoscope_nether:item/ghast_pudding
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ghast_tentacle:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ghast_tentacle>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/ghast_tentacle
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:gilded_barbaric_roast:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.gilded_barbaric_roast>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 24
+          saturation: 38.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.gilded_barbaric_roast.maxim>
+    model: kaleidoscope_nether:item/gilded_barbaric_roast
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:gilded_fragment:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.gilded_fragment>
+    model: kaleidoscope_nether:item/gilded_fragment
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:golden_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.golden_kabob>
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 16.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.golden_kabob.maxim>
+    model: kaleidoscope_nether:item/golden_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:golden_roast:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.golden_roast>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 32.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.golden_roast.maxim>
+    model: kaleidoscope_nether:item/golden_roast
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ham:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ham>
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/ham
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ham_slice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ham_slice>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/ham_slice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ham_yogurt:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ham_yogurt>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.99
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.ham_yogurt.maxim>
+    model: kaleidoscope_nether:item/ham_yogurt
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:hoglin_hide:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.hoglin_hide>
+    model: kaleidoscope_nether:item/hoglin_hide
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:hoglin_tusk:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.hoglin_tusk>
+    model: kaleidoscope_nether:item/hoglin_tusk
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:hoglin_tusk_braised_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.hoglin_tusk_braised_meat>
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 32.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.hoglin_tusk_braised_meat.maxim>
+    model: kaleidoscope_nether:item/hoglin_tusk_braised_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:lava_jelly:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.lava_jelly>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 0.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.lava_jelly.maxim>
+    model: kaleidoscope_nether:item/lava_jelly
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:lava_roasted_chicken:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.lava_roasted_chicken>
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.99
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/lava_roasted_chicken
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:luosifen:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.luosifen>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.luosifen.maxim>
+    model: kaleidoscope_nether:item/luosifen
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:magma_cream_pudding:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.magma_cream_pudding>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 0.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.magma_cream_pudding.maxim>
+    model: kaleidoscope_nether:item/magma_cream_pudding
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:magma_cream_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.magma_cream_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.magma_cream_soup.maxim>
+    model: kaleidoscope_nether:item/magma_cream_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:magma_cream_stir_fry:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.magma_cream_stir_fry>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.magma_cream_stir_fry.maxim>
+    model: kaleidoscope_nether:item/magma_cream_stir_fry
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:magma_cream_stir_fry_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.magma_cream_stir_fry_rice>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.magma_cream_stir_fry_rice.maxim>
+    model: kaleidoscope_nether:item/magma_cream_stir_fry_rice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:mapo_tofu:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.mapo_tofu>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.mapo_tofu.maxim>
+    model: kaleidoscope_nether:item/mapo_tofu
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:mapo_tofu_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.mapo_tofu_rice>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.mapo_tofu_rice.maxim>
+    model: kaleidoscope_nether:item/mapo_tofu_rice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:nether_caterpillar:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.nether_caterpillar>
+      components:
+        minecraft:food:
+          nutrition: 18
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+          on_consume_effects:
+          - type: minecraft:apply_effects
+            effects:
+            - id: minecraft:nausea
+              duration: 200
+              amplifier: 0
+            probability: 1.0
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/always_add_one
+      lore:
+      - <gray><lang:tooltip.kaleidoscope_cookery.nether_caterpillar>
+    model: kaleidoscope_nether:item/nether_caterpillar
+    settings:
+      compost_probability: 1.0
+      trigger_advancement: true
+  kaleidoscope_nether:nether_caterpillar_sashimi:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.nether_caterpillar_sashimi>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 19
+          saturation: 24.7
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.nether_caterpillar_sashimi.maxim>
+    model: kaleidoscope_nether:item/nether_caterpillar_sashimi
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_nether:nether_caterpillar_sashimi
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_nether:nether_caterpillar_sashimi
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 6
+            - type: set_saturation
+              add: true
+              saturation: 7.8
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_nether:nether_caterpillar_sashimi
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_nether:nether_fries_platter:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.nether_fries_platter>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 22.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.nether_fries_platter.maxim>
+    model: kaleidoscope_nether:item/nether_fries_platter
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:nether_reed_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.nether_reed_stew>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.nether_reed_stew.maxim>
+    model: kaleidoscope_nether:item/nether_reed_stew
+  kaleidoscope_nether:nether_stove:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_nether.nether_stove>
+    model: kaleidoscope_nether:item/nether_stove
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: block_item
+      block: kaleidoscope_nether:nether_stove
+  kaleidoscope_nether:pepper_pork_belly_chicken_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.pepper_pork_belly_chicken_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 22.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.pepper_pork_belly_chicken_soup.maxim>
+    model: kaleidoscope_nether:item/pepper_pork_belly_chicken_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:poisonous_fruit:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.poisonous_fruit>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
+        minecraft:rarity: common
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+    model: kaleidoscope_nether:item/poisonous_fruit
+    behavior:
+      type: block_item
+      block: kaleidoscope_nether:poisonous_fruit
+    settings:
+      compost_probability: 0.65
+      trigger_advancement: true
+  kaleidoscope_nether:poisonous_ghast_roast:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.poisonous_ghast_roast>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.poisonous_ghast_roast.maxim>
+    model: kaleidoscope_nether:item/poisonous_ghast_roast
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:poisonous_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.poisonous_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.poisonous_soup.maxim>
+    model: kaleidoscope_nether:item/poisonous_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:primitive_machete:
+    material: minecraft:diamond_sword
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.primitive_machete>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:max_damage: 2031
+        $$>=1.21.2:
+          minecraft:enchantable:
+            value: 15
+        $$>=1.21.5:
+          minecraft:weapon:
+            item_damage_per_attack: 1
+            disable_blocking_for_seconds: 0
+      $$>=1.21.2:
+        remove_components:
+        - minecraft:repairable
+      attribute_modifiers:
+      - type: minecraft:attack_damage
+        slot: mainhand
+        id: minecraft:base_attack_damage
+        amount: 11.0
+        operation: add_value
+      - type: minecraft:attack_speed
+        slot: mainhand
+        id: minecraft:base_attack_speed
+        amount: -2.4
+        operation: add_value
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_nether.kitchen_knife>
+    model: kaleidoscope_nether:item/primitive_machete
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:raw_piglin_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.raw_piglin_meat>
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/raw_piglin_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:raw_strider_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.raw_strider_meat>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/raw_strider_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:roasted_ghast_tentacle:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.roasted_ghast_tentacle>
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/roasted_ghast_tentacle
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:roasted_ham:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.roasted_ham>
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 16.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/roasted_ham
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:roujiamo:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.roujiamo>
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 16.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.roujiamo.maxim>
+    model: kaleidoscope_nether:item/roujiamo
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:ruby_steak:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.ruby_steak>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 32.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.ruby_steak.maxim>
+    model: kaleidoscope_nether:item/ruby_steak
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:sauerkraut_fish:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.sauerkraut_fish>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 7
+          saturation: 11.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.sauerkraut_fish.maxim>
+    model: kaleidoscope_nether:item/sauerkraut_fish
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:soul_glazed_roast:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_glazed_roast>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.99
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_glazed_roast.maxim>
+    model: kaleidoscope_nether:item/soul_glazed_roast
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:soul_lamb_chop:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_nether.soul_lamb_chop>
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.886
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_lamb_chop.maxim>
+    model: kaleidoscope_nether:item/soul_lamb_chop
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_nether:soul_lamb_chop
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_nether/dish/soul_lamb_chop/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_nether/dish/soul_lamb_chop/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_nether/dish/soul_lamb_chop/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_nether/dish/soul_lamb_chop/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_nether:soul_lamb_chop
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 3
+            - type: set_saturation
+              add: true
+              saturation: 3.666
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_nether:soul_lamb_chop
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_nether:soul_pepper:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_pepper>
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
+    model: kaleidoscope_nether:item/soul_pepper
+    settings:
+      compost_probability: 0.65
+      trigger_advancement: true
+  kaleidoscope_nether:soul_pepper_stir_fry:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_pepper_stir_fry>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_pepper_stir_fry.maxim>
+    model: kaleidoscope_nether:item/soul_pepper_stir_fry
+  kaleidoscope_nether:soul_return_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_return_rice>
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 36.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_return_rice.maxim>
+      - <gray><!i><lang:tooltip.kaleidoscope_nether.ported.soul_return_rice.line1.0>
+    model: kaleidoscope_nether:item/soul_return_rice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:soul_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_soup.maxim>
+    model: kaleidoscope_nether:item/soul_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:soul_stir_fry_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_stir_fry_meat>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_stir_fry_meat.maxim>
+    model: kaleidoscope_nether:item/soul_stir_fry_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:soul_stir_fry_meat_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_stir_fry_meat_rice>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_stir_fry_meat_rice.maxim>
+    model: kaleidoscope_nether:item/soul_stir_fry_meat_rice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:soul_strider_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.soul_strider_kabob>
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 14.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_strider_kabob.maxim>
+    model: kaleidoscope_nether:item/soul_strider_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:spicy_hoglin_ramen:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.spicy_hoglin_ramen>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.spicy_hoglin_ramen.maxim>
+    model: kaleidoscope_nether:item/spicy_hoglin_ramen
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:spicy_pot:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.spicy_pot>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.spicy_pot.maxim>
+    model: kaleidoscope_nether:item/spicy_pot
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:spicy_pot_rice:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.spicy_pot_rice>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.spicy_pot_rice.maxim>
+    model: kaleidoscope_nether:item/spicy_pot_rice
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:star_dust:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.star_dust>
+      components:
+        minecraft:rarity: uncommon
+    model: kaleidoscope_nether:item/star_dust
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:star_ghast_pasta:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.star_ghast_pasta>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 57.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.star_ghast_pasta.maxim>
+    model: kaleidoscope_nether:item/star_ghast_pasta
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:star_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.star_stew>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 57.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.star_stew.maxim>
+    model: kaleidoscope_nether:item/star_stew
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:star_stew_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.star_stew_meat>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 57.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.star_stew_meat.maxim>
+    model: kaleidoscope_nether:item/star_stew_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:strider_nether_wart_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.strider_nether_wart_stew>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.99
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.strider_nether_wart_stew.maxim>
+    model: kaleidoscope_nether:item/strider_nether_wart_stew
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:strider_rock_shell:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.strider_rock_shell>
+      components:
+        $$>=1.21.2:
+          minecraft:damage_resistant:
+            types: '#minecraft:is_fire'
+        $$<1.21.2:
+          minecraft:fire_resistant: {}
+    model: kaleidoscope_nether:item/strider_rock_shell
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:strider_shell_stir_fry:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.strider_shell_stir_fry>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.99
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.strider_shell_stir_fry.maxim>
+    model: kaleidoscope_nether:item/strider_shell_stir_fry
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:warped_cake:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.warped_cake>
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/always_add_one
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.warped_cake.maxim>
+    model: kaleidoscope_nether:item/warped_cake
+    settings:
+      compost_probability: 1.0
+      trigger_advancement: true
+  kaleidoscope_nether:warped_fruit:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.warped_fruit>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
+        minecraft:rarity: common
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+    model: kaleidoscope_nether:item/warped_fruit
+    behavior:
+      type: kaleidoscope_nether:twisting_cave_vines
+    settings:
+      compost_probability: 0.65
+      trigger_advancement: true
+  kaleidoscope_nether:warped_hoglin_tenderloin_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.warped_hoglin_tenderloin_stew>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 13.34
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.warped_hoglin_tenderloin_stew.maxim>
+    model: kaleidoscope_nether:item/warped_hoglin_tenderloin_stew
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:warped_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.warped_kabob>
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 4.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.warped_kabob.maxim>
+    model: kaleidoscope_nether:item/warped_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:warped_salad:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.warped_salad>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.warped_salad.maxim>
+    model: kaleidoscope_nether:item/warped_salad
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:wither_bone_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.wither_bone_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 14.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_nether.wither_bone_soup.maxim>
+    model: kaleidoscope_nether:item/wither_bone_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:wither_rib:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.wither_rib>
+    model: kaleidoscope_nether:item/wither_rib
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:mysterious_poison_potion:
+    material: minecraft:potion
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.mysterious_poison_potion>
+      components:
+        minecraft:potion_contents:
+          custom_name: mysterious_poison
+          custom_color: 9055202
+        minecraft:max_stack_size: 1
+        $$>=1.21.5:
+          minecraft:tooltip_display:
+            hidden_components:
+            - minecraft:potion_contents
+        $$<1.21.5:
+          minecraft:hide_additional_tooltip: {}
+      lore:
+      - <!i><red><lang:effect.kaleidoscope_nether.mysterious_poison> (1:15)
+    model:
+      type: minecraft:model
+      path: minecraft:item/potion
+      tints:
+      - type: minecraft:constant
+        value: 9055202
+  kaleidoscope_nether:mysterious_poison_splash_potion:
+    material: minecraft:splash_potion
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.mysterious_poison_splash_potion>
+      components:
+        minecraft:potion_contents:
+          custom_name: mysterious_poison
+          custom_color: 9055202
+        minecraft:max_stack_size: 1
+        $$>=1.21.5:
+          minecraft:tooltip_display:
+            hidden_components:
+            - minecraft:potion_contents
+        $$<1.21.5:
+          minecraft:hide_additional_tooltip: {}
+      lore:
+      - <!i><red><lang:effect.kaleidoscope_nether.mysterious_poison> (1:15)
+    model:
+      type: minecraft:model
+      path: minecraft:item/splash_potion
+      tints:
+      - type: minecraft:constant
+        value: 9055202
+  kaleidoscope_nether:mysterious_poison_lingering_potion:
+    material: minecraft:lingering_potion
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.mysterious_poison_lingering_potion>
+      components:
+        minecraft:potion_contents:
+          custom_name: mysterious_poison
+          custom_color: 9055202
+        minecraft:max_stack_size: 1
+        $$>=1.21.5:
+          minecraft:tooltip_display:
+            hidden_components:
+            - minecraft:potion_contents
+        $$<1.21.5:
+          minecraft:hide_additional_tooltip: {}
+      lore:
+      - <!i><red><lang:effect.kaleidoscope_nether.mysterious_poison> (0:18)
+    model:
+      type: minecraft:model
+      path: minecraft:item/lingering_potion
+      tints:
+      - type: minecraft:constant
+        value: 9055202
+  kaleidoscope_nether:mysterious_poison_arrow:
+    material: minecraft:tipped_arrow
+    data:
+      item_name: <!i><lang:item.kaleidoscope_nether.mysterious_poison_arrow>
+      components:
+        minecraft:potion_contents:
+          custom_name: mysterious_poison
+          custom_color: 9055202
+        minecraft:max_stack_size: 64
+        $$>=1.21.5:
+          minecraft:tooltip_display:
+            hidden_components:
+            - minecraft:potion_contents
+        $$<1.21.5:
+          minecraft:hide_additional_tooltip: {}
+      lore:
+      - <!i><red><lang:effect.kaleidoscope_nether.mysterious_poison> (0:09)
+    model:
+      type: minecraft:model
+      path: minecraft:item/tipped_arrow
+      tints:
+      - type: minecraft:constant
+        value: 9055202

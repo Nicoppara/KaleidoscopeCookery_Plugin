@@ -1,0 +1,481 @@
+items:
+  show:kaleidoscope_grilling/world_oil/canola_oil/0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_0
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_1
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_2
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_3
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/4:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_4
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/5:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_5
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/6:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_6
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/7:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_7
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/8:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_8
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/9:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_9
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/10:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_10
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/11:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_11
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/12:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_12
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/13:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_13
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/14:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_14
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/canola_oil/15:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.canola_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/canola_oil_15
+      tints:
+        - type: constant
+          value: 12618276
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_0
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_1
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_2
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_3
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/4:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_4
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/5:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_5
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/6:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_6
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/7:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_7
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/8:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_8
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/9:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_9
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/10:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_10
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/11:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_11
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/12:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_12
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/13:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_13
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/14:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_14
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/secret_chili_oil/15:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.secret_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/secret_chili_oil_15
+      tints:
+        - type: constant
+          value: 14699306
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_0
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_1
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_2
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_3
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/4:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_4
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/5:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_5
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/6:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_6
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/7:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_7
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/8:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_8
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/9:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_9
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/10:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_10
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/11:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_11
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/12:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_12
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/13:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_13
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/14:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_14
+      tints:
+        - type: constant
+          value: 10361622
+  show:kaleidoscope_grilling/world_oil/premium_chili_oil/15:
+    material: minecraft:paper
+    data:
+      item_name: <!i><gray><lang:block.kaleidoscope_grilling.premium_chili_oil>
+    model:
+      type: model
+      model: kaleidoscope_grilling:block/world_oil/premium_chili_oil_15
+      tints:
+        - type: constant
+          value: 10361622

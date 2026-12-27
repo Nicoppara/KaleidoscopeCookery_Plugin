@@ -1,0 +1,5 @@
+dependencies {
+    compileOnly project(':KaleidoscopeLib-Bukkit:api')
+    compileOnly 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+}
+jar { archiveBaseName = 'kaleidoscope-example-hello' }

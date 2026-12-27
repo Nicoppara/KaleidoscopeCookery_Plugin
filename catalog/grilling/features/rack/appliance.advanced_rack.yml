@@ -1,0 +1,50 @@
+blocks:
+  kaleidoscope_grilling:advanced_rack:
+    settings:
+      item: kaleidoscope_grilling:advanced_rack
+      hardness: 2
+      resistance: 2
+      map_color: wood
+      burnable: true
+      burn_chance: 0
+      fire_spread_chance: 0
+      tags:
+      - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_grilling:advanced_rack
+    states:
+      properties: {}
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools: []
+kaleidoscope_grilling:rack_items:
+  kaleidoscope_grilling:advanced_rack:
+    seasonings:
+    - kaleidoscopecookery:oil_pot
+    - kaleidoscope_grilling:empty_seasoning_bottle
+    - kaleidoscope_grilling:pending_seasoning
+    - kaleidoscope_grilling:special_seasoning
+    - kaleidoscopecookery:oil_pot_empty
+    - kaleidoscope_grilling:oil_pot
+    - kaleidoscope_grilling:oil_pot_empty
+    tools:
+    - '#kaleidoscopecookery:kitchen_knife'
+    - '#kaleidoscopecookery:kitchen_shovel'
+    - minecraft:flint_and_steel

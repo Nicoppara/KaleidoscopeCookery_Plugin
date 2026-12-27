@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:kaleidoscope_nether/root",
+  "criteria": {
+    "wither_rib": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:wither_rib"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kaleidoscope_nether.wither_rib.description"
+    },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_nether:wither_rib"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_nether.wither_rib.title"
+    }
+  },
+  "requirements": [
+    [
+      "wither_rib"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

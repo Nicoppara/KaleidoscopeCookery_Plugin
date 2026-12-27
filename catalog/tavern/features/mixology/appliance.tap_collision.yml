@@ -1,0 +1,85 @@
+# Old servers only. Modern variants contain no helper hitboxes.
+furniture:
+  kaleidoscope_tavern:tap_collision:
+    settings:
+      item: kaleidoscope_tavern:tap
+      hit_times: 3
+      sounds:
+        hit: minecraft:block.metal.hit
+    variants:
+      north:
+        template: []
+        arguments:
+          legacy_hitboxes:
+            type: kaleidoscope_tavern:legacy_tap_hitboxes
+            value:
+            - type: shulker
+              position: 0,0.25,-0.25
+              scale: 0.5
+              peek: 0
+              direction: up
+              interactive: true
+              interaction_entity: true
+              can_use_item_on: true
+              blocks_building: true
+              invisible: true
+        elements: []
+        hitboxes: ${legacy_hitboxes}
+      east:
+        template: []
+        arguments:
+          legacy_hitboxes:
+            type: kaleidoscope_tavern:legacy_tap_hitboxes
+            value:
+            - type: shulker
+              position: -0.25,0.25,0
+              scale: 0.5
+              peek: 0
+              direction: up
+              interactive: true
+              interaction_entity: true
+              can_use_item_on: true
+              blocks_building: true
+              invisible: true
+        elements: []
+        hitboxes: ${legacy_hitboxes}
+      south:
+        template: []
+        arguments:
+          legacy_hitboxes:
+            type: kaleidoscope_tavern:legacy_tap_hitboxes
+            value:
+            - type: shulker
+              position: 0,0.25,0.25
+              scale: 0.5
+              peek: 0
+              direction: up
+              interactive: true
+              interaction_entity: true
+              can_use_item_on: true
+              blocks_building: true
+              invisible: true
+        elements: []
+        hitboxes: ${legacy_hitboxes}
+      west:
+        template: []
+        arguments:
+          legacy_hitboxes:
+            type: kaleidoscope_tavern:legacy_tap_hitboxes
+            value:
+            - type: shulker
+              position: 0.25,0.25,0
+              scale: 0.5
+              peek: 0
+              direction: up
+              interactive: true
+              interaction_entity: true
+              can_use_item_on: true
+              blocks_building: true
+              invisible: true
+        elements: []
+        hitboxes: ${legacy_hitboxes}
+    behaviors:
+    - type: kaleidoscope_tavern:tap_collision
+    loot:
+      pools: []

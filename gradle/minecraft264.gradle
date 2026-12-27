@@ -1,0 +1,56 @@
+// Build against the actual Paper server and matching libraries for either patch.
+def mc = providers.gradleProperty('paper264Version').getOrElse('26.4.1')
+if (!(mc in ['26.4', '26.4.1'])) throw new GradleException("Unsupported 26.4 target: $mc")
+def server = rootProject.file(".tmp/addon-deps/paper-server-$mc" + '.jar')
+def libraries = rootProject.file(".tmp/patch$mc/libraries")
+def nativeProject = project(':KaleidoscopeLib-Bukkit:nms:v26_4')
+def gameplay = project(':compat:gameplay:v26_4')
+def packets = project(':compat:player:v26_4')
+configure([nativeProject, gameplay, packets]) {
+    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 25
+        doFirst {
+            if (!server.isFile() || !libraries.isDirectory())
+                throw new GradleException("Run tools/prepare_addon_dependencies.py to prepare Paper $mc")
+        }
+    }
+    dependencies {
+        compileOnly files(server)
+        compileOnly fileTree(libraries) { include '**/*.jar' }
+    }
+}
+nativeProject.dependencies.add('implementation', project(':KaleidoscopeLib-Bukkit:api'))
+nativeProject.jar.archiveBaseName = 'kaleidoscope-nms-v26_4'
+packets.sourceSets.main.java.srcDir(rootProject.file('compat/player/v26_3/src/main/java'))
+packets.sourceSets.main.resources.srcDir(rootProject.file('compat/player/v26_3/src/main/resources'))
+gameplay.sourceSets.main.resources.srcDir(rootProject.file('compat/gameplay/v26_3/src/main/resources'))
+
+// Share unchanged operations while compiling each revision separately.
+configure([nativeProject, gameplay]) { target ->
+    def shared = target.tasks.register('prepare264Sources', Sync) {
+        inputs.file(rootProject.file('gradle/minecraft264.gradle'))
+        from(target.file('../v26_3/src/main/java')) {
+            filesMatching('**/FluidRegistry.java') {
+                filter { String line ->
+                    line.replace('holder,Set.of());holder.bindComponents', 'holder,namespace.equals("kaleidoscope_grilling") ? Set.of(net.minecraft.tags.FluidTags.ENTITY_FLOATABLE,net.minecraft.tags.FluidTags.SWIMMABLE) : Set.of());holder.bindComponents')
+                }
+            }
+            exclude '**/OilFluid.java'
+            rename 'NativeBridge263.java', 'NativeBridge264.java'
+            filteringCharset = 'UTF-8'
+            filter { String line ->
+                if (line.contains('Holder.Reference.class') && line.contains('"tags"')) {
+                    line = line.replace('Set.of(', 'it.unimi.dsi.fastutil.objects.ReferenceSet.of(')
+                }
+                line.replace('v26_3', 'v26_4').replace('NativeBridge263', 'NativeBridge264')
+                    .replace('return "26.3";', 'return plugin.getServer().getMinecraftVersion();')
+                    .replace('context.getLevel().getBiome(position)', 'context.level().getBiome(position)')
+                    .replace('PositionPath.of(new net.minecraft.world.phys.Vec3(x,y,z)),0,0,false', 'PositionPath.of(new net.minecraft.world.phys.Vec3(x,y,z)),0,0,0,false')
+                    .replace('(BlockState)a[4],Fluids.WATER)', '(BlockState)a[4],Fluids.WATER.getSource())')
+            }
+        }
+        into(target.layout.buildDirectory.dir('generated/sources/minecraft264'))
+    }
+    target.sourceSets.main.java.srcDir(shared)
+}

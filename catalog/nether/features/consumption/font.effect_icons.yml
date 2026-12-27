@@ -1,0 +1,15 @@
+config_factory#nether_icons_kaleidoscope_nether:
+  instances:
+    - {effect: "crimson"}
+    - {effect: "ghost"}
+    - {effect: "mysterious_poison"}
+    - {effect: "star_blessing"}
+    - {effect: "tropical_strider"}
+    - {effect: "warped"}
+  blueprint:
+    images:
+      kaleidoscope_nether:status/kaleidoscope_nether/${effect}:
+        font: kaleidoscope_nether:effects
+        file: kaleidoscope_nether:mob_effect/${effect}.png
+        height: 12
+        ascent: 10

@@ -1,0 +1,697 @@
+blocks:
+  kaleidoscope_tavern:black_bar_stool:
+    settings:
+      item: kaleidoscope_tavern:black_bar_stool
+      hardness: 0.8
+      resistance: 0.8
+      map_color: wood
+      instrument: guitar
+      burnable: true
+      burn_chance: 0
+      fire_spread_chance: 0
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      tags:
+      - minecraft:mineable/pickaxe
+      - kaleidoscope_tavern:bar_stool
+      - kaleidoscope_tavern:sittable
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_tavern:stool
+      body: show:kaleidoscope_tavern/bar_stool/black/body
+      seat:
+        position: 0,0.3125,0
+        yaw: 180
+        limit_player_rotation: false
+      palette: true
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        facing=east,waterlogged=false:
+          auto_state: solid
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+            y: 90
+        facing=east,waterlogged=true:
+          auto_state: waterlogged_tintable_leaves
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+            y: 90
+        facing=north,waterlogged=false:
+          auto_state: solid
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+        facing=north,waterlogged=true:
+          auto_state: waterlogged_tintable_leaves
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+        facing=south,waterlogged=false:
+          auto_state: solid
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+            y: 180
+        facing=south,waterlogged=true:
+          auto_state: waterlogged_tintable_leaves
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+            y: 180
+        facing=west,waterlogged=false:
+          auto_state: solid
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+            y: 270
+        facing=west,waterlogged=true:
+          auto_state: waterlogged_tintable_leaves
+          model:
+            path: kaleidoscope_tavern:block/deco/bar_stool/black
+            y: 270
+      variants:
+        facing=east,waterlogged=false:
+          appearance: facing=east,waterlogged=false
+        facing=east,waterlogged=true:
+          appearance: facing=east,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=north,waterlogged=false:
+          appearance: facing=north,waterlogged=false
+        facing=north,waterlogged=true:
+          appearance: facing=north,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: facing=south,waterlogged=false
+        facing=south,waterlogged=true:
+          appearance: facing=south,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: facing=west,waterlogged=false
+        facing=west,waterlogged=true:
+          appearance: facing=west,waterlogged=true
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: kaleidoscope_tavern:sofa_item
+  kaleidoscope_tavern:black_sofa:
+    settings:
+      item: kaleidoscope_tavern:black_sofa
+      hardness: 0.8
+      resistance: 0.8
+      map_color: wool
+      instrument: guitar
+      burnable: true
+      burn_chance: 0
+      fire_spread_chance: 0
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      tags:
+      - minecraft:mineable/pickaxe
+      - kaleidoscope_tavern:sofa
+      - kaleidoscope_tavern:sittable
+      sounds:
+        place: minecraft:block.wool.place
+        break: minecraft:block.wool.break
+        hit: minecraft:block.wool.hit
+        step: minecraft:block.wool.step
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_tavern:sofa
+      models: show:kaleidoscope_tavern/sofa/black
+      seat:
+        position: 0,-0.05,0
+        yaw: 180
+        limit_player_rotation: false
+      palette: true
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        connection:
+          type: string
+          values:
+          - single
+          - left
+          - right
+          - middle
+          - left_corner
+          - right_corner
+          default: single
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        dry:
+          state: minecraft:barrier
+          transparent: true
+        wet:
+          state: minecraft:pale_oak_slab[type=double,waterlogged=true]
+          transparent: true
+      variants:
+        connection=left,facing=east,waterlogged=false:
+          appearance: dry
+        connection=left,facing=east,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left,facing=north,waterlogged=false:
+          appearance: dry
+        connection=left,facing=north,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left,facing=south,waterlogged=false:
+          appearance: dry
+        connection=left,facing=south,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left,facing=west,waterlogged=false:
+          appearance: dry
+        connection=left,facing=west,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left_corner,facing=east,waterlogged=false:
+          appearance: dry
+        connection=left_corner,facing=east,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left_corner,facing=north,waterlogged=false:
+          appearance: dry
+        connection=left_corner,facing=north,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left_corner,facing=south,waterlogged=false:
+          appearance: dry
+        connection=left_corner,facing=south,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=left_corner,facing=west,waterlogged=false:
+          appearance: dry
+        connection=left_corner,facing=west,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=middle,facing=east,waterlogged=false:
+          appearance: dry
+        connection=middle,facing=east,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=middle,facing=north,waterlogged=false:
+          appearance: dry
+        connection=middle,facing=north,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=middle,facing=south,waterlogged=false:
+          appearance: dry
+        connection=middle,facing=south,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=middle,facing=west,waterlogged=false:
+          appearance: dry
+        connection=middle,facing=west,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right,facing=east,waterlogged=false:
+          appearance: dry
+        connection=right,facing=east,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right,facing=north,waterlogged=false:
+          appearance: dry
+        connection=right,facing=north,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right,facing=south,waterlogged=false:
+          appearance: dry
+        connection=right,facing=south,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right,facing=west,waterlogged=false:
+          appearance: dry
+        connection=right,facing=west,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right_corner,facing=east,waterlogged=false:
+          appearance: dry
+        connection=right_corner,facing=east,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right_corner,facing=north,waterlogged=false:
+          appearance: dry
+        connection=right_corner,facing=north,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right_corner,facing=south,waterlogged=false:
+          appearance: dry
+        connection=right_corner,facing=south,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=right_corner,facing=west,waterlogged=false:
+          appearance: dry
+        connection=right_corner,facing=west,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=single,facing=east,waterlogged=false:
+          appearance: dry
+        connection=single,facing=east,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=single,facing=north,waterlogged=false:
+          appearance: dry
+        connection=single,facing=north,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=single,facing=south,waterlogged=false:
+          appearance: dry
+        connection=single,facing=south,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        connection=single,facing=west,waterlogged=false:
+          appearance: dry
+        connection=single,facing=west,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: kaleidoscope_tavern:sofa_item
+  kaleidoscope_tavern:sakura_incense:
+    settings:
+      item: kaleidoscope_tavern:sakura_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+      native_large_particle: cherry_leaves
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:sakura_incense
+  kaleidoscope_tavern:pine_incense:
+    settings:
+      item: kaleidoscope_tavern:pine_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:pine_incense
+  kaleidoscope_tavern:ginkgo_incense:
+    settings:
+      item: kaleidoscope_tavern:ginkgo_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:ginkgo_incense
+  kaleidoscope_tavern:spore_incense:
+    settings:
+      item: kaleidoscope_tavern:spore_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+      native_large_particle: spore_blossom_air
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:spore_incense
+  kaleidoscope_tavern:catnip_incense:
+    settings:
+      item: kaleidoscope_tavern:catnip_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:catnip_incense
+  kaleidoscope_tavern:snow_incense:
+    settings:
+      item: kaleidoscope_tavern:snow_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:snow_incense
+  kaleidoscope_tavern:butterfly_incense:
+    settings:
+      item: kaleidoscope_tavern:butterfly_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -2
+      large_y_range: 16
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:butterfly_incense
+  kaleidoscope_tavern:firefly_incense:
+    settings:
+      item: kaleidoscope_tavern:firefly_incense
+      hardness: 0
+      resistance: 0
+      map_color: 0
+      instrument: harp
+      push_reaction: destroy
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        place: minecraft:block.decorated_pot.place
+        break: minecraft:block.decorated_pot.break
+        hit: minecraft:block.decorated_pot.hit
+        step: minecraft:block.decorated_pot.step
+        fall: minecraft:block.decorated_pot.fall
+    behavior:
+      type: kaleidoscope_tavern:incense
+      large_y_offset: -0.67
+      large_y_range: 5.33
+    states:
+      properties:
+        open:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:firefly_incense

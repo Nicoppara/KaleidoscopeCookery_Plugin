@@ -1,0 +1,14 @@
+{
+  "hud.kaleidoscope_grilling.ce.press": "榨油器 • 油饼%1$s/4 • 进度%2$s/16",
+  "hud.kaleidoscope_grilling.ce.output": "油+%1$s桶/渣+%2$s份",
+  "hud.kaleidoscope_grilling.ce.tools": "砧+4/石+1 • 冷却0.5s",
+  "hud.kaleidoscope_grilling.ce.container.none": "无大缸",
+  "hud.kaleidoscope_grilling.ce.container.ready": "大缸%1$s/8桶",
+  "hud.kaleidoscope_grilling.ce.container.full": "容量不足%1$s/8桶",
+  "hud.kaleidoscope_grilling.ce.container.wrong": "油液不兼容",
+  "hud.kaleidoscope_grilling.ce.container.external": "%2$s可用",
+  "hud.kaleidoscope_grilling.ce.container.external_full": "兼容容器已满",
+  "hud.kaleidoscope_grilling.ce.container.unknown": "…",
+  "hud.kaleidoscope_grilling.ce.enabled": "设备 HUD 已开启，对准设备查看状态。",
+  "hud.kaleidoscope_grilling.ce.disabled": "设备 HUD 已关闭。"
+}

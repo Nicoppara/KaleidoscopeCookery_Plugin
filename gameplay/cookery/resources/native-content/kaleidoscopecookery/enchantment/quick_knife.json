@@ -1,0 +1,25 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "text": "快刀"
+  },
+  "max_cost": {
+    "base": 51,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 10
+  },
+  "primary_items": [
+    "minecraft:book"
+  ],
+  "supported_items": [
+    "minecraft:book"
+  ],
+  "slots": [
+    "mainhand"
+  ],
+  "weight": 10
+}

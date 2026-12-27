@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "kaleidoscope_end:chopping_board/chorus_fruit"
+    }
+  ]
+}

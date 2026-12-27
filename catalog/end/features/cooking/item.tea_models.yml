@@ -1,0 +1,78 @@
+config_factory#end_tea_trays:
+  instances:
+    - {tea: "void_tea", layout: "1_1"}
+    - {tea: "void_tea", layout: "2_1"}
+    - {tea: "void_tea", layout: "2_2"}
+    - {tea: "void_tea", layout: "3_1"}
+    - {tea: "void_tea", layout: "3_2"}
+    - {tea: "void_tea", layout: "3_3"}
+    - {tea: "void_tea", layout: "4_1"}
+    - {tea: "void_tea", layout: "4_2"}
+    - {tea: "void_tea", layout: "4_3"}
+    - {tea: "void_tea", layout: "4_4"}
+    - {tea: "ender_mint_tea", layout: "1_1"}
+    - {tea: "ender_mint_tea", layout: "2_1"}
+    - {tea: "ender_mint_tea", layout: "2_2"}
+    - {tea: "ender_mint_tea", layout: "3_1"}
+    - {tea: "ender_mint_tea", layout: "3_2"}
+    - {tea: "ender_mint_tea", layout: "3_3"}
+    - {tea: "ender_mint_tea", layout: "4_1"}
+    - {tea: "ender_mint_tea", layout: "4_2"}
+    - {tea: "ender_mint_tea", layout: "4_3"}
+    - {tea: "ender_mint_tea", layout: "4_4"}
+    - {tea: "chorus_flower_tea", layout: "1_1"}
+    - {tea: "chorus_flower_tea", layout: "2_1"}
+    - {tea: "chorus_flower_tea", layout: "2_2"}
+    - {tea: "chorus_flower_tea", layout: "3_1"}
+    - {tea: "chorus_flower_tea", layout: "3_2"}
+    - {tea: "chorus_flower_tea", layout: "3_3"}
+    - {tea: "chorus_flower_tea", layout: "4_1"}
+    - {tea: "chorus_flower_tea", layout: "4_2"}
+    - {tea: "chorus_flower_tea", layout: "4_3"}
+    - {tea: "chorus_flower_tea", layout: "4_4"}
+    - {tea: "ender_dragon_tea", layout: "1_1"}
+    - {tea: "ender_dragon_tea", layout: "2_1"}
+    - {tea: "ender_dragon_tea", layout: "2_2"}
+    - {tea: "ender_dragon_tea", layout: "3_1"}
+    - {tea: "ender_dragon_tea", layout: "3_2"}
+    - {tea: "ender_dragon_tea", layout: "3_3"}
+    - {tea: "ender_dragon_tea", layout: "4_1"}
+    - {tea: "ender_dragon_tea", layout: "4_2"}
+    - {tea: "ender_dragon_tea", layout: "4_3"}
+    - {tea: "ender_dragon_tea", layout: "4_4"}
+  blueprint:
+    items:
+      show:kaleidoscope_end/tea_tray/${tea}/${layout}:
+        material: minecraft:paper
+        model: kaleidoscope_end:block/teacup/${tea}/count${layout}
+
+config_factory#end_six_cup_trays:
+  instances:
+    - {tea: "ender_dragon_tea", layout: "5_1"}
+    - {tea: "ender_dragon_tea", layout: "5_2"}
+    - {tea: "ender_dragon_tea", layout: "5_3"}
+    - {tea: "ender_dragon_tea", layout: "5_4"}
+    - {tea: "ender_dragon_tea", layout: "5_5"}
+    - {tea: "ender_dragon_tea", layout: "6_1"}
+    - {tea: "ender_dragon_tea", layout: "6_2"}
+    - {tea: "ender_dragon_tea", layout: "6_3"}
+    - {tea: "ender_dragon_tea", layout: "6_4"}
+    - {tea: "ender_dragon_tea", layout: "6_5"}
+    - {tea: "ender_dragon_tea", layout: "6_6"}
+  blueprint:
+    items:
+      show:kaleidoscope_end/tea_tray/${tea}/${layout}:
+        material: minecraft:paper
+        model: kaleidoscope_end:block/teacup/ported_six/${tea}/count${layout}
+
+config_factory#end_teacups:
+  instances:
+    - {tea: "void_tea"}
+    - {tea: "ender_mint_tea"}
+    - {tea: "chorus_flower_tea"}
+    - {tea: "ender_dragon_tea"}
+  blueprint:
+    items:
+      show:kaleidoscope_end/teacup/${tea}:
+        material: minecraft:paper
+        model: kaleidoscope_end:block/teacup/ported_single/${tea}

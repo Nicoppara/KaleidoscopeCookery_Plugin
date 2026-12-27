@@ -1,0 +1,61 @@
+items:
+  show:kaleidoscope_tavern/plant/grape_crop/stage0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grape_crop/stage0
+  show:kaleidoscope_tavern/plant/grape_crop/stage1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grape_crop/stage1
+  show:kaleidoscope_tavern/plant/grape_crop/stage2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grape_crop/stage2
+  show:kaleidoscope_tavern/plant/grape_crop/stage3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grape_crop/stage3
+  show:kaleidoscope_tavern/plant/grape_crop/stage4:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grape_crop/stage4
+  show:kaleidoscope_tavern/plant/grape_crop/stage5:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grape_crop/stage5
+  show:kaleidoscope_tavern/plant/ice_grape_crop/stage0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage0
+  show:kaleidoscope_tavern/plant/ice_grape_crop/stage1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage1
+  show:kaleidoscope_tavern/plant/ice_grape_crop/stage2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage2
+  show:kaleidoscope_tavern/plant/ice_grape_crop/stage3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage3
+  show:kaleidoscope_tavern/plant/ice_grape_crop/stage4:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage4
+  show:kaleidoscope_tavern/plant/ice_grape_crop/stage5:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage5
+  show:kaleidoscope_tavern/plant/gold_grape_crop/stage0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage0
+  show:kaleidoscope_tavern/plant/gold_grape_crop/stage1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage1
+  show:kaleidoscope_tavern/plant/gold_grape_crop/stage2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage2
+  show:kaleidoscope_tavern/plant/gold_grape_crop/stage3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage3
+  show:kaleidoscope_tavern/plant/gold_grape_crop/stage4:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage4
+  show:kaleidoscope_tavern/plant/gold_grape_crop/stage5:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage5
+  show:kaleidoscope_tavern/plant/wild_grapevine:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/wild_grapevine
+  show:kaleidoscope_tavern/plant/wild_grapevine_plant:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/wild_grapevine_plant

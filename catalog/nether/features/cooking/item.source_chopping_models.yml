@@ -1,0 +1,13 @@
+config_factory#nether_chopping:
+  instances:
+    - {food: "ham", stage: "0"}
+    - {food: "ham", stage: "1"}
+    - {food: "ham", stage: "2"}
+    - {food: "ham", stage: "3"}
+    - {food: "ham", stage: "4"}
+    - {food: "ham", stage: "5"}
+  blueprint:
+    items:
+      show:kaleidoscope_nether/chopping_board/${food}/${stage}:
+        material: minecraft:paper
+        model: kaleidoscope_nether:chopping_board/${food}/${stage}

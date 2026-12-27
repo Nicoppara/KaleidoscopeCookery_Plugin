@@ -1,0 +1,66 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.13'
+}
+
+version = '1.7.4'
+def minecraftVersion = '26.2'
+
+repositories {
+    maven {
+        url = 'https://maven.fabricmc.net/'
+        content { includeGroupByRegex 'net\\.fabricmc(\\..*)?' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation "net.fabricmc.fabric-api:fabric-api:0.161.1+${minecraftVersion}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+}
+
+test { useJUnitPlatform() }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    withSourcesJar()
+}
+
+sourceSets.main.java {
+    include 'net/kaleidoscope/lib/api/client/OilSection.java'
+    include 'net/kaleidoscope/lib/api/client/FriendsDrinkPacket.java'
+    srcDir rootProject.file('KaleidoscopeLib-Bukkit/api/src/main/java')
+    include 'net/kaleidoscope/client/**', 'net/kaleidoscope/lib/api/client/EffectHudPacket.java', 'net/kaleidoscope/lib/api/client/FastBlockRender.java'
+    include 'net/kaleidoscope/lib/api/client/TipsyMotion.java', 'net/kaleidoscope/lib/api/client/PreviewPacket.java'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'modVersion', version
+    inputs.property 'minecraftVersion', minecraftVersion
+    filesMatching('fabric.mod.json') {
+        expand modVersion: version, minecraftVersion: minecraftVersion
+    }
+}
+
+jar {
+    archiveBaseName = 'KaleidoscopeEffectHud'
+    archiveVersion = "${version}-mc${minecraftVersion}"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.register('clientMatrix', Exec) {
+    group = 'build'
+    description = 'Build and probe Fabric, Forge and NeoForge clients for supported Minecraft releases'
+    dependsOn tasks.named('jar')
+    workingDir file('ports')
+    environment 'GRADLE_USER_HOME', gradle.gradleUserHomeDir.absolutePath
+    environment 'KALEIDOSCOPE_JAVA_HOME', System.getProperty('java.home')
+    commandLine providers.gradleProperty('python').getOrElse('python'), '-X', 'utf8', 'matrix.py'
+}

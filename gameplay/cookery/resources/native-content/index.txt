@@ -1,0 +1,2 @@
+kaleidoscopecookery/enchantment/quick_knife.json
+minecraft/tags/enchantment/in_enchanting_table.json

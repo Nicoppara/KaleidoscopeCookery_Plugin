@@ -1,0 +1,2900 @@
+templates:
+  kaleidoscope_world_liquor:shared/bottle/sounds_01:
+    break: minecraft:block.glass.break
+    step: minecraft:block.glass.step
+    place: minecraft:block.glass.place
+    hit: minecraft:block.glass.hit
+    fall: minecraft:block.glass.fall
+  kaleidoscope_world_liquor:shared/bottle/states_01:
+    properties:
+      waterlogged:
+        type: boolean
+        default: false
+    appearances:
+      'false':
+        state: minecraft:light[level=0,waterlogged=false]
+        transparent: true
+      'true':
+        state: minecraft:light[level=0,waterlogged=true]
+        transparent: true
+    variants:
+      waterlogged=false:
+        appearance: 'false'
+      waterlogged=true:
+        appearance: 'true'
+        settings:
+          fluid_state: water
+
+items:
+  kaleidoscope_world_liquor:absolut_vodka:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/absolut_vodka
+    data:
+      item_name: <!i><white>绝对伏特加
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:absolut_vodka
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count1
+    data:
+      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count2
+    data:
+      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count3
+    data:
+      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count4
+    data:
+      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:bacardi_carta_blanca:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/bacardi_carta_blanca
+    data:
+      item_name: <!i><white>百加得白朗姆
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_aqua
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:bacardi_carta_blanca
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count1
+    data:
+      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count2
+    data:
+      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count3
+    data:
+      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count4
+    data:
+      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:bamboo_leaf_green_liquor:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/bamboo_leaf_green_liquor
+    data:
+      item_name: <!i><white>竹叶青
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_green
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count1
+    data:
+      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count2
+    data:
+      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count3
+    data:
+      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count4
+    data:
+      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:bombay_sapphire_gin:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/bombay_sapphire_gin
+    data:
+      item_name: <!i><white>孟买蓝宝石金酒
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:bombay_sapphire_gin
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count1
+    data:
+      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count2
+    data:
+      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count3
+    data:
+      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count4
+    data:
+      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:cool_tea:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/cool_tea
+    data:
+      item_name: <!i><white>劲凉冰红茶
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound:
+              sound_id: kaleidoscope_world_liquor:cool_ice_tea_drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:cocktail_ingredient_brown
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:cool_tea
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count1
+    data:
+      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count2
+    data:
+      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count3
+    data:
+      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count4
+    data:
+      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:dassai:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/dassai
+    data:
+      item_name: <!i><white>獺祭
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_green
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:dassai
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/dassai/count1
+    data:
+      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/dassai/count2
+    data:
+      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/dassai/count3
+    data:
+      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/dassai/count4
+    data:
+      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+  smc:ice_tea:
+    material: minecraft:paper
+    model: smc:item/ice_tea
+    data:
+      item_name: <!i><white>冰红茶
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound:
+              sound_id: kaleidoscope_world_liquor:ice_tea_eat
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:cocktail_ingredient_brown
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: smc:ice_tea
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/smc/ice_tea/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/ice_tea/count1
+    data:
+      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/smc/ice_tea/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/ice_tea/count2
+    data:
+      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/smc/ice_tea/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/ice_tea/count3
+    data:
+      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/smc/ice_tea/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/ice_tea/count4
+    data:
+      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+  smc:friends_drink:
+    material: minecraft:paper
+    model: smc:item/friends_drink
+    data:
+      item_name: <!i><white>朋友的酒
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_dark_green
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: smc:friends_drink
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/smc/friends_drink/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/friends_drink/count1
+    data:
+      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/smc/friends_drink/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/friends_drink/count2
+    data:
+      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/smc/friends_drink/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/friends_drink/count3
+    data:
+      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/smc/friends_drink/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: smc:block/brew/drink/friends_drink/count4
+    data:
+      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:jack_daniel:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/jack_daniel
+    data:
+      item_name: <!i><white>杰克丹尼
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_orange
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:jack_daniel
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count1
+    data:
+      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count2
+    data:
+      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count3
+    data:
+      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count4
+    data:
+      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:johnnie_walker:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/johnnie_walker
+    data:
+      item_name: <!i><white>尊尼获加
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_gold
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:johnnie_walker
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count1
+    data:
+      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count2
+    data:
+      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count3
+    data:
+      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count4
+    data:
+      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:kwas_chlebowy:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/kwas_chlebowy
+    data:
+      item_name: <!i><white>格瓦斯
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:cocktail_ingredient_brown
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:kwas_chlebowy
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count1
+    data:
+      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count2
+    data:
+      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count3
+    data:
+      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count4
+    data:
+      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:lafite_1982:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/lafite_1982
+    data:
+      item_name: <!i><white>拉菲1982
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_dark_purple
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:lafite_1982
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count1
+    data:
+      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count2
+    data:
+      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count3
+    data:
+      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count4
+    data:
+      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:maotai:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/maotai
+    data:
+      item_name: <!i><white>飞天茅台
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_white
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:maotai
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/maotai/count1
+    data:
+      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/maotai/count2
+    data:
+      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/maotai/count3
+    data:
+      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/maotai/count4
+    data:
+      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:pina_colada:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/pina_colada
+    data:
+      item_name: <!i><white>马利宝椰子朗姆酒
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_white
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:pina_colada
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count1
+    data:
+      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count2
+    data:
+      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count3
+    data:
+      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count4
+    data:
+      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:skyy_vodka:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/skyy_vodka
+    data:
+      item_name: <!i><white>深蓝伏特加
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_dark_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:skyy_vodka
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count1
+    data:
+      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count2
+    data:
+      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count3
+    data:
+      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count4
+    data:
+      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:smirnoff_red_vodka:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/smirnoff_red_vodka
+    data:
+      item_name: <!i><white>斯米诺红牌伏特加
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_red
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:smirnoff_red_vodka
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count1
+    data:
+      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count2
+    data:
+      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count3
+    data:
+      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count4
+    data:
+      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:sour_plum:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/sour_plum
+    data:
+      item_name: <!i><white>酸梅汤
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound:
+              sound_id: kaleidoscope_world_liquor:sour_plum_drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:cocktail_ingredient_brown
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:sour_plum
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count1
+    data:
+      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count2
+    data:
+      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count3
+    data:
+      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count4
+    data:
+      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:spiryt_vodka:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/spiryt_vodka
+    data:
+      item_name: <!i><white>生命之水96
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:spiryt_vodka
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count1
+    data:
+      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count2
+    data:
+      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count3
+    data:
+      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count4
+    data:
+      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:strongbow:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/strongbow
+    data:
+      item_name: <!i><white>诗庄堡
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_bottle
+          count: 1
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_yellow
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:strongbow
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count1
+    data:
+      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count2
+    data:
+      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count3
+    data:
+      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count4
+    data:
+      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:cola:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/cola
+    data:
+      item_name: <!i><white>可乐
+      components:
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+            on_consume_effects:
+            - type: minecraft:apply_effects
+              effects:
+              - id: minecraft:speed
+                duration: 300
+                amplifier: 0
+              - id: minecraft:haste
+                duration: 300
+                amplifier: 0
+              probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            using_converts_to:
+              id: minecraft:glass_bottle
+              count: 1
+            effects:
+            - effect:
+                id: minecraft:speed
+                duration: 300
+                amplifier: 0
+              probability: 1.0
+            - effect:
+                id: minecraft:haste
+                duration: 300
+                amplifier: 0
+              probability: 1.0
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: minecraft:glass_bottle
+          count: 1
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+    settings:
+      tags:
+      - kaleidoscope_tavern:cocktail_ingredient_brown
+  kaleidoscope_world_liquor:tonic_water:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/tonic_water
+    data:
+      item_name: <!i><white>汤力水
+      components:
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            has_consume_particles: false
+            sound: minecraft:entity.generic.drink
+            on_consume_effects:
+            - type: minecraft:apply_effects
+              effects:
+              - id: minecraft:regeneration
+                duration: 300
+                amplifier: 0
+              probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            using_converts_to:
+              id: minecraft:glass_bottle
+              count: 1
+            effects:
+            - effect:
+                id: minecraft:regeneration
+                duration: 300
+                amplifier: 0
+              probability: 1.0
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: minecraft:glass_bottle
+          count: 1
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+    settings:
+      tags:
+      - kaleidoscope_tavern:cocktail_ingredient_white
+blocks:
+  kaleidoscope_world_liquor:absolut_vodka:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:absolut_vodka
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:bacardi_carta_blanca:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:bacardi_carta_blanca
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:bamboo_leaf_green_liquor:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:bombay_sapphire_gin:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:bombay_sapphire_gin
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:cool_tea:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:cool_tea
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:dassai:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:dassai
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  smc:ice_tea:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: smc:ice_tea
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  smc:friends_drink:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: smc:friends_drink
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:jack_daniel:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:jack_daniel
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:johnnie_walker:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:johnnie_walker
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:kwas_chlebowy:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:kwas_chlebowy
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:lafite_1982:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:lafite_1982
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:maotai:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:maotai
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:pina_colada:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:pina_colada
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:skyy_vodka:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:skyy_vodka
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:smirnoff_red_vodka:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:smirnoff_red_vodka
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:sour_plum:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:sour_plum
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:spiryt_vodka:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:spiryt_vodka
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:strongbow:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:strongbow
+      sounds: {template: kaleidoscope_world_liquor:shared/bottle/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 4
+      bottled: true
+    states: {template: kaleidoscope_world_liquor:shared/bottle/states_01}
+    loot:
+      pools: []
+recipes:
+  kaleidoscope_world_liquor:cola:
+    type: shapeless
+    ingredients:
+    - items:
+      - minecraft:potion
+      predicate:
+      - type: exact
+        component: minecraft:potion_contents
+        value:
+          potion: minecraft:water
+    - minecraft:sugar
+    - minecraft:ink_sac
+    result:
+      id: kaleidoscope_world_liquor:cola
+      count: 1
+  kaleidoscope_world_liquor:tonic_water:
+    type: shapeless
+    ingredients:
+    - items:
+      - minecraft:potion
+      predicate:
+      - type: exact
+        component: minecraft:potion_contents
+        value:
+          potion: minecraft:water
+    - minecraft:sugar
+    - minecraft:vine
+    result:
+      id: kaleidoscope_world_liquor:tonic_water
+      count: 1
+  kaleidoscope_twilight:magic_crispy_corner:
+    type: shaped
+    pattern:
+    - III
+    - ILI
+    - III
+    ingredients:
+      I: minecraft:gold_nugget
+      L: minecraft:cookie
+    result:
+      id: kaleidoscope_twilight:magic_crispy_corner
+      count: 1
+kaleidoscope_tavern:barrel_recipes:
+  kaleidoscope_world_liquor:barrel/absolut_vodka:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - minecraft:wheat_seeds
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:absolut_vodka
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/bacardi_carta_blanca:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:sugar_cane
+    - minecraft:sugar
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:bacardi_carta_blanca
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/bamboo_leaf_green_liquor:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:potato
+    - minecraft:bamboo
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/bombay_sapphire_gin:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - minecraft:sweet_berries
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:bombay_sapphire_gin
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/cool_tea:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:crimson_roots
+    - minecraft:sugar
+    - minecraft:packed_ice
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:cool_tea
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/dassai:
+    fluid: minecraft:water
+    ingredients:
+    - kaleidoscopecookery:rice
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:dassai
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/ice_tea:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:crimson_roots
+    - minecraft:sugar
+    - minecraft:ice
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: smc:ice_tea
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/friends_drink:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - minecraft:sugar_cane
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: smc:friends_drink
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/jack_daniel:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - minecraft:carrot
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:jack_daniel
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/johnnie_walker:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - minecraft:beetroot
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:johnnie_walker
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/kwas_chlebowy:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:bread
+    - minecraft:sugar
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:kwas_chlebowy
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/lafite_1982:
+    fluid: kaleidoscope_tavern:grape_juice
+    ingredients:
+    - kaleidoscope_tavern:grape
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:lafite_1982
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/maotai:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - kaleidoscopecookery:rice_panicle
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:maotai
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/pina_colada:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:sugar_cane
+    - minecraft:sweet_berries
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:pina_colada
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/skyy_vodka:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:beetroot
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:skyy_vodka
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/smirnoff_red_vodka:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:potato
+    - minecraft:beetroot
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:smirnoff_red_vodka
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/sour_plum:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:sweet_berries
+    - minecraft:sugar
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:sour_plum
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/spiryt_vodka:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:wheat
+    - minecraft:potato
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:spiryt_vodka
+    unit_time: 2400
+  kaleidoscope_world_liquor:barrel/strongbow:
+    fluid: minecraft:water
+    ingredients:
+    - minecraft:apple
+    - '#minecraft:flowers'
+    carriers:
+    - kaleidoscope_tavern:empty_bottle
+    result: kaleidoscope_world_liquor:strongbow
+    unit_time: 2400
+kaleidoscope_tavern:effects:
+  kaleidoscope_world_liquor:absolut_vodka:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: minecraft:nausea
+        duration: 30
+        amplifier: 0
+        probability: 1.0
+      '2':
+      - effect: kaleidoscope_tavern:slightly_tipsy
+        duration: 45
+        amplifier: 0
+        probability: 1.0
+      '3':
+      - effect: kaleidoscope_tavern:slightly_tipsy
+        duration: 30
+        amplifier: 0
+        probability: 1.0
+      - effect: kaleidoscope_world_liquor:reverse_gravity
+        duration: 80
+        amplifier: 0
+        probability: 1.0
+      '4':
+      - effect: kaleidoscope_tavern:slightly_tipsy
+        duration: 30
+        amplifier: 0
+        probability: 1.0
+      - effect: kaleidoscope_world_liquor:reverse_gravity
+        duration: 240
+        amplifier: 0
+        probability: 1.0
+      '5':
+      - effect: kaleidoscope_tavern:slightly_tipsy
+        duration: 20
+        amplifier: 0
+        probability: 1.0
+      - effect: kaleidoscope_world_liquor:reverse_gravity
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+      '6':
+      - effect: kaleidoscope_tavern:slightly_tipsy
+        duration: 10
+        amplifier: 0
+        probability: 1.0
+      - effect: kaleidoscope_world_liquor:reverse_gravity
+        duration: 1920
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:bacardi_carta_blanca:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:treasure_sense
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:treasure_sense
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 600
+        effect: kaleidoscope_world_liquor:treasure_sense
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 1920
+        effect: kaleidoscope_world_liquor:treasure_sense
+        probability: 1.0
+  kaleidoscope_world_liquor:bamboo_leaf_green_liquor:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: minecraft:invisibility
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: minecraft:invisibility
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 720
+        effect: minecraft:invisibility
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 2160
+        effect: minecraft:invisibility
+        probability: 1.0
+  kaleidoscope_world_liquor:bombay_sapphire_gin:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:multi_jump
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:multi_jump
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 720
+        effect: kaleidoscope_world_liquor:multi_jump
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 2160
+        effect: kaleidoscope_world_liquor:multi_jump
+        probability: 1.0
+  kaleidoscope_world_liquor:cool_tea:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:hunger
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: minecraft:weakness
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 60
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 0
+        duration: 60
+        effect: kaleidoscope_world_liquor:frost_walker
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 90
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 0
+        duration: 90
+        effect: kaleidoscope_world_liquor:frost_walker
+        probability: 1.0
+      - amplifier: 0
+        duration: 45
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:frost_walker
+        probability: 1.0
+      - amplifier: 0
+        duration: 150
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      - amplifier: 0
+        duration: 70
+        effect: minecraft:resistance
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 600
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 0
+        duration: 600
+        effect: kaleidoscope_world_liquor:frost_walker
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      - amplifier: 0
+        duration: 150
+        effect: minecraft:resistance
+        probability: 1.0
+  kaleidoscope_world_liquor:dassai:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 80
+        effect: kaleidoscope_world_liquor:luck
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 240
+        effect: kaleidoscope_world_liquor:luck
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 3
+        duration: 720
+        effect: kaleidoscope_world_liquor:luck
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 4
+        duration: 2160
+        effect: kaleidoscope_world_liquor:luck
+        probability: 1.0
+  smc:ice_tea:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:hunger
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: minecraft:weakness
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 60
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 0
+        duration: 60
+        effect: smc:elbow_strike
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 90
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 0
+        duration: 90
+        effect: smc:elbow_strike
+        probability: 1.0
+      - amplifier: 0
+        duration: 45
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 1
+        duration: 240
+        effect: smc:elbow_strike
+        probability: 1.0
+      - amplifier: 0
+        duration: 150
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      - amplifier: 0
+        duration: 70
+        effect: minecraft:resistance
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 600
+        effect: minecraft:slow_falling
+        probability: 1.0
+      - amplifier: 2
+        duration: 600
+        effect: smc:elbow_strike
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      - amplifier: 0
+        duration: 150
+        effect: minecraft:resistance
+        probability: 1.0
+  smc:friends_drink:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:hunger
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 187
+        effect: smc:ohh_ye_ye
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 374
+        effect: smc:ohh_ye_ye
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 561
+        effect: smc:ohh_ye_ye
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 748
+        effect: smc:ohh_ye_ye
+        probability: 1.0
+  kaleidoscope_world_liquor:jack_daniel:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:beheading
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:beheading
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 600
+        effect: kaleidoscope_world_liquor:beheading
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 1920
+        effect: kaleidoscope_world_liquor:beheading
+        probability: 1.0
+  kaleidoscope_world_liquor:johnnie_walker:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:treasure_guide
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:treasure_guide
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 600
+        effect: kaleidoscope_world_liquor:treasure_guide
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 1920
+        effect: kaleidoscope_world_liquor:treasure_guide
+        probability: 1.0
+  kaleidoscope_world_liquor:kwas_chlebowy:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:hunger
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: minecraft:weakness
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:ground_crit
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:double_damage
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:ground_crit
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:double_damage
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 1
+        duration: 600
+        effect: kaleidoscope_world_liquor:ground_crit
+        probability: 1.0
+      - amplifier: 1
+        duration: 600
+        effect: kaleidoscope_world_liquor:double_damage
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 2
+        duration: 1920
+        effect: kaleidoscope_world_liquor:ground_crit
+        probability: 1.0
+      - amplifier: 2
+        duration: 1920
+        effect: kaleidoscope_world_liquor:double_damage
+        probability: 1.0
+  kaleidoscope_world_liquor:lafite_1982:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: minecraft:health_boost
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: minecraft:health_boost
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 720
+        effect: minecraft:health_boost
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 2160
+        effect: minecraft:health_boost
+        probability: 1.0
+  kaleidoscope_world_liquor:maotai:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 15
+        effect: minecraft:levitation
+        probability: 1.0
+      - amplifier: 0
+        duration: 40
+        effect: minecraft:slow_falling
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 25
+        effect: minecraft:levitation
+        probability: 1.0
+      - amplifier: 0
+        duration: 60
+        effect: minecraft:slow_falling
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 3
+        duration: 35
+        effect: minecraft:levitation
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: minecraft:slow_falling
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 4
+        duration: 45
+        effect: minecraft:levitation
+        probability: 1.0
+      - amplifier: 0
+        duration: 100
+        effect: minecraft:slow_falling
+        probability: 1.0
+  kaleidoscope_world_liquor:pina_colada:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:boating_master
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:boating_master
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 720
+        effect: kaleidoscope_world_liquor:boating_master
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 2160
+        effect: kaleidoscope_world_liquor:boating_master
+        probability: 1.0
+  kaleidoscope_world_liquor:skyy_vodka:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:hostile_detection
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:hostile_detection
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 600
+        effect: kaleidoscope_world_liquor:hostile_detection
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 1920
+        effect: kaleidoscope_world_liquor:hostile_detection
+        probability: 1.0
+  kaleidoscope_world_liquor:smirnoff_red_vodka:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 60
+        effect: minecraft:hero_of_the_village
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 120
+        effect: minecraft:hero_of_the_village
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 200
+        effect: minecraft:hero_of_the_village
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 300
+        effect: minecraft:hero_of_the_village
+        probability: 1.0
+  kaleidoscope_world_liquor:sour_plum:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:hunger
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: minecraft:weakness
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:tequila
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:tequila
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 1
+        duration: 720
+        effect: kaleidoscope_world_liquor:tequila
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: minecraft:weakness
+        probability: 1.0
+      - amplifier: 2
+        duration: 2160
+        effect: kaleidoscope_world_liquor:tequila
+        probability: 1.0
+  kaleidoscope_world_liquor:spiryt_vodka:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 80
+        effect: kaleidoscope_world_liquor:captain_gift
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 240
+        effect: kaleidoscope_world_liquor:captain_gift
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 720
+        effect: kaleidoscope_world_liquor:captain_gift
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 2160
+        effect: kaleidoscope_world_liquor:captain_gift
+        probability: 1.0
+  kaleidoscope_world_liquor:strongbow:
+    duration-unit: seconds
+    levels:
+      '1':
+      - amplifier: 0
+        duration: 30
+        effect: minecraft:nausea
+        probability: 1.0
+      '2':
+      - amplifier: 0
+        duration: 45
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      '3':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 0
+        duration: 70
+        effect: minecraft:absorption
+        probability: 1.0
+      - amplifier: 1
+        duration: 10
+        effect: minecraft:regeneration
+        probability: 1.0
+      '4':
+      - amplifier: 0
+        duration: 30
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 1
+        duration: 150
+        effect: minecraft:absorption
+        probability: 1.0
+      - amplifier: 1
+        duration: 15
+        effect: minecraft:regeneration
+        probability: 1.0
+      '5':
+      - amplifier: 0
+        duration: 20
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 2
+        duration: 230
+        effect: minecraft:absorption
+        probability: 1.0
+      - amplifier: 1
+        duration: 20
+        effect: minecraft:regeneration
+        probability: 1.0
+      - amplifier: 0
+        duration: 150
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      '6':
+      - amplifier: 0
+        duration: 10
+        effect: kaleidoscope_tavern:slightly_tipsy
+        probability: 1.0
+      - amplifier: 3
+        duration: 310
+        effect: minecraft:absorption
+        probability: 1.0
+      - amplifier: 1
+        duration: 25
+        effect: minecraft:regeneration
+        probability: 1.0
+      - amplifier: 0
+        duration: 300
+        effect: minecraft:fire_resistance
+        probability: 1.0
+      - amplifier: 0
+        duration: 150
+        effect: minecraft:resistance
+        probability: 1.0

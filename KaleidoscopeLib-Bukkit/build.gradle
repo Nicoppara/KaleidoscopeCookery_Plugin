@@ -1,0 +1,52 @@
+plugins { id 'com.gradleup.shadow' version '9.4.1' }
+
+repositories { maven { url = 'https://maven.enginehub.org/repo/' } }
+configurations.testImplementation.extendsFrom(configurations.compileOnly)
+dependencies {
+    if (rootProject.file('.tmp/wg-api').isDirectory()) {
+        compileOnly fileTree(rootProject.file('.tmp/wg-api')) { include '*.jar' }
+    } else {
+        compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.14'
+        compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.3.14'
+    }
+    implementation project(':KaleidoscopeLib-Bukkit:core')
+    implementation 'org.bstats:bstats-bukkit:3.2.1'
+    implementation fileTree(rootProject.file('.tmp/addon-deps')) { include 'byte-buddy-*-remapped.jar' }
+    compileOnly 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+    testImplementation 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+    testImplementation 'org.mockito:mockito-core:5.17.0'
+    compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    testImplementation 'io.netty:netty-transport:4.2.7.Final'
+    if (providers.gradleProperty('sharedLibraryDirectory').isPresent()) {
+        implementation files(new File(rootProject.file(providers.gradleProperty('sharedLibraryDirectory').get()), 'antigrieflib-1.0.11.jar'))
+    } else {
+        implementation 'net.momirealms:antigrieflib:1.0.11'
+    }
+}
+processResources { filesMatching('plugin.yml') { expand(version: project.version) } }
+def ceAdapters = (5..12).collect { project(":compat:craftengine:v26_${it}") }
+def playerAdapters = ['v1_21_R2','v1_21_R3','v1_21_R4','v1_21_R5','v1_21_R6','v1_21_R7','v26_1_R1','v26_2_R1','v26_3','v26_4'].collect { project(":compat:player:${it}") }
+def gameplayAdapters = playerAdapters.collect { project(":compat:gameplay:${it.name}") }
+processTestResources { into('adapters/ce') { from ceAdapters.collect { it.tasks.named('jar') } } }
+processTestResources {
+    into('module-fixtures') { from(['cookery', 'grilling', 'tavern'].collect { project(":modules:${it}").tasks.named('jar') }) }
+}
+jar { enabled = false }
+shadowJar {
+    archiveBaseName = 'KaleidoscopeLib'
+    archiveClassifier = ''
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    relocate 'org.bstats', 'net.kaleidoscope.lib.internal.bstats'
+    relocate 'net.momirealms.antigrieflib', 'net.kaleidoscope.lib.internal.antigrief'
+    relocate 'net.momirealms.craftengine.libraries.bytebuddy', 'net.kaleidoscope.lib.internal.bytebuddy'
+    from project(':KaleidoscopeLib-Bukkit:api').sourceSets.main.output
+    from project(':KaleidoscopeLib-Bukkit:core').sourceSets.main.output
+    into('adapters') { from project(':KaleidoscopeLib-Bukkit:nms:v26_2').tasks.named('jar'); from project(':KaleidoscopeLib-Bukkit:nms:v26_3').tasks.named('jar'); from project(':KaleidoscopeLib-Bukkit:nms:v26_4').tasks.named('jar') }
+    into('adapters/ce') { from ceAdapters.collect { it.tasks.named('jar') } }
+    into('adapters/player') { from playerAdapters.collect { it.tasks.named('shadowJar') } }
+    into('adapters/gameplay') { from gameplayAdapters.collect { it.tasks.named('shadowJar') } }
+    into('adapters/integrations') { from project(':integrations:advancements').tasks.named('jar') }
+    into('adapters/runtime') { from project(':content-runtime').tasks.named('jar') }
+    manifest { attributes('paperweight-mappings-namespace': 'mojang') }
+}
+tasks.named('assemble') { dependsOn tasks.named('shadowJar') }

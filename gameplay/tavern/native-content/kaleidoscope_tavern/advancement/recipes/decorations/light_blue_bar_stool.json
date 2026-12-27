@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_the_recipe":{"trigger":"minecraft:impossible"},"has_wool":{"trigger":"minecraft:impossible"}},"requirements":[["has_the_recipe","has_wool"]],"rewards":{"recipes":["kaleidoscope_tavern:light_blue_bar_stool"]}}

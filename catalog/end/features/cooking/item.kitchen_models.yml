@@ -1,0 +1,9 @@
+config_factory#end_stoves:
+  instances:
+    - {stove: "end_stove"}
+    - {stove: "end_stove_lit"}
+  blueprint:
+    items:
+      show:kaleidoscope_end/${stove}:
+        material: minecraft:paper
+        model: kaleidoscope_end:block/${stove}

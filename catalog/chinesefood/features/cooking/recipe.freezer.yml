@@ -1,0 +1,69 @@
+recipes:
+  kaleidoscope_chinesefood:freezer:
+    type: shaped
+    category: misc
+    ingredients:
+      I: minecraft:iron_ingot
+      C: [minecraft:chest, minecraft:trapped_chest]
+    pattern:
+      - 'III'
+      - 'ICI'
+      - 'ICI'
+    result:
+      id: kaleidoscope_chinesefood:freezer
+      count: 1
+  kaleidoscope_chinesefood:freezer_white:
+    type: shapeless
+    ingredients:
+      - [kaleidoscope_chinesefood:freezer, kaleidoscope_chinesefood:freezer_green, kaleidoscope_chinesefood:freezer_orange, kaleidoscope_chinesefood:freezer_pink, kaleidoscope_chinesefood:freezer_light_blue, kaleidoscope_chinesefood:freezer_yellow]
+      - minecraft:white_dye
+    result:
+      id: kaleidoscope_chinesefood:freezer
+  kaleidoscope_chinesefood:freezer_green:
+    type: shapeless
+    ingredients:
+      - [kaleidoscope_chinesefood:freezer, kaleidoscope_chinesefood:freezer_green, kaleidoscope_chinesefood:freezer_orange, kaleidoscope_chinesefood:freezer_pink, kaleidoscope_chinesefood:freezer_light_blue, kaleidoscope_chinesefood:freezer_yellow]
+      - minecraft:green_dye
+    result:
+      id: kaleidoscope_chinesefood:freezer_green
+  kaleidoscope_chinesefood:freezer_orange:
+    type: shapeless
+    ingredients:
+      - [kaleidoscope_chinesefood:freezer, kaleidoscope_chinesefood:freezer_green, kaleidoscope_chinesefood:freezer_orange, kaleidoscope_chinesefood:freezer_pink, kaleidoscope_chinesefood:freezer_light_blue, kaleidoscope_chinesefood:freezer_yellow]
+      - minecraft:orange_dye
+    result:
+      id: kaleidoscope_chinesefood:freezer_orange
+  kaleidoscope_chinesefood:freezer_pink:
+    type: shapeless
+    ingredients:
+      - [kaleidoscope_chinesefood:freezer, kaleidoscope_chinesefood:freezer_green, kaleidoscope_chinesefood:freezer_orange, kaleidoscope_chinesefood:freezer_pink, kaleidoscope_chinesefood:freezer_light_blue, kaleidoscope_chinesefood:freezer_yellow]
+      - minecraft:pink_dye
+    result:
+      id: kaleidoscope_chinesefood:freezer_pink
+  kaleidoscope_chinesefood:freezer_light_blue:
+    type: shapeless
+    ingredients:
+      - [kaleidoscope_chinesefood:freezer, kaleidoscope_chinesefood:freezer_green, kaleidoscope_chinesefood:freezer_orange, kaleidoscope_chinesefood:freezer_pink, kaleidoscope_chinesefood:freezer_light_blue, kaleidoscope_chinesefood:freezer_yellow]
+      - minecraft:light_blue_dye
+    result:
+      id: kaleidoscope_chinesefood:freezer_light_blue
+  kaleidoscope_chinesefood:freezer_yellow:
+    type: shapeless
+    ingredients:
+      - [kaleidoscope_chinesefood:freezer, kaleidoscope_chinesefood:freezer_green, kaleidoscope_chinesefood:freezer_orange, kaleidoscope_chinesefood:freezer_pink, kaleidoscope_chinesefood:freezer_light_blue, kaleidoscope_chinesefood:freezer_yellow]
+      - minecraft:yellow_dye
+    result:
+      id: kaleidoscope_chinesefood:freezer_yellow
+  kaleidoscope_chinesefood:frozen_bun:
+    type: shaped
+    category: misc
+    ingredients:
+      D: minecraft:ice
+      E: kaleidoscopecookery:mantou
+    pattern:
+      - ' D '
+      - 'DED'
+      - ' D '
+    result:
+      id: kaleidoscope_twilight:frozen_bun
+      count: 1

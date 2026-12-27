@@ -1,0 +1,15 @@
+items:
+  kaleidoscope_chinesefood:yellow_croaker_bucket:
+    material: minecraft:tropical_fish_bucket
+    texture: kaleidoscope_chinesefood:item/yellow_croaker_bucket
+    data:
+      item_name: <!i><white>黄花鱼桶
+  kaleidoscope_chinesefood:yellow_croaker_spawn_egg:
+    material: minecraft:tropical_fish_spawn_egg
+    texture: kaleidoscope_chinesefood:item/yellow_croaker_spawn_egg
+    data:
+      item_name: <!i><white>黄花鱼刷怪蛋
+stock_food_raw:
+  liquid:
+    - item: kaleidoscope_chinesefood:yellow_croaker_bucket
+      show: show:stove_water

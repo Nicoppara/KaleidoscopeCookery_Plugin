@@ -1,0 +1,52 @@
+kaleidoscope_tavern:cocktail_ingredients:
+  kaleidoscope_tavern:cocktail_tag/brown:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_brown"]
+    color: 8606770
+  kaleidoscope_tavern:cocktail_tag/orange:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_orange"]
+    color: 16351261
+  kaleidoscope_tavern:cocktail_tag/light_blue:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_light_blue"]
+    color: 3847130
+  kaleidoscope_tavern:cocktail_tag/pink:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_pink"]
+    color: 15961002
+  kaleidoscope_world_liquor:absolut_vodka: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:spiryt_vodka: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:bombay_sapphire_gin: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:bacardi_carta_blanca: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:skyy_vodka: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:lafite_1982: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:cola: {container: minecraft:glass_bottle, metadata_only: true}
+  kaleidoscope_world_liquor:cool_tea: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:sour_plum: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:kwas_chlebowy: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  smc:ice_tea: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  smc:friends_drink: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:jack_daniel: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:johnnie_walker: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:bamboo_leaf_green_liquor: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:dassai: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:smirnoff_red_vodka: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:pina_colada: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:maotai: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:tonic_water: {container: minecraft:glass_bottle, metadata_only: true}
+  kaleidoscope_world_liquor:strongbow: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_world_liquor:override/mother_snow:
+    ingredients: [kaleidoscope_tavern:mother_snow]
+    color: 3847130
+    container: kaleidoscope_tavern:empty_bottle
+    minimum_quality: 4
+    metadata_only: true
+  kaleidoscope_world_liquor:override/sakura_wine:
+    ingredients: [kaleidoscope_tavern:sakura_wine]
+    color: 15961002
+    container: kaleidoscope_tavern:empty_bottle
+    minimum_quality: 4
+    metadata_only: true
+  kaleidoscope_world_liquor:override/sunset_glow:
+    ingredients: [kaleidoscope_tavern:sunset_glow]
+    color: 16351261
+    container: kaleidoscope_tavern:empty_bottle
+    minimum_quality: 4
+    metadata_only: true

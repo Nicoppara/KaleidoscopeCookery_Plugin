@@ -1,0 +1,85 @@
+categories:
+  kaleidoscope_chinesefood:catalog:
+    priority: 89
+    name: 森罗物语 · 国味
+    icon: kaleidoscope_chinesefood:sichuan_wonton
+    conditions:
+    - type: permission
+      permission: jiujiu.ce.senluo
+    list:
+    - kaleidoscope_chinesefood:sichuan_wonton
+    - kaleidoscope_chinesefood:wonton_noodles
+    - kaleidoscope_chinesefood:yangrou_paomo
+    - kaleidoscope_chinesefood:maocai
+    - kaleidoscope_chinesefood:seaweed_egg_drop_soup
+    - kaleidoscope_chinesefood:tomato_egg_drop_soup
+    - kaleidoscope_chinesefood:douzhi
+    - kaleidoscope_chinesefood:century_egg_congee
+    - kaleidoscope_chinesefood:pumpkin_porridge
+    - kaleidoscope_chinesefood:sichuan_boiled_pork_slices
+    - kaleidoscope_chinesefood:sichuan_boiled_fish
+    - kaleidoscope_chinesefood:twice_cooked_pork
+    - kaleidoscope_chinesefood:twice_cooked_pork_rice
+    - kaleidoscope_chinesefood:stir_fried_yellow_beef
+    - kaleidoscope_chinesefood:stir_fried_yellow_beef_rice
+    - kaleidoscope_chinesefood:beef_with_scrambled_eggs
+    - kaleidoscope_chinesefood:beef_with_scrambled_eggs_rice
+    - kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables
+    - kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables_rice
+    - kaleidoscope_chinesefood:big_plate_chicken
+    - kaleidoscope_chinesefood:big_plate_chicken_noodles
+    - kaleidoscope_chinesefood:tomato_egg_noodles
+    - kaleidoscope_chinesefood:pork_chili_noodles
+    - kaleidoscope_chinesefood:four_joy_meatballs
+    - kaleidoscope_chinesefood:stuffed_eggplant
+    - kaleidoscope_chinesefood:dry_pot_potatoes
+    - kaleidoscope_chinesefood:dry_pot_chicken
+    - kaleidoscope_chinesefood:dry_pot_spare_ribs
+    - kaleidoscope_chinesefood:yangzhou_fried_rice
+    - kaleidoscope_chinesefood:lamb_pilaf
+    - kaleidoscope_chinesefood:steamed_rice_rolls
+    - kaleidoscope_chinesefood:red_rice_roll
+    - kaleidoscope_chinesefood:sauerkraut_beef_noodles
+    - kaleidoscope_chinesefood:yellow_croaker_tofu_soup
+    - kaleidoscope_chinesefood:yellow_croaker_soup
+    - kaleidoscope_chinesefood:salted_egg
+    - kaleidoscope_chinesefood:century_egg
+    - kaleidoscope_chinesefood:chinese_sauerkraut
+    - kaleidoscope_chinesefood:yellow_croaker
+    - kaleidoscope_chinesefood:yellow_croaker_bucket
+    - kaleidoscope_chinesefood:yellow_croaker_spawn_egg
+    - kaleidoscope_chinesefood:golden_apple_skewer
+    - kaleidoscope_chinesefood:candied_golden_apple_skewer
+    - kaleidoscope_chinesefood:mooncake
+    - kaleidoscope_chinesefood:bamboo_steamed_egg
+    - kaleidoscope_chinesefood:eggplant
+    - kaleidoscope_chinesefood:salt
+    - kaleidoscope_chinesefood:salt_bucket
+    - kaleidoscope_chinesefood:dianhong_tea_bag
+    - kaleidoscope_chinesefood:raw_bamboo_steamed_egg
+    - kaleidoscope_chinesefood:raw_mooncake
+    - kaleidoscope_chinesefood:raw_steamed_rice_rolls
+    - kaleidoscope_chinesefood:mooncake_mold
+    - kaleidoscope_chinesefood:pickle_jar
+    - kaleidoscope_chinesefood:eggplant_seed
+    - kaleidoscope_chinesefood:golden_apple_platter
+    - kaleidoscope_chinesefood:enchanted_golden_apple_platter
+    - kaleidoscope_chinesefood:dianhong_tea
+    - kaleidoscope_chinesefood:hk_milk_tea
+
+    - kaleidoscope_chinesefood:firecracker
+    - kaleidoscope_chinesefood:fu_character
+    - kaleidoscope_chinesefood:horizontal_scroll
+    - kaleidoscope_chinesefood:couplet
+    - kaleidoscope_chinesefood:freezer
+    - kaleidoscope_chinesefood:freezer_green
+    - kaleidoscope_chinesefood:freezer_orange
+    - kaleidoscope_chinesefood:freezer_pink
+    - kaleidoscope_chinesefood:freezer_light_blue
+    - kaleidoscope_chinesefood:freezer_yellow
+    - kaleidoscope_twilight:frozen_bun
+    - kaleidoscope_chinesefood:bowl_stack
+    - kaleidoscope_chinesefood:kongming_lantern
+    - kaleidoscopecookery:stripped_bamboo_bench
+    - kaleidoscopecookery:stripped_bamboo_eight_immortals_table
+    - kaleidoscope_chinesefood:straw_bed

@@ -1,0 +1,660 @@
+loot-sources:
+  kaleidoscope_nether:source_materials/chests/bastion_hoglin_stable:
+    type: container
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: active
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscopecookery:diamond_kitchen_knife
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: damage
+                  min: 0.15
+                  max: 0.8
+                - type: kaleidoscope_nether:source_loot
+                  operation: enchant
+            - type: item
+              item: kaleidoscopecookery:gold_kitchen_knife
+              weight: 2
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: enchant
+            - type: empty
+              weight: 3
+        - rolls:
+            type: uniform
+            min: 1.0
+            max: 2.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:soul_pepper
+              weight: 5
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 3.0
+                    max: 6.0
+                  add: false
+            - type: item
+              item: kaleidoscope_nether:ham
+              weight: 4
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 2.0
+                    max: 4.0
+                  add: false
+            - type: item
+              item: kaleidoscope_nether:roasted_ham
+              weight: 2
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 3.0
+                  add: false
+            - type: item
+              item: kaleidoscope_nether:nether_caterpillar
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+            - type: empty
+              weight: 3
+    targets:
+      - minecraft:chests/bastion_hoglin_stable
+  kaleidoscope_nether:source_materials/chests/bastion_treasure:
+    type: container
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: active
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscopecookery:diamond_kitchen_knife
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: damage
+                  min: 0.8
+                  max: 1.0
+                - type: kaleidoscope_nether:source_loot
+                  operation: enchant
+            - type: item
+              item: kaleidoscopecookery:diamond_kitchen_knife
+            - type: empty
+              weight: 6
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:star_dust
+            - type: item
+              item: kaleidoscope_nether:ghast_pendant
+            - type: item
+              item: kaleidoscope_nether:gilded_fragment
+              weight: 4
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 4.0
+                    max: 8.0
+                  add: false
+            - type: empty
+              weight: 6
+    targets:
+      - minecraft:chests/bastion_treasure
+  kaleidoscope_nether:source_materials/gameplay/piglin_bartering:
+    type: piglin_barter
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: active
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:gilded_fragment
+              weight: 2
+            - type: item
+              item: kaleidoscope_nether:ghast_hide
+              weight: 9
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+            - type: item
+              item: kaleidoscope_nether:strider_rock_shell
+              weight: 9
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+            - type: item
+              item: kaleidoscope_nether:raw_strider_meat
+              weight: 20
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 5.0
+                  add: false
+            - type: item
+              item: kaleidoscope_nether:ghast_tentacle
+              weight: 20
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 5.0
+                  add: false
+            - type: empty
+              weight: 80
+  kaleidoscope_nether:source_materials/blaze:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:blaze_heart
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:blaze_heart
+          conditions:
+            - type: random
+              value: 0.2
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:blaze_heart
+          conditions:
+            - type: random
+              value: 0.2
+            - type: kaleidoscope_nether:source_loot
+              kind: tool
+              min_looting: 1
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:blaze_heart
+          conditions:
+            - type: random
+              value: 0.2
+            - type: kaleidoscope_nether:source_loot
+              kind: tool
+              min_looting: 2
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:blaze_heart
+          conditions:
+            - type: random
+              value: 0.2
+            - type: kaleidoscope_nether:source_loot
+              kind: tool
+              min_looting: 3
+    targets:
+      - minecraft:blaze
+  kaleidoscope_nether:source_materials/ghast:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:ghast_hide
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:ghast_tentacle
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 0.0
+                  max: 1.0
+    targets:
+      - minecraft:ghast
+  kaleidoscope_nether:source_materials/hoglin:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:hoglin_tusk
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 0.0
+                    max: 1.0
+                  add: false
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:hoglin_hide
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:ham
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: smelt
+                  result: kaleidoscope_nether:roasted_ham
+                  conditions:
+                    - type: kaleidoscope_nether:source_loot
+                      kind: on_fire
+          conditions:
+            - type: random
+              value: 0.4
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:ham
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: smelt
+                  result: kaleidoscope_nether:roasted_ham
+                  conditions:
+                    - type: kaleidoscope_nether:source_loot
+                      kind: on_fire
+          conditions:
+            - type: random
+              value: 0.2
+            - type: kaleidoscope_nether:source_loot
+              kind: tool
+              min_looting: 1
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:ham
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: smelt
+                  result: kaleidoscope_nether:roasted_ham
+                  conditions:
+                    - type: kaleidoscope_nether:source_loot
+                      kind: on_fire
+          conditions:
+            - type: random
+              value: 0.2
+            - type: kaleidoscope_nether:source_loot
+              kind: tool
+              min_looting: 2
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:ham
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: smelt
+                  result: kaleidoscope_nether:roasted_ham
+                  conditions:
+                    - type: kaleidoscope_nether:source_loot
+                      kind: on_fire
+          conditions:
+            - type: random
+              value: 0.2
+            - type: kaleidoscope_nether:source_loot
+              kind: tool
+              min_looting: 3
+    targets:
+      - minecraft:hoglin
+  kaleidoscope_nether:source_materials/magma_cube:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: minecraft:magma_cream
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 1.0
+                  add: false
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets:
+      - minecraft:magma_cube
+  kaleidoscope_nether:source_materials/piglin:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:raw_piglin_meat
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: smelt
+                  result: kaleidoscope_nether:cooked_piglin_meat
+                  conditions:
+                    - type: kaleidoscope_nether:source_loot
+                      kind: on_fire
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 0.0
+                  max: 1.0
+    targets:
+      - minecraft:piglin
+  kaleidoscope_nether:source_materials/piglin_brute:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:gilded_fragment
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:gilded_fragment
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 0.0
+                    max: 1.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 0.0
+                  max: 1.0
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:raw_piglin_meat
+              functions:
+                - type: kaleidoscope_nether:source_loot
+                  operation: smelt
+                  result: kaleidoscope_nether:cooked_piglin_meat
+                  conditions:
+                    - type: kaleidoscope_nether:source_loot
+                      kind: on_fire
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 3.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 0.0
+                  max: 1.0
+    targets:
+      - minecraft:piglin_brute
+  kaleidoscope_nether:source_materials/strider:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:strider_rock_shell
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:raw_strider_meat
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 0.0
+                  max: 1.0
+    targets:
+      - minecraft:strider
+  kaleidoscope_nether:source_materials/wither:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:wither_rib
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 2.0
+                    max: 4.0
+                  add: false
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:wither_rib
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 3.0
+                    max: 5.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 1.0
+                  max: 1.0
+    targets:
+      - minecraft:wither
+  kaleidoscope_nether:source_materials/wither_skeleton:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_nether:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:wither_rib
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1.0
+                    max: 2.0
+                  add: false
+          conditions:
+            - type: kaleidoscope_nether:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_nether:wither_rib
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 0.0
+                    max: 1.0
+                  add: false
+                - type: kaleidoscope_nether:source_loot
+                  operation: looting
+                  min: 0.0
+                  max: 1.0
+    targets:
+      - minecraft:wither_skeleton

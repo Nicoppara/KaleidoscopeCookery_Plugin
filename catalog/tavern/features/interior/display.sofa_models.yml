@@ -1,0 +1,38 @@
+config_factory#tavern_sofas:
+  instances:
+    - {color: "white"}
+    - {color: "orange"}
+    - {color: "magenta"}
+    - {color: "light_blue"}
+    - {color: "yellow"}
+    - {color: "lime"}
+    - {color: "pink"}
+    - {color: "gray"}
+    - {color: "light_gray"}
+    - {color: "cyan"}
+    - {color: "purple"}
+    - {color: "blue"}
+    - {color: "brown"}
+    - {color: "green"}
+    - {color: "red"}
+    - {color: "black"}
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/sofa/${color}/single:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/deco/sofa/${color}/single
+      show:kaleidoscope_tavern/sofa/${color}/left:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/deco/sofa/${color}/left
+      show:kaleidoscope_tavern/sofa/${color}/right:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/deco/sofa/${color}/right
+      show:kaleidoscope_tavern/sofa/${color}/middle:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/deco/sofa/${color}/middle
+      show:kaleidoscope_tavern/sofa/${color}/left_corner:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/deco/sofa/${color}/left_corner
+      show:kaleidoscope_tavern/sofa/${color}/right_corner:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/deco/sofa/${color}/right_corner

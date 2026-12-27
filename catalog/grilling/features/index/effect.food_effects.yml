@@ -1,0 +1,98 @@
+kaleidoscope_grilling:effects:
+  kaleidoscope_grilling:grilled_pork_belly_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:vigor, duration: 30, amplifier: 0}
+  kaleidoscope_grilling:grilled_mid_wing_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:mustard, duration: 45, amplifier: 0}
+  kaleidoscope_grilling:grilled_fish_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:tundra_strider, duration: 30, amplifier: 0}
+  kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:preservation, duration: 45, amplifier: 0}
+  kaleidoscope_grilling:grilled_potato_slice_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:warmth, duration: 30, amplifier: 0}
+  kaleidoscope_grilling:grilled_caterpillar_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:flatulence, duration: 15, amplifier: 0}
+  kaleidoscope_grilling:grilled_ender_pearl_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:projectile_dodge, duration: 30, amplifier: 0}
+  kaleidoscope_grilling:grilled_slime_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:hinder, duration: 45, amplifier: 0}
+  kaleidoscope_grilling:grilled_meat_and_bone_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:vigor, duration: 20, amplifier: 0}
+  kaleidoscope_grilling:grilled_fried_egg_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:sulfur, duration: 60, amplifier: 0}
+  kaleidoscope_grilling:grilled_lamb_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:warmth, duration: 45, amplifier: 0}
+  kaleidoscope_grilling:grilled_golden_skewer:
+    levels:
+      '1':
+        - {effect: kaleidoscope_grilling:invincible, duration: 10}
+  kaleidoscope_grilling:wedding_candy:
+    levels:
+      '1':
+        - {effect: kaleidoscope_grilling:invincible, duration: 15}
+  kaleidoscope_grilling:sichuan_pepper:
+    levels:
+      '1':
+        - {effect: kaleidoscope_grilling:numb, duration: 10}
+  kaleidoscope_grilling:pepper_honey:
+    levels:
+      '1':
+        - {effect: kaleidoscope_grilling:numb, duration: 60}
+  kaleidoscope_grilling:roasted_sweet_potato:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:warmth, duration: 30}
+  kaleidoscope_grilling:red_sweet_potato_porridge:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:flatulence, duration: 45}
+        - {effect: kaleidoscopecookery:warmth, duration: 45}
+  kaleidoscope_grilling:sour_spicy_noodles:
+    levels:
+      '1':
+        - {effect: kaleidoscopecookery:warmth, duration: 45}
+  kaleidoscope_grilling:cold_houttuynia:
+    levels:
+      '1':
+        - {effect: minecraft:fire_resistance, duration: 60}
+  kaleidoscope_grilling:mysterious_skewer:
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 5}
+  kaleidoscope_grilling:dark_grilling:
+    levels:
+      '1':
+        - {effect: minecraft:blindness, duration: 10}
+  kaleidoscope_grilling:raw_caterpillar_skewer:
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 3}
+  kaleidoscope_grilling:raw_ender_pearl_skewer:
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 3}
+  kaleidoscope_grilling:raw_slime_skewer:
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 3}

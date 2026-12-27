@@ -1,0 +1,11 @@
+# plants omitted: inherit config.yml grass-stealth-plants. Add a plants list here for a CE override.
+# plants: [] keeps mature crops only; crops lists additional converted native CropBlock IDs/tags.
+kaleidoscope_tavern:grass_stealth:
+  kaleidoscope_tavern:grass_stealth:
+    crops:
+      - '#kaleidoscope:crop_blocks'
+      - kaleidoscope_grilling:canola_crop
+      - kaleidoscope_grilling:houttuynia_crop
+      - kaleidoscope_grilling:onion_crop
+      - kaleidoscope_grilling:sweet_potato_crop
+      - kaleidoscopecookery:rice_crop

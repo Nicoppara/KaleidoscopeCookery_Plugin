@@ -1,0 +1,72 @@
+{
+  "parent": "kaleidoscope_world_liquor:root",
+  "criteria": {
+    "liangshan_ice_cone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_twilight:liangshan_ice_cone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kita_stuffed_crisp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_twilight:kita_stuffed_crisp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pochi_pudding": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_twilight:pochi_pudding"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "magic_crispy_corner": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_twilight:magic_crispy_corner"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "title": {
+      "text": "孤独摇滚"
+    },
+    "description": {
+      "text": "集齐波奇布丁、喜多夹心脆、凉山田筒、妙脆角！"
+    },
+    "icon": {
+      "id": "kaleidoscope_twilight:pochi_pudding",
+      "count": 1
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "liangshan_ice_cone"
+    ],
+    [
+      "kita_stuffed_crisp"
+    ],
+    [
+      "pochi_pudding"
+    ],
+    [
+      "magic_crispy_corner"
+    ]
+  ]
+}

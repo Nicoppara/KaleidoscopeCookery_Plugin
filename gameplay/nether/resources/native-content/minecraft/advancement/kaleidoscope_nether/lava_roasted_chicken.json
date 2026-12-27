@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:kaleidoscope_nether/root",
+  "criteria": {
+    "lava_roasted_chicken": {
+      "conditions": {
+        "item": {
+          "items": "minecraft:apple",
+          "predicates": {
+            "minecraft:custom_data": {
+              "craftengine:id": "kaleidoscope_nether:lava_roasted_chicken"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kaleidoscope_nether.lava_roasted_chicken.description"
+    },
+    "icon": {
+      "id": "minecraft:apple",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_nether:lava_roasted_chicken"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_nether.lava_roasted_chicken.title"
+    }
+  },
+  "requirements": [
+    [
+      "lava_roasted_chicken"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

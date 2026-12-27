@@ -1,0 +1,28 @@
+kaleidoscope_grilling:seasoning_ingredients:
+  minecraft:redstone:
+    kind: speed
+    colors: [11144961, 4261120]
+  minecraft:gunpowder:
+    kind: strength
+    colors: [7500402, 4802889]
+  kaleidoscope_grilling:houttuynia_powder:
+    kind: duration
+    colors: [9147483, 6845512]
+  kaleidoscope_grilling:totem_powder:
+    kind: totem
+    colors: [13938019, 13539637]
+  kaleidoscope_grilling:dragon_egg_powder:
+    kind: vitality
+    colors: [328971, 263178]
+  kaleidoscope_grilling:sichuan_pepper:
+    kind: numbness
+    base: true
+    colors: [5049612, 10756645]
+  kaleidoscope_grilling:green_chili_powder:
+    kind: none
+    base: true
+    colors: [10142254, 4215059]
+  kaleidoscope_grilling:onion_powder:
+    kind: none
+    base: true
+    colors: [16373904, 11702332]

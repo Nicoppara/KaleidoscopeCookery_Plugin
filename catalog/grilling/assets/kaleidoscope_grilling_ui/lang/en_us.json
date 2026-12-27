@@ -1,0 +1,14 @@
+{
+  "hud.kaleidoscope_grilling.ce.press": "Oil press • cakes %1$s/4 • pressure %2$s/16",
+  "hud.kaleidoscope_grilling.ce.output": "Oil+%1$s/residue+%2$s",
+  "hud.kaleidoscope_grilling.ce.tools": "Anvil4/stone1 • 0.5s",
+  "hud.kaleidoscope_grilling.ce.container.none": "No vat",
+  "hud.kaleidoscope_grilling.ce.container.ready": "Vat %1$s/8",
+  "hud.kaleidoscope_grilling.ce.container.full": "Full vat %1$s/8",
+  "hud.kaleidoscope_grilling.ce.container.wrong": "Wrong fluid",
+  "hud.kaleidoscope_grilling.ce.container.external": "%2$s ready",
+  "hud.kaleidoscope_grilling.ce.container.external_full": "Container full",
+  "hud.kaleidoscope_grilling.ce.container.unknown": "…",
+  "hud.kaleidoscope_grilling.ce.enabled": "Device HUD enabled. Look at a machine to view its status.",
+  "hud.kaleidoscope_grilling.ce.disabled": "Device HUD disabled."
+}

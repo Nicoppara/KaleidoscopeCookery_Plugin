@@ -1,0 +1,1432 @@
+{
+  "criteria": {
+    "mod_items": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ghast_hide"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:hoglin_tusk"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:strider_rock_shell"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:gilded_fragment"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:wither_rib"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:star_dust"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:blaze_heart"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bow",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:blowgun"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:nether_caterpillar"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:crimson_fruit"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:warped_fruit"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:raw_strider_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_12": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:cooked_strider_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_13": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ham"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_14": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:roasted_ham"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_15": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ham_slice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_16": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:roujiamo"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_17": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:braised_strider"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_18": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_return_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_19": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:lava_roasted_chicken"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_20": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:star_stew"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_21": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:wither_bone_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_22": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:strider_nether_wart_stew"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_23": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_24": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ghast_kabob"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:blaze_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_26": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_pepper"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_27": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:crimson_salad"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:warped_salad"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_29": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ghast_tentacle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:roasted_ghast_tentacle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_31": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ghast_pasta"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_32": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:magma_cream_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_33": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:magma_cream_pudding"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_34": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:poisonous_fruit"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_35": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:poisonous_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_36": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_glazed_roast"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_37": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ghast_pudding"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_38": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:lava_jelly"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:star_ghast_pasta"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_40": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:crimson_magma_stew"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_41": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:star_stew_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:gilded_barbaric_roast"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_43": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:nether_caterpillar_sashimi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_44": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:golden_roast"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:nether_fries_platter"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_46": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:hoglin_tusk_braised_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_47": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:poisonous_ghast_roast"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_48": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:strider_shell_stir_fry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_49": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:fruit_platter"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_50": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ham_yogurt"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_51": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:sauerkraut_fish"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_52": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_strider_kabob"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_53": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:golden_kabob"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:blazing_kabob"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_55": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:crimson_kabob"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_56": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:warped_kabob"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:black_apple_salad"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_58": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ruby_steak"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_59": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:magma_cream_stir_fry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_60": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:magma_cream_stir_fry_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_61": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:warped_cake"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_62": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_stir_fry_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_63": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:soul_stir_fry_meat_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_64": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:mapo_tofu"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_65": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:mapo_tofu_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_66": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:chongqing_noodles"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_67": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:luosifen"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_68": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:caramel_nether_caterpillar"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_69": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:caramel_nether_caterpillar_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:hoglin_hide"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_71": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:raw_piglin_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_72": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:cooked_piglin_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_73": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:warped_hoglin_tenderloin_stew"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_74": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:spicy_hoglin_ramen"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_75": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:spicy_pot"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_76": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:spicy_pot_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_77": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather_chestplate",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:ghast_pendant"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_78": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond_sword",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:primitive_machete"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_79": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:nether_stove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_80": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:forgetfulness_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_81": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:braised_lion_head"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_82": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:braised_pork_rice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_83": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:garlic_oysters"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_84": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:couples_lung_slice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_85": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:pepper_pork_belly_chicken_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_86": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:corn_carrot_pork_rib_soup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_87": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_nether:everlasting_flame_steak"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "background": "kaleidoscope_nether:advancement/background",
+    "description": {
+      "translate": "advancements.kaleidoscope_nether.root.description"
+    },
+    "icon": {
+      "id": "minecraft:bow",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_nether:blowgun"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_nether.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "mod_items",
+      "mod_items_1",
+      "mod_items_2",
+      "mod_items_3",
+      "mod_items_4",
+      "mod_items_5",
+      "mod_items_6",
+      "mod_items_7",
+      "mod_items_8",
+      "mod_items_9",
+      "mod_items_10",
+      "mod_items_11",
+      "mod_items_12",
+      "mod_items_13",
+      "mod_items_14",
+      "mod_items_15",
+      "mod_items_16",
+      "mod_items_17",
+      "mod_items_18",
+      "mod_items_19",
+      "mod_items_20",
+      "mod_items_21",
+      "mod_items_22",
+      "mod_items_23",
+      "mod_items_24",
+      "mod_items_25",
+      "mod_items_26",
+      "mod_items_27",
+      "mod_items_28",
+      "mod_items_29",
+      "mod_items_30",
+      "mod_items_31",
+      "mod_items_32",
+      "mod_items_33",
+      "mod_items_34",
+      "mod_items_35",
+      "mod_items_36",
+      "mod_items_37",
+      "mod_items_38",
+      "mod_items_39",
+      "mod_items_40",
+      "mod_items_41",
+      "mod_items_42",
+      "mod_items_43",
+      "mod_items_44",
+      "mod_items_45",
+      "mod_items_46",
+      "mod_items_47",
+      "mod_items_48",
+      "mod_items_49",
+      "mod_items_50",
+      "mod_items_51",
+      "mod_items_52",
+      "mod_items_53",
+      "mod_items_54",
+      "mod_items_55",
+      "mod_items_56",
+      "mod_items_57",
+      "mod_items_58",
+      "mod_items_59",
+      "mod_items_60",
+      "mod_items_61",
+      "mod_items_62",
+      "mod_items_63",
+      "mod_items_64",
+      "mod_items_65",
+      "mod_items_66",
+      "mod_items_67",
+      "mod_items_68",
+      "mod_items_69",
+      "mod_items_70",
+      "mod_items_71",
+      "mod_items_72",
+      "mod_items_73",
+      "mod_items_74",
+      "mod_items_75",
+      "mod_items_76",
+      "mod_items_77",
+      "mod_items_78",
+      "mod_items_79",
+      "mod_items_80",
+      "mod_items_81",
+      "mod_items_82",
+      "mod_items_83",
+      "mod_items_84",
+      "mod_items_85",
+      "mod_items_86",
+      "mod_items_87"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

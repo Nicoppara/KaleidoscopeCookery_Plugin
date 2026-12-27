@@ -1,0 +1,12 @@
+# 仅列本模块提供的生肉，其他扩展可独立追加标签成员。
+item_tags:
+  c:raw_meats: [
+    # 加工肉类
+    craftengine:kaleidoscope_nether:ham,
+    craftengine:kaleidoscope_nether:ham_slice,
+    # 下界掉落
+    craftengine:kaleidoscope_nether:raw_piglin_meat,
+    craftengine:kaleidoscope_nether:raw_strider_meat,
+    # 原版食材
+    minecraft:tropical_fish
+  ]

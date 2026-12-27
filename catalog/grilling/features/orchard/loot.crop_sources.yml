@@ -1,0 +1,56 @@
+loot_sources:
+  kaleidoscope_grilling:straw_hat_crops:
+    type: block_break
+    targets:
+      - minecraft:short_grass
+    conditions:
+      - type: equipment
+        slot: head
+        items:
+          - kaleidoscopecookery:straw_hat
+          - kaleidoscopecookery:straw_hat_flower
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:canola_seeds
+              functions:
+                - type: kaleidoscope_grilling:grass_seed
+                  chance: 0.125
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:sweet_potato
+              functions:
+                - type: kaleidoscope_grilling:grass_seed
+                  chance: 0.125
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:onion
+              functions:
+                - type: kaleidoscope_grilling:grass_seed
+                  chance: 0.125
+  kaleidoscope_grilling:fortress_houttuynia:
+    type: container
+    targets:
+      - minecraft:chests/nether_bridge
+    loot:
+      pools:
+        - rolls:
+            type: uniform
+            min: 1
+            max: 2
+          conditions:
+            - type: random
+              value: 0.65
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:houttuynia
+              functions:
+                - type: set_count
+                  count:
+                    type: uniform
+                    min: 1
+                    max: 3

@@ -1,0 +1,343 @@
+items:
+  kaleidoscope_tavern:grapevine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>葡萄藤
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.grapevine.1>
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.grapevine.2>
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.grapevine.3>
+    model: kaleidoscope_tavern:item/grapevine
+    behavior:
+      type: block_item
+      block: kaleidoscope_tavern:wild_grapevine
+    settings:
+      fuel_time: 200
+      compost_probability: 0.25
+blocks:
+  kaleidoscope_tavern:grapevine_trellis:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      push_reaction: popped
+      item: kaleidoscope_tavern:trellis
+      map_color: 13
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+      burnable: true
+      burn_chance: 0
+      fire_spread_chance: 0
+      instrument: guitar
+      use_shape_for_light_occlusion: false
+      tags:
+      - minecraft:climbable
+      - minecraft:mineable/axe
+      can_occlude: false
+      light_block: 0
+      is_redstone_conductor: false
+    behavior:
+      type: kaleidoscope_tavern:trellis
+      planting:
+      - ground_tags:
+        - kaleidoscope_tavern:can_grow_grape
+        ground_blocks: []
+        strain: NORMAL
+      - ground_tags:
+        - kaleidoscope_tavern:can_grow_ice_grape
+        ground_blocks: []
+        strain: ICE
+      - ground_tags:
+        - kaleidoscope_tavern:can_grow_gold_grape
+        ground_blocks: []
+        strain: GOLD
+      chance: 0.25
+      strains:
+        normal:
+          chance: 0.25
+        ice:
+          chance: 0.25
+          cold_below: 0.15
+          boosted_chance: 0.8
+        gold:
+          chance: 0.25
+          hot_above: 1.0
+          boosted_chance: 0.8
+    states:
+      properties:
+        type:
+          type: string
+          values:
+          - single
+          - north_south
+          - east_west
+          - six_direction
+          - cross_north_south
+          - cross_east_west
+          - cross_up_down
+          default: single
+        waterlogged:
+          type: boolean
+          default: false
+        age:
+          type: int
+          min: 0
+          max: 0
+          default: 0
+      appearances:
+        single/dry:
+          state: minecraft:nether_brick_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+          transparent: true
+        single/wet:
+          state: minecraft:nether_brick_fence[east=false,north=false,south=false,waterlogged=true,west=false]
+          transparent: true
+        north_south/dry:
+          state: minecraft:lightning_rod[facing=north,powered=true,waterlogged=false]
+          transparent: true
+        north_south/wet:
+          state: minecraft:lightning_rod[facing=north,powered=true,waterlogged=true]
+          transparent: true
+        east_west/dry:
+          state: minecraft:lightning_rod[facing=east,powered=true,waterlogged=false]
+          transparent: true
+        east_west/wet:
+          state: minecraft:lightning_rod[facing=east,powered=true,waterlogged=true]
+          transparent: true
+        six_direction/dry:
+          state: minecraft:nether_brick_fence[east=true,north=true,south=true,waterlogged=false,west=true]
+          transparent: true
+        six_direction/wet:
+          state: minecraft:nether_brick_fence[east=true,north=true,south=true,waterlogged=true,west=true]
+          transparent: true
+        cross_north_south/dry:
+          state: minecraft:nether_brick_fence[east=false,north=true,south=true,waterlogged=false,west=false]
+          transparent: true
+        cross_north_south/wet:
+          state: minecraft:nether_brick_fence[east=false,north=true,south=true,waterlogged=true,west=false]
+          transparent: true
+        cross_east_west/dry:
+          state: minecraft:nether_brick_fence[east=true,north=false,south=false,waterlogged=false,west=true]
+          transparent: true
+        cross_east_west/wet:
+          state: minecraft:nether_brick_fence[east=true,north=false,south=false,waterlogged=true,west=true]
+          transparent: true
+        cross_up_down/dry:
+          state: minecraft:nether_brick_fence[east=true,north=true,south=true,waterlogged=false,west=true]
+          transparent: true
+        cross_up_down/wet:
+          state: minecraft:nether_brick_fence[east=true,north=true,south=true,waterlogged=true,west=true]
+          transparent: true
+      variants:
+        type=single,waterlogged=false:
+          appearance: single/dry
+        type=single,waterlogged=true:
+          appearance: single/wet
+          settings:
+            fluid_state: water
+        type=north_south,waterlogged=false:
+          appearance: north_south/dry
+        type=north_south,waterlogged=true:
+          appearance: north_south/wet
+          settings:
+            fluid_state: water
+        type=east_west,waterlogged=false:
+          appearance: east_west/dry
+        type=east_west,waterlogged=true:
+          appearance: east_west/wet
+          settings:
+            fluid_state: water
+        type=six_direction,waterlogged=false:
+          appearance: six_direction/dry
+        type=six_direction,waterlogged=true:
+          appearance: six_direction/wet
+          settings:
+            fluid_state: water
+        type=cross_north_south,waterlogged=false:
+          appearance: cross_north_south/dry
+        type=cross_north_south,waterlogged=true:
+          appearance: cross_north_south/wet
+          settings:
+            fluid_state: water
+        type=cross_east_west,waterlogged=false:
+          appearance: cross_east_west/dry
+        type=cross_east_west,waterlogged=true:
+          appearance: cross_east_west/wet
+          settings:
+            fluid_state: water
+        type=cross_up_down,waterlogged=false:
+          appearance: cross_up_down/dry
+        type=cross_up_down,waterlogged=true:
+          appearance: cross_up_down/wet
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: kaleidoscope_tavern:grape_data
+  kaleidoscope_tavern:grape_crop:
+    settings:
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      item: kaleidoscope_tavern:grape
+      map_color: 7
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.crop.plant
+        break: minecraft:block.crop.break
+        hit: minecraft:block.grass.hit
+        step: minecraft:block.grass.step
+        fall: minecraft:block.grass.fall
+      can_occlude: false
+      light_block: 0
+      is_redstone_conductor: false
+    behavior:
+      type: kaleidoscope_tavern:grape_crop
+      fruit: kaleidoscope_tavern:grape
+      light_requirement: 0
+      bone_meal_age_bonus:
+        type: uniform
+        min: 1
+        max: 2
+      chance: 0.25
+      strains:
+        normal:
+          chance: 0.25
+        ice:
+          chance: 0.25
+          cold_below: 0.15
+          boosted_chance: 0.8
+        gold:
+          chance: 0.25
+          hot_above: 1.0
+          boosted_chance: 0.8
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 0
+          default: 0
+      appearances:
+        grape:
+          state: minecraft:pale_hanging_moss[tip=true]
+          transparent: true
+      variants:
+        ? ''
+        : appearance: grape
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: kaleidoscope_tavern:grape_data
+  kaleidoscope_tavern:wild_grapevine:
+    settings:
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      item: kaleidoscope_tavern:grapevine
+      map_color: 7
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.cave_vines.place
+        break: minecraft:block.cave_vines.break
+        hit: minecraft:block.cave_vines.hit
+        step: minecraft:block.cave_vines.step
+        fall: minecraft:block.cave_vines.fall
+      tags:
+      - minecraft:climbable
+      can_occlude: false
+      light_block: 0
+      is_redstone_conductor: false
+    behavior:
+      type: kaleidoscope_tavern:wild_grapevine
+      head: kaleidoscope_tavern:wild_grapevine
+      body: kaleidoscope_tavern:wild_grapevine_plant
+      chance: 0.15
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 0
+          default: 0
+        sheared:
+          type: string
+          values:
+          - 'false'
+          default: 'false'
+      appearances:
+        vine:
+          state: minecraft:pale_hanging_moss[tip=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/plant/wild_grapevine
+            yaw: 0
+      variants:
+        ? ''
+        : appearance: vine
+    loot:
+      pools:
+      - rolls: 1.0
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:grapevine
+  kaleidoscope_tavern:wild_grapevine_plant:
+    settings:
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      item: kaleidoscope_tavern:grapevine
+      map_color: 7
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.cave_vines.place
+        break: minecraft:block.cave_vines.break
+        hit: minecraft:block.cave_vines.hit
+        step: minecraft:block.cave_vines.step
+        fall: minecraft:block.cave_vines.fall
+      tags:
+      - minecraft:climbable
+      can_occlude: false
+      light_block: 0
+      is_redstone_conductor: false
+    behavior:
+      type: kaleidoscope_tavern:wild_grapevine
+      head: kaleidoscope_tavern:wild_grapevine
+      body: kaleidoscope_tavern:wild_grapevine_plant
+      chance: 0.15
+    states:
+      properties: {}
+      appearances:
+        vine:
+          state: minecraft:pale_hanging_moss[tip=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/plant/wild_grapevine_plant
+            yaw: 0
+      variants:
+        ? ''
+        : appearance: vine
+    loot:
+      pools:
+      - rolls: 1.0
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:grapevine

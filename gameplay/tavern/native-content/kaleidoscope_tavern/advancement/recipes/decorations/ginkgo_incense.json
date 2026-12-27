@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_glass_bottle":{"trigger":"minecraft:impossible"},"has_the_recipe":{"trigger":"minecraft:impossible"}},"requirements":[["has_the_recipe","has_glass_bottle"]],"rewards":{"recipes":["kaleidoscope_tavern:ginkgo_incense"]}}

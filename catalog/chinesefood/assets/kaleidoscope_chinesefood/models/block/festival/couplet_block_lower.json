@@ -1,0 +1,1 @@
+{"format_version":"1.21.11","credit":"Made with Blockbench","texture_size":[32,32],"textures":{"1":"kaleidoscope_chinesefood:block/couplet_block","particle":"kaleidoscope_chinesefood:block/couplet_block"},"elements":[{"from":[4,2,8],"to":[12,16,8],"faces":{"north":{"uv":[4,7.5,8,14.5],"texture":"#1"},"south":{"uv":[4,7.5,8,14.5],"texture":"#1"}}}]}

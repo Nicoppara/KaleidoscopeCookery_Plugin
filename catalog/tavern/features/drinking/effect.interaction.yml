@@ -1,0 +1,9 @@
+# breakable omitted: inherit config.yml ardent-heat-breakable.
+# Add breakable: [minecraft:end_stone, "#minecraft:base_stone_overworld"] for a CE override; [] disables breaking.
+kaleidoscope_tavern:ardent_heat:
+  kaleidoscope_tavern:ardent_heat: {}
+
+# disarmable omitted: inherit config.yml tomb-raider-disarmable.
+# Add a disarmable list of entity IDs/tags for a CE override; [] disables disarming.
+kaleidoscope_tavern:tomb_raider:
+  kaleidoscope_tavern:tomb_raider: {}

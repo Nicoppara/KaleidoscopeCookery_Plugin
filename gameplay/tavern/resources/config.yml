@@ -1,0 +1,120 @@
+# 微醺视角摇晃倍率，范围 0.0 至 5.0。0 关闭摇晃，1 为原模组强度。
+# 修改后执行 /kt reload。配套客户端 1.2.0 起支持同步，未安装模组时控制左右和上下摇晃。
+tipsy-sway-strength: 1.0
+
+# 重新加载配置后生效。已装料的酒桶与正在摇制的雪克杯沿用原规则。
+features:
+  barrel-brewing: true
+  molotov-brewing: true
+  ardent-heat-block-breaking: true
+  projectile-shatter: true
+  food-effects: true
+  incense-particles: true
+  rack-particles: true
+  tap-particles: true
+  furniture-seating: true
+  wild-grape-worldgen: true
+
+brewing:
+  capacity-mb: 4000
+  max-quality: 6
+  check-interval-ticks: 97
+shaker:
+  minimum-quality: 4
+  minimum-ingredients: 3
+  minimum-ticks: 19
+  signature-start-ticks: 69
+  recipe-start-ticks: 89
+  recipe-end-ticks: 99
+  auto-release-ticks: 111
+  signature-duration-multiplier: 1.2
+  # 仅在倒出普通鸡尾酒时限制药水提供的效果。酒与药水提供同名效果时一起限制。
+  # 已倒出的成品、纯酒及固定特调配方不受影响。/kt reload 后生效。
+  potion-balance:
+    # false 恢复模组合并规则，沿用上方倍率（模组 1.2）。不会禁止加入药水。
+    enabled: true
+    # 模组 true，叠加同名时长。false 仅取最长一份。
+    stack-duration: false
+    # 合并后、封顶前的时长倍率，范围 0.1 到 10，模组 1.2。
+    duration-multiplier: 1.0
+    # 单项效果最长秒数，模组 0 表示不限。
+    max-duration-seconds: 300
+    # 显示等级上限，1 为 I，2 为 II，模组 0 表示不限。
+    max-level: 1
+
+# 穿草隐身生效时其他玩家能看到的装备。模组取消整个模型渲染，两项均为 false。
+# 不改变自身背包、潜行和植物判定，也不改变怪物仇恨规则。
+grass-stealth:
+  show-armor: true
+  show-held-items: false
+
+long-reach:
+  per-level: 3.0
+  maximum: -1
+
+bottled-drinks:
+  - kaleidoscope_tavern:brandy
+  - kaleidoscope_tavern:carignan
+  - kaleidoscope_tavern:champagne
+  - kaleidoscope_tavern:glowflower_brew
+  - kaleidoscope_tavern:honey_wine
+  - kaleidoscope_tavern:ice_wine
+  - kaleidoscope_tavern:luminous_bride
+  - kaleidoscope_tavern:madame_shexiang
+  - kaleidoscope_tavern:miners_star
+  - kaleidoscope_tavern:mother_snow
+  - kaleidoscope_tavern:plum_wine
+  - kaleidoscope_tavern:polaris_sweet_white
+  - kaleidoscope_tavern:red_queen
+  - kaleidoscope_tavern:riesling_dry_white
+  - kaleidoscope_tavern:rum
+  - kaleidoscope_tavern:sakura_wine
+  - kaleidoscope_tavern:sauvignon_blanc_dry_white
+  - kaleidoscope_tavern:sherry
+  - kaleidoscope_tavern:sunset_glow
+  - kaleidoscope_tavern:sweet_berry_wine
+  - kaleidoscope_tavern:vinegar
+  - kaleidoscope_tavern:vodka
+  - kaleidoscope_tavern:watermelon_juice
+  - kaleidoscope_tavern:whiskey
+  - kaleidoscope_tavern:wine
+pressing-tub-drop-contents-on-non-juiceable: true
+infinite-lava-from-tap: true
+vanilla-bottle-placement:
+  water_bottle: true
+  potion_bottle: true
+  honey_bottle: true
+  dragon_breath_bottle: true
+  xp_bottle: true
+grass-stealth-plants:
+  - minecraft:short_grass
+  - minecraft:tall_grass
+  - minecraft:fern
+  - minecraft:large_fern
+  - minecraft:dead_bush
+  - minecraft:nether_sprouts
+  - minecraft:crimson_roots
+  - minecraft:warped_roots
+  - minecraft:lilac
+  - minecraft:rose_bush
+  - minecraft:peony
+  - minecraft:pitcher_plant
+  - minecraft:sugar_cane
+  - minecraft:sweet_berry_bush
+  - minecraft:sunflower
+ardent-heat-breakable:
+  - '#minecraft:base_stone_overworld'
+  - '#minecraft:base_stone_nether'
+  - minecraft:end_stone
+tomb-raider-disarmable:
+  - '#minecraft:skeletons'
+  - minecraft:zombie
+  - minecraft:zombie_villager
+  - minecraft:drowned
+  - minecraft:husk
+  - minecraft:piglin
+  - minecraft:piglin_brute
+  - minecraft:zombified_piglin
+  - minecraft:vindicator
+  - minecraft:pillager
+  - minecraft:witch

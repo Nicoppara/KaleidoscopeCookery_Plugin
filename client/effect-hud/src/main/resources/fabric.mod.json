@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "kaleidoscope_effect_hud",
+  "version": "${modVersion}",
+  "name": "Kaleidoscope Effect HUD",
+  "environment": "client",
+  "entrypoints": { "client": ["net.kaleidoscope.client.EffectHudClient"] },
+  "mixins": ["kaleidoscope-effect-hud.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "${minecraftVersion}",
+    "java": ">=25",
+    "fabric-networking-api-v1": "*",
+    "fabric-resource-loader-v1": "*",
+    "fabric-rendering-v1": "*",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}

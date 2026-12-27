@@ -1,0 +1,20 @@
+dependencies {
+    if (project.name in ['tavern','grilling','end','nether']) compileOnly project(':modules:cookery')
+    compileOnly project(':KaleidoscopeLib-Bukkit:api')
+    compileOnly project(':content-runtime')
+    compileOnly "io.papermc.paper:paper-api:${providers.gradleProperty('gameplayPaperVersion').getOrElse('1.21.3-R0.1-SNAPSHOT')}"
+    compileOnly fileTree(new File(rootProject.file(providers.gradleProperty('ceApiDirectory').getOrElse('.tmp/ce-api')), providers.gradleProperty('gameplayCeVersion').getOrElse('26.10'))) { include '*.jar'; exclude '*sources*' }
+    compileOnly fileTree(rootProject.file('.tmp/addon-deps')) { include '*.jar'; exclude '*server*.jar' }
+    compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    compileOnly 'com.mojang:datafixerupper:9.0.19'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+configurations.testImplementation.extendsFrom(configurations.compileOnly)
+tasks.named('test') {
+    systemProperty 'kaleidoscope.projectRoot', rootProject.projectDir.absolutePath
+    systemProperty 'kaleidoscope.nmsInputs', rootProject.file('.tmp/nms-codemc').absolutePath
+    systemProperty 'kaleidoscope.ceNativeHelper', rootProject.file('.tmp/cookery-deps/craft-engine-nms-helper-mojmap-1.0.234.jar').absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+jar { archiveBaseName = 'Kaleidoscope' + rootProject.products[project.name] + 'Module' }

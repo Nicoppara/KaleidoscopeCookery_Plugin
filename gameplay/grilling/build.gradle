@@ -1,0 +1,10 @@
+def packZip = tasks.register('bundlePack', Zip) {
+    // Only read-only assets needed by the generated client model stage; the CE pack ships separately.
+    from(rootProject.file('catalog/grilling/assets')) {
+        into 'resourcepack/assets'
+        include 'kaleidoscope_grilling/models/item/ported/hot_food_badge.json'
+        include 'kaleidoscope_grilling/textures/gui/hot_food_badge.png'
+    }
+    destinationDirectory = layout.buildDirectory.dir('generated'); archiveFileName = 'pack.zip'
+}
+processResources { from(packZip.flatMap { it.archiveFile }) }

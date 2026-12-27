@@ -1,0 +1,726 @@
+kaleidoscope_grilling:skewer_eating:
+  kaleidoscope_grilling:dark_grilling:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_beef_skewer:
+    profile: FOUR
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_bun_slice_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_caterpillar_skewer:
+    profile: ONE
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_chicken_skin_skewer:
+    profile: FOUR
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_ender_pearl_skewer:
+    profile: THREE
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_fish_skewer:
+    profile: ONE
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_fried_egg_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_gluten_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_golden_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_lamb_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_meat_and_bone_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_meatball_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_mid_wing_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_mushroom_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_pork_belly_skewer:
+    profile: FOUR
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_potato_slice_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_slime_skewer:
+    profile: TWO
+    hud:
+      ready: ["", "", "", "", ""]
+      pending: ["", "", "", "", ""]
+  kaleidoscope_grilling:grilled_squid_tentacle_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:mysterious_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: ["", "", "", "", ""]
+      pending: ["", "", "", "", ""]
+  kaleidoscope_grilling:ordinary_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_beef_skewer:
+    profile: FOUR
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_bun_slice_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_caterpillar_skewer:
+    profile: ONE
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_chicken_skin_skewer:
+    profile: FOUR
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_ender_pearl_skewer:
+    profile: THREE
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_fish_skewer:
+    profile: ONE
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_fried_egg_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_gluten_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_golden_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_lamb_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_meat_and_bone_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_meatball_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_mid_wing_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_mushroom_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_pork_belly_skewer:
+    profile: FOUR
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_potato_slice_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_secret_skewer:
+    profile: THREE_RANDOM
+    hud:
+      custom:
+        '8':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '9':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '10':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '11':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '12':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '13':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '14':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '15':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '16':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '17':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '18':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '19':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '20':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '21':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '22':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '23':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '24':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 11}
+          '10': {ready: "", pending: "", tint: 12}
+          '11': {ready: "", pending: "", tint: 13}
+          '12': {ready: "", pending: "", tint: 14}
+        '25':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '26':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 11}
+          '10': {ready: "", pending: "", tint: 12}
+          '11': {ready: "", pending: "", tint: 13}
+          '12': {ready: "", pending: "", tint: 14}
+        '27':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '28':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 10}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '29':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 10}
+          '11': {ready: "", pending: "", tint: 11}
+          '12': {ready: "", pending: "", tint: 12}
+          '13': {ready: "", pending: "", tint: 13}
+          '14': {ready: "", pending: "", tint: 14}
+        '30':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 10}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '31':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 10}
+          '11': {ready: "", pending: "", tint: 11}
+          '12': {ready: "", pending: "", tint: 12}
+          '13': {ready: "", pending: "", tint: 13}
+          '14': {ready: "", pending: "", tint: 14}
+  kaleidoscope_grilling:raw_slime_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_squid_tentacle_skewer:
+    profile: THREE_RANDOM
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:raw_sweet_potato_sheet_skewer:
+    profile: TWO
+    hud:
+      ready: [""]
+      pending: [""]
+  kaleidoscope_grilling:secret_skewer:
+    profile: THREE_RANDOM
+    hud:
+      custom:
+        '8':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '9':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '10':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '11':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '12':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '13':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '14':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+        '15':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+        '16':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '17':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '18':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '19':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '20':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '21':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '22':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+        '23':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+        '24':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 11}
+          '10': {ready: "", pending: "", tint: 12}
+          '11': {ready: "", pending: "", tint: 13}
+          '12': {ready: "", pending: "", tint: 14}
+        '25':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '26':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 11}
+          '10': {ready: "", pending: "", tint: 12}
+          '11': {ready: "", pending: "", tint: 13}
+          '12': {ready: "", pending: "", tint: 14}
+        '27':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '28':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 10}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '29':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 10}
+          '11': {ready: "", pending: "", tint: 11}
+          '12': {ready: "", pending: "", tint: 12}
+          '13': {ready: "", pending: "", tint: 13}
+          '14': {ready: "", pending: "", tint: 14}
+        '30':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 4}
+          '5': {ready: "", pending: "", tint: 5}
+          '6': {ready: "", pending: "", tint: 6}
+          '7': {ready: "", pending: "", tint: 7}
+          '8': {ready: "", pending: "", tint: 9}
+          '9': {ready: "", pending: "", tint: 10}
+          '10': {ready: "", pending: "", tint: 11}
+          '11': {ready: "", pending: "", tint: 12}
+          '12': {ready: "", pending: "", tint: 13}
+          '13': {ready: "", pending: "", tint: 14}
+        '31':
+          '0': {ready: "", pending: "", tint: -1}
+          '1': {ready: "", pending: "", tint: 0}
+          '2': {ready: "", pending: "", tint: 1}
+          '3': {ready: "", pending: "", tint: 2}
+          '4': {ready: "", pending: "", tint: 3}
+          '5': {ready: "", pending: "", tint: 4}
+          '6': {ready: "", pending: "", tint: 5}
+          '7': {ready: "", pending: "", tint: 6}
+          '8': {ready: "", pending: "", tint: 7}
+          '9': {ready: "", pending: "", tint: 9}
+          '10': {ready: "", pending: "", tint: 10}
+          '11': {ready: "", pending: "", tint: 11}
+          '12': {ready: "", pending: "", tint: 12}
+          '13': {ready: "", pending: "", tint: 13}
+          '14': {ready: "", pending: "", tint: 14}

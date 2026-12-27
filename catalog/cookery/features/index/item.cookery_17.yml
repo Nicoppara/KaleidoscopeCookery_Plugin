@@ -1,0 +1,74 @@
+items:
+  kaleidoscopecookery:recipe_binder:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/recipe_binder_normal
+    data:
+      item_name: '<!i><gold>菜谱夹'
+      components:
+        minecraft:max_stack_size: 1
+      lore:
+        - '<!i><gray>背包右键存取已写菜谱，左键翻页'
+  kaleidoscopecookery:pan_seared_monster_meat:
+    template: kaleidoscopecookery:dish/stages_4
+    arguments:
+      texture: kaleidoscopecookery:item/pan_seared_monster_meat
+      color: '#D2A5EF'
+      hit_times: 3
+      food: 2
+      saturation: 0
+      leftover: minecraft:bowl
+      width: 0.875
+      h0: 0.75
+      h1: 0.75
+      h2: 0.5
+      h3: 0.3125
+      extra_effects: []
+      eaten_pools: []
+      broken_pools: []
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+      - when:
+        - firstperson_lefthand
+        - firstperson_righthand
+        - thirdperson_lefthand
+        - thirdperson_righthand
+        model:
+          type: minecraft:model
+          path: kaleidoscopecookery:block/pan_seared_monster_meat_0
+      fallback:
+        type: minecraft:model
+        path: kaleidoscopecookery:item/pan_seared_monster_meat_icon
+        generation:
+          parent: minecraft:item/generated
+          textures:
+            layer0: kaleidoscopecookery:item/pan_seared_monster_meat
+    data:
+      item_name: '<!i><light_purple>香煎怪物肉'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 6
+          saturation: 0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+          sound: minecraft:entity.generic.eat
+  kaleidoscopecookery:pan_seared_monster_meat_display_0:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/pan_seared_monster_meat_0
+  kaleidoscopecookery:pan_seared_monster_meat_display_1:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/pan_seared_monster_meat_1
+  kaleidoscopecookery:pan_seared_monster_meat_display_2:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/pan_seared_monster_meat_2
+  kaleidoscopecookery:pan_seared_monster_meat_display_3:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/pan_seared_monster_meat_3

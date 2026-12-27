@@ -1,0 +1,61 @@
+kaleidoscope_grilling:oils:
+  kaleidoscope_grilling:canola:
+    oil_type: canola
+    bucket: kaleidoscope_grilling:canola_oil_bucket
+    bucket_points: 8
+    heat_ticks: 1200
+    held_model: kaleidoscope_grilling:oil_pot_canola
+  kaleidoscope_grilling:secret_chili:
+    oil_type: secret_chili
+    bucket: kaleidoscope_grilling:secret_chili_oil_bucket
+    bucket_points: 8
+    heat_ticks: 12000
+    held_model: kaleidoscope_grilling:oil_pot_secret_chili
+  kaleidoscope_grilling:premium_chili:
+    oil_type: premium_chili
+    bucket: kaleidoscope_grilling:premium_chili_oil_bucket
+    bucket_points: 8
+    heat_ticks: 24000
+    held_model: kaleidoscope_grilling:oil_pot_premium_chili
+
+kaleidoscope_grilling:vat_fluids:
+  minecraft:water_bucket:
+    fluid: minecraft:water
+    empty: minecraft:bucket
+    amount: 1000
+    oil_type: ''
+    surface: show:kaleidoscope_grilling/vat/water
+    glowing: false
+    lava_sound: false
+  minecraft:lava_bucket:
+    fluid: minecraft:lava
+    empty: minecraft:bucket
+    amount: 1000
+    oil_type: ''
+    surface: show:kaleidoscope_grilling/vat/lava
+    glowing: false
+    lava_sound: true
+  kaleidoscope_grilling:canola_oil_bucket:
+    fluid: kaleidoscope_grilling:canola_oil
+    empty: minecraft:bucket
+    amount: 1000
+    oil_type: canola
+    surface: show:kaleidoscope_grilling/vat/canola_oil
+    glowing: false
+    lava_sound: false
+  kaleidoscope_grilling:secret_chili_oil_bucket:
+    fluid: kaleidoscope_grilling:secret_chili_oil
+    empty: minecraft:bucket
+    amount: 1000
+    oil_type: secret_chili
+    surface: show:kaleidoscope_grilling/vat/secret_chili_oil
+    glowing: false
+    lava_sound: false
+  kaleidoscope_grilling:premium_chili_oil_bucket:
+    fluid: kaleidoscope_grilling:premium_chili_oil
+    empty: minecraft:bucket
+    amount: 1000
+    oil_type: premium_chili
+    surface: show:kaleidoscope_grilling/vat/premium_chili_oil
+    glowing: true
+    lava_sound: true

@@ -1,0 +1,36 @@
+config_factory#worldliquor_icons_kaleidoscope_world_liquor:
+  instances:
+    - {effect: "beheading"}
+    - {effect: "boating_master"}
+    - {effect: "bonemeal_spreader"}
+    - {effect: "captain_gift"}
+    - {effect: "creative_flight"}
+    - {effect: "double_damage"}
+    - {effect: "frost_walker"}
+    - {effect: "ground_crit"}
+    - {effect: "hostile_detection"}
+    - {effect: "luck"}
+    - {effect: "multi_jump"}
+    - {effect: "reverse_gravity"}
+    - {effect: "tequila"}
+    - {effect: "treasure_guide"}
+    - {effect: "treasure_sense"}
+  blueprint:
+    images:
+      kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/${effect}:
+        font: kaleidoscope_world_liquor:effects
+        file: kaleidoscope_world_liquor:mob_effect/${effect}.png
+        height: 12
+        ascent: 10
+
+config_factory#worldliquor_icons_smc:
+  instances:
+    - {effect: "elbow_strike"}
+    - {effect: "ohh_ye_ye"}
+  blueprint:
+    images:
+      kaleidoscope_world_liquor:status/smc/${effect}:
+        font: kaleidoscope_world_liquor:effects
+        file: smc:mob_effect/${effect}.png
+        height: 12
+        ascent: 10

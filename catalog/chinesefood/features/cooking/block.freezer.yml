@@ -1,0 +1,569 @@
+items:
+  kaleidoscope_chinesefood:freezer:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>冰箱
+    model: kaleidoscope_chinesefood:item/freezer
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:freezer
+  kaleidoscope_chinesefood:freezer_green:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>绿色冰箱
+    model: kaleidoscope_chinesefood:item/freezer_green
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:freezer_green
+  kaleidoscope_chinesefood:freezer_orange:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>橙色冰箱
+    model: kaleidoscope_chinesefood:item/freezer_orange
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:freezer_orange
+  kaleidoscope_chinesefood:freezer_pink:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>粉色冰箱
+    model: kaleidoscope_chinesefood:item/freezer_pink
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:freezer_pink
+  kaleidoscope_chinesefood:freezer_light_blue:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>淡蓝色冰箱
+    model: kaleidoscope_chinesefood:item/freezer_light_blue
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:freezer_light_blue
+  kaleidoscope_chinesefood:freezer_yellow:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>黄色冰箱
+    model: kaleidoscope_chinesefood:item/freezer_yellow
+    behavior:
+      type: block_item
+      block: kaleidoscope_chinesefood:freezer_yellow
+  kaleidoscope_twilight:frozen_bun:
+    material: minecraft:nether_brick
+    texture: kaleidoscope_twilight:item/frozen_bun
+    data:
+      item_name: <!i><white>冰冻馒头
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+          sound: minecraft:entity.generic.eat
+        minecraft:food:
+          nutrition: 6
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:max_stack_size: 64
+blocks:
+  kaleidoscope_chinesefood:freezer:
+    settings:
+      item: kaleidoscope_chinesefood:freezer
+      hardness: 2.5
+      resistance: 6
+      push_reaction: block
+      tags: [minecraft:mineable/pickaxe]
+    behavior:
+      type: kaleidoscope_chinesefood:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=north,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_lower
+        facing=east,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_lower
+            y: 90
+        facing=south,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_lower
+            y: 180
+        facing=west,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_lower
+            y: 270
+        facing=north,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_upper
+        facing=east,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_upper
+            y: 90
+        facing=south,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_upper
+            y: 180
+        facing=west,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_upper
+            y: 270
+      variants:
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:freezer
+  kaleidoscope_chinesefood:freezer_green:
+    settings:
+      item: kaleidoscope_chinesefood:freezer_green
+      hardness: 2.5
+      resistance: 6
+      push_reaction: block
+      tags: [minecraft:mineable/pickaxe]
+    behavior:
+      type: kaleidoscope_chinesefood:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=north,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_lower
+        facing=east,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_lower
+            y: 90
+        facing=south,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_lower
+            y: 180
+        facing=west,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_lower
+            y: 270
+        facing=north,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_upper
+        facing=east,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_upper
+            y: 90
+        facing=south,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_upper
+            y: 180
+        facing=west,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_green_upper
+            y: 270
+      variants:
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:freezer_green
+  kaleidoscope_chinesefood:freezer_orange:
+    settings:
+      item: kaleidoscope_chinesefood:freezer_orange
+      hardness: 2.5
+      resistance: 6
+      push_reaction: block
+      tags: [minecraft:mineable/pickaxe]
+    behavior:
+      type: kaleidoscope_chinesefood:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=north,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_lower
+        facing=east,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_lower
+            y: 90
+        facing=south,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_lower
+            y: 180
+        facing=west,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_lower
+            y: 270
+        facing=north,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_upper
+        facing=east,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_upper
+            y: 90
+        facing=south,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_upper
+            y: 180
+        facing=west,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_orange_upper
+            y: 270
+      variants:
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:freezer_orange
+  kaleidoscope_chinesefood:freezer_pink:
+    settings:
+      item: kaleidoscope_chinesefood:freezer_pink
+      hardness: 2.5
+      resistance: 6
+      push_reaction: block
+      tags: [minecraft:mineable/pickaxe]
+    behavior:
+      type: kaleidoscope_chinesefood:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=north,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_lower
+        facing=east,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_lower
+            y: 90
+        facing=south,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_lower
+            y: 180
+        facing=west,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_lower
+            y: 270
+        facing=north,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_upper
+        facing=east,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_upper
+            y: 90
+        facing=south,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_upper
+            y: 180
+        facing=west,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_pink_upper
+            y: 270
+      variants:
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:freezer_pink
+  kaleidoscope_chinesefood:freezer_light_blue:
+    settings:
+      item: kaleidoscope_chinesefood:freezer_light_blue
+      hardness: 2.5
+      resistance: 6
+      push_reaction: block
+      tags: [minecraft:mineable/pickaxe]
+    behavior:
+      type: kaleidoscope_chinesefood:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=north,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
+        facing=east,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
+            y: 90
+        facing=south,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
+            y: 180
+        facing=west,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
+            y: 270
+        facing=north,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
+        facing=east,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
+            y: 90
+        facing=south,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
+            y: 180
+        facing=west,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
+            y: 270
+      variants:
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:freezer_light_blue
+  kaleidoscope_chinesefood:freezer_yellow:
+    settings:
+      item: kaleidoscope_chinesefood:freezer_yellow
+      hardness: 2.5
+      resistance: 6
+      push_reaction: block
+      tags: [minecraft:mineable/pickaxe]
+    behavior:
+      type: kaleidoscope_chinesefood:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=north,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
+        facing=east,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
+            y: 90
+        facing=south,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
+            y: 180
+        facing=west,half=lower:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
+            y: 270
+        facing=north,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
+        facing=east,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
+            y: 90
+        facing=south,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
+            y: 180
+        facing=west,half=upper:
+          auto_state: solid
+          model:
+            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
+            y: 270
+      variants:
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_chinesefood:freezer_yellow

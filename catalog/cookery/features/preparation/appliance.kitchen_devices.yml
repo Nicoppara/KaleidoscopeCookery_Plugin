@@ -1,0 +1,12 @@
+tea_cup:
+  kaleidoscopecookery:butter_tea:
+    item: kaleidoscopecookery:butter_tea
+    display_model:
+    - show:butter_tea
+teapot_liquid:
+  minecraft:milk:
+    display_name: 牛奶
+    bar_left: kaleidoscopecookery:tea_left
+    bar_right: kaleidoscopecookery:tea_right
+    bar_empty: kaleidoscopecookery:tea_empty
+    bar_milk: kaleidoscopecookery:tea_water_full

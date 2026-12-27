@@ -1,0 +1,186 @@
+# 与厨房使用同一查看权限；只收录玩家物品，不展示内部模型。
+categories:
+  kaleidoscope_grilling:catalog:
+    priority: 90
+    name: "<!i><gold>森罗物语：烟火"
+    icon: kaleidoscope_grilling:grill
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - "#kaleidoscope_grilling:grilled_skewers"
+      - "#kaleidoscope_grilling:raw_skewers"
+      - "#kaleidoscope_grilling:dishes"
+      - "#kaleidoscope_grilling:ingredients"
+      - "#kaleidoscope_grilling:seasonings"
+      - "#kaleidoscope_grilling:appliances"
+      - "#kaleidoscope_grilling:crops"
+
+  kaleidoscope_grilling:grilled_skewers:
+    hidden: true
+    name: "<!i><white>熟烤串"
+    icon: kaleidoscope_grilling:grilled_beef_skewer
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:grilled_beef_skewer
+      - kaleidoscope_grilling:grilled_bun_slice_skewer
+      - kaleidoscope_grilling:grilled_caterpillar_skewer
+      - kaleidoscope_grilling:grilled_chicken_skin_skewer
+      - kaleidoscope_grilling:grilled_ender_pearl_skewer
+      - kaleidoscope_grilling:grilled_fish_skewer
+      - kaleidoscope_grilling:grilled_fried_egg_skewer
+      - kaleidoscope_grilling:grilled_gluten_skewer
+      - kaleidoscope_grilling:grilled_golden_skewer
+      - kaleidoscope_grilling:grilled_lamb_skewer
+      - kaleidoscope_grilling:grilled_meat_and_bone_skewer
+      - kaleidoscope_grilling:grilled_meatball_skewer
+      - kaleidoscope_grilling:grilled_mid_wing_skewer
+      - kaleidoscope_grilling:grilled_mushroom_skewer
+      - kaleidoscope_grilling:grilled_pork_belly_skewer
+      - kaleidoscope_grilling:grilled_potato_slice_skewer
+      - kaleidoscope_grilling:grilled_slime_skewer
+      - kaleidoscope_grilling:grilled_squid_tentacle_skewer
+      - kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer
+      - kaleidoscope_grilling:ordinary_skewer
+      - kaleidoscope_grilling:secret_skewer
+      - kaleidoscope_grilling:mysterious_skewer
+      - kaleidoscope_grilling:dark_grilling
+
+  kaleidoscope_grilling:raw_skewers:
+    hidden: true
+    name: "<!i><white>生串与半成品"
+    icon: kaleidoscope_grilling:raw_beef_skewer
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:raw_beef_skewer
+      - kaleidoscope_grilling:raw_bun_slice_skewer
+      - kaleidoscope_grilling:raw_caterpillar_skewer
+      - kaleidoscope_grilling:raw_chicken_skin_skewer
+      - kaleidoscope_grilling:raw_ender_pearl_skewer
+      - kaleidoscope_grilling:raw_fish_skewer
+      - kaleidoscope_grilling:raw_fried_egg_skewer
+      - kaleidoscope_grilling:raw_gluten_skewer
+      - kaleidoscope_grilling:raw_golden_skewer
+      - kaleidoscope_grilling:raw_lamb_skewer
+      - kaleidoscope_grilling:raw_meat_and_bone_skewer
+      - kaleidoscope_grilling:raw_meatball_skewer
+      - kaleidoscope_grilling:raw_mid_wing_skewer
+      - kaleidoscope_grilling:raw_mushroom_skewer
+      - kaleidoscope_grilling:raw_pork_belly_skewer
+      - kaleidoscope_grilling:raw_potato_slice_skewer
+      - kaleidoscope_grilling:raw_secret_skewer
+      - kaleidoscope_grilling:raw_slime_skewer
+      - kaleidoscope_grilling:raw_squid_tentacle_skewer
+      - kaleidoscope_grilling:raw_sweet_potato_sheet_skewer
+      - kaleidoscope_grilling:unfinished_skewer
+
+  kaleidoscope_grilling:dishes:
+    hidden: true
+    name: "<!i><white>菜肴与小吃"
+    icon: kaleidoscope_grilling:braised_chicken_wings
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:braised_chicken_wings
+      - kaleidoscope_grilling:cold_houttuynia
+      - kaleidoscope_grilling:green_pepper_squid_tentacles
+      - kaleidoscope_grilling:houttuynia_stir_fried_pork
+      - kaleidoscope_grilling:potato_beef_stew
+      - kaleidoscope_grilling:red_sweet_potato_porridge
+      - kaleidoscope_grilling:roasted_chicken_wing
+      - kaleidoscope_grilling:roasted_sweet_potato
+      - kaleidoscope_grilling:sour_spicy_noodles
+      - kaleidoscope_grilling:sugared_tomato
+      - kaleidoscope_grilling:wedding_candy
+
+  kaleidoscope_grilling:ingredients:
+    hidden: true
+    name: "<!i><white>预处理食材"
+    icon: kaleidoscope_grilling:beef_chunks
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:beef_chunks
+      - kaleidoscope_grilling:carrot_dice
+      - kaleidoscope_grilling:chicken_skin
+      - kaleidoscope_grilling:chicken_wing
+      - kaleidoscope_grilling:minced_houttuynia
+      - kaleidoscope_grilling:minced_red_chili
+      - kaleidoscope_grilling:potato_slice
+      - kaleidoscope_grilling:raw_mantou_slice
+      - kaleidoscope_grilling:raw_sweet_potato_sheet
+      - kaleidoscope_grilling:squid_tentacle
+      - kaleidoscope_grilling:oil_cake
+      - kaleidoscope_grilling:oil_residue
+
+  kaleidoscope_grilling:seasonings:
+    hidden: true
+    name: "<!i><white>调料与油品"
+    icon: kaleidoscope_grilling:special_seasoning
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:vinegar_ingredient
+      - kaleidoscope_grilling:canola_oil_brush
+      - kaleidoscope_grilling:oil_pot_canola
+      - kaleidoscope_grilling:oil_pot_premium_chili
+      - kaleidoscope_grilling:oil_pot_secret_chili
+      - kaleidoscope_grilling:skewer_plate_base
+      - kaleidoscope_grilling:canola_oil_bucket
+      - kaleidoscope_grilling:canola_powder
+      - kaleidoscope_grilling:dragon_egg_powder
+      - kaleidoscope_grilling:green_chili_powder
+      - kaleidoscope_grilling:houttuynia_powder
+      - kaleidoscope_grilling:onion_powder
+      - kaleidoscope_grilling:premium_chili_oil_brush
+      - kaleidoscope_grilling:premium_chili_oil_bucket
+      - kaleidoscope_grilling:red_chili_powder
+      - kaleidoscope_grilling:secret_chili_oil_brush
+      - kaleidoscope_grilling:secret_chili_oil_bucket
+      - kaleidoscope_grilling:sweet_potato_powder
+      - kaleidoscope_grilling:totem_powder
+      - kaleidoscope_grilling:sichuan_pepper
+      - kaleidoscope_grilling:pepper_honey
+      - kaleidoscope_grilling:special_seasoning
+      - kaleidoscope_grilling:pending_seasoning
+      - kaleidoscope_grilling:empty_seasoning_bottle
+
+  kaleidoscope_grilling:appliances:
+    hidden: true
+    name: "<!i><white>设备与工具"
+    icon: kaleidoscope_grilling:grill
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:grill
+      - kaleidoscope_grilling:big_vat
+      - kaleidoscope_grilling:oil_press
+      - kaleidoscope_grilling:oil_pot
+      - kaleidoscope_grilling:oil_pot_empty
+      - kaleidoscope_grilling:advanced_rack
+      - kaleidoscope_grilling:skewer_plate
+      - kaleidoscope_grilling:skewer_recipe_book
+
+  kaleidoscope_grilling:crops:
+    hidden: true
+    name: "<!i><white>作物与木材"
+    icon: kaleidoscope_grilling:canola_seeds
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - kaleidoscope_grilling:canola_seeds
+      - kaleidoscope_grilling:houttuynia
+      - kaleidoscope_grilling:onion
+      - kaleidoscope_grilling:sweet_potato
+      - kaleidoscope_grilling:pepper_sapling
+      - kaleidoscope_grilling:pepper_log
+      - kaleidoscope_grilling:pepper_leaves

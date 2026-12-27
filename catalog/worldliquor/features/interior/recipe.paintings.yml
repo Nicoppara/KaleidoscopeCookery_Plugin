@@ -1,0 +1,58 @@
+# Tavern supplies the painting items and display models.
+recipes:
+  kaleidoscope_world_liquor:painting/bfxm_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:cyan_wool
+    result:
+      id: kaleidoscope_tavern:bfxm_painting
+  kaleidoscope_world_liquor:painting/bmt_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:bread
+    result:
+      id: kaleidoscope_tavern:bmt_painting
+  kaleidoscope_world_liquor:painting/cha_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:magenta_wool
+    result:
+      id: kaleidoscope_tavern:cha_painting
+  kaleidoscope_world_liquor:painting/chen_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:light_blue_wool
+    result:
+      id: kaleidoscope_tavern:chen_painting
+  kaleidoscope_world_liquor:painting/ch_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:orange_wool
+    result:
+      id: kaleidoscope_tavern:ch_painting
+  kaleidoscope_world_liquor:painting/dream_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:lime_wool
+    result:
+      id: kaleidoscope_tavern:dream_painting
+  kaleidoscope_world_liquor:painting/qxxy_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:birch_sapling
+    result:
+      id: kaleidoscope_tavern:qxxy_painting
+  kaleidoscope_world_liquor:painting/rabbit_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:rabbit
+    result:
+      id: kaleidoscope_tavern:rabbit_painting

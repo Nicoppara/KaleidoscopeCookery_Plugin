@@ -1,0 +1,7 @@
+chopping_board_raws:
+  kaleidoscope_chinesefood:chopping_board_sashimi_from_yellow_croaker:
+    require: kaleidoscope_chinesefood:yellow_croaker
+    stage: 4
+    mode: single
+    result:
+    - kaleidoscopecookery:sashimi 4 100

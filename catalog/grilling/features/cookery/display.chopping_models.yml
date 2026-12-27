@@ -1,0 +1,34 @@
+config_factory#grilling_chopping:
+  instances:
+    - {food: "carrot_dice", stage: "0"}
+    - {food: "carrot_dice", stage: "1"}
+    - {food: "carrot_dice", stage: "2"}
+    - {food: "carrot_dice", stage: "3"}
+    - {food: "carrot_dice", stage: "4"}
+    - {food: "houttuynia", stage: "0"}
+    - {food: "houttuynia", stage: "1"}
+    - {food: "houttuynia", stage: "2"}
+    - {food: "houttuynia", stage: "3"}
+    - {food: "houttuynia", stage: "4"}
+    - {food: "potato_slice", stage: "0"}
+    - {food: "potato_slice", stage: "1"}
+    - {food: "potato_slice", stage: "2"}
+    - {food: "potato_slice", stage: "3"}
+    - {food: "potato_slice", stage: "4"}
+    - {food: "raw_mantou_slice", stage: "0"}
+    - {food: "raw_mantou_slice", stage: "1"}
+    - {food: "raw_mantou_slice", stage: "2"}
+    - {food: "raw_mantou_slice", stage: "3"}
+    - {food: "raw_mantou_slice", stage: "4"}
+    - {food: "raw_sweet_potato_sheet", stage: "0"}
+    - {food: "raw_sweet_potato_sheet", stage: "1"}
+    - {food: "raw_sweet_potato_sheet", stage: "2"}
+    - {food: "raw_sweet_potato_sheet", stage: "3"}
+    - {food: "raw_sweet_potato_sheet", stage: "4"}
+  blueprint:
+    items:
+      kaleidoscope_grilling:chopping_board/${food}/${stage}:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_grilling:chopping_board/${food}/${stage}

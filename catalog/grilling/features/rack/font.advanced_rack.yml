@@ -1,0 +1,11 @@
+images:
+  kaleidoscope_grilling:advanced_rack_menu:
+    font: kaleidoscope_grilling:interfaces
+    file: kaleidoscope_grilling:gui/advanced_rack_menu.png
+    height: 230
+    ascent: 20
+
+items:
+  show:kaleidoscope_grilling/advanced_rack/deposit:
+    material: minecraft:paper
+    texture: kaleidoscope_grilling:gui/advanced_rack_deposit

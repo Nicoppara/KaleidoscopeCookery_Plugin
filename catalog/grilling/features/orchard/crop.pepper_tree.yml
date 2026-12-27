@@ -1,0 +1,266 @@
+items:
+  kaleidoscope_grilling:pepper_log:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>花椒原木
+    model: kaleidoscope_grilling:item/pepper_log
+    settings:
+      fuel_time: 300
+      tags:
+        - minecraft:logs
+        - minecraft:logs_that_burn
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:pepper_log
+  kaleidoscope_grilling:pepper_leaves:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>花椒树叶
+    model: kaleidoscope_grilling:item/pepper_leaves
+    settings:
+      compost_probability: 0.3
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:pepper_leaves
+  kaleidoscope_grilling:pepper_sapling:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>花椒树苗
+    model: kaleidoscope_grilling:item/pepper_sapling
+    settings:
+      fuel_time: 100
+      compost_probability: 0.3
+    behavior:
+      type: block_item
+      block: kaleidoscope_grilling:pepper_sapling
+blocks:
+  kaleidoscope_grilling:pepper_log:
+    settings:
+      item: kaleidoscope_grilling:pepper_log
+      hardness: 2
+      resistance: 2
+      burnable: true
+      burn_chance: 5
+      fire_spread_chance: 5
+      tags:
+        - minecraft:logs
+        - minecraft:logs_that_burn
+        - minecraft:mineable/axe
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+    behaviors:
+      - type: kaleidoscope_grilling:pepper_log
+      - type: strippable_block
+        stripped: minecraft:stripped_oak_log
+    states:
+      properties:
+        axis:
+          type: axis
+          default: y
+      appearances:
+        axis=x:
+          auto_state: solid
+          model:
+            path: kaleidoscope_grilling:block/pepper_log_horizontal
+            x: 90
+            y: 90
+        axis=y:
+          auto_state: solid
+          model:
+            path: kaleidoscope_grilling:block/pepper_log
+        axis=z:
+          auto_state: solid
+          model:
+            path: kaleidoscope_grilling:block/pepper_log_horizontal
+            x: 90
+      variants:
+        axis=x:
+          appearance: axis=x
+        axis=y:
+          appearance: axis=y
+        axis=z:
+          appearance: axis=z
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_log
+  kaleidoscope_grilling:pepper_leaves:
+    settings:
+      item: kaleidoscope_grilling:pepper_leaves
+      hardness: 0.2
+      resistance: 0.2
+      push_reaction: popped
+      burnable: true
+      burn_chance: 30
+      fire_spread_chance: 60
+      is_suffocating: false
+      is_view_blocking: false
+      tags:
+        - minecraft:leaves
+        - minecraft:mineable/hoe
+        - minecraft:replaceable_by_trees
+      sounds:
+        place: minecraft:block.grass.place
+        break: minecraft:block.grass.break
+        hit: minecraft:block.grass.hit
+        step: minecraft:block.grass.step
+        fall: minecraft:block.grass.fall
+      block_light: 1
+    behavior:
+      type: kaleidoscope_grilling:pepper_leaves
+    states:
+      properties:
+        distance:
+          type: int
+          min: 1
+          max: 7
+          default: 7
+        persistent:
+          type: boolean
+          default: false
+        waterlogged:
+          type: boolean
+          default: false
+        has_pepper:
+          type: boolean
+          default: false
+      appearances:
+        has_pepper=false,waterlogged=false:
+          auto_state: non_tintable_leaves
+          model: kaleidoscope_grilling:block/pepper_leaves
+        has_pepper=false,waterlogged=true:
+          auto_state: waterlogged_non_tintable_leaves
+          model: kaleidoscope_grilling:block/pepper_leaves
+        has_pepper=true,waterlogged=false:
+          auto_state: non_tintable_leaves
+          model: kaleidoscope_grilling:block/pepper_leaves_fruiting
+        has_pepper=true,waterlogged=true:
+          auto_state: waterlogged_non_tintable_leaves
+          model: kaleidoscope_grilling:block/pepper_leaves_fruiting
+      variants:
+        has_pepper=false,waterlogged=false:
+          appearance: has_pepper=false,waterlogged=false
+        has_pepper=false,waterlogged=true:
+          appearance: has_pepper=false,waterlogged=true
+          settings:
+            fluid_state: water
+            burnable: false
+        has_pepper=true,waterlogged=false:
+          appearance: has_pepper=true,waterlogged=false
+        has_pepper=true,waterlogged=true:
+          appearance: has_pepper=true,waterlogged=true
+          settings:
+            fluid_state: water
+            burnable: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_leaves
+              conditions:
+                - type: any_of
+                  terms:
+                    - type: match_item
+                      id: minecraft:shears
+                    - type: enchantment
+                      predicate: minecraft:silk_touch>=1
+        - rolls: 1
+          conditions:
+            - type: inverted
+              term:
+                type: any_of
+                terms:
+                  - type: match_item
+                    id: minecraft:shears
+                  - type: enchantment
+                    predicate: minecraft:silk_touch>=1
+            - type: table_bonus
+              enchantment: minecraft:fortune
+              chances:
+                - 0.1
+                - 0.125
+                - 0.16667
+                - 0.2
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_sapling
+        - rolls: 1
+          conditions:
+            - type: inverted
+              term:
+                type: any_of
+                terms:
+                  - type: match_item
+                    id: minecraft:shears
+                  - type: enchantment
+                    predicate: minecraft:silk_touch>=1
+            - type: table_bonus
+              enchantment: minecraft:fortune
+              chances:
+                - 0.02
+                - 0.02222
+                - 0.025
+                - 0.03333
+          entries:
+            - type: item
+              item: minecraft:stick
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                has_pepper: true
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:sichuan_pepper
+  kaleidoscope_grilling:pepper_sapling:
+    settings:
+      item: kaleidoscope_grilling:pepper_sapling
+      hardness: 0
+      push_reaction: popped
+      tags:
+        - minecraft:saplings
+        - minecraft:mineable/axe
+      sounds:
+        place: minecraft:block.grass.place
+        break: minecraft:block.grass.break
+        hit: minecraft:block.grass.hit
+        step: minecraft:block.grass.step
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: bush_block
+        bottom_blocks:
+          - minecraft:farmland
+        bottom_block_tags:
+        - kaleidoscope_grilling:pepper_tree_soil
+        max_height: 1
+      - type: liquid_flowable_block
+      - type: kaleidoscope_grilling:pepper_sapling
+    states:
+      properties:
+        stage:
+          type: int
+          min: 0
+          max: 1
+          default: 0
+      appearances:
+        default:
+          auto_state: sapling
+          model: kaleidoscope_grilling:block/pepper_sapling
+      variants:
+        stage=0:
+          appearance: default
+        stage=1:
+          appearance: default
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_grilling:pepper_sapling

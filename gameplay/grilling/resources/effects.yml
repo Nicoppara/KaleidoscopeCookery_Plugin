@@ -1,0 +1,35 @@
+# 本模块自定义效果管理，修改后重启服务器。enabled 为模块效果总开关。
+# 每项 enabled 单独开关。chance 为获得概率 (0~1)，与食物自身概率相乘。
+# 模组原行为不作额外概率判定。恢复时使用 enabled: true、chance: 1.0、level: 0，再按各项注释恢复强度。
+# level 为指定等级 (0 沿用原等级，1~256 强制等级)，只影响使用等级计算的能力。
+enabled: true
+effects:
+  # 龙血
+  kaleidoscope_grilling:dragon_blood:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 重金属
+  kaleidoscope_grilling:heavy_metal:
+    # 满足复活条件后保留半颗心的概率。原版模组 1.0。强制击杀和虚空始终放行。
+    revive-chance: 0.3
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 重金属中毒
+  kaleidoscope_grilling:heavy_metal_poisoning:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 无敌
+  kaleidoscope_grilling:invincible:
+    # 每次受伤完全免伤的概率上限。原版模组 1.0。与 config.yml 的分级概率取低值，原版对应 [100]。
+    max-block-chance: 0.2
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 麻了
+  kaleidoscope_grilling:numb:
+    enabled: true
+    chance: 1.0
+    level: 0

@@ -1,0 +1,2 @@
+images:
+  kaleidoscope_grilling:machine/oil_cake: {font: kaleidoscope_grilling:machine_hud, file: kaleidoscope_grilling:item/oil_cake.png, height: 9, ascent: 8}

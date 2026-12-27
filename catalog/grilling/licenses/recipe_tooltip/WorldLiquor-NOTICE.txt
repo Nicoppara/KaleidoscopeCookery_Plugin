@@ -1,0 +1,5 @@
+World Liquor 1.1.6-neoforge+26.1.2
+Authors: BmtUltra, Chenjdy, Bfxm
+License metadata: CC BY-NC-ND 4.0
+Input SHA-256: 7ec3cc6619fbaf51a494c2c1be9957df4674f06c6c26f847fd1b8a3fd2acf160
+Source and original declarations: E:/GitHub-Repo/KaleidoscopeWorldLiquor_Extracted

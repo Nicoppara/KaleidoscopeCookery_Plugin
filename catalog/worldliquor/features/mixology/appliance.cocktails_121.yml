@@ -1,0 +1,506 @@
+templates:
+  kaleidoscope_world_liquor:shared/cocktail/sounds_01:
+    place: minecraft:block.glass.place
+    break: minecraft:block.glass.break
+    step: minecraft:block.glass.step
+    hit: minecraft:block.glass.hit
+    fall: minecraft:block.glass.fall
+  kaleidoscope_world_liquor:shared/cocktail/states_01:
+    properties:
+      waterlogged:
+        type: boolean
+        default: false
+    appearances:
+      'false':
+        state: minecraft:light[level=0,waterlogged=false]
+        transparent: true
+      'true':
+        state: minecraft:light[level=0,waterlogged=true]
+        transparent: true
+    variants:
+      waterlogged=false:
+        appearance: 'false'
+      waterlogged=true:
+        appearance: 'true'
+        settings:
+          fluid_state: water
+
+items:
+  kaleidoscope_world_liquor:around_the_world:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.around_the_world>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/around_the_world
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:around_the_world
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/around_the_world/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/around_the_world
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.around_the_world> <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:gin_tonic:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.gin_tonic>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/gin_tonic
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:gin_tonic
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/gin_tonic/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/gin_tonic
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.gin_tonic> <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:highball:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.highball>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/highball
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:highball
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/highball/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/highball
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.highball> <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:jerk:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jerk>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/jerk
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:jerk
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jerk/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/jerk
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jerk> <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:long_island_iced_tea:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.long_island_iced_tea>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/long_island_iced_tea
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:long_island_iced_tea
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/long_island_iced_tea/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/long_island_iced_tea
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.long_island_iced_tea> <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:pine_colada:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pine_colada>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/pine_colada
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:pine_colada
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pine_colada/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/pine_colada
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pine_colada> <dark_gray>（展示模型）
+  kaleidoscope_world_liquor:shrimp_cocktail:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.shrimp_cocktail>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+      components:
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
+        minecraft:max_stack_size: 16
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_world_liquor:item/shrimp_cocktail
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_world_liquor:shrimp_cocktail
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/shrimp_cocktail/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_world_liquor:block/mixology/shrimp_cocktail
+      tints:
+      - type: custom_model_data
+        index: 0
+        default: 16777215
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.shrimp_cocktail> <dark_gray>（展示模型）
+blocks:
+  kaleidoscope_world_liquor:around_the_world:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:around_the_world
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:gin_tonic:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:gin_tonic
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:highball:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:highball
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:jerk:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:jerk
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:long_island_iced_tea:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:long_island_iced_tea
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:pine_colada:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:pine_colada
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+  kaleidoscope_world_liquor:shrimp_cocktail:
+    settings:
+      hardness: 0
+      resistance: 0.3
+      push_reaction: popped
+      item: kaleidoscope_world_liquor:shrimp_cocktail
+      sounds: {template: kaleidoscope_world_liquor:shared/cocktail/sounds_01}
+    behavior:
+      type: kaleidoscope_tavern:drink
+      max_count: 1
+      bottled: false
+    states: {template: kaleidoscope_world_liquor:shared/cocktail/states_01}
+    loot:
+      pools: []
+kaleidoscope_tavern:effects:
+  kaleidoscope_world_liquor:around_the_world:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:crazy
+        duration: 0
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:gin_tonic:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:continuous_heal
+        duration: 60
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:highball:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:creative_flight
+        duration: 30
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:jerk:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:explosion
+        duration: 0
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:long_island_iced_tea:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:respawn
+        duration: 0
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:pine_colada:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:double_damage
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_world_liquor:shrimp_cocktail:
+    duration-unit: seconds
+    levels:
+      '1':
+      - effect: kaleidoscope_world_liquor:level_boost
+        duration: 0
+        amplifier: 0
+        probability: 1.0

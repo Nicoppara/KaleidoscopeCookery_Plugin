@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/KaleidoscopeMods/KaleidoscopeCookery",
+  "commit": "4d39e36cfa749939ba5f9d6d3b715ef9a984cb9c",
+  "files": {
+    "LICENSE-ASSETS": "35086b729669facd0217a0176af2f33a8186522924aa3d483645d24e8c08e41e",
+    "assets/kaleidoscope_cookery/textures/block/plate.png": "67cee3ad1bbedd1d0e0400b5d0715b53126e5a6aba352f25521b3e0508677ec7",
+    "assets/kaleidoscope_cookery/textures/block/porcelain_plate.png": "6d130fddf7d0b7a990efa20009f96adb8d2a493f74b967a3003ff82093398fe6"
+  },
+  "changes": "Original plate textures copied without image edits; model texture references moved to each addon namespace."
+}

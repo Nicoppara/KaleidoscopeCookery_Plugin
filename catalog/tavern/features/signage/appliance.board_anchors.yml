@@ -1,0 +1,64 @@
+blocks:
+  kaleidoscope_tavern:board_anchor:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      map_color: wood
+      instrument: guitar
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      burnable: true
+      burn_chance: 0
+      fire_spread_chance: 0
+      tags:
+        - minecraft:mineable/axe
+        - kaleidoscope_tavern:sandwich_board
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_tavern:board_anchor
+    states:
+      properties:
+        half:
+          type: double_block_half
+          default: lower
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        dry:
+          state: minecraft:barrier
+          transparent: true
+        wet:
+          state: minecraft:pale_oak_slab[type=double,waterlogged=true]
+          transparent: true
+      variants:
+        half=lower,waterlogged=false:
+          appearance: dry
+        half=lower,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+        half=upper,waterlogged=false:
+          appearance: dry
+        half=upper,waterlogged=true:
+          appearance: wet
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+            - type: match_block_property
+              properties:
+                half: lower
+          entries:
+            - type: kaleidoscope_tavern:board_anchor

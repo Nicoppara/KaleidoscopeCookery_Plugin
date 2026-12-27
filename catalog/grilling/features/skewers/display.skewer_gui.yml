@@ -1,0 +1,178 @@
+templates:
+  kaleidoscope_grilling:shared/skewer_icons/tints_01:
+    - type: custom_model_data
+      index: 96
+      default: 16777215
+    - type: custom_model_data
+      index: 97
+      default: 16777215
+    - type: custom_model_data
+      index: 98
+      default: 16777215
+    - type: custom_model_data
+      index: 99
+      default: 16777215
+    - type: custom_model_data
+      index: 100
+      default: 16777215
+    - type: custom_model_data
+      index: 101
+      default: 16777215
+    - type: custom_model_data
+      index: 102
+      default: 16777215
+    - type: custom_model_data
+      index: 103
+      default: 16777215
+    - type: custom_model_data
+      index: 104
+      default: 16777215
+    - type: custom_model_data
+      index: 105
+      default: 16777215
+    - type: custom_model_data
+      index: 106
+      default: 16777215
+    - type: custom_model_data
+      index: 107
+      default: 16777215
+    - type: custom_model_data
+      index: 108
+      default: 16777215
+    - type: custom_model_data
+      index: 109
+      default: 16777215
+    - type: custom_model_data
+      index: 110
+      default: 16777215
+
+items:
+  show:kaleidoscope_grilling/recipe_icon/custom:
+    material: minecraft:paper
+    model:
+      type: range_dispatch
+      property: custom_model_data
+      index: 1
+      fallback:
+        type: empty
+      entries:
+        - threshold: 8
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 9
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 10
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 11
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 12
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 13
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 14
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 15
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_1_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 16
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 17
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 18
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_2
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 19
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_3
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 20
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 21
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 22
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_2
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 23
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_2_3
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 24
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_0
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 25
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_1
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 26
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_2
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 27
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_3
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 28
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_4
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 29
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_5
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 30
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_6
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}
+        - threshold: 31
+          model:
+            type: model
+            model: kaleidoscope_grilling:item/ported/skewer_gui/custom_3_7
+            tints: {template: kaleidoscope_grilling:shared/skewer_icons/tints_01}

@@ -1,0 +1,10 @@
+Kaleidoscope Cookery mob effect icons
+Copyright (c) 2025, Kaleidoscope Official Production Team
+Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Source files
+https://github.com/KaleidoscopeMods/KaleidoscopeCookery/tree/b3ecad2819825d566905a50619eb77116069b784/src/main/resources/assets/kaleidoscope_cookery/textures/mob_effect
+
+The nine PNGs are unchanged. They are installed under the plugin's
+kaleidoscopecookery namespace and referenced by a CraftEngine bitmap font.

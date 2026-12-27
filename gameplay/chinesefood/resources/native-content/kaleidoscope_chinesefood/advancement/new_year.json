@@ -1,0 +1,77 @@
+{
+  "parent": "kaleidoscope_chinesefood:root",
+  "criteria": {
+    "has_firecracker": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kaleidoscope_chinesefood:firecracker"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fu_character": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kaleidoscope_chinesefood:fu_character"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_horizontal_banner": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kaleidoscope_chinesefood:horizontal_scroll"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_couplet_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kaleidoscope_chinesefood:couplet"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancement.kaleidoscope_chinesefood.new_year.title"
+    },
+    "description": {
+      "translate": "advancement.kaleidoscope_chinesefood.new_year.description"
+    },
+    "icon": {
+      "id": "kaleidoscope_chinesefood:fu_character",
+      "count": 1
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "has_firecracker",
+      "has_fu_character",
+      "has_horizontal_banner",
+      "has_couplet_block"
+    ]
+  ]
+}

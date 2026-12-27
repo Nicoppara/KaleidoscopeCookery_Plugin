@@ -1,0 +1,343 @@
+items:
+  show:bamboo_tray:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/bamboo_tray
+  show:kitchen_shelf:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/kitchen_shelf
+  show:kitchen_shelf_left:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/kitchen_shelf_left
+  show:kitchen_shelf_middle:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/kitchen_shelf_middle
+  show:kitchen_shelf_right:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/kitchen_shelf_right
+  show:kaleidoscopecookery/lantern_knot:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/lantern_knot
+  show:kaleidoscopecookery/lantern_string:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/lantern_string
+  show:lantern_rope:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/lantern_rope
+  show:red_lantern:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/red_lantern
+  show:tea_tree_0:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/crop/tea_tree/stage0
+  show:tea_tree_1:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/crop/tea_tree/stage1
+  show:tea_tree_2:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/crop/tea_tree/stage2
+  show:tea_tree_3:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/crop/tea_tree/stage3
+  show:tea_tree_4:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/crop/tea_tree/stage4
+  show:tea_tree_5:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/crop/tea_tree/stage5
+  kaleidoscopecookery:tea_seed:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>茶籽
+    texture: kaleidoscopecookery:item/tea_seed
+    behavior:
+      type: block_item
+      block:
+        settings:
+          template: kaleidoscopecookery:settings/metal_appliance
+          arguments:
+            solid: false
+            hardness: 0.3
+          overrides:
+            is_randomly_ticking: true
+        state:
+          transparent: true
+          auto_state:
+            type: lower_tripwire
+            id: kaleidoscope:thin_entity_carrier
+        behaviors:
+        - type: kaleidoscopecookery:kitchen_device
+          device: tree
+  kaleidoscopecookery:kitchen_shelf:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>厨架
+    model:
+      type: minecraft:model
+      path: kaleidoscopecookery:block/kitchen_shelf
+    behavior:
+      type: block_item
+      block:
+        settings:
+          template: kaleidoscopecookery:settings/metal_appliance
+          arguments:
+            solid: true
+            hardness: 1
+        state:
+          state: barrier
+          transparent: false
+        behaviors:
+        - type: kaleidoscopecookery:kitchen_device
+          device: shelf
+  kaleidoscopecookery:bamboo_tray:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>竹匾
+    model:
+      type: minecraft:model
+      path: kaleidoscopecookery:block/bamboo_tray
+    behavior:
+      type: block_item
+      block:
+        settings:
+          template: kaleidoscopecookery:settings/metal_appliance
+          arguments:
+            solid: false
+            hardness: 0.3
+        state:
+          transparent: true
+          entity_renderer:
+            item: show:bamboo_tray
+          auto_state:
+            type: lower_tripwire
+            id: kaleidoscope:thin_entity_carrier
+        behaviors:
+        - type: kaleidoscopecookery:kitchen_device
+          device: tray
+  kaleidoscopecookery:red_lantern:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>红灯笼
+    texture: kaleidoscopecookery:item/red_lantern
+    behavior:
+      type: block_item
+      block:
+        settings:
+          template: kaleidoscopecookery:settings/metal_appliance
+          arguments:
+            solid: false
+            hardness: 0.3
+          overrides:
+            luminance: 14
+        state:
+          state:
+            $$<=1.21.8: soul_lantern[hanging=true]
+            $$>=1.21.9: oxidized_copper_lantern[hanging=true]
+          transparent: true
+          entity_renderer:
+            item: show:red_lantern
+  kaleidoscopecookery:red_lantern_string:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>灯笼串
+    texture: kaleidoscopecookery:item/red_lantern_string
+    behavior:
+      type: kaleidoscopecookery:lantern_item
+  kaleidoscopecookery:fresh_tea_leaves:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>鲜茶叶
+    texture: kaleidoscopecookery:item/fresh_tea_leaves
+  kaleidoscopecookery:dried_tea_leaves:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>干茶叶
+    texture: kaleidoscopecookery:item/dried_tea_leaves
+  kaleidoscopecookery:tea_egg:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>茶叶蛋
+      components:
+        minecraft:max_stack_size: 64
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+          sound: minecraft:entity.generic.eat
+        minecraft:food:
+          nutrition: 4
+          saturation: 4
+          can_always_eat: true
+    texture: kaleidoscopecookery:item/tea_egg
+  kaleidoscopecookery:clay_pot_milk_tea:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>罐罐奶茶
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+    texture: kaleidoscopecookery:item/clay_pot_milk_tea
+  kaleidoscopecookery:butter_tea:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>酥油茶
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+        minecraft:food:
+          nutrition: 4
+          saturation: 4
+          can_always_eat: true
+      use_remainder:
+        id: kaleidoscopecookery:empty_cup
+        count: 1
+    texture: kaleidoscopecookery:item/butter_tea
+  show:butter_tea:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/butter_tea
+  kaleidoscopecookery:hercules_ham_bat_display_0:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_0
+  kaleidoscopecookery:hercules_ham_bat_display_1:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_1
+  kaleidoscopecookery:hercules_ham_bat_display_2:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_2
+  kaleidoscopecookery:hercules_ham_bat_display_3:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_3
+  kaleidoscopecookery:hercules_ham_bat_display_4:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_4
+  kaleidoscopecookery:hercules_ham_bat_display_5:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_5
+  kaleidoscopecookery:hercules_ham_bat_display_6:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_6
+  kaleidoscopecookery:hercules_ham_bat_display_7:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_7
+  kaleidoscopecookery:hercules_ham_bat_display_8:
+    template: kaleidoscopecookery:dish/display
+    arguments:
+      path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_8
+  kaleidoscopecookery:hercules_ham_bat:
+    template: kaleidoscopecookery:dish/eight_bites
+    arguments:
+      texture: kaleidoscopecookery:item/hercules_ham_bat_gui
+      color: '#FFFFFF'
+      hit_times: 1
+      food: 6
+      saturation: 0
+      leftover: minecraft:bone
+      width: 2.5
+      extra_effects: []
+      eaten_pools: []
+      broken_pools: []
+      h0: 0.5
+      h1: 0.5
+      h2: 0.5
+      h3: 0.5
+      h4: 0.5
+      h5: 0.5
+      h6: 0.5
+      h7: 0.5
+      h8: 0.5
+    data:
+      item_name: <!i><gold>大力神火腿棒
+      lore:
+      - <!i><gray>主手或副手移动速度 -30% · 摆盘可吃八口
+      attribute_modifiers:
+      - type: minecraft:movement_speed
+        slot: mainhand
+        id: kaleidoscopecookery:ham_speed
+        amount: -0.3
+        operation: add_multiplied_total
+      - type: minecraft:movement_speed
+        slot: offhand
+        id: kaleidoscopecookery:ham_speed_offhand
+        amount: -0.3
+        operation: add_multiplied_total
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:use_cooldown:
+          seconds: 8
+          cooldown_group: kaleidoscopecookery:hercules_ham_bat
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+      - when:
+        - gui
+        - ground
+        - fixed
+        model:
+          type: minecraft:model
+          path: kaleidoscopecookery:item/ham_bat_icon
+          generation:
+            parent: minecraft:item/generated
+            textures:
+              layer0: kaleidoscopecookery:item/hercules_ham_bat_gui
+      fallback:
+        type: minecraft:model
+        path: kaleidoscopecookery:item/hercules_ham_bat_handheld
+  kaleidoscopecookery:barley_tea_bag:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>麦香乌龙茶包
+    texture: kaleidoscopecookery:item/barley_tea_bag
+  kaleidoscopecookery:biluochun_tea_bag:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>碧螺春茶包
+    texture: kaleidoscopecookery:item/biluochun_tea_bag
+  kaleidoscopecookery:butter_tea_bag:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>酥油茶茶包
+    texture: kaleidoscopecookery:item/butter_tea_bag
+  kaleidoscopecookery:oolong_tea_bag:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>冻顶乌龙茶包
+    texture: kaleidoscopecookery:item/oolong_tea_bag
+  kaleidoscopecookery:sakura_fubuki_tea_bag:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>樱吹雪茶包
+    texture: kaleidoscopecookery:item/sakura_fubuki_tea_bag
+  kaleidoscopecookery:tieguanyin_tea_bag:
+    material: minecraft:nether_brick
+    data:
+      item_name: <!i><white>铁观音茶包
+    texture: kaleidoscopecookery:item/tieguanyin_tea_bag

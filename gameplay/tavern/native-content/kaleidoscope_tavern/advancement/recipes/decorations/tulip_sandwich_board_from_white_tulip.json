@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_base_sandwich_board":{"trigger":"minecraft:impossible"},"has_the_recipe":{"trigger":"minecraft:impossible"}},"requirements":[["has_the_recipe","has_base_sandwich_board"]],"rewards":{"recipes":["kaleidoscope_tavern:tulip_sandwich_board_from_white_tulip"]}}

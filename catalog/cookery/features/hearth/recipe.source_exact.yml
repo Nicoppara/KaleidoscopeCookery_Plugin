@@ -1,0 +1,3132 @@
+# 森罗厨房定量配方。糖浆在取餐时按手持串决定成品，使用次数与糖的数量相同。
+pot_exact_foods:
+  kaleidoscopecookery:pot/beef_to_cooked_beef_1:
+    result: minecraft:cooked_beef
+    count: 1
+    ingredients:
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_2:
+    result: minecraft:cooked_beef
+    count: 2
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_3:
+    result: minecraft:cooked_beef
+    count: 3
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_4:
+    result: minecraft:cooked_beef
+    count: 4
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_5:
+    result: minecraft:cooked_beef
+    count: 5
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_6:
+    result: minecraft:cooked_beef
+    count: 6
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_7:
+    result: minecraft:cooked_beef
+    count: 7
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_8:
+    result: minecraft:cooked_beef
+    count: 8
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/beef_to_cooked_beef_9:
+    result: minecraft:cooked_beef
+    count: 9
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/blaze_lamb_chop:
+    result: kaleidoscopecookery:blaze_lamb_chop
+    count: 1
+    ingredients:
+    - minecraft:blaze_powder
+    - minecraft:blaze_powder
+    - minecraft:blaze_powder
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/braised_beef:
+    result: kaleidoscopecookery:braised_beef
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - kaleidoscopecookery:red_chili
+    - kaleidoscopecookery:red_chili
+    - kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/braised_pork_ribs:
+    result: kaleidoscopecookery:braised_pork_ribs
+    count: 1
+    ingredients:
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/candied_potato:
+    result: kaleidoscopecookery:candied_potato
+    count: 1
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:sugar
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_1:
+    result: minecraft:cooked_chicken
+    count: 1
+    ingredients:
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_2:
+    result: minecraft:cooked_chicken
+    count: 2
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_3:
+    result: minecraft:cooked_chicken
+    count: 3
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_4:
+    result: minecraft:cooked_chicken
+    count: 4
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_5:
+    result: minecraft:cooked_chicken
+    count: 5
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_6:
+    result: minecraft:cooked_chicken
+    count: 6
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_7:
+    result: minecraft:cooked_chicken
+    count: 7
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_8:
+    result: minecraft:cooked_chicken
+    count: 8
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chicken_to_cooked_chicken_9:
+    result: minecraft:cooked_chicken
+    count: 9
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fried_egg:
+    result: kaleidoscopecookery:chorus_fried_egg
+    count: 1
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_1:
+    result: minecraft:popped_chorus_fruit
+    count: 1
+    ingredients:
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_2:
+    result: minecraft:popped_chorus_fruit
+    count: 2
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_3:
+    result: minecraft:popped_chorus_fruit
+    count: 3
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_4:
+    result: minecraft:popped_chorus_fruit
+    count: 4
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_5:
+    result: minecraft:popped_chorus_fruit
+    count: 5
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_6:
+    result: minecraft:popped_chorus_fruit
+    count: 6
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_7:
+    result: minecraft:popped_chorus_fruit
+    count: 7
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_8:
+    result: minecraft:popped_chorus_fruit
+    count: 8
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chorus_fruit_to_popped_chorus_fruit_9:
+    result: minecraft:popped_chorus_fruit
+    count: 9
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    - minecraft:chorus_fruit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_1:
+    result: minecraft:cooked_cod
+    count: 1
+    ingredients:
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_2:
+    result: minecraft:cooked_cod
+    count: 2
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_3:
+    result: minecraft:cooked_cod
+    count: 3
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_4:
+    result: minecraft:cooked_cod
+    count: 4
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_5:
+    result: minecraft:cooked_cod
+    count: 5
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_6:
+    result: minecraft:cooked_cod
+    count: 6
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_7:
+    result: minecraft:cooked_cod
+    count: 7
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_8:
+    result: minecraft:cooked_cod
+    count: 8
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cod_to_cooked_cod_9:
+    result: minecraft:cooked_cod
+    count: 9
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_1:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_2:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_3:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_4:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_5:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_6:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_7:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_8:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/cooked_rice_to_sticky_rice_cake_9:
+    result: kaleidoscopecookery:sticky_rice_cake
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    - kaleidoscopecookery:cooked_rice
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/crystal_lamb_chop:
+    result: kaleidoscopecookery:crystal_lamb_chop
+    count: 1
+    ingredients:
+    - minecraft:amethyst_shard
+    - minecraft:amethyst_shard
+    - minecraft:amethyst_shard
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/dongpo_pork:
+    result: kaleidoscopecookery:dongpo_pork
+    count: 1
+    ingredients:
+    - minecraft:bamboo
+    - minecraft:bamboo
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/donkey_burger:
+    result: kaleidoscopecookery:donkey_burger
+    count: 1
+    ingredients:
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:dough|kaleidoscopecookery:raw_dough'
+    - '#forge:dough|kaleidoscopecookery:raw_dough'
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_fried_rice:
+    result: kaleidoscopecookery:egg_fried_rice
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:cooked_rice|farmersdelight:cooked_rice|kaleidoscopecookery:cooked_rice'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_1:
+    result: kaleidoscopecookery:fried_egg
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_2:
+    result: kaleidoscopecookery:fried_egg
+    count: 2
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_3:
+    result: kaleidoscopecookery:fried_egg
+    count: 3
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_4:
+    result: kaleidoscopecookery:fried_egg
+    count: 4
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_5:
+    result: kaleidoscopecookery:fried_egg
+    count: 5
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_6:
+    result: kaleidoscopecookery:fried_egg
+    count: 6
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_7:
+    result: kaleidoscopecookery:fried_egg
+    count: 7
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_8:
+    result: kaleidoscopecookery:fried_egg
+    count: 8
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/egg_to_fried_egg_9:
+    result: kaleidoscopecookery:fried_egg
+    count: 9
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/fish_flavored_shredded_pork:
+    result: kaleidoscopecookery:fish_flavored_shredded_pork
+    count: 1
+    ingredients:
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/fondant_pie:
+    result: kaleidoscopecookery:fondant_pie
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:pumpkin_pie
+    - minecraft:pumpkin_pie
+    - minecraft:pumpkin_pie
+    - minecraft:pumpkin_pie
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/fondant_spider_eye:
+    result: kaleidoscopecookery:fondant_spider_eye
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:spider_eye
+    - minecraft:spider_eye
+    - minecraft:spider_eye
+    - minecraft:spider_eye
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/fried_caterpillar:
+    result: kaleidoscopecookery:fried_caterpillar
+    count: 1
+    ingredients:
+    - '#kaleidoscopecookery:caterpillars|kaleidoscope_end:end_caterpillar|kaleidoscope_nether:nether_caterpillar|kaleidoscopecookery:caterpillar'
+    - '#kaleidoscopecookery:caterpillars|kaleidoscope_end:end_caterpillar|kaleidoscope_nether:nether_caterpillar|kaleidoscopecookery:caterpillar'
+    - '#kaleidoscopecookery:caterpillars|kaleidoscope_end:end_caterpillar|kaleidoscope_nether:nether_caterpillar|kaleidoscopecookery:caterpillar'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/fried_spring_roll:
+    result: kaleidoscopecookery:fried_spring_roll
+    count: 1
+    ingredients:
+    - minecraft:phantom_membrane
+    - minecraft:phantom_membrane
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/frost_lamb_chop:
+    result: kaleidoscopecookery:frost_lamb_chop
+    count: 1
+    ingredients:
+    - minecraft:blue_ice
+    - minecraft:blue_ice
+    - minecraft:blue_ice
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_1:
+    result: minecraft:dried_kelp
+    count: 1
+    ingredients:
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_2:
+    result: minecraft:dried_kelp
+    count: 2
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_3:
+    result: minecraft:dried_kelp
+    count: 3
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_4:
+    result: minecraft:dried_kelp
+    count: 4
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_5:
+    result: minecraft:dried_kelp
+    count: 5
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_6:
+    result: minecraft:dried_kelp
+    count: 6
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_7:
+    result: minecraft:dried_kelp
+    count: 7
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_8:
+    result: minecraft:dried_kelp
+    count: 8
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/kelp_to_dried_kelp_9:
+    result: minecraft:dried_kelp
+    count: 9
+    ingredients:
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    - minecraft:kelp
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_1:
+    result: minecraft:cooked_mutton
+    count: 1
+    ingredients:
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_2:
+    result: minecraft:cooked_mutton
+    count: 2
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_3:
+    result: minecraft:cooked_mutton
+    count: 3
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_4:
+    result: minecraft:cooked_mutton
+    count: 4
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_5:
+    result: minecraft:cooked_mutton
+    count: 5
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_6:
+    result: minecraft:cooked_mutton
+    count: 6
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_7:
+    result: minecraft:cooked_mutton
+    count: 7
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_8:
+    result: minecraft:cooked_mutton
+    count: 8
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/mutton_to_cooked_mutton_9:
+    result: minecraft:cooked_mutton
+    count: 9
+    ingredients:
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    - minecraft:mutton
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/braised_fish:
+    result: kaleidoscopecookery:braised_fish
+    count: 1
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/oil_splashed_fish:
+    result: kaleidoscopecookery:oil_splashed_fish
+    count: 1
+    ingredients:
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/pan_seared_knight_steak:
+    result: kaleidoscopecookery:pan_seared_knight_steak
+    count: 1
+    ingredients:
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:sweet_berries
+    - minecraft:sweet_berries
+    - minecraft:sweet_berries
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/pan_seared_monster_meat:
+    result: kaleidoscopecookery:pan_seared_monster_meat
+    count: 1
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_1:
+    result: minecraft:cooked_porkchop
+    count: 1
+    ingredients:
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_2:
+    result: minecraft:cooked_porkchop
+    count: 2
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_3:
+    result: minecraft:cooked_porkchop
+    count: 3
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_4:
+    result: minecraft:cooked_porkchop
+    count: 4
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_5:
+    result: minecraft:cooked_porkchop
+    count: 5
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_6:
+    result: minecraft:cooked_porkchop
+    count: 6
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_7:
+    result: minecraft:cooked_porkchop
+    count: 7
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_8:
+    result: minecraft:cooked_porkchop
+    count: 8
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/porkchop_to_cooked_porkchop_9:
+    result: minecraft:cooked_porkchop
+    count: 9
+    ingredients:
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_1:
+    result: minecraft:baked_potato
+    count: 1
+    ingredients:
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_2:
+    result: minecraft:baked_potato
+    count: 2
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_3:
+    result: minecraft:baked_potato
+    count: 3
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_4:
+    result: minecraft:baked_potato
+    count: 4
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_5:
+    result: minecraft:baked_potato
+    count: 5
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_6:
+    result: minecraft:baked_potato
+    count: 6
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_7:
+    result: minecraft:baked_potato
+    count: 7
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_8:
+    result: minecraft:baked_potato
+    count: 8
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/potato_to_baked_potato_9:
+    result: minecraft:baked_potato
+    count: 9
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_1:
+    result: minecraft:cooked_rabbit
+    count: 1
+    ingredients:
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_2:
+    result: minecraft:cooked_rabbit
+    count: 2
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_3:
+    result: minecraft:cooked_rabbit
+    count: 3
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_4:
+    result: minecraft:cooked_rabbit
+    count: 4
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_5:
+    result: minecraft:cooked_rabbit
+    count: 5
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_6:
+    result: minecraft:cooked_rabbit
+    count: 6
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_7:
+    result: minecraft:cooked_rabbit
+    count: 7
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_8:
+    result: minecraft:cooked_rabbit
+    count: 8
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/rabbit_to_cooked_rabbit_9:
+    result: minecraft:cooked_rabbit
+    count: 9
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_1:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_2:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_3:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_4:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_5:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_6:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_7:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_8:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cow_offal_to_cooked_cow_offal_9:
+    result: kaleidoscopecookery:cooked_cow_offal
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_1:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_2:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_3:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_4:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_5:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_6:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_7:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_8:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_9:
+    result: kaleidoscopecookery:cooked_cut_small_meats
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_1:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_2:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_3:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_4:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_5:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_6:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_7:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_8:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_lamb_chops_to_cooked_lamb_chops_9:
+    result: kaleidoscopecookery:cooked_lamb_chops
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    - kaleidoscopecookery:raw_lamb_chops
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_1:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_2:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_3:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_4:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_5:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_6:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_7:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_8:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_meatball_to_cooked_meatball_9:
+    result: kaleidoscopecookery:cooked_meatball
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_1:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_2:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_3:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_4:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_5:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_6:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_7:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_8:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/raw_pork_belly_to_cooked_pork_belly_9:
+    result: kaleidoscopecookery:cooked_pork_belly
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    - kaleidoscopecookery:raw_pork_belly
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_1:
+    result: minecraft:cooked_salmon
+    count: 1
+    ingredients:
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_2:
+    result: minecraft:cooked_salmon
+    count: 2
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_3:
+    result: minecraft:cooked_salmon
+    count: 3
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_4:
+    result: minecraft:cooked_salmon
+    count: 4
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_5:
+    result: minecraft:cooked_salmon
+    count: 5
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_6:
+    result: minecraft:cooked_salmon
+    count: 6
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_7:
+    result: minecraft:cooked_salmon
+    count: 7
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_8:
+    result: minecraft:cooked_salmon
+    count: 8
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/salmon_to_cooked_salmon_9:
+    result: minecraft:cooked_salmon
+    count: 9
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/scramble_egg_with_tomatoes:
+    result: kaleidoscopecookery:scramble_egg_with_tomatoes
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/slime_ball_meal:
+    result: kaleidoscopecookery:slime_ball_meal
+    count: 1
+    ingredients:
+    - minecraft:slime_ball
+    - minecraft:slime_ball
+    - minecraft:slime_ball
+    - minecraft:slime_ball
+    - minecraft:slime_ball
+    - minecraft:slime_ball
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/yakitori:
+    result: kaleidoscopecookery:yakitori
+    count: 1
+    ingredients:
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - kaleidoscopecookery:red_chili
+    - kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/spicy_chicken:
+    result: kaleidoscopecookery:spicy_chicken
+    count: 1
+    ingredients:
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/spicy_rabbit_head:
+    result: kaleidoscopecookery:spicy_rabbit_head
+    count: 1
+    ingredients:
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - minecraft:rabbit
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stargazy_pie:
+    result: kaleidoscopecookery:stargazy_pie
+    count: 1
+    ingredients:
+    - minecraft:pumpkin_pie
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/sticky_candy:
+    result: kaleidoscopecookery:sticky_candy
+    count: 1
+    ingredients:
+    - minecraft:leather
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stir_fried_pork_with_peppers:
+    result: kaleidoscopecookery:stir_fried_pork_with_peppers
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_1:
+    result: kaleidoscopecookery:meat_pie
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_2:
+    result: kaleidoscopecookery:meat_pie
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_3:
+    result: kaleidoscopecookery:meat_pie
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_4:
+    result: kaleidoscopecookery:meat_pie
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_5:
+    result: kaleidoscopecookery:meat_pie
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_6:
+    result: kaleidoscopecookery:meat_pie
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_7:
+    result: kaleidoscopecookery:meat_pie
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_8:
+    result: kaleidoscopecookery:meat_pie
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_dough_food_to_meat_pie_9:
+    result: kaleidoscopecookery:meat_pie
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/stuffed_tiger_skin_pepper:
+    result: kaleidoscopecookery:stuffed_tiger_skin_pepper
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:raw_cut_small_meats
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/sweet_and_sour_ender_pearls:
+    result: kaleidoscopecookery:sweet_and_sour_ender_pearls
+    count: 1
+    ingredients:
+    - minecraft:ender_pearl
+    - minecraft:ender_pearl
+    - minecraft:ender_eye
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/sweet_and_sour_pork:
+    result: kaleidoscopecookery:sweet_and_sour_pork
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+stock_exact_foods:
+  kaleidoscopecookery:stockpot/beef_meatball_soup:
+    result: kaleidoscopecookery:beef_meatball_soup
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/beef_noodle:
+    result: kaleidoscopecookery:beef_noodle
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/tomato_beef_brisket_soup:
+    result: kaleidoscopecookery:tomato_beef_brisket_soup
+    count: 1
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/borscht:
+    result: kaleidoscopecookery:borscht
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/braised_beef_with_potatoes:
+    result: kaleidoscopecookery:braised_beef_with_potatoes
+    count: 1
+    ingredients:
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/brown_mushroom_pot_soup:
+    result: kaleidoscopecookery:brown_mushroom_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:brown_mushroom
+    - minecraft:brown_mushroom
+    - minecraft:brown_mushroom
+    - minecraft:brown_mushroom
+    - minecraft:brown_mushroom
+    - minecraft:brown_mushroom
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/buddha_jumps_over_the_wall:
+    result: kaleidoscopecookery:buddha_jumps_over_the_wall
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - minecraft:phantom_membrane
+    - minecraft:phantom_membrane
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/chicken_and_mushroom_stew:
+    result: kaleidoscopecookery:chicken_and_mushroom_stew
+    count: 1
+    ingredients:
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/crimson_fungus_pot_soup:
+    result: kaleidoscopecookery:crimson_fungus_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:crimson_fungus
+    - minecraft:crimson_fungus
+    - minecraft:crimson_fungus
+    - minecraft:crimson_fungus
+    - minecraft:crimson_fungus
+    - minecraft:crimson_fungus
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dough_drop_soup:
+    result: kaleidoscopecookery:dough_drop_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:flour/wheat|kaleidoscopecookery:flour'
+    - '#forge:flour/wheat|kaleidoscopecookery:flour'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_1:
+    result: kaleidoscopecookery:dumpling
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_2:
+    result: kaleidoscopecookery:dumpling
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_3:
+    result: kaleidoscopecookery:dumpling
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_4:
+    result: kaleidoscopecookery:dumpling
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_5:
+    result: kaleidoscopecookery:dumpling
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_6:
+    result: kaleidoscopecookery:dumpling
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_7:
+    result: kaleidoscopecookery:dumpling
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_8:
+    result: kaleidoscopecookery:dumpling
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/dumpling_count_9:
+    result: kaleidoscopecookery:dumpling
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/fearsome_thick_soup:
+    result: kaleidoscopecookery:fearsome_thick_soup
+    count: 1
+    ingredients:
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:rotten_flesh
+    - minecraft:sculk
+    - minecraft:sculk
+    - minecraft:sculk
+    - minecraft:sculk
+    - minecraft:sculk
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/four_joy_meatball_soup:
+    result: kaleidoscopecookery:four_joy_meatball_soup
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    - kaleidoscopecookery:raw_meatball
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/hot_dry_noodles:
+    result: kaleidoscopecookery:hot_dry_noodles
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/hui_noodle:
+    result: kaleidoscopecookery:hui_noodle
+    count: 1
+    ingredients:
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/laba_congee:
+    result: kaleidoscopecookery:laba_congee
+    count: 1
+    ingredients:
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/lamb_and_radish_soup:
+    result: kaleidoscopecookery:lamb_and_radish_soup
+    count: 1
+    ingredients:
+    - minecraft:carrot
+    - minecraft:carrot
+    - minecraft:carrot
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/numbing_spicy_chicken:
+    result: kaleidoscopecookery:numbing_spicy_chicken
+    count: 1
+    ingredients:
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/pork_bone_soup:
+    result: kaleidoscopecookery:pork_bone_soup
+    count: 1
+    ingredients:
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    - minecraft:bone
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/pufferfish_soup:
+    result: kaleidoscopecookery:pufferfish_soup
+    count: 1
+    ingredients:
+    - minecraft:pufferfish
+    - minecraft:pufferfish
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/pufferfish_soup_entity:
+    result: kaleidoscopecookery:pufferfish_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:pufferfish_bucket
+  kaleidoscopecookery:stockpot/red_mushroom_pot_soup:
+    result: kaleidoscopecookery:red_mushroom_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:red_mushroom
+    - minecraft:red_mushroom
+    - minecraft:red_mushroom
+    - minecraft:red_mushroom
+    - minecraft:red_mushroom
+    - minecraft:red_mushroom
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_1:
+    result: kaleidoscopecookery:cooked_rice
+    count: 1
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 100
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_2:
+    result: kaleidoscopecookery:cooked_rice
+    count: 2
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_3:
+    result: kaleidoscopecookery:cooked_rice
+    count: 3
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_4:
+    result: kaleidoscopecookery:cooked_rice
+    count: 4
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 400
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_5:
+    result: kaleidoscopecookery:cooked_rice
+    count: 5
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 500
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_6:
+    result: kaleidoscopecookery:cooked_rice
+    count: 6
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 600
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_7:
+    result: kaleidoscopecookery:cooked_rice
+    count: 7
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 700
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_8:
+    result: kaleidoscopecookery:cooked_rice
+    count: 8
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 800
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/rice_9:
+    result: kaleidoscopecookery:cooked_rice
+    count: 9
+    ingredients:
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    - '#forge:grain/rice|kaleidoscopecookery:rice'
+    carrier: minecraft:bowl
+    cooking_time: 900
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/seafood_miso_soup:
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/seafood_miso_soup_cod_entity:
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:cod_bucket
+  kaleidoscopecookery:stockpot/seafood_miso_soup_salmon_entity:
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:salmon_bucket
+  kaleidoscopecookery:stockpot/seafood_miso_soup_tropical_entity:
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:tropical_fish_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_1:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_2:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_3:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_4:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_5:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_6:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_7:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_8:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/shengjian_mantou_count_9:
+    result: kaleidoscopecookery:shengjian_mantou
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    - kaleidoscopecookery:stuffed_dough_food
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/spicy_blood_stew:
+    result: kaleidoscopecookery:spicy_blood_stew
+    count: 1
+    ingredients:
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - minecraft:blaze_powder
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_1:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_2:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 2
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_3:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 3
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_4:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 4
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_5:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 5
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_6:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 6
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_7:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 7
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_8:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 8
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/sugar_syrup_9:
+    result: kaleidoscopecookery:sugar_syrup
+    count: 9
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/udon_noodle:
+    result: kaleidoscopecookery:udon_noodle
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/warped_fungus_pot_soup:
+    result: kaleidoscopecookery:warped_fungus_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:warped_fungus
+    - minecraft:warped_fungus
+    - minecraft:warped_fungus
+    - minecraft:warped_fungus
+    - minecraft:warped_fungus
+    - minecraft:warped_fungus
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/wild_mushroom_rabbit_soup:
+    result: kaleidoscopecookery:wild_mushroom_rabbit_soup
+    count: 1
+    ingredients:
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    - minecraft:rabbit
+    - minecraft:rabbit
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_1:
+    result: kaleidoscopecookery:zongzi
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_2:
+    result: kaleidoscopecookery:zongzi
+    count: 2
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_3:
+    result: kaleidoscopecookery:zongzi
+    count: 3
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_4:
+    result: kaleidoscopecookery:zongzi
+    count: 4
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_5:
+    result: kaleidoscopecookery:zongzi
+    count: 5
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_6:
+    result: kaleidoscopecookery:zongzi
+    count: 6
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_7:
+    result: kaleidoscopecookery:zongzi
+    count: 7
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_8:
+    result: kaleidoscopecookery:zongzi
+    count: 8
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/zongzi_count_9:
+    result: kaleidoscopecookery:zongzi
+    count: 9
+    ingredients:
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    - kaleidoscopecookery:raw_zongzi
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket

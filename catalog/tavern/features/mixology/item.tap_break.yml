@@ -1,0 +1,93 @@
+# Native mining overlays; no additional block states or collision entities.
+templates:
+  kaleidoscope_tavern:tap_break/close:
+    display_context: none
+    yaw: ${tap_yaw}
+    scale: 1.005,1.005,1.005
+    items:
+    - show:kaleidoscope_tavern/tap_break/close_0
+    - show:kaleidoscope_tavern/tap_break/close_1
+    - show:kaleidoscope_tavern/tap_break/close_2
+    - show:kaleidoscope_tavern/tap_break/close_3
+    - show:kaleidoscope_tavern/tap_break/close_4
+    - show:kaleidoscope_tavern/tap_break/close_5
+    - show:kaleidoscope_tavern/tap_break/close_6
+    - show:kaleidoscope_tavern/tap_break/close_7
+    - show:kaleidoscope_tavern/tap_break/close_8
+    - show:kaleidoscope_tavern/tap_break/close_9
+  kaleidoscope_tavern:tap_break/open:
+    display_context: none
+    yaw: ${tap_yaw}
+    scale: 1.005,1.005,1.005
+    items:
+    - show:kaleidoscope_tavern/tap_break/open_0
+    - show:kaleidoscope_tavern/tap_break/open_1
+    - show:kaleidoscope_tavern/tap_break/open_2
+    - show:kaleidoscope_tavern/tap_break/open_3
+    - show:kaleidoscope_tavern/tap_break/open_4
+    - show:kaleidoscope_tavern/tap_break/open_5
+    - show:kaleidoscope_tavern/tap_break/open_6
+    - show:kaleidoscope_tavern/tap_break/open_7
+    - show:kaleidoscope_tavern/tap_break/open_8
+    - show:kaleidoscope_tavern/tap_break/open_9
+items:
+  show:kaleidoscope_tavern/tap_break/close_0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_0
+  show:kaleidoscope_tavern/tap_break/close_1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_1
+  show:kaleidoscope_tavern/tap_break/close_2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_2
+  show:kaleidoscope_tavern/tap_break/close_3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_3
+  show:kaleidoscope_tavern/tap_break/close_4:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_4
+  show:kaleidoscope_tavern/tap_break/close_5:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_5
+  show:kaleidoscope_tavern/tap_break/close_6:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_6
+  show:kaleidoscope_tavern/tap_break/close_7:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_7
+  show:kaleidoscope_tavern/tap_break/close_8:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_8
+  show:kaleidoscope_tavern/tap_break/close_9:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/close_9
+  show:kaleidoscope_tavern/tap_break/open_0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_0
+  show:kaleidoscope_tavern/tap_break/open_1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_1
+  show:kaleidoscope_tavern/tap_break/open_2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_2
+  show:kaleidoscope_tavern/tap_break/open_3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_3
+  show:kaleidoscope_tavern/tap_break/open_4:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_4
+  show:kaleidoscope_tavern/tap_break/open_5:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_5
+  show:kaleidoscope_tavern/tap_break/open_6:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_6
+  show:kaleidoscope_tavern/tap_break/open_7:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_7
+  show:kaleidoscope_tavern/tap_break/open_8:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_8
+  show:kaleidoscope_tavern/tap_break/open_9:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/break/open_9

@@ -1,0 +1,77 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "skin": "kaleidoscope_tavern:entity/brew/barrel",
+    "particle": "kaleidoscope_tavern:entity/brew/barrel"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        6.857142857142858,
+        7.428571428571429
+      ],
+      "to": [
+        16.0,
+        9.142857142857142,
+        8.571428571428571
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            11.0,
+            7.75,
+            10.875,
+            7.5
+          ],
+          "texture": "#skin"
+        },
+        "north": {
+          "uv": [
+            12.75,
+            7.75,
+            11.0,
+            7.5
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            12.875,
+            7.75,
+            12.75,
+            7.5
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            14.625,
+            7.75,
+            12.875,
+            7.5
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            11.0,
+            7.375,
+            12.75,
+            7.5
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            12.75,
+            7.5,
+            14.5,
+            7.375
+          ],
+          "texture": "#skin"
+        }
+      }
+    }
+  ]
+}

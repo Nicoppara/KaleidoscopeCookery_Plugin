@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": {
+      "text": "国味"
+    },
+    "description": {
+      "text": "国味"
+    },
+    "icon": {
+      "id": "kaleidoscope_chinesefood:pickle_jar"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  }
+}

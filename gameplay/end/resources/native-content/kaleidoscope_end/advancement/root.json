@@ -1,0 +1,408 @@
+{
+  "criteria": {
+    "mod_items": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:ender_mint"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:ender_mint_candy"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:chorus_petal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:chorus_seed"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:chorus_seed_cookie"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:chorus_pasta"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:chorus_flower_cake"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:chorus_flower_tea"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dream_berry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dragon_dust"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dragon_tooth"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_sword",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dragon_tooth_knife"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_12": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dragon_egg_shell"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_13": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dragon_egg_liquid"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_14": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lapis_lazuli",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:void_conch"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_15": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:end_caterpillar"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_16": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:raw_ender_dragon_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_17": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:cooked_ender_dragon_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_18": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:raw_endermite_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_19": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:roasted_endermite_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_20": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:shulker_shell_meat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_21": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:apple",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:optic_nerve"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_22": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:dragon_breath_bucket"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mod_items_23": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": {
+                "craftengine:id": "kaleidoscope_end:ender_dragon_smithing_template"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "background": "kaleidoscope_end:advancement/background",
+    "description": {
+      "translate": "advancements.kaleidoscope_end.root.description"
+    },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_end:ender_mint"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_end.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "mod_items",
+      "mod_items_1",
+      "mod_items_2",
+      "mod_items_3",
+      "mod_items_4",
+      "mod_items_5",
+      "mod_items_6",
+      "mod_items_7",
+      "mod_items_8",
+      "mod_items_9",
+      "mod_items_10",
+      "mod_items_11",
+      "mod_items_12",
+      "mod_items_13",
+      "mod_items_14",
+      "mod_items_15",
+      "mod_items_16",
+      "mod_items_17",
+      "mod_items_18",
+      "mod_items_19",
+      "mod_items_20",
+      "mod_items_21",
+      "mod_items_22",
+      "mod_items_23"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,1 @@
+{"textures": {"0": "kaleidoscopecookery:block/teacup/butter_tea", "particle": "kaleidoscopecookery:block/teacup/butter_tea"}, "elements": [{"from": [5, 0, 5], "to": [11, 5, 11], "faces": {"up": {"texture": "#0"}, "north": {"texture": "#0"}, "down": {"texture": "#0"}, "east": {"texture": "#0"}, "west": {"texture": "#0"}, "south": {"texture": "#0"}}}]}

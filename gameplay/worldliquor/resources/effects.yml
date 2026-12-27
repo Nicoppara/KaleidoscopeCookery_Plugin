@@ -1,0 +1,121 @@
+# 本模块自定义效果管理，修改后重启服务器。enabled 为模块效果总开关。
+# 每项 enabled 单独开关。chance 为获得概率 (0~1)，与食物自身概率相乘。
+# 模组原行为不作额外概率判定。恢复时使用 enabled: true、chance: 1.0、level: 0，再按各项注释恢复强度。
+# level 为指定等级 (0 沿用原等级，1~256 强制等级)，只影响使用等级计算的能力。
+enabled: true
+effects:
+  # 斩首
+  kaleidoscope_world_liquor:beheading:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 船长的祝福
+  kaleidoscope_world_liquor:boating_master:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 水上行走
+  kaleidoscope_world_liquor:captain_gift:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 瞬间恢复
+  kaleidoscope_world_liquor:continuous_heal:
+    # 每隔多少游戏刻治疗一次（20 刻约 1 秒）。原版模组 1，每刻治疗。
+    heal-interval-ticks: 20
+    # 每次最多恢复的生命值（2 点为 1 颗心）。原版模组按等级回复，设 256 恢复全等级效果。
+    max-heal: 2.0
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 疯狂！！！
+  kaleidoscope_world_liquor:crazy:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 那个，我也想喝喝看
+  kaleidoscope_world_liquor:creative_flight:
+    # 本效果授予的飞行速度比例。原版模组不减速，设 1.0 恢复正常飞行速度。
+    speed-multiplier: 0.1
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 重斩
+  kaleidoscope_world_liquor:double_damage:
+    # 每次攻击触发双倍伤害的概率上限。原版模组每级 20%，设 1.0 取消额外限幅。
+    max-proc-chance: 0.15
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 爆炸
+  kaleidoscope_world_liquor:explosion:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 冰霜行者
+  kaleidoscope_world_liquor:frost_walker:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 破势
+  kaleidoscope_world_liquor:ground_crit:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 冥视
+  kaleidoscope_world_liquor:hostile_detection:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 取自泛红湖水，泛着诡异虾腥甜香
+  kaleidoscope_world_liquor:level_boost:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 幸运+
+  kaleidoscope_world_liquor:luck:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 多段跳
+  kaleidoscope_world_liquor:multi_jump:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 睁眼便身处熟悉居所
+  kaleidoscope_world_liquor:respawn:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 反重力
+  kaleidoscope_world_liquor:reverse_gravity:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 龙舌兰
+  kaleidoscope_world_liquor:tequila:
+    # 单次伤害上限不得低于最大生命的 60%，不会抬高小额伤害。原版 I 级 40%，每级降低 5 个百分点，最低 5%。设 0 恢复。
+    min-cap-fraction: 0.6
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 淘金热
+  kaleidoscope_world_liquor:treasure_guide:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 宝藏感知
+  kaleidoscope_world_liquor:treasure_sense:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 肘击
+  smc:elbow_strike:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 哦耶耶～
+  smc:ohh_ye_ye:
+    enabled: true
+    chance: 1.0
+    level: 0

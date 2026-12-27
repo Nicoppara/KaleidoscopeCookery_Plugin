@@ -1,0 +1,281 @@
+recipes:
+  kaleidoscope_nether:imported/kaleidoscope_nether/ancient_debris:
+    type: shapeless
+    result:
+      id: minecraft:netherite_scrap
+      count: 1
+    ingredients:
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+  kaleidoscope_nether:imported/kaleidoscope_nether/blowgun:
+    type: shaped
+    result:
+      id: kaleidoscope_nether:blowgun
+      count: 1
+    pattern:
+      - 'W  '
+      - ' B '
+      - '  B'
+    ingredients:
+      W: minecraft:red_wool
+      B: minecraft:bamboo
+  kaleidoscope_nether:imported/kaleidoscope_nether/bone_meal_from_wither_rib:
+    type: shapeless
+    result:
+      id: minecraft:bone_meal
+      count: 5
+    ingredients:
+      - kaleidoscope_nether:wither_rib
+  kaleidoscope_nether:imported/kaleidoscope_nether/campfire/cooked_piglin_meat:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:raw_piglin_meat
+    result:
+      id: kaleidoscope_nether:cooked_piglin_meat
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/campfire/cooked_strider_meat:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:raw_strider_meat
+    result:
+      id: kaleidoscope_nether:cooked_strider_meat
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/campfire/roasted_ghast_tentacle:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle
+    result:
+      id: kaleidoscope_nether:roasted_ghast_tentacle
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/campfire/roasted_ham:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:ham
+    result:
+      id: kaleidoscope_nether:roasted_ham
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/ghast_hide_to_leather:
+    type: shapeless
+    result:
+      id: minecraft:leather
+      count: 2
+    ingredients:
+      - kaleidoscope_nether:ghast_hide
+  kaleidoscope_nether:imported/kaleidoscope_nether/hoglin_hide_to_leather:
+    type: shapeless
+    result:
+      id: minecraft:leather
+      count: 3
+    ingredients:
+      - kaleidoscope_nether:hoglin_hide
+  kaleidoscope_nether:imported/kaleidoscope_nether/nether_stove:
+    type: shaped
+    result:
+      id: kaleidoscope_nether:nether_stove
+      count: 1
+    pattern:
+      - '###'
+      - '#F#'
+      - '###'
+    ingredients:
+      '#': minecraft:blackstone
+      F:
+        - minecraft:campfire
+        - minecraft:soul_campfire
+  kaleidoscope_nether:imported/kaleidoscope_nether/primitive_machete:
+    type: shaped
+    result:
+      id: kaleidoscope_nether:primitive_machete
+      count: 1
+    pattern:
+      - '  #'
+      - ' # '
+      - 'S  '
+    ingredients:
+      '#': kaleidoscope_nether:hoglin_tusk
+      S: minecraft:netherite_ingot
+  kaleidoscope_nether:imported/kaleidoscope_nether/smelting/cooked_piglin_meat:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_nether:raw_piglin_meat
+    result:
+      id: kaleidoscope_nether:cooked_piglin_meat
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smelting/cooked_strider_meat:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_nether:raw_strider_meat
+    result:
+      id: kaleidoscope_nether:cooked_strider_meat
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smelting/roasted_ghast_tentacle:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle
+    result:
+      id: kaleidoscope_nether:roasted_ghast_tentacle
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smelting/roasted_ham:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_nether:ham
+    result:
+      id: kaleidoscope_nether:roasted_ham
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smoking/cooked_piglin_meat:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:raw_piglin_meat
+    result:
+      id: kaleidoscope_nether:cooked_piglin_meat
+      count: 1
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smoking/cooked_strider_meat:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:raw_strider_meat
+    result:
+      id: kaleidoscope_nether:cooked_strider_meat
+      count: 1
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smoking/roasted_ghast_tentacle:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle
+    result:
+      id: kaleidoscope_nether:roasted_ghast_tentacle
+      count: 1
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/smoking/roasted_ham:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_nether:ham
+    result:
+      id: kaleidoscope_nether:roasted_ham
+      count: 1
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
+    experience: 0.35
+  kaleidoscope_nether:imported/kaleidoscope_nether/warped_cake:
+    type: shaped
+    result:
+      id: kaleidoscope_nether:warped_cake
+      count: 1
+    pattern:
+      - ABA
+      - CCC
+      - DDD
+    ingredients:
+      A: minecraft:milk_bucket
+      B: kaleidoscope_nether:crimson_fruit
+      C: kaleidoscope_nether:warped_fruit
+      D: kaleidoscopecookery:flour
+  kaleidoscope_nether:imported/kaleidoscope_nether/wither_skeleton_skull:
+    type: shapeless
+    result:
+      id: minecraft:wither_skeleton_skull
+      count: 1
+    ingredients:
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+      - kaleidoscope_nether:wither_rib
+  kaleidoscope_nether:source/mysterious_poison_arrow:
+    type: shaped
+    pattern:
+      - AAA
+      - APA
+      - AAA
+    ingredients:
+      A: minecraft:arrow
+      P: kaleidoscope_nether:mysterious_poison_lingering_potion
+    result:
+      id: kaleidoscope_nether:mysterious_poison_arrow
+      count: 8
+  kaleidoscope_nether:source/brewing/mysterious_poison_potion:
+    type: brewing
+    container:
+      items: minecraft:potion
+      predicate:
+        - type: kaleidoscope_nether:base_potion
+          potion: minecraft:awkward
+    ingredient: kaleidoscope_nether:poisonous_fruit
+    result:
+      id: kaleidoscope_nether:mysterious_poison_potion
+  kaleidoscope_nether:source/brewing/mysterious_poison_splash_potion:
+    type: brewing
+    container:
+      items: minecraft:splash_potion
+      predicate:
+        - type: kaleidoscope_nether:base_potion
+          potion: minecraft:awkward
+    ingredient: kaleidoscope_nether:poisonous_fruit
+    result:
+      id: kaleidoscope_nether:mysterious_poison_splash_potion
+  kaleidoscope_nether:source/brewing/mysterious_poison_lingering_potion:
+    type: brewing
+    container:
+      items: minecraft:lingering_potion
+      predicate:
+        - type: kaleidoscope_nether:base_potion
+          potion: minecraft:awkward
+    ingredient: kaleidoscope_nether:poisonous_fruit
+    result:
+      id: kaleidoscope_nether:mysterious_poison_lingering_potion
+  kaleidoscope_nether:source/brewing/splash:
+    type: brewing
+    container: kaleidoscope_nether:mysterious_poison_potion
+    ingredient: minecraft:gunpowder
+    result:
+      id: kaleidoscope_nether:mysterious_poison_splash_potion
+  kaleidoscope_nether:source/brewing/lingering:
+    type: brewing
+    container: kaleidoscope_nether:mysterious_poison_splash_potion
+    ingredient: minecraft:dragon_breath
+    result:
+      id: kaleidoscope_nether:mysterious_poison_lingering_potion

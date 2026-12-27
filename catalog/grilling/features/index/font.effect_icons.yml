@@ -1,0 +1,14 @@
+config_factory#grilling_icons_kaleidoscope_grilling:
+  instances:
+    - {effect: "dragon_blood"}
+    - {effect: "heavy_metal"}
+    - {effect: "heavy_metal_poisoning"}
+    - {effect: "invincible"}
+    - {effect: "numb"}
+  blueprint:
+    images:
+      kaleidoscope_grilling:status/kaleidoscope_grilling/${effect}:
+        font: kaleidoscope_grilling:effects
+        file: kaleidoscope_grilling:mob_effect/${effect}.png
+        height: 12
+        ascent: 10

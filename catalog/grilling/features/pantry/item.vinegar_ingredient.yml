@@ -1,0 +1,10 @@
+items:
+  kaleidoscope_grilling:vinegar_ingredient:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>醋（未装瓶）
+      lore:
+        - <!i><gray>与空酒瓶分持双手，右键装回瓶中
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_grilling:item/vinegar_ingredient

@@ -1,0 +1,12 @@
+// Paper patches some of its dependencies, so its server JAR comes first.
+configurations.testImplementation.extendsFrom(configurations.compileOnly)
+dependencies {
+    testImplementation rootProject.project(':compat:gameplay:v26_4').sourceSets.main.output
+    testImplementation rootProject.project(':compat:player:v26_4').sourceSets.main.output
+}
+test {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+    maxHeapSize = '1g'
+    workingDir = layout.buildDirectory.dir('bootstrap-test').get().asFile
+    doFirst { workingDir.mkdirs() }
+}

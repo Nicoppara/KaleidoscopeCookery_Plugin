@@ -1,0 +1,85 @@
+kaleidoscope_tavern:grape_worldgen:
+  minecraft:super_birch_bees_0002:
+    targets: [minecraft:super_birch_bees_0002]
+    probability: 0.002
+    max_vine_count: 3
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:super_birch_bees:
+    targets: [minecraft:super_birch_bees]
+    probability: 1.0
+    max_vine_count: 1
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:oak_bees_0002:
+    targets: [minecraft:oak_bees_0002, minecraft:oak_bees_0002_leaf_litter]
+    probability: 0.002
+    max_vine_count: 3
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:oak_bees_002:
+    targets: [minecraft:oak_bees_002]
+    probability: 0.02
+    max_vine_count: 2
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:oak_bees_005:
+    targets: [minecraft:oak_bees_005]
+    probability: 0.05
+    max_vine_count: 1
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:birch_bees_0002:
+    targets: [minecraft:birch_bees_0002, minecraft:birch_bees_0002_leaf_litter]
+    probability: 0.002
+    max_vine_count: 3
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:birch_bees_002:
+    targets: [minecraft:birch_bees_002]
+    probability: 0.02
+    max_vine_count: 2
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:birch_bees_005:
+    targets: [minecraft:birch_bees_005]
+    probability: 0.05
+    max_vine_count: 1
+    vine_chain_length: 3
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:fancy_oak_bees_0002:
+    targets: [minecraft:fancy_oak_bees_0002, minecraft:fancy_oak_bees_0002_leaf_litter]
+    probability: 0.02
+    max_vine_count: 5
+    vine_chain_length: 7
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:fancy_oak_bees_002:
+    targets: [minecraft:fancy_oak_bees_002]
+    probability: 0.2
+    max_vine_count: 5
+    vine_chain_length: 7
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:fancy_oak_bees_005:
+    targets: [minecraft:fancy_oak_bees_005]
+    probability: 0.5
+    max_vine_count: 5
+    vine_chain_length: 7
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant
+  minecraft:fancy_oak_bees:
+    targets: [minecraft:fancy_oak_bees]
+    probability: 1.0
+    max_vine_count: 5
+    vine_chain_length: 7
+    head: kaleidoscope_tavern:wild_grapevine
+    body: kaleidoscope_tavern:wild_grapevine_plant

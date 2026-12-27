@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": {
+      "text": "世界名酒"
+    },
+    "description": {
+      "text": "世界名酒"
+    },
+    "icon": {
+      "id": "kaleidoscope_world_liquor:highball"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  }
+}

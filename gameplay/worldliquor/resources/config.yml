@@ -1,0 +1,12 @@
+# 世界名酒专属配置
+world_liquor:
+  # 是否启用「那个，我也想喝喝看」（kaleidoscope_world_liquor:creative_flight，飞行速度见 effects.yml）的创造模式飞行能力。
+  # 与上游一致，默认开启。已有飞行权限不会随效果一起收回。
+  # 关闭时，饮用嗨棒仍会正常生效并显示效果提示，但绝不会授予玩家飞行权限。
+  creative_flight_enabled: true
+  # 狂乱默认施加本版本注册的所有原版效果。开启后也纳入原生注册表中的扩展效果。
+  enable_modded_effects: false
+
+# bStats 匿名统计 (https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054)
+metrics:
+  enabled: true

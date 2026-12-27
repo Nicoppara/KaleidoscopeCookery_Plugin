@@ -1,0 +1,67 @@
+blocks:
+  kaleidoscope_grilling:grill:
+    settings:
+      hardness: 3
+      resistance: 3
+      push_reaction: immoveable
+      item: kaleidoscope_grilling:grill
+      map_color: metal
+      luminance: 0
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      sounds:
+        break:
+          id: minecraft:block.lantern.break
+          pitch: 0.64
+        place:
+          id: minecraft:block.lantern.place
+          pitch: 0.64
+        step:
+          id: minecraft:block.lantern.step
+          pitch: 0.8
+        hit:
+          id: minecraft:block.lantern.hit
+          pitch: 0.4
+        fall:
+          id: minecraft:block.lantern.fall
+          pitch: 0.6
+      tags:
+      - minecraft:mineable/pickaxe
+    behavior:
+      type: kaleidoscope_grilling:grill
+      extinguish_tags:
+      - kaleidoscopecookery:extinguish_stove
+      - minecraft:shovels
+      - kaleidoscopecookery:kitchen_shovel
+    states:
+      properties:
+        lit:
+          type: boolean
+          default: false
+      appearances:
+        unlit:
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true]
+          transparent: true
+        lit:
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true]
+          transparent: true
+      variants:
+        lit=false:
+          appearance: unlit
+          settings:
+            luminance: 0
+        lit=true:
+          appearance: lit
+          settings:
+            luminance: 7
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_grilling:grill

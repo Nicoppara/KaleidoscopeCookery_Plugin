@@ -1,0 +1,32 @@
+block_state_mappings:
+  minecraft:glow_lichen[north=false,east=false,south=false,west=false,up=false,down=false,waterlogged=false]:
+    minecraft:glow_lichen[north=true,east=true,south=true,west=true,up=true,down=true,waterlogged=false]
+  minecraft:glow_lichen[north=false,east=false,south=false,west=false,up=false,down=false,waterlogged=true]:
+    minecraft:glow_lichen[north=true,east=true,south=true,west=true,up=true,down=true,waterlogged=true]
+blocks:
+  kaleidoscope_tavern:light_mining_proxy_dry:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      luminance: 15
+      is_suffocating: false
+      is_view_blocking: false
+    state:
+      state: minecraft:glow_lichen[north=false,east=false,south=false,west=false,up=false,down=false,waterlogged=false]
+      model: kaleidoscope_tavern:block/light_mining_proxy
+      transparent: true
+    loot:
+      pools: []
+  kaleidoscope_tavern:light_mining_proxy_wet:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      luminance: 15
+      is_suffocating: false
+      is_view_blocking: false
+    state:
+      state: minecraft:glow_lichen[north=false,east=false,south=false,west=false,up=false,down=false,waterlogged=true]
+      model: kaleidoscope_tavern:block/light_mining_proxy
+      transparent: true
+    loot:
+      pools: []

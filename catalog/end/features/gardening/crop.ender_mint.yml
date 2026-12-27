@@ -1,0 +1,158 @@
+items:
+  show:kaleidoscope_end/ender_mint/0:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage0
+  show:kaleidoscope_end/ender_mint/1:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage1
+  show:kaleidoscope_end/ender_mint/2:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage2
+  show:kaleidoscope_end/ender_mint/3:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage3
+  show:kaleidoscope_end/ender_mint/4:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage4
+  show:kaleidoscope_end/ender_mint/5:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage5
+  show:kaleidoscope_end/ender_mint/6:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage6
+  show:kaleidoscope_end/ender_mint/7:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/ender_mint/stage7
+blocks:
+  kaleidoscope_end:ender_mint:
+    settings:
+      item: kaleidoscope_end:ender_mint
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: liquid_flowable_block
+      - type: bush_block
+        bottom_blocks:
+          - minecraft:end_stone
+      - type: kaleidoscope_end:ender_mint
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 2
+          max: 5
+    states:
+      properties:
+        age:
+          type: int
+          default: 0
+          min: 0
+          max: 7
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/3
+        '4':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/4
+        '5':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/5
+        '6':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/6
+        '7':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_end/ender_mint/7
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+        age=4:
+          appearance: '4'
+        age=5:
+          appearance: '5'
+        age=6:
+          appearance: '6'
+        age=7:
+          appearance: '7'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_end:ender_mint
+              functions:
+                - type: explosion_decay
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: 7
+          entries:
+            - type: item
+              item: kaleidoscope_end:ender_mint
+              functions:
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 1
+                    probability: 0.5714286
+                - type: explosion_decay

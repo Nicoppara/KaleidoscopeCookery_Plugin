@@ -1,0 +1,64 @@
+skewer-ingredients:
+  - kaleidoscope_grilling:beef_chunks
+  - kaleidoscope_grilling:carrot_dice
+  - kaleidoscope_grilling:chicken_skin
+  - kaleidoscope_grilling:chicken_wing
+  - kaleidoscope_grilling:houttuynia
+  - kaleidoscope_grilling:minced_houttuynia
+  - kaleidoscope_grilling:potato_slice
+  - kaleidoscope_grilling:raw_mantou_slice
+  - kaleidoscope_grilling:raw_sweet_potato_sheet
+  - kaleidoscope_grilling:squid_tentacle
+  - kaleidoscopecookery:caterpillar
+  - kaleidoscopecookery:fried_egg
+  - kaleidoscopecookery:green_chili
+  - kaleidoscopecookery:oil
+  - kaleidoscopecookery:raw_cut_small_meats
+  - kaleidoscopecookery:raw_dough
+  - kaleidoscopecookery:raw_lamb_chops
+  - kaleidoscopecookery:raw_meatball
+  - kaleidoscopecookery:raw_pork_belly
+  - kaleidoscopecookery:red_chili
+  - minecraft:beetroot
+  - minecraft:bone
+  - minecraft:brown_mushroom
+  - minecraft:cod
+  - minecraft:ender_pearl
+  - minecraft:golden_apple
+  - minecraft:golden_carrot
+  - minecraft:poisonous_potato
+  - minecraft:pufferfish
+  - minecraft:red_mushroom
+  - minecraft:salmon
+  - minecraft:slime_ball
+  - minecraft:spider_eye
+  - minecraft:totem_of_undying
+  - minecraft:tropical_fish
+seasoning-ingredients:
+  - minecraft:redstone
+  - minecraft:gunpowder
+  - kaleidoscope_grilling:houttuynia_powder
+  - kaleidoscope_grilling:totem_powder
+  - kaleidoscope_grilling:dragon_egg_powder
+  - kaleidoscope_grilling:sichuan_pepper
+  - kaleidoscope_grilling:onion_powder
+  - kaleidoscope_grilling:green_chili_powder
+press-stones:
+  - '#kaleidoscope_grilling:press_stones'
+hot-food:
+  cookery-integration: true
+  saturation-percent: 125
+  smelted-food: false
+  smelted-seconds: 30
+skewers:
+  eating-animations: true
+  allow-full-hunger: true
+  intercept-kitchen-table: true
+
+effects:
+  invincible:
+    # 每次受伤独立判定完全免伤，按等级填写百分比（0 到 100）。超出列表沿用最后一级。
+    chance-percent-by-level: [100]
+  dragon-blood:
+    # 每级额外最大生命值的总量，2 点等于 1 颗心。超出列表沿用最后一级。
+    max-health-by-level: [6, 10]

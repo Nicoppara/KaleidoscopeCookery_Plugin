@@ -1,0 +1,534 @@
+kaleidoscope_nether:effects:
+  kaleidoscope_nether:black_apple_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:preservation
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:blaze_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:tropical_strider
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:blazing_kabob:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:tropical_strider
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:braised_lion_head:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:braised_pork_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:braised_strider:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:caramel_nether_caterpillar:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:caramel_nether_caterpillar_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:chongqing_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:corn_carrot_pork_rib_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:couples_lung_slice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:crimson_kabob:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:crimson
+        duration: 900
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:crimson_magma_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:crimson_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:crimson
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:everlasting_flame_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 300
+        amplifier: 0
+        probability: 1.0
+      - effect: kaleidoscopecookery:warmth
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:fruit_platter:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:preservation
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:garlic_oysters:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:water_breathing
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:ghast_pasta:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:sulfur
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:ghast_pudding:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:gilded_barbaric_roast:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:golden_kabob:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:golden_roast:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 2400
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:ham_yogurt:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:hoglin_tusk_braised_meat:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:lava_jelly:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:tropical_strider
+        duration: 2400
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:luosifen:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:magma_cream_pudding:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:magma_cream_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:magma_cream_stir_fry:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:magma_cream_stir_fry_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:mapo_tofu:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:mapo_tofu_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:nether_caterpillar_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:nether_fries_platter:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:tropical_strider
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:nether_reed_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:pepper_pork_belly_chicken_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:poisonous_ghast_roast:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:mysterious_poison
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:poisonous_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:mysterious_poison
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:roujiamo:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:absorption
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:ruby_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 4800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:sauerkraut_fish:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 4800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_glazed_roast:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:ghost
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_pepper_stir_fry:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:ghost
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:ghost
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_stir_fry_meat:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_stir_fry_meat_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:soul_strider_kabob:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:warped
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:spicy_hoglin_ramen:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:spicy_pot:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:spicy_pot_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:star_ghast_pasta:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:star_blessing
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:star_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:star_blessing
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:star_stew_meat:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:star_blessing
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:strider_nether_wart_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:strider_shell_stir_fry:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:tropical_strider
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:warped_cake:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:warped
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:warped_hoglin_tenderloin_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:warped_kabob:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:warped
+        duration: 900
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:warped_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:warped
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:wither_bone_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+kaleidoscopecookery:effects:
+  kaleidoscope_nether:placed/soul_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_nether:ghost
+        duration: 4800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:placed/braised_pork_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:placed/braised_lion_head:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:placed/corn_carrot_pork_rib_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:placed/nether_caterpillar_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+        probability: 1.0

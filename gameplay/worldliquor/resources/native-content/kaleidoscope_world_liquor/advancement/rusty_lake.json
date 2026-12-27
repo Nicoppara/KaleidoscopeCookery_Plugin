@@ -1,0 +1,33 @@
+{
+  "parent": "kaleidoscope_world_liquor:root",
+  "criteria": {
+    "shrimp_cocktail": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_world_liquor:shrimp_cocktail"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "title": {
+      "text": "§cRusty Lake"
+    },
+    "description": {
+      "text": "获得一杯虾鸡尾酒"
+    },
+    "icon": {
+      "id": "kaleidoscope_world_liquor:shrimp_cocktail",
+      "count": 1
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "shrimp_cocktail"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:gui/rhombus.png",
+      "height": 16,
+      "ascent": 12,
+      "chars": ["\ue000"]
+    },
+    {
+      "type": "space",
+      "advances": {"\ue001": 5}
+    }
+  ]
+}

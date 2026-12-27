@@ -1,0 +1,9 @@
+# 仅列本模块提供的生肉，其他扩展可独立追加标签成员。
+item_tags:
+  c:raw_meats: [
+    # 牛肉
+    craftengine:kaleidoscope_grilling:beef_chunks,
+    # 鸡肉
+    craftengine:kaleidoscope_grilling:chicken_skin,
+    craftengine:kaleidoscope_grilling:chicken_wing
+  ]

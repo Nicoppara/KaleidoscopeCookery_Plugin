@@ -1,0 +1,9 @@
+tea_cup:
+  kaleidoscope_chinesefood:dianhong_tea:
+    item: kaleidoscope_chinesefood:dianhong_tea
+    display_model:
+    - show:chinese_dianhong_tea
+  kaleidoscope_chinesefood:hk_milk_tea:
+    item: kaleidoscope_chinesefood:hk_milk_tea
+    display_model:
+    - show:chinese_hk_milk_tea

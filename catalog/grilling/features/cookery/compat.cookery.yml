@@ -1,0 +1,121 @@
+recipes:
+  kaleidoscope_grilling:record_skewer_recipe:
+    type: shapeless_transform
+    merge_components: false
+    ingredients:
+      - items:
+          - '#kaleidoscope_grilling:raw_skewers'
+          - kaleidoscope_grilling:ordinary_skewer
+          - kaleidoscope_grilling:raw_beef_skewer
+          - kaleidoscope_grilling:raw_bun_slice_skewer
+          - kaleidoscope_grilling:raw_caterpillar_skewer
+          - kaleidoscope_grilling:raw_chicken_skin_skewer
+          - kaleidoscope_grilling:raw_ender_pearl_skewer
+          - kaleidoscope_grilling:raw_fish_skewer
+          - kaleidoscope_grilling:raw_fried_egg_skewer
+          - kaleidoscope_grilling:raw_gluten_skewer
+          - kaleidoscope_grilling:raw_golden_skewer
+          - kaleidoscope_grilling:raw_lamb_skewer
+          - kaleidoscope_grilling:raw_meat_and_bone_skewer
+          - kaleidoscope_grilling:raw_meatball_skewer
+          - kaleidoscope_grilling:raw_mid_wing_skewer
+          - kaleidoscope_grilling:raw_mushroom_skewer
+          - kaleidoscope_grilling:raw_pork_belly_skewer
+          - kaleidoscope_grilling:raw_potato_slice_skewer
+          - kaleidoscope_grilling:raw_secret_skewer
+          - kaleidoscope_grilling:raw_slime_skewer
+          - kaleidoscope_grilling:raw_squid_tentacle_skewer
+          - kaleidoscope_grilling:raw_sweet_potato_sheet_skewer
+          - kaleidoscope_grilling:secret_skewer
+        source: true
+        predicate:
+          - type: kaleidoscope_grilling:recordable_skewer
+      - item: kaleidoscopecookery:recipe_item_no_recipe
+        predicate:
+          - type: kaleidoscope_grilling:blank_recipe
+    result: {id: kaleidoscope_grilling:skewer_recipe_book, count: 1}
+    transform_processors:
+      - type: kaleidoscope_grilling:record_skewer
+    conditions:
+      - type: kaleidoscope_grilling:enabled
+  kaleidoscope_grilling:clear_skewer_recipe_book:
+    type: shapeless
+    ingredients: [kaleidoscope_grilling:skewer_recipe_book]
+    result: {id: kaleidoscopecookery:recipe_item_no_recipe, count: 1}
+chopping_board_raws:
+  kaleidoscope_grilling:chop_carrot_dice_0:
+    require: minecraft:carrot
+    stage: 5
+    values: kaleidoscope_grilling:chopping_board/carrot_dice
+    mode: single
+    result: ["kaleidoscope_grilling:carrot_dice 3 100"]
+  kaleidoscope_grilling:chop_minced_houttuynia_0:
+    require: kaleidoscope_grilling:houttuynia
+    stage: 5
+    values: kaleidoscope_grilling:chopping_board/houttuynia
+    mode: single
+    result: ["kaleidoscope_grilling:minced_houttuynia 1 100"]
+  kaleidoscope_grilling:chop_potato_slice_0:
+    require: minecraft:potato
+    stage: 5
+    values: kaleidoscope_grilling:chopping_board/potato_slice
+    mode: single
+    result: ["kaleidoscope_grilling:potato_slice 3 100"]
+  kaleidoscope_grilling:chop_raw_mantou_slice_0:
+    require: kaleidoscopecookery:mantou
+    stage: 5
+    values: kaleidoscope_grilling:chopping_board/raw_mantou_slice
+    mode: single
+    result: ["kaleidoscope_grilling:raw_mantou_slice 3 100"]
+  kaleidoscope_grilling:chop_raw_sweet_potato_sheet_0:
+    require: kaleidoscope_grilling:sweet_potato_powder
+    stage: 5
+    values: kaleidoscope_grilling:chopping_board/raw_sweet_potato_sheet
+    mode: single
+    result: ["kaleidoscope_grilling:raw_sweet_potato_sheet 1 100"]
+accurate_foods:
+  kaleidoscope_grilling:mill_canola_powder_0:
+    require: kaleidoscope_grilling:canola_seeds
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:canola_powder
+  kaleidoscope_grilling:mill_green_chili_powder_0:
+    require: kaleidoscopecookery:green_chili
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:green_chili_powder
+  kaleidoscope_grilling:mill_houttuynia_powder_0:
+    require: kaleidoscope_grilling:houttuynia
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:houttuynia_powder
+  kaleidoscope_grilling:mill_onion_powder_0:
+    require: kaleidoscope_grilling:onion
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:onion_powder
+  kaleidoscope_grilling:mill_red_chili_powder_0:
+    require: kaleidoscopecookery:red_chili
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:red_chili_powder
+  kaleidoscope_grilling:mill_sweet_potato_powder_0:
+    require: kaleidoscope_grilling:sweet_potato
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:sweet_potato_powder
+  kaleidoscope_grilling:mill_totem_powder_0:
+    require: minecraft:totem_of_undying
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_grilling:totem_powder
+
+kaleidoscope_grilling:kitchen_chopping_overrides:
+  kaleidoscope_grilling:beef_chunks:
+    target: kaleidoscopecookery:chop_raw_cow_offal_from_beef
+    input: minecraft:beef
+    expected: kaleidoscopecookery:raw_cow_offal
+    result: kaleidoscope_grilling:beef_chunks
+    count: 2
+    stage: 5
+    expected_stage: 5
