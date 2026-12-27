@@ -2,7 +2,6 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.13'
 }
 
-version = '1.7.5'
 def minecraftVersion = '26.2'
 
 repositories {
@@ -60,6 +59,7 @@ tasks.register('clientMatrix', Exec) {
     description = 'Build and probe Fabric, Forge and NeoForge clients for supported Minecraft releases'
     dependsOn tasks.named('jar')
     workingDir file('ports')
+    environment 'KALEIDOSCOPE_VERSION', project.version.toString()
     environment 'GRADLE_USER_HOME', gradle.gradleUserHomeDir.absolutePath
     environment 'KALEIDOSCOPE_JAVA_HOME', System.getProperty('java.home')
     commandLine providers.gradleProperty('python').getOrElse('python'), '-X', 'utf8', 'matrix.py'

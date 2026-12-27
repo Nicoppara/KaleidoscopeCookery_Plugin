@@ -8,7 +8,7 @@ Explore End archaeology, breed endermites and prepare dishes with dream, mint an
 
 Check kitchen recipes for ingredients and food rules for the effect granted by each dish. Excavation and gardening are configured separately.
 
-Browse recipes with `/ke recipes`. Use `/ke status` to check the module.
+Browse recipes with `/kse recipes`. Use `/kse status` to check the module.
 
 ## Installation
 

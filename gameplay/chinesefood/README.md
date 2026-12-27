@@ -10,6 +10,8 @@ Start with a chopping-board recipe and follow the prepared ingredient into a wok
 
 Use `/ksrecipes` for kitchen recipes. Check the module list with `/kaleidoscope modules`.
 
+Open this module’s recipes directly with `/kscf recipes`.
+
 ## Installation
 
 Follow the [server setup guide](../../README.md#installation) for Paper or Folia with CraftEngine and KaleidoscopeLib. Required gameplay modules: [Cookery](../cookery/README.md).

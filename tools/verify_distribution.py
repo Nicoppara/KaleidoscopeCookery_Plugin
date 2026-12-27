@@ -1,5 +1,6 @@
 """Check the built module ZIP and all embedded adapters without starting a server."""
 from pathlib import Path
+from release_version import VERSION
 from io import BytesIO
 from zipfile import ZipFile
 import argparse
@@ -61,6 +62,7 @@ def verify(path):
                             'net/kaleidoscope/lib/api/client/FriendsDrinkPacket.class',
                             'net/kaleidoscope/lib/api/client/FriendsDrinkPacket$Target.class',
                             'net/kaleidoscope/lib/api/client/FastBlockRender.class',
+                            'net/kaleidoscope/lib/api/client/ClientProtocol.class',
                             'net/kaleidoscope/lib/api/client/OilSection.class'}, name
                     elif not (modern_native or multi_release):
                         assert int.from_bytes(code[6:8], 'big') <= 65, f'{label}: Java 21 cannot load {name}'
@@ -70,12 +72,15 @@ def verify(path):
                         category = name.split('/')[1] if name.count('/') > 1 else 'native'
                         report['adapters'][category] = report['adapters'].get(category, 0) + 1
                     archive(label + '!/' + name, jar.read(name))
-            if label == 'plugins/KaleidoscopeLib.jar':
+            if label == f'plugins/KaleidoscopeLib-{VERSION}.jar':
                 plugin = jar.read('plugin.yml').decode('utf8')
+                assert f"version: '{VERSION}'" in plugin, 'Host version mismatch'
                 assert "api-version: '1.21.2'" in plugin, 'Unexpected minimum server version'
                 assert 'FluidCore' not in plugin, 'Unexpected FluidCore dependency'
             elif client_mod:
                 metadata = json.loads(jar.read('fabric.mod.json'))
+                assert metadata['version'] == VERSION, 'Client version mismatch'
+                assert 'net/kaleidoscope/lib/api/client/ClientProtocol.class' in jar.namelist()
                 assert metadata['id'] == 'kaleidoscope_effect_hud' and metadata['environment'] == 'client'
                 assert metadata['depends']['minecraft'] == '26.2'
                 assert 'plugin.yml' not in jar.namelist() and 'kaleidoscope-module.properties' not in jar.namelist()
@@ -95,6 +100,7 @@ def verify(path):
                         assert f'{package}/{mixin}.class' in jar.namelist()
             elif label.startswith('plugins/KaleidoscopeLib/modules/'):
                 metadata = dict(line.split('=', 1) for line in jar.read('kaleidoscope-module.properties').decode('utf8').splitlines() if '=' in line)
+                assert metadata['version'] == VERSION and label.endswith(f'-{VERSION}.jar'), label
                 assert metadata['java'] == '21', (label, metadata)
                 assert metadata['minecraft.min'] == '1.21.2', (label, metadata)
                 assert metadata['minecraft.max'] == '26.4.1', (label, metadata)
@@ -123,7 +129,7 @@ def verify(path):
 
     with ZipFile(path) as bundle:
         jars = [name for name in bundle.namelist() if name.endswith('.jar')]
-        assert 'plugins/KaleidoscopeLib.jar' in jars, 'Host plugin missing'
+        assert f'plugins/KaleidoscopeLib-{VERSION}.jar' in jars, 'Host plugin missing'
         modules = [name for name in jars if name.startswith('plugins/KaleidoscopeLib/modules/')]
         assert len(modules) == len(PACKS), f'Expected seven modules: {modules}'
         clients = [name for name in jars if name.startswith('client-mods/')]
@@ -185,5 +191,5 @@ def verify(path):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument('zip', nargs='?', type=Path, default=ROOT / 'build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip')
+    parser.add_argument('zip', nargs='?', type=Path, default=ROOT / f'build/distributions/KaleidoscopeLib-modules-{VERSION}.zip')
     print(json.dumps(verify(parser.parse_args().zip), ensure_ascii=True, indent=2))

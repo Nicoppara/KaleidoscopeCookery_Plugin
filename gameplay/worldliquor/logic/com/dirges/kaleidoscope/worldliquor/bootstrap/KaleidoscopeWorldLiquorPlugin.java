@@ -7,20 +7,16 @@ import com.dirges.kaleidoscope.worldliquor.freezer.FreezerBehavior;
 import com.dirges.kaleidoscope.worldliquor.freezer.FreezerEvents;
 import com.dirges.kaleidoscope.worldliquor.freezer.FreezerNative;
 import com.dirges.kaleidoscope.worldliquor.freezer.FreezerController;
-import com.dirges.kaleidoscope.worldliquor.brewing.BrewCommand;
+import com.dirges.kaleidoscope.worldliquor.brewing.BarrelCommand;
 import com.dirges.kaleidoscope.worldliquor.consumption.Beheading;
 import com.dirges.kaleidoscope.worldliquor.consumption.WorldLiquorEffectManager;
 import com.dirges.kaleidoscope.worldliquor.brewing.BrewAccelerator;
 import com.dirges.kaleidoscope.worldliquor.rewards.LuckLoot;
 import com.dirges.kaleidoscope.worldliquor.freezer.FreezerRecipes;
-import io.papermc.paper.command.brigadier.BasicCommand;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
@@ -61,7 +57,28 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
     private KaleidoscopeTavernPlugin tavern;
     private WorldLiquorEffectManager effects;
     private BrewAccelerator brewAccelerator;
-    private BrewCommand brewCommand;
+    private final BarrelCommand barrel = new BarrelCommand(this);
+
+    @Override protected boolean executeCommand(CommandSender sender, String label, String[] args) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("barrel")) {
+            barrel.run(sender, Arrays.copyOfRange(args, 1, args.length));
+            return true;
+        }
+        boolean handled = super.executeCommand(sender, label, args);
+        if (args.length == 0 && sender.hasPermission(BarrelCommand.PERMISSION))
+            sender.sendMessage("/" + label + " barrel <add|max>");
+        return handled;
+    }
+
+    @Override protected List<String> completeCommand(CommandSender sender, String[] args) {
+        if (sender.hasPermission(BarrelCommand.PERMISSION)) {
+            if (args.length == 1 && "barrel".startsWith(args[0].toLowerCase(java.util.Locale.ROOT)))
+                return Stream.concat(super.completeCommand(sender, args).stream(), Stream.of("barrel")).toList();
+            if (args.length > 1 && args[0].equalsIgnoreCase("barrel"))
+                return barrel.suggestions(sender, Arrays.copyOfRange(args, 1, args.length));
+        }
+        return super.completeCommand(sender, args);
+    }
     private LuckLoot luckLoot;
     private Beheading beheading;
     private FreezerRecipes freezerRecipes;
@@ -74,7 +91,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     public String commandName() {
-        return "kwl";
+        return "kswl";
     }
 
     @Override
@@ -123,8 +140,6 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
                 "kaleidoscope_twilight:magic_crispy_corner")));
         com.dirges.kaleidoscope.runtime.util.ConsumptionGuards.register(namespace(),getName());
         this.tavern = net.kaleidoscope.lib.api.runtime.ModulePlugin.module(KaleidoscopeTavernPlugin.class);
-        this.brewCommand = new BrewCommand(this);
-        registerCommand("ktbrew","世界名酒酒桶酿造管理", List.of("brew"),this.brewCommand);
         this.brewAccelerator = new BrewAccelerator(this);
         manage(tavern.registerBarrelUse(brewAccelerator::use));
         this.freezerRecipes = new FreezerRecipes(this);
@@ -143,4 +158,6 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         this.effects.start();
         context().registerCustomEffects(effects.supportedIds(),effects);
     }
+    @Override protected String recipeCategoryTitle() { return "世界名酒配方"; }
+    @Override protected org.bukkit.Material recipeIconMaterial() { return org.bukkit.Material.HONEY_BOTTLE; }
 }

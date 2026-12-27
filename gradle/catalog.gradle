@@ -38,7 +38,7 @@ tasks.register('compactCatalog', Exec) {
 
 tasks.register('releaseBundle', Zip) {
     dependsOn 'compactCatalog', 'moduleDistribution'
-    archiveFileName = 'Kaleidoscope-All-7-26.2.zip'
+    archiveFileName = "Kaleidoscope-All-${project.version}.zip"
     destinationDirectory = layout.buildDirectory.dir('distributions')
     duplicatesStrategy = DuplicatesStrategy.FAIL
     preserveFileTimestamps = false

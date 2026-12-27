@@ -71,11 +71,11 @@ subprocess.run(
 subprocess.run([java / "java", "-cp", os.pathsep.join(asm + [str(cache)]), "Links", *args], check=True)
 groups["all"] = sum(groups.values(), [])
 for loader, files in groups.items():
-    out = dist / f"KaleidoscopeEffectHud-1.7.5-{loader}.zip"
+    out = dist / f"KaleidoscopeEffectHud-{release_version}-{loader}.zip"
     with zipfile.ZipFile(out, "w", 8) as z:
         for f in files:
             z.write(f, f.relative_to(output).as_posix())
-        z.write(base / "INSTALL.md", "INSTALL.md")
+        z.writestr("INSTALL.md", (base / "INSTALL.md").read_text("utf8").replace("@VERSION@", release_version))
     with zipfile.ZipFile(out) as z:
         assert z.testzip() is None and len(z.namelist()) == len(files) + 1
     print(out.name, len(files), out.stat().st_size)

@@ -2,6 +2,10 @@
 import re, subprocess, os, shutil
 
 home = base.parents[2]
+release_version = os.getenv("KALEIDOSCOPE_VERSION") or next(
+    line.split("=", 1)[1].strip() for line in (home / "gradle.properties").read_text("utf8").splitlines()
+    if line.startswith("releaseVersion=")
+)
 deps = Path(os.getenv("GRADLE_USER_HOME", home / ".gradle-user-home")) / "caches/modules-2/files-2.1"
 if not (deps / "net.fabricmc/tiny-remapper").exists():
     deps = home / ".gradle-user-home/caches/modules-2/files-2.1"

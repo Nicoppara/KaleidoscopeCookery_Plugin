@@ -2,7 +2,7 @@ plugins { id 'com.gradleup.shadow' version '9.4.1' apply false }
 
 allprojects {
     group = (path.startsWith(':modules:') || path == ':content-runtime') ? 'com.dirges' : 'net.kaleidoscope'
-    version = '0.1.0-SNAPSHOT'
+    version = providers.gradleProperty('releaseVersion').get()
     repositories {
         mavenCentral()
         maven { url = 'https://repo.papermc.io/repository/maven-public/' }
@@ -89,7 +89,14 @@ products.keySet().each { id ->
             test.java.srcDirs = ['tests']
         }
         if (id != 'cookery') apply from: rootProject.file('gradle/gameplay.gradle')
-        processResources { from('native-content') { into 'native-content' } }
+        processResources {
+            inputs.property('releaseVersion', project.version)
+            filesMatching('kaleidoscope-module.properties') { expand(version: project.version) }
+            from('native-content') { into 'native-content' }
+        }
+        tasks.withType(Jar).configureEach {
+            manifest { attributes('Implementation-Version': project.version) }
+        }
     }
 }
 apply from: 'gradle/catalog.gradle'
@@ -103,7 +110,6 @@ tasks.register('moduleDistribution', Zip) {
     reproducibleFileOrder = true
     from({ project(':KaleidoscopeLib-Bukkit').tasks.named('shadowJar').get().archiveFile }) {
         into 'plugins'
-        rename { 'KaleidoscopeLib.jar' }
     }
     into('plugins/KaleidoscopeLib/modules') {
         moduleJars.each { path -> from({ rootProject.tasks.getByPath(path).archiveFile }) }
@@ -132,6 +138,10 @@ tasks.register('moduleDistribution', Zip) {
     }
     from('tools/install_directional_pack_update.py') { into 'tools' }
     from('tools/install_furniture_update.py') { into 'tools' }
+    from(resources.text.fromString("VERSION = '${project.version}'\n")) {
+        into 'tools'
+        rename { 'release_version.py' }
+    }
     from('tools/migrate_cookery_pack.py') { into 'tools' }
     from('tools/migrate_grape_states.py') { into 'tools' }
     from('tools/migrate_barrel_facing.py') { into 'tools' }

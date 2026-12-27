@@ -1,6 +1,7 @@
 """Install only the reviewed lazy-path-cache fix, after the server has stopped."""
 from datetime import datetime
 from pathlib import Path
+from release_version import VERSION
 from zipfile import ZipFile
 import argparse
 import hashlib
@@ -9,12 +10,12 @@ import shutil
 import socket
 
 ROOT=Path(__file__).resolve().parents[1]
-JARS=('plugins/KaleidoscopeLib.jar','plugins/KaleidoscopeLib/modules/KaleidoscopeGrillingModule-0.1.0-SNAPSHOT.jar')
+JARS=(f'plugins/KaleidoscopeLib-{VERSION}.jar',f'plugins/KaleidoscopeLib/modules/KaleidoscopeGrillingModule-{VERSION}.jar')
 
 
 def prepare():
     stage=ROOT/'build/oil-cache-fix'
-    with ZipFile(ROOT/'build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip') as archive:
+    with ZipFile(ROOT/f'build/distributions/KaleidoscopeLib-modules-{VERSION}.zip') as archive:
         for name in JARS:
             target=stage/name
             target.parent.mkdir(parents=True,exist_ok=True)

@@ -12,7 +12,10 @@ public final class StationOverrides {
     private volatile List<StationRecipe> defaults = List.of();
     private volatile List<StationRecipe> current = List.of();
 
-    StationOverrides(Path directory) throws IOException {
+    private final Set<String> stations;
+
+    StationOverrides(Path directory, Set<String> stations) throws IOException {
+        this.stations = Set.copyOf(stations);
         file = directory.resolve("recipe-results.properties");
         if (Files.exists(file)) {
             try (var reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
@@ -21,14 +24,14 @@ public final class StationOverrides {
         }
     }
 
-    public static boolean supported(StationRecipe recipe) {
-        return recipe.count() == 1 && Set.of("grill", "shaker").contains(recipe.station());
+    public boolean supported(StationRecipe recipe) {
+        return recipe.count() == 1 && stations.contains(recipe.station());
     }
 
     public List<StationRecipe> all() { return current; }
 
     public List<String> choices(StationRecipe recipe) {
-        return defaults.stream().filter(StationOverrides::supported)
+        return defaults.stream().filter(this::supported)
                 .filter(r -> r.station().equals(recipe.station()) && r.carrier().equals(recipe.carrier())
                         && r.remainder().equals(recipe.remainder()))
                 .map(StationRecipe::result).distinct().sorted().toList();

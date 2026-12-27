@@ -1,6 +1,7 @@
 """Manually copy the furniture update to a stopped server, preserving CE state IDs."""
 from datetime import datetime
 from pathlib import Path
+from release_version import VERSION
 from zipfile import ZipFile
 import argparse, hashlib, json, shutil, socket
 
@@ -12,9 +13,9 @@ def tavern_asset(path):
 
 
 FILES={
-    'plugins/KaleidoscopeLib.jar':None,
-    'plugins/KaleidoscopeLib/modules/KaleidoscopeGrillingModule-0.1.0-SNAPSHOT.jar':None,
-    'plugins/KaleidoscopeLib/modules/KaleidoscopeTavernModule-0.1.0-SNAPSHOT.jar':None,
+    f'plugins/KaleidoscopeLib-{VERSION}.jar':None,
+    f'plugins/KaleidoscopeLib/modules/KaleidoscopeGrillingModule-{VERSION}.jar':None,
+    f'plugins/KaleidoscopeLib/modules/KaleidoscopeTavernModule-{VERSION}.jar':None,
     'plugins/CraftEngine/resources/kaleidoscope_grilling/configuration/appliance/workstations.yml':'catalog/grilling/features/grill/appliance.workstations.yml',
     'plugins/CraftEngine/resources/kaleidoscope_grilling/configuration/appliance/big_vat.yml':'catalog/grilling/features/pantry/appliance.big_vat.yml',
     'plugins/CraftEngine/resources/kaleidoscope_grilling/configuration/appliance/oil_press.yml':'catalog/grilling/features/pantry/appliance.oil_press.yml',
@@ -59,7 +60,7 @@ for name in ['bone_0','bone_1','cube_r1_0','cube_r1_1']:
     FILES['plugins/CraftEngine/resources/kaleidoscope_tavern/'+asset]=tavern_asset(asset)
 
 def contents():
-    archive=ROOT/'build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip'
+    archive=ROOT/f'build/distributions/KaleidoscopeLib-modules-{VERSION}.zip'
     if not archive.is_file():
         result={}
         for name,source in FILES.items():

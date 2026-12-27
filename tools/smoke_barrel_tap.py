@@ -1,5 +1,6 @@
 """Check taps, bottling and drink protection in an isolated Folia server."""
 from pathlib import Path
+from release_version import VERSION
 import subprocess,zipfile,time,shutil,socket,sys,json,argparse,os
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description="Run tavern integration checks in an isolated Folia 26.2 server under build/.")
@@ -7,7 +8,7 @@ parser.add_argument('--server',type=Path,required=True)
 parser.add_argument('--runtime',type=Path,required=True)
 parser.add_argument('--java-home',type=Path,default=Path('D:/Java/jdk25'))
 parser.add_argument('--generate-pack',action='store_true',help='Reload CE and generate the resource pack before the regression checks')
-parser.add_argument('--distribution',type=Path,default=ROOT/'build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip')
+parser.add_argument('--distribution',type=Path,default=ROOT/f'build/distributions/KaleidoscopeLib-modules-{VERSION}.zip')
 markers={'BarrelTapProbe':'BARREL_TAP','TapMechanicsProbe':'TAP_MECHANICS','DrinkProtectionProbe':'DRINK_GUARD'}
 parser.add_argument('--probe',choices=markers,default='BarrelTapProbe')
 args=parser.parse_args();TARGET=args.server.resolve(strict=True);SOURCE=args.runtime.resolve(strict=True)

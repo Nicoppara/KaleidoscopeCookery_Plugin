@@ -46,7 +46,14 @@ public final class ChineseFoodModule implements KaleidoscopeModule {
                 .toList());
         host.context().recipeMenus().register(new net.kaleidoscope.lib.api.recipe.RecipeMenuService.Category(
                 "chinesefood:recipes", "国味配方", "kaleidoscopecookery.recipe.browse",
-                "", viewer -> previews.get()));
+                "", viewer -> previews.get(), org.bukkit.Material.BOWL));
+        host.context().registerCommand("kscf", List.of(), "kaleidoscopecookery.recipe.browse", (sender, command, label, args) -> {
+            if (args.length != 1 || !args[0].equalsIgnoreCase("recipes")) sender.sendMessage("/kscf recipes");
+            else if (sender instanceof Player player) host.context().recipeMenus().open(player, "chinesefood:recipes", false);
+            else sender.sendMessage("请在游戏内打开配方菜单。");
+            return true;
+        }, (sender, command, label, args) -> args.length == 1 && "recipes".startsWith(args[0].toLowerCase(Locale.ROOT))
+                ? List.of("recipes") : List.of());
         host.context().own(new Festival(host));
         var shapes=new JarShape();
         host.context().registerListener(shapes);
@@ -70,7 +77,7 @@ public final class ChineseFoodModule implements KaleidoscopeModule {
     private static final class Host extends EffectModule {
         private EffectHud hud;
         private LavaSwim effects;
-        Host(ModuleContext context){super(context,"KaleidoscopeChineseFood","0.1.0-SNAPSHOT");}
+        Host(ModuleContext context){super(context,"KaleidoscopeChineseFood",context.moduleVersion());}
         @Override public String namespace(){return "kaleidoscope_chinesefood";}
         @Override public long activation(){return 1;}
         @Override public void refreshEffectHud(Player player){hud.update(player,effects,null);}

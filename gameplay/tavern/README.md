@@ -8,7 +8,7 @@ Grow grapes, press juice, age wine in barrels and mix drinks in a shaker.
 
 With default settings, add three ingredients to a placed shaker and pick it up with an empty hand. Hold use and release at 69–88 ticks for a signature cocktail. At 89–98 ticks the shaker checks special recipes first. Pour into a placed empty glass.
 
-Browse recipes with `/kt recipes`. Use `/kt status` to check the module.
+Browse recipes with `/kst recipes`. Use `/kst status` to check the module.
 
 ## Installation
 

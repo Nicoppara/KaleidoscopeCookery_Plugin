@@ -13,7 +13,7 @@ class StationOverridesTest {
     }
 
     @Test void persistsAndResetsWithoutChangingInputs() throws Exception {
-        var book = new StationOverrides(dir);
+        var book = new StationOverrides(dir, Set.of("grill", "shaker"));
         var first = recipe("test:first", "grill");
         var second = recipe("test:second", "grill");
         var definitions = List.of(first, second);
@@ -23,7 +23,7 @@ class StationOverridesTest {
         assertEquals(second.result(), book.all().getFirst().result());
         assertEquals(first.ingredients(), book.all().getFirst().ingredients());
         assertThrows(IllegalStateException.class, () -> book.save(before, first, null));
-        var restarted = new StationOverrides(dir);
+        var restarted = new StationOverrides(dir, Set.of("grill", "shaker"));
         restarted.publish(definitions);
         assertEquals(book.all(), restarted.all());
         restarted.publish(List.of(first));
@@ -31,13 +31,25 @@ class StationOverridesTest {
         restarted.publish(definitions);
         restarted.save(restarted.all(), restarted.all().getFirst(), null);
         assertEquals(definitions, restarted.all());
-        var reset = new StationOverrides(dir);
+        var reset = new StationOverrides(dir, Set.of("grill", "shaker"));
         reset.publish(definitions);
         assertEquals(definitions, reset.all());
     }
 
+    @Test void aModuleCanOptInItsOwnStation() throws Exception {
+        var book = new StationOverrides(dir, Set.of("oven"));
+        var bread = recipe("bread", "oven");
+        var cake = recipe("cake", "oven");
+        var grill = recipe("steak", "grill");
+        book.publish(List.of(bread, cake, grill));
+        assertFalse(book.supported(grill));
+        assertTrue(book.supported(bread));
+        book.save(book.all(), bread, "cake");
+        assertEquals("cake", book.all().getFirst().result());
+    }
+
     @Test void rejectsOtherStationsAndSpecialProcesses() throws Exception {
-        var book = new StationOverrides(dir);
+        var book = new StationOverrides(dir, Set.of("grill", "shaker"));
         var shaker = recipe("drink", "shaker");
         var press = recipe("oil", "oil_press");
         book.publish(List.of(shaker, press));

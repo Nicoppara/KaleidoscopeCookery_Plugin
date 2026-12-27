@@ -6,7 +6,9 @@
 
 ## 玩法入门
 
-输入 `/ksrecipes`，选择厨房后按厨具浏览配方。做炒菜时先确认原料和翻炒次数，再开火下锅。管理员可用 `/kcstatus` 查看状态，需要 `kaleidoscope.admin`。
+输入 `/ksrecipes`，选择厨房后按厨具浏览配方。做炒菜时先确认原料和翻炒次数，再开火下锅。管理员可用 `/ksc status` 查看状态，需要 `kaleidoscope.admin`。
+
+输入 `/ksc recipes` 可直接打开本模块的配方。
 
 ## 安装
 

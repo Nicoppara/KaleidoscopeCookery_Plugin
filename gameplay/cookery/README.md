@@ -6,7 +6,9 @@ Chop ingredients, grind grain, stir-fry dishes and serve a meal. Cookery supplie
 
 ## Getting started
 
-Open `/ksrecipes` and choose Cookery, then a station. For a wok dish, check the ingredients and stir count before heating the pan. Use `/kcstatus` with `kaleidoscope.admin` to inspect the module.
+Open `/ksrecipes` and choose Cookery, then a station. For a wok dish, check the ingredients and stir count before heating the pan. Use `/ksc status` with `kaleidoscope.admin` to inspect the module.
+
+Open this module’s recipes directly with `/ksc recipes`.
 
 ## Installation
 

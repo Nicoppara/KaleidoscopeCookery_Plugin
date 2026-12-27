@@ -8,7 +8,9 @@ Add specialty spirits, cocktail recipes and framed paintings to an existing tave
 
 Install both Cookery and Tavern first. Compare the ingredient list with a shaker recipe, then use the Tavern shaker during its special recipe window. Check both modules if a recipe is missing.
 
-Browse recipes with `/kwl recipes`. Use `/kwl status` to check the module.
+Browse recipes with `/kswl recipes`. Use `/kswl status` to check the module.
+
+Use `/kswl barrel add` or `/kswl barrel max` on a barrel with `kaleidoscope_world_liquor.admin`.
 
 ## Installation
 

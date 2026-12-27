@@ -48,17 +48,9 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
         return categories.values().stream().anyMatch(v -> available(player, v, true));
     }
 
-    private static Material symbol(String id) {
-        return switch (id) {
-            case "cookery:recipes" -> Material.CAMPFIRE;
-            case "tavern:recipes" -> Material.POTION;
-            case "grilling:recipes" -> Material.SMOKER;
-            case "chinesefood:recipes" -> Material.BOWL;
-            case "nether:recipes" -> Material.NETHERRACK;
-            case "end:recipes" -> Material.END_STONE;
-            case "worldliquor:recipes" -> Material.HONEY_BOTTLE;
-            default -> Material.BOOK;
-        };
+    boolean canEdit(Player player, String id) {
+        var value = categories.get(id);
+        return value != null && available(player, value, true);
     }
 
     static List<RecipeMenuService.Entry> editable(List<RecipeMenuService.Entry> entries) {
@@ -71,16 +63,13 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
             var value = categories.get(id);
             if (value == null || !available(player, value, editing)) continue;
             var category = value.category();
-            if (editing && category.entries().apply(player).stream().noneMatch(e -> e.edit() != null)) continue;
+            if (editing && category.direct() == null && category.entries().apply(player).stream().noneMatch(e -> e.edit() != null)) continue;
             Consumer<Player> action = p -> {
                 if (!available(p, value, editing)) { home(p, editing); return; }
-                if (id.equals("cookery:recipes")) {
-                    var entry = category.entries().apply(p).getFirst();
-                    (editing ? entry.edit() : entry.browse()).accept(p);
-                } else open(p, id, editing, next -> home(next, editing));
+                open(p, id, editing, next -> home(next, editing));
             };
             choices.add(new RecipeMenuService.Entry(id,
-                    p -> button(symbol(id), category.title(), editing ? "点击管理可编辑配方" : "点击查看配方"), action, action));
+                    p -> button(category.icon(), category.title(), editing ? "点击管理可编辑配方" : "点击查看配方"), action, action));
         }
         if (choices.isEmpty()) {
             player.sendMessage(editing ? "没有可编辑的配方，请检查模块和编辑权限。" : "没有可浏览的配方，请检查模块和浏览权限。");
@@ -101,6 +90,10 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
         Registration value = categories.get(id);
         if (value == null || !value.active().getAsBoolean()) throw new IllegalArgumentException("Recipe category unavailable: " + id);
         if (!permitted(player, value.category(), editing)) { player.sendMessage("你没有查看或编辑这些配方的权限。"); return; }
+        if (value.category().direct() != null) {
+            value.category().direct().accept(player, editing);
+            return;
+        }
         List<RecipeMenuService.Entry> entries = List.copyOf(value.category().entries().apply(player));
         show(player, value, editing ? editable(entries) : entries, editing, 0, back);
     }

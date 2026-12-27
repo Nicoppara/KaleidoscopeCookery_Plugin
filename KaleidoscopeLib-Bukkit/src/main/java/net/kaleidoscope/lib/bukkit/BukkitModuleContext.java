@@ -77,6 +77,7 @@ final class BukkitModuleContext implements ModuleContext, ModuleHost.ManagedCont
         };
     }
     @Override public String id() { return descriptor.id(); }
+    @Override public String moduleVersion() { return descriptor.version(); }
     @Override public Path dataDirectory() { return directory; }
     @Override public Logger logger() { return logger; }
     @Override public boolean active() { return active && !closed; }
@@ -137,6 +138,9 @@ final class BukkitModuleContext implements ModuleContext, ModuleHost.ManagedCont
     @Override public net.kaleidoscope.lib.api.recipe.RecipeMenuService recipeMenus() {
         return new net.kaleidoscope.lib.api.recipe.RecipeMenuService() {
             public AutoCloseable register(Category category) { return own(host.recipeMenus().register(id(), category, BukkitModuleContext.this::active)); }
+            public boolean canEdit(org.bukkit.entity.Player player, String category) {
+                return active() && category.startsWith(id() + ":") && host.recipeMenus().canEdit(player, category);
+            }
             public boolean canBrowse(org.bukkit.entity.Player player, String category) {
                 return active() && host.recipeMenus().canBrowse(player, category);
             }
@@ -189,9 +193,7 @@ final class BukkitModuleContext implements ModuleContext, ModuleHost.ManagedCont
         check();
         if (!name.matches("[a-z][a-z0-9_-]*") || aliases.stream().anyMatch(a -> !a.matches("[a-z][a-z0-9_-]*")))
             throw new IllegalArgumentException("Invalid command name/alias");
-        List<String> keys = new ArrayList<>(aliases); keys.add(name);
-        Map<String, Command> known = host.getServer().getCommandMap().getKnownCommands();
-        for (String key : keys) if (known.containsKey(key) || known.containsKey(id() + ":" + key)) throw new IllegalArgumentException("Command already registered: " + key);
+        CommandMap commandMap = host.getServer().getCommandMap();
         Command command = new Command(name, "Kaleidoscope module " + id(), "/" + name, aliases) {
             @Override public boolean execute(CommandSender sender, String label, String[] args) {
                 if (!active()) { sender.sendMessage("模块尚未启用。"); return true; }
@@ -203,10 +205,33 @@ final class BukkitModuleContext implements ModuleContext, ModuleHost.ManagedCont
             }
         };
         command.setPermission(permission);
-        host.getServer().getCommandMap().register(id(), command);
-        own(() -> unregisterCommand(known, command, host.getServer().getCommandMap()));
+        registerWithFallback(commandMap, id(), command, logger);
+        own(() -> unregisterCommand(commandMap.getKnownCommands(), command, commandMap));
         // Paper exposes command-map entries to clients on the next command-tree synchronization.
     }
+    static void registerWithFallback(CommandMap map, String module, Command command, Logger log) {
+        // Bukkit may remove conflicting aliases during registration. Keep the requested labels for diagnostics.
+        var labels = new LinkedHashSet<String>();
+        labels.add(command.getName());
+        labels.addAll(command.getAliases());
+        var known = map.getKnownCommands();
+        String prefix = module;
+        for (int suffix = 2; namespaceOccupied(known, prefix, labels); suffix++) {
+            prefix = module + "_" + suffix;
+        }
+        // A false return means the short name is taken. Bukkit still installs the qualified command.
+        map.register(prefix, command);
+        for (String label : labels) {
+            if (known.get(label) != command || !prefix.equals(module)) {
+                log.warning("Command /" + label + " has a naming conflict. Use /" + prefix + ":" + command.getName());
+            }
+        }
+    }
+
+    private static boolean namespaceOccupied(Map<String, Command> known, String prefix, Set<String> labels) {
+        return labels.stream().anyMatch(label -> known.containsKey(prefix + ":" + label));
+    }
+
     static void unregisterCommand(Map<String, Command> known, Command command, CommandMap commandMap) {
         // Paper's command-map entry iterator does not support remove(). Remove owned keys explicitly.
         var ownedKeys = known.entrySet().stream().filter(entry -> entry.getValue() == command).map(Map.Entry::getKey).toList();

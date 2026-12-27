@@ -23,9 +23,9 @@ public final class RecipeBook extends RetainingSectionParser implements Listener
     public StationOverrides overrides() { return overrides; }
     private volatile List<StationRecipe> sources = List.of();
 
-    public RecipeBook(AddonPlugin plugin) {
+    public RecipeBook(AddonPlugin plugin, Set<String> editableStations) {
         this.plugin = plugin;
-        try { overrides = new StationOverrides(plugin.context().dataDirectory()); }
+        try { overrides = new StationOverrides(plugin.context().dataDirectory(), editableStations); }
         catch (java.io.IOException failure) { throw new java.io.UncheckedIOException(failure); }
         this.stage = new LoadingStage(plugin.namespace() + " workstation recipes");
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(plugin,this);

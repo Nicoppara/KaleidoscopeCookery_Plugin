@@ -52,7 +52,7 @@
 - 普通示例：`examples/hello/build/libs/`，模块 ID `example_hello`，命令 `/khello`。
 - 原生示例：`examples/damage/build/libs/`，模块 ID `example_damage`，注册 `example_damage:heat`；不主动伤害玩家或改变世界。
 
-完整构建时追加 `moduleDistribution` 任务可生成 `build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip`，内含 Lib、三个玩法模块、`client-mods/` 下的 Fabric HUD 模组及测试安装说明。单独构建 Minecraft 26.2 客户端模组可在工程根目录用 Java 25 执行 `./gradlew :client:effect-hud:build`，JAR 输出到 `client/effect-hud/build/libs/`。
+完整构建时追加 `moduleDistribution` 任务可生成 `build/distributions/KaleidoscopeLib-modules-<version>.zip`，内含 Lib、七个玩法模块、`client-mods/` 下的 Fabric HUD 模组及测试安装说明。单独构建 Minecraft 26.2 客户端模组可在工程根目录用 Java 25 执行 `./gradlew :client:effect-hud:build`，JAR 输出到 `client/effect-hud/build/libs/`。
 
 ## 迁移与客户端同步
 
@@ -62,7 +62,7 @@ Lib 统一注册 /ksrecipes 与 /ksrecipes edit。首次加载复制旧 `plugins
 
 ## 烧烤与酒馆
 
-产物位于 `gameplay/grilling/build/libs/` 和 `gameplay/tavern/build/libs/`。二者依赖厨房，保留 `/kg`、`/kgrilling`、`/kgrack` 与 `/kt`、`/ktavern`；`/kg recipes` 和 `/kt recipes` 使用 Lib 的公共分页菜单。模块设置只导入旧插件目录中缺失的文件。CraftEngine 内容包必须手动复制，运行时不解压、不下载、不补充包内文件。
+产物位于 `gameplay/grilling/build/libs/` 和 `gameplay/tavern/build/libs/`。二者依赖厨房，使用 /ksg、/ksg rack 与 /kst。`/ksg recipes` 和 `/kst recipes` 使用 Lib 的公共分页菜单。模块设置只导入旧插件目录中缺失的文件。CraftEngine 内容包必须手动复制，运行时不解压、不下载、不补充包内文件。
 
 首次迁移先使用独立测试服。通过 `/kaleidoscope load <jar>` 加载新增模块；原生或 CE 注册后失败会要求重启。运行中替换和卸载仍不支持，详见[迁移说明](MODULE_MIGRATION.md)。
 
@@ -74,3 +74,17 @@ Lib 统一注册 /ksrecipes 与 /ksrecipes edit。首次加载复制旧 `plugins
 - 爆炸、炽热冲撞、冰霜行者和燃烧瓶必须通过建造、使用、交互、放置、破坏权限检查。冒险和旁观模式默认无法使用这些危险酒。`kaleidoscope-use deny` 也可禁止这些操作。爆炸同时尊重 `tnt` 和 `other-explosion`，点火尊重 `lighter`，结冰尊重 `frosted-ice-form`。检查依据为实际酒效、品质和调酒时保存的效果，普通酒无需建造权限。
 - 玩家无权使用时保留原物品。爆炸、点火、冲撞和结冰还会按实际影响位置逐一检查，防止跨领地破坏。发射器等无玩家来源只在能确认允许自动操作的位置生效。OP 和 `kaleidoscope.protection.bypass` 保留原有豁免。
 - 未设置取物旗标时沿用原领地检查。其他领地插件的拒绝仍然生效。普通拆除、放置和储物容器保留原权限。
+
+## 同步版本与分包
+
+在项目根目录 `gradle.properties` 中设置 `releaseVersion`。Lib、七个模块和各加载器客户端使用同一发行版本。模块 API 版本、Minecraft 兼容范围和 CE 内容包格式独立管理。
+
+配置好构建依赖后，在项目根目录运行以下命令。
+
+```sh
+./gradlew moduleDistribution compactCatalog :client:effect-hud:clientMatrix
+python tools/verify_distribution.py
+python tools/package_release.py
+```
+
+默认输出目录为 `build/Kaleidoscope-<version>/`，包含 Lib JAR、七个模块及对应 CE 合包、三个加载器的客户端压缩包。可用 `--output` 指定新目录。安装时先移出旧 JAR，避免同一模块出现多个版本。

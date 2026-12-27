@@ -10,6 +10,8 @@
 
 厨房配方使用 `/ksrecipes` 浏览，模块加载状态使用 `/kaleidoscope modules` 检查。
 
+输入 `/kscf recipes` 可直接打开本模块的配方。
+
 ## 安装
 
 先按[服务端安装说明](../../README.zh-CN.md#installation) 准备 Paper 或 Folia、CraftEngine 和 KaleidoscopeLib。玩法前置模块：[厨房](../cookery/README.zh-CN.md)。

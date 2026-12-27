@@ -118,6 +118,12 @@ public final class KaleidoscopeGrillingPlugin extends AddonPlugin implements jav
     public Runnable dragonHealthSave(org.bukkit.entity.LivingEntity entity){return effects==null?null:effects.prepareHealthSave(entity);}
     public com.dirges.kaleidoscope.grilling.consumption.MachineHud machineHud(){return hotFoodStorage==null?null:hotFoodStorage.machineHud();}
     @Override protected boolean executeCommand(org.bukkit.command.CommandSender sender,String label,String[] args){
+        if (args.length > 0 && args[0].equalsIgnoreCase("rack")) {
+            if (args.length != 1) sender.sendMessage("/" + label + " rack");
+            else if (sender instanceof org.bukkit.entity.Player player && rackShortcuts != null) rackShortcuts.openNearest(player);
+            else sender.sendMessage("该命令需要玩家执行");
+            return true;
+        }
         if(args.length>0&&args[0].equalsIgnoreCase("grill")){
             if(args.length!=2||!args[1].equalsIgnoreCase("unlock")&&!args[1].equalsIgnoreCase("unlockall")){sender.sendMessage("/"+label+" grill unlock|unlockall");return true;}
             if(args[1].equalsIgnoreCase("unlockall")){
@@ -135,10 +141,10 @@ public final class KaleidoscopeGrillingPlugin extends AddonPlugin implements jav
             if(args.length!=2||!args[1].equalsIgnoreCase("on")&&!args[1].equalsIgnoreCase("off")){sender.sendMessage("/"+label+" hud <on|off>");return true;}
             boolean enabled=args[1].equalsIgnoreCase("on");net.kaleidoscope.lib.api.runtime.ModuleTasks.entity(player).run(this,task->{var hud=machineHud();if(hud!=null){hud.enabled(player,enabled);player.sendMessage(net.kyori.adventure.text.Component.translatable("hud.kaleidoscope_grilling.ce."+(enabled?"enabled":"disabled")));}},null);return true;
         }
-        boolean result=super.executeCommand(sender,label,args);if(args.length==0)sender.sendMessage("/"+label+" hud <on|off>");return result;
+        boolean result=super.executeCommand(sender,label,args);if(args.length==0)sender.sendMessage("/"+label+" hud <on|off> | grill <unlock|unlockall> | rack");return result;
     }
     @Override protected java.util.List<String> completeCommand(org.bukkit.command.CommandSender sender,String[] args){
-        if(args.length==1)return java.util.stream.Stream.concat(super.completeCommand(sender,args).stream(),java.util.stream.Stream.of("hud","grill")).filter(value->value.startsWith(args[0])).distinct().toList();
+        if(args.length==1)return java.util.stream.Stream.concat(super.completeCommand(sender,args).stream(),java.util.stream.Stream.of("hud","grill","rack")).filter(value->value.startsWith(args[0])).distinct().toList();
         if(args.length==2&&args[0].equalsIgnoreCase("grill"))return java.util.List.of("unlock","unlockall").stream().filter(value->value.startsWith(args[1])).toList();
         if(args.length==2&&args[0].equalsIgnoreCase("hud"))return java.util.List.of("on","off").stream().filter(value->value.startsWith(args[1])).toList();return super.completeCommand(sender,args);
     }
@@ -159,7 +165,7 @@ public final class KaleidoscopeGrillingPlugin extends AddonPlugin implements jav
         worldOils=new com.dirges.kaleidoscope.grilling.oil.NativeOilWorld(com.dirges.kaleidoscope.grilling.oil.NativeOilRegistry.register(context()));
     }
     public String namespace() { return "kaleidoscope_grilling"; }
-    public String commandName() { return "kg"; }
+    public String commandName() { return "ksg"; }
     @Override protected java.util.Set<String> additionalStations() {
         return java.util.Set.of("threading");
     }
@@ -184,15 +190,6 @@ public final class KaleidoscopeGrillingPlugin extends AddonPlugin implements jav
                 .toList();
     }
 
-    @Override protected void registerCommands(){
-        registerCommand(commandName(),"烟火配方与管理",java.util.List.of("kgrilling"),new io.papermc.paper.command.brigadier.BasicCommand(){
-            @Override public void execute(io.papermc.paper.command.brigadier.CommandSourceStack source,String[] args){executeCommand(source.getSender(),commandName(),args);}
-            @Override public java.util.Collection<String> suggest(io.papermc.paper.command.brigadier.CommandSourceStack source,String[] args){return completeCommand(source.getSender(),args);}
-        });
-        registerCommand("kgrack","选择附近高级厨具架的仓格并借还物品",new io.papermc.paper.command.brigadier.BasicCommand(){
-            @Override public void execute(io.papermc.paper.command.brigadier.CommandSourceStack source,String[] args){if(source.getSender() instanceof org.bukkit.entity.Player player&&rackShortcuts!=null)rackShortcuts.openNearest(player);else source.getSender().sendMessage("该命令需要玩家执行");}
-        });
-    }
     public WorkstationController createController(BlockEntity entity, String station) {
         return switch (station) {
             case "grill" -> new GrillController(entity, this);
@@ -306,4 +303,7 @@ public final class KaleidoscopeGrillingPlugin extends AddonPlugin implements jav
             // Closing every registered scope must continue if an earlier native reset fails.
         } finally {try{try{com.dirges.kaleidoscope.grilling.grill.GrillAutomationApi.clearTracking();}finally{com.dirges.kaleidoscope.grilling.pantry.OilPotController.clearPlacements();}}finally{super.onDisable();}}
     }
+    @Override protected String recipeCategoryTitle() { return "烟火配方"; }
+    @Override protected org.bukkit.Material recipeIconMaterial() { return org.bukkit.Material.SMOKER; }
+    @Override protected java.util.Set<String> editableStations() { return java.util.Set.of("grill"); }
 }

@@ -8,7 +8,7 @@ Bring Nether ingredients into the kitchen and use star dust for equipment upgrad
 
 Look up kitchen recipes for Nether dishes. Equipment upgrades use a separate star dust table. Check the input item and result there before changing an anvil recipe.
 
-Browse recipes with `/kn recipes`. Use `/kn status` to check the module.
+Browse recipes with `/ksn recipes`. Use `/ksn status` to check the module.
 
 ## Installation
 
