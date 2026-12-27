@@ -2,7 +2,7 @@
   <img src=".github/assets/kaleidoscope-lib.png" width="480" alt="KaleidoscopeLib">
 </p>
 
-<h1 align="center">KaleidoscopeLib</h1>
+<h1 align="center">KaleidoscopePlugin(Lib)</h1>
 
 <p align="center">Build a kitchen, open a tavern and explore Kaleidoscope on Paper and Folia.</p>
 
@@ -15,7 +15,8 @@
 
 <p align="center">
   <a href="../../releases">Releases</a> · <a href="#installation">Installation</a> · <a href="#commands">Commands</a> · <a href="#documentation">Documentation</a> · <a href="../../issues">Issues</a><br>
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br>
+  QQ Group <strong>2161068984</strong>
 </p>
 
 ## 🍳 About

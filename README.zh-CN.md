@@ -2,7 +2,7 @@
   <img src=".github/assets/kaleidoscope-lib.png" width="480" alt="KaleidoscopeLib">
 </p>
 
-<h1 align="center">KaleidoscopeLib</h1>
+<h1 align="center">KaleidoscopePlugin(Lib)</h1>
 
 <p align="center">从厨房开火到酒馆调酒，在 Paper 和 Folia 上体验森罗物语。</p>
 
@@ -15,7 +15,8 @@
 
 <p align="center">
   <a href="../../releases">版本下载</a> · <a href="#installation">安装</a> · <a href="#commands">命令</a> · <a href="#documentation">文档</a> · <a href="../../issues">问题反馈</a><br>
-  <a href="README.md">English</a> · <strong>简体中文</strong>
+  <a href="README.md">English</a> · <strong>简体中文</strong><br>
+  QQ 交流群 <strong>2161068984</strong>
 </p>
 
 ## 🍳 简介
