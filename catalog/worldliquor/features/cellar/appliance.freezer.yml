@@ -1,0 +1,788 @@
+items:
+  kaleidoscope_world_liquor:freezer:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>冰柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+    model: kaleidoscope_world_liquor:item/freezer
+    behavior:
+      type: block_item
+      block: kaleidoscope_world_liquor:freezer
+  show:kaleidoscope_tavern/world_liquor/freezer_closed:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/fridge_close
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_open:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:block/fridge_open
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_twilight:liangshan_ice_cone:
+    material: minecraft:apple
+    model: kaleidoscope_twilight:item/liangshan_ice_cone
+    data:
+      item_name: <!i><white>凉山田筒
+      lore:
+        - <dark_gray><italic><lang:item.kaleidoscope_twilight.liangshan_ice_cone.tooltip>
+      components:
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:fire_resistance
+                    duration: 9600
+                    amplifier: 0
+                  - id: minecraft:speed
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            effects:
+              - effect:
+                  id: minecraft:fire_resistance
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+              - effect:
+                  id: minecraft:speed
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+        minecraft:max_stack_size: 64
+    events:
+      - on: consume
+        functions:
+          - type: cancel_event
+            conditions:
+              - type: '!kaleidoscope_world_liquor:enabled'
+  kaleidoscope_twilight:kita_stuffed_crisp:
+    material: minecraft:apple
+    model: kaleidoscope_twilight:item/kita_stuffed_crisp
+    data:
+      item_name: <!i><white>喜多夹心脆
+      lore:
+        - <dark_gray><italic><lang:item.kaleidoscope_twilight.kita_stuffed_crisp.tooltip>
+      components:
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:luck
+                    duration: 9600
+                    amplifier: 0
+                  - id: minecraft:saturation
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            effects:
+              - effect:
+                  id: minecraft:luck
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+              - effect:
+                  id: minecraft:saturation
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+        minecraft:max_stack_size: 64
+    events:
+      - on: consume
+        functions:
+          - type: cancel_event
+            conditions:
+              - type: '!kaleidoscope_world_liquor:enabled'
+  kaleidoscope_twilight:pochi_pudding:
+    material: minecraft:apple
+    model: kaleidoscope_twilight:item/pochi_pudding
+    data:
+      item_name: <!i><white>波奇布丁
+      lore:
+        - <dark_gray><italic><lang:item.kaleidoscope_twilight.pochi_pudding.tooltip>
+      components:
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:regeneration
+                    duration: 9600
+                    amplifier: 0
+                  - id: minecraft:luck
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            using_converts_to:
+              id: minecraft:bowl
+              count: 1
+            effects:
+              - effect:
+                  id: minecraft:regeneration
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+              - effect:
+                  id: minecraft:luck
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+        minecraft:max_stack_size: 64
+      $$>=1.21.2:
+        use_remainder:
+          id: minecraft:bowl
+          count: 1
+    events:
+      - on: consume
+        functions:
+          - type: cancel_event
+            conditions:
+              - type: '!kaleidoscope_world_liquor:enabled'
+  kaleidoscope_twilight:magic_crispy_corner:
+    material: minecraft:apple
+    model: kaleidoscope_twilight:item/magic_crispy_corner
+    data:
+      item_name: <!i><white>妙脆角
+      lore:
+        - <dark_gray><italic><lang:item.kaleidoscope_twilight.magic_crispy_corner.tooltip>
+      components:
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:haste
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            effects:
+              - effect:
+                  id: minecraft:haste
+                  duration: 9600
+                  amplifier: 0
+                probability: 1.0
+        minecraft:max_stack_size: 64
+    events:
+      - on: consume
+        functions:
+          - type: cancel_event
+            conditions:
+              - type: '!kaleidoscope_world_liquor:enabled'
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/water/north
+      tints:
+        - type: constant
+          value: 4159204
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/water/east
+      tints:
+        - type: constant
+          value: 4159204
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/water/south
+      tints:
+        - type: constant
+          value: 4159204
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/water/west
+      tints:
+        - type: constant
+          value: 4159204
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/lava/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/lava/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/lava/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/lava/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/milk/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/milk/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/milk/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/minecraft/milk/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/ice/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/ice/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/ice/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/ice/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/snow/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/snow/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/snow/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/snow/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/obsidian/north
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/obsidian/east
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/obsidian/south
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/minecraft/block/obsidian/west
+      tints:
+        - type: constant
+          value: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/north
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/east
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/south
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/west
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/north
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/east
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/south
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/west
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/north:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/north
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/east:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/east
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/south:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/south
+      tints:
+        - type: constant
+          value: 16777215
+  show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/west:
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/west
+      tints:
+        - type: constant
+          value: 16777215
+blocks:
+  kaleidoscope_world_liquor:freezer:
+    settings:
+      item: kaleidoscope_world_liquor:freezer
+      hardness: 5
+      resistance: 1200
+      push_reaction: immoveable
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        step: minecraft:block.metal.step
+        hit: minecraft:block.metal.hit
+        fall: minecraft:block.metal.fall
+    behavior:
+      type: kaleidoscope_tavern:freezer
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        facing=north,open=false:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
+            yaw: 180
+        facing=north,open=true:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_open
+            yaw: 180
+        facing=east,open=false:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
+            yaw: 270
+        facing=east,open=true:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_open
+            yaw: 270
+        facing=south,open=false:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
+            yaw: 0
+        facing=south,open=true:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_open
+            yaw: 0
+        facing=west,open=false:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
+            yaw: 90
+        facing=west,open=true:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_tavern/world_liquor/freezer_open
+            yaw: 90
+      variants:
+        facing=north,open=false:
+          appearance: facing=north,open=false
+        facing=north,open=true:
+          appearance: facing=north,open=true
+        facing=east,open=false:
+          appearance: facing=east,open=false
+        facing=east,open=true:
+          appearance: facing=east,open=true
+        facing=south,open=false:
+          appearance: facing=south,open=false
+        facing=south,open=true:
+          appearance: facing=south,open=true
+        facing=west,open=false:
+          appearance: facing=west,open=false
+        facing=west,open=true:
+          appearance: facing=west,open=true
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_world_liquor:freezer
+recipes:
+  kaleidoscope_world_liquor:freezer:
+    type: shaped
+    pattern:
+      - ILI
+      - I I
+      - III
+    ingredients:
+      I: minecraft:iron_ingot
+      L: minecraft:iron_trapdoor
+    result:
+      id: kaleidoscope_world_liquor:freezer
+      count: 1
+kaleidoscope_tavern:freezer_recipes:
+  kaleidoscope_world_liquor:ice:
+    fluid: minecraft:water
+    amount: 1000
+    ingredients: []
+    result: minecraft:ice
+    count: 3
+    ticks: 1800
+    texture: kaleidoscope_world_liquor:block/ice
+    carriers: []
+  kaleidoscope_world_liquor:kita_stuffed_crisp:
+    fluid: kaleidoscope_tavern:sweet_berries_juice
+    amount: 1000
+    ingredients:
+      - minecraft:snowball
+    result: kaleidoscope_twilight:kita_stuffed_crisp
+    count: 1
+    ticks: 1200
+    texture: kaleidoscope_world_liquor:block/snow
+    carriers: []
+  kaleidoscope_world_liquor:liangshan_ice_cone:
+    fluid: minecraft:milk
+    amount: 1000
+    ingredients:
+      - minecraft:blue_dye
+    result: kaleidoscope_twilight:liangshan_ice_cone
+    count: 1
+    ticks: 1200
+    texture: kaleidoscope_world_liquor:block/snow
+    carriers: []
+  kaleidoscope_world_liquor:pochi_pudding:
+    fluid: kaleidoscope_tavern:grape_juice
+    amount: 1000
+    ingredients:
+      - minecraft:slime_ball
+    result: kaleidoscope_twilight:pochi_pudding
+    count: 1
+    ticks: 1200
+    texture: kaleidoscope_world_liquor:block/snow
+    carriers:
+      - minecraft:bowl
+  kaleidoscope_world_liquor:obsidian:
+    fluid: minecraft:lava
+    amount: 1000
+    ingredients: []
+    result: minecraft:obsidian
+    count: 1
+    ticks: 1800
+    texture: minecraft:block/obsidian
+    carriers: []

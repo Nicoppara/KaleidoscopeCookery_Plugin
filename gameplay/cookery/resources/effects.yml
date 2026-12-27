@@ -1,0 +1,72 @@
+# 本模块自定义效果管理，修改后重启服务器。enabled 为模块效果总开关。
+# 每项 enabled 单独开关。chance 为获得概率 (0~1)，与食物自身概率相乘。
+# 模组原行为不作额外概率判定。恢复时使用 enabled: true、chance: 1.0、level: 0，再按各项注释恢复强度。
+# level 为指定等级 (0 沿用原等级，1~256 强制等级)，只影响使用等级计算的能力。
+enabled: true
+effects:
+  # 胀气
+  kaleidoscopecookery:flatulence:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 迟滞
+  kaleidoscopecookery:hinder:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 即时熔炼
+  kaleidoscopecookery:instant_smelting:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 芥末
+  kaleidoscopecookery:mustard:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 保鲜
+  kaleidoscopecookery:preservation:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 弹射闪避
+  kaleidoscopecookery:projectile_dodge:
+    # 每次被弹射物命中时的闪避概率。原版模组 1.0（必定尝试闪避）。
+    dodge-chance: 0.3
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 饱腹代偿
+  kaleidoscopecookery:satiated_shield:
+    # 单次伤害最多减免 40%。原版模组 1.0（100%）。
+    max-reduction: 0.4
+    # 单次最多抵消 6 点伤害（3 颗心）。原版模组 64.0。两项均与 config.yml 的饱腹护盾设置取较低值。
+    max-blocked-damage: 6.0
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 硫磺
+  kaleidoscopecookery:sulfur:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 寒带疾行
+  kaleidoscopecookery:tundra_strider:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 活力
+  kaleidoscopecookery:vigor:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 生机
+  kaleidoscopecookery:vitality:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 温暖
+  kaleidoscopecookery:warmth:
+    enabled: true
+    chance: 1.0
+    level: 0

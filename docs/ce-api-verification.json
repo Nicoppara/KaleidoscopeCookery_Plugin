@@ -1,0 +1,187 @@
+[
+  {
+    "version": "26.5",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": false,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "16a6478c57bf791bc9c4360dad8a28c135cd3484b07b75e8c4ebf288b921f5a4",
+      "craft-engine-bukkit.jar": "05d6cc8512682a4b627f970f94e5aaa9733d4f3579c8533b4b7923a6af2060ed"
+    }
+  },
+  {
+    "version": "26.5.3",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": false,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "74649539381a14a80187f5c1abad516dca83fb44effc91b3302d924327048b1c",
+      "craft-engine-bukkit.jar": "da69404df0aca4e85fbd1422a0ee4905b478045e0acd131dcf0decc5a1fbc9b9"
+    }
+  },
+  {
+    "version": "26.6.4",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": false,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "09de53dbd219769a49a35bb1072d745a4a86e781cd0e96ce7cd1950b67590153",
+      "craft-engine-bukkit.jar": "4d62dbf6dbd33730a134419782ec8733286047fe7ed28ec4a88bfff6f744b321"
+    }
+  },
+  {
+    "version": "26.7.4",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": false,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "8d6932093122492b8cdb4ae5ebc95d42b8bd119d8eb404e8f07efc4e5ea9558c",
+      "craft-engine-bukkit.jar": "ddeb6377e33dd539c1a29106ca1db1ddd7ecfd5b8776434db993b0078515b62e"
+    }
+  },
+  {
+    "version": "26.8.2",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": true,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isFullyLoaded()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "2e0318554644ebbac3d42d8388c00e6fa71810171b9523c087bfa9eb87b833db",
+      "craft-engine-bukkit.jar": "ac8e8b58c62ace9df59d3c52cb3678eb12e0831a6e7679a4756a981a78241246"
+    }
+  },
+  {
+    "version": "26.9",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": true,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isFullyLoaded()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "bd04ce0bce4da6e700080ec71e69428393618f9ef26d22f43f641dc9d0b23eaa",
+      "craft-engine-bukkit.jar": "44a557f513aae17794cf8c6d410ebb917f5912f6944351567c9d931215f67c4e"
+    }
+  },
+  {
+    "version": "26.9.1",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": true,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isFullyLoaded()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "3db3473986aefe52936aa807a0b5858355775fa16927eba96b701e84431a0d2b",
+      "craft-engine-bukkit.jar": "011afd3b1cfcaf5fc4b4af4757843e5479e1be4a9763c1a97bde04dcb1c0795d"
+    }
+  },
+  {
+    "version": "26.10",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": true,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isFullyLoaded()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "ad38613f09ab871a3e82fef82bdfe98af6e29e5c147ed8ab733765ced800bd8e",
+      "craft-engine-bukkit.jar": "ed61dfefe617c696547999f95b17f51fac5f4b1bfded476ae8350a7225deb0c0"
+    }
+  },
+  {
+    "version": "26.11",
+    "status": "symbols-verified",
+    "builder": "buildBukkitItem",
+    "fully_loaded_flag": true,
+    "symbols": [
+      "net/momirealms/craftengine/core/util/Key.of(Ljava/lang/String;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/core/util/Key.asString()Ljava/lang/String;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.byId(Lnet/momirealms/craftengine/core/util/Key;)Lnet/momirealms/craftengine/bukkit/item/BukkitItemDefinition;",
+      "net/momirealms/craftengine/bukkit/item/BukkitItemDefinition.buildBukkitItem()Lorg/bukkit/inventory/ItemStack;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.getCustomItemId(Lorg/bukkit/inventory/ItemStack;)Lnet/momirealms/craftengine/core/util/Key;",
+      "net/momirealms/craftengine/bukkit/api/CraftEngineItems.loadedItems()Ljava/util/Map;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.instance()Lnet/momirealms/craftengine/core/plugin/CraftEngine;",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isReloading()Z",
+      "net/momirealms/craftengine/core/plugin/CraftEngine.isFullyLoaded()Z"
+    ],
+    "sha256": {
+      "craft-engine-core.jar": "d02f4efbde41a00fda09d6110f172e9ee88da2e4b341b0dfc60bbb900350770c",
+      "craft-engine-bukkit.jar": "07d86964438e64643cd2cde2f0bf4fef76e0781e7e2d352334343679bf9686ca"
+    }
+  }
+]

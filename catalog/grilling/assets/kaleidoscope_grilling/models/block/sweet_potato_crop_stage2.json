@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "render_type": "cutout",
+  "textures": {
+    "crop": "kaleidoscope_grilling:block/crop/sweet_potato/stage2"
+  }
+}

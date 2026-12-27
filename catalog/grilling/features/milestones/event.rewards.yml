@@ -1,0 +1,34 @@
+kaleidoscope_grilling:knife_sources:
+  kaleidoscope_grilling:default:
+    knives:
+      - '#kaleidoscopecookery:kitchen_knife'
+      - '#kaleidoscope_cookery:kitchen_knife'
+    dragon_egg:
+      block: minecraft:dragon_egg
+      result: kaleidoscope_grilling:dragon_egg_powder
+      min: 1
+      max: 1
+      durability: 1
+    mob_drops:
+      minecraft:chicken:
+        result: kaleidoscope_grilling:chicken_wing
+        min: 1
+        max: 2
+        chance: 1
+      minecraft:cow:
+        result: kaleidoscopecookery:raw_cow_offal
+        min: 1
+        max: 2
+        chance: 1
+      minecraft:squid:
+        result: kaleidoscope_grilling:squid_tentacle
+        min: 2
+        max: 3
+        chance: 0.5
+
+kaleidoscope_grilling:wedding_candy:
+  kaleidoscope_grilling:wedding_candy:
+    start_date: '2026-09-01'
+    end_date: '2026-09-12'
+    time_zone: Asia/Shanghai
+    reward: kaleidoscope_grilling:wedding_candy

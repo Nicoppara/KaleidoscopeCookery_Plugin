@@ -1,0 +1,91 @@
+items:
+  kaleidoscope_grilling:skewer_recipe_book:
+    material: minecraft:paper
+    hand_animation_on_swap: false
+    data:
+      item_name: <!i><white>串谱
+      components:
+        minecraft:max_stack_size: 1
+      lore:
+        - <!i><dark_gray><lang:tooltip.kaleidoscope_grilling.recipe_book_empty>
+        - <!i><gray><lang:tooltip.kaleidoscope_grilling.recipe_book.recording>
+    model: kaleidoscope_grilling:item/skewer_recipe_book
+    behavior:
+      type: kaleidoscope_grilling:skewer_book
+      rules:
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_grilling:skewer_recipe_book
+          hit_times: 1
+          sounds:
+            place: minecraft:entity.item_frame.place
+            break: minecraft:entity.item_frame.remove_item
+        behaviors:
+          - type: kaleidoscope_grilling:skewer_book
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: furniture_item
+        variants:
+          wall:
+            elements:
+              - type: item_display
+                item: show:kaleidoscope_grilling/skewer_recipe
+                position:
+                  - 0
+                  - 0
+                  - 0.5
+                pitch: 90
+                display_context: NONE
+            hitboxes:
+              - type: interaction
+                position:
+                  - -0.25
+                  - -0.40625
+                  - 0.0625
+                width: 0.125
+                height: 0.8125
+                interactive: true
+                blocks_building: true
+              - type: interaction
+                position:
+                  - -0.125
+                  - -0.40625
+                  - 0.0625
+                width: 0.125
+                height: 0.8125
+                interactive: true
+                blocks_building: true
+              - type: interaction
+                position:
+                  - 0.0
+                  - -0.40625
+                  - 0.0625
+                width: 0.125
+                height: 0.8125
+                interactive: true
+                blocks_building: true
+              - type: interaction
+                position:
+                  - 0.125
+                  - -0.40625
+                  - 0.0625
+                width: 0.125
+                height: 0.8125
+                interactive: true
+                blocks_building: true
+              - type: interaction
+                position:
+                  - 0.25
+                  - -0.40625
+                  - 0.0625
+                width: 0.125
+                height: 0.8125
+                interactive: true
+                blocks_building: true
+  show:kaleidoscope_grilling/skewer_recipe:
+    material: minecraft:paper
+    model: kaleidoscope_grilling:block/ported_recipe

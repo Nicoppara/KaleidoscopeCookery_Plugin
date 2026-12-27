@@ -1,0 +1,403 @@
+blocks:
+  kaleidoscope_grilling:canola_oil:
+    settings:
+      hardness: 100
+      resistance: 100
+      replaceable: true
+      is_suffocating: false
+      is_view_blocking: false
+      luminance: 0
+    behavior:
+      type: kaleidoscope_grilling:world_oil
+      bucket: kaleidoscope_grilling:canola_oil_bucket
+    states:
+      properties:
+        level:
+          type: int
+          min: 0
+          max: 15
+          default: 0
+      appearances:
+        '0':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/0
+        '1':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/1
+        '2':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/2
+        '3':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/3
+        '4':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/4
+        '5':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/5
+        '6':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/6
+        '7':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/7
+        '8':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/8
+        '9':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/9
+        '10':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/10
+        '11':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/11
+        '12':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/12
+        '13':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/13
+        '14':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/14
+        '15':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/canola_oil/15
+      variants:
+        level=0:
+          appearance: '0'
+        level=1:
+          appearance: '1'
+        level=2:
+          appearance: '2'
+        level=3:
+          appearance: '3'
+        level=4:
+          appearance: '4'
+        level=5:
+          appearance: '5'
+        level=6:
+          appearance: '6'
+        level=7:
+          appearance: '7'
+        level=8:
+          appearance: '8'
+        level=9:
+          appearance: '9'
+        level=10:
+          appearance: '10'
+        level=11:
+          appearance: '11'
+        level=12:
+          appearance: '12'
+        level=13:
+          appearance: '13'
+        level=14:
+          appearance: '14'
+        level=15:
+          appearance: '15'
+    loot:
+      pools: []
+  kaleidoscope_grilling:secret_chili_oil:
+    settings:
+      hardness: 100
+      resistance: 100
+      replaceable: true
+      is_suffocating: false
+      is_view_blocking: false
+      luminance: 0
+    behavior:
+      type: kaleidoscope_grilling:world_oil
+      bucket: kaleidoscope_grilling:secret_chili_oil_bucket
+    states:
+      properties:
+        level:
+          type: int
+          min: 0
+          max: 15
+          default: 0
+      appearances:
+        '0':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/0
+        '1':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/1
+        '2':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/2
+        '3':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/3
+        '4':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/4
+        '5':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/5
+        '6':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/6
+        '7':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/7
+        '8':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/8
+        '9':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/9
+        '10':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/10
+        '11':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/11
+        '12':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/12
+        '13':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/13
+        '14':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/14
+        '15':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/secret_chili_oil/15
+      variants:
+        level=0:
+          appearance: '0'
+        level=1:
+          appearance: '1'
+        level=2:
+          appearance: '2'
+        level=3:
+          appearance: '3'
+        level=4:
+          appearance: '4'
+        level=5:
+          appearance: '5'
+        level=6:
+          appearance: '6'
+        level=7:
+          appearance: '7'
+        level=8:
+          appearance: '8'
+        level=9:
+          appearance: '9'
+        level=10:
+          appearance: '10'
+        level=11:
+          appearance: '11'
+        level=12:
+          appearance: '12'
+        level=13:
+          appearance: '13'
+        level=14:
+          appearance: '14'
+        level=15:
+          appearance: '15'
+    loot:
+      pools: []
+  kaleidoscope_grilling:premium_chili_oil:
+    settings:
+      hardness: 100
+      resistance: 100
+      replaceable: true
+      is_suffocating: false
+      is_view_blocking: false
+      luminance: 15
+    behavior:
+      type: kaleidoscope_grilling:world_oil
+      bucket: kaleidoscope_grilling:premium_chili_oil_bucket
+    states:
+      properties:
+        level:
+          type: int
+          min: 0
+          max: 15
+          default: 0
+      appearances:
+        '0':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/0
+        '1':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/1
+        '2':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/2
+        '3':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/3
+        '4':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/4
+        '5':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/5
+        '6':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/6
+        '7':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/7
+        '8':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/8
+        '9':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/9
+        '10':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/10
+        '11':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/11
+        '12':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/12
+        '13':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/13
+        '14':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/14
+        '15':
+          state: minecraft:light[level=0]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_grilling/world_oil/premium_chili_oil/15
+      variants:
+        level=0:
+          appearance: '0'
+        level=1:
+          appearance: '1'
+        level=2:
+          appearance: '2'
+        level=3:
+          appearance: '3'
+        level=4:
+          appearance: '4'
+        level=5:
+          appearance: '5'
+        level=6:
+          appearance: '6'
+        level=7:
+          appearance: '7'
+        level=8:
+          appearance: '8'
+        level=9:
+          appearance: '9'
+        level=10:
+          appearance: '10'
+        level=11:
+          appearance: '11'
+        level=12:
+          appearance: '12'
+        level=13:
+          appearance: '13'
+        level=14:
+          appearance: '14'
+        level=15:
+          appearance: '15'
+    loot:
+      pools: []

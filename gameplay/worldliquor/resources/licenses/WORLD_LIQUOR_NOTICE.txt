@@ -1,0 +1,5 @@
+World Liquor 1.2.0-neoforge+1.21.1-fix
+Authors: BmtUltra, Chenjdy, Bfxm
+License metadata: All Rights Reserved
+Input SHA-256: fcf447b21c3633b44266f68e9b8dff23155d769653673a3453c792421b4d32d8
+Source and original declarations: https://modrinth.com/mod/kaleidoscope-world-liquor

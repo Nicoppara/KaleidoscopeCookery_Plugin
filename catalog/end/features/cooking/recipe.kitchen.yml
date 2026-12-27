@@ -1,0 +1,383 @@
+item_tags:
+  kaleidoscopecookery:caterpillars:
+  - craftengine:kaleidoscope_end:end_caterpillar
+  c:cooked_rice:
+  - craftengine:kaleidoscopecookery:cooked_rice
+  kaleidoscopecookery:kitchen_knife:
+  - craftengine:kaleidoscope_end:dragon_tooth_knife
+tea_cup:
+  kaleidoscope_end:void_tea:
+    item: kaleidoscope_end:void_tea
+    display_model:
+    - show:kaleidoscope_end/teacup/void_tea
+  kaleidoscope_end:ender_mint_tea:
+    item: kaleidoscope_end:ender_mint_tea
+    display_model:
+    - show:kaleidoscope_end/teacup/ender_mint_tea
+  kaleidoscope_end:chorus_flower_tea:
+    item: kaleidoscope_end:chorus_flower_tea
+    display_model:
+    - show:kaleidoscope_end/teacup/chorus_flower_tea
+  kaleidoscope_end:ender_dragon_tea:
+    item: kaleidoscope_end:ender_dragon_tea
+    display_model:
+    - show:kaleidoscope_end/teacup/ender_dragon_tea
+chopping_board_raws:
+  kaleidoscope_end:imported/kaleidoscope_end/chopping_board/chorus_petal/0:
+    require: minecraft:chorus_flower
+    stage: 4
+    mode: single
+    result:
+    - kaleidoscope_end:chorus_petal 2 100
+  kaleidoscope_end:imported/kaleidoscope_end/chopping_board/chorus_seed/0:
+    require: minecraft:chorus_fruit
+    stage: 4
+    mode: single
+    result:
+    - kaleidoscope_end:chorus_seed 2 100
+    values: show:kaleidoscope_end/chopping_board/chorus_fruit
+pot_exact_foods:
+  kaleidoscope_end:imported/kaleidoscope_end/pot/chorus_pasta:
+    result: kaleidoscope_end:chorus_pasta
+    count: 1
+    ingredients:
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 4
+  kaleidoscope_end:imported/kaleidoscope_end/pot/cooked_ender_dragon_meat:
+    result: kaleidoscope_end:cooked_ender_dragon_meat
+    count: 1
+    ingredients:
+    - kaleidoscope_end:raw_ender_dragon_meat
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/dark_dragon_steak:
+    result: kaleidoscope_end:dark_dragon_steak
+    count: 1
+    ingredients:
+    - '#c:raw_dragon_meat|kaleidoscope_end:raw_ender_dragon_meat'
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    carrier: minecraft:bowl
+    cooking_time: 650
+    stir_fry_count: 6
+  kaleidoscope_end:imported/kaleidoscope_end/pot/dragon_breath_mixed_stew:
+    result: kaleidoscope_end:dragon_breath_mixed_stew
+    count: 1
+    ingredients:
+    - minecraft:dragon_breath
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:dream_berry
+    - kaleidoscope_end:dream_berry
+    carrier: minecraft:shulker_shell
+    cooking_time: 550
+    stir_fry_count: 5
+  kaleidoscope_end:imported/kaleidoscope_end/pot/dragon_head_with_sauce:
+    result: kaleidoscope_end:dragon_head_with_sauce
+    count: 1
+    ingredients:
+    - minecraft:dragon_head
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    carrier: minecraft:bowl
+    cooking_time: 650
+    stir_fry_count: 6
+  kaleidoscope_end:imported/kaleidoscope_end/pot/dragon_souffle:
+    result: kaleidoscope_end:dragon_souffle
+    count: 1
+    ingredients:
+    - '#c:flour|kaleidoscopecookery:flour'
+    - kaleidoscope_end:dream_berry
+    - kaleidoscope_end:dream_berry
+    - kaleidoscope_end:dragon_dust
+    - kaleidoscope_end:dragon_dust
+    - kaleidoscope_end:dragon_dust
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/end_caterpillar_sashimi:
+    result: kaleidoscope_end:end_caterpillar_sashimi
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:sashimi
+    - kaleidoscopecookery:sashimi
+    - kaleidoscopecookery:sashimi
+    - kaleidoscopecookery:sashimi
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:end_caterpillar
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/end_salad:
+    result: kaleidoscope_end:end_salad
+    count: 1
+    ingredients:
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:dream_berry
+    - kaleidoscope_end:dream_berry
+    - minecraft:chorus_flower|kaleidoscope_end:chorus_petal
+    - minecraft:chorus_flower|kaleidoscope_end:chorus_petal
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/fried_dragon_egg:
+    result: kaleidoscope_end:fried_dragon_egg
+    count: 1
+    ingredients:
+    - kaleidoscope_end:dragon_egg_liquid
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/mint_sauce_shulker_meat:
+    result: kaleidoscope_end:mint_sauce_shulker_meat
+    count: 1
+    ingredients:
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_end:imported/kaleidoscope_end/pot/mint_sauce_shulker_meat_rice_bowl:
+    result: kaleidoscope_end:mint_sauce_shulker_meat_rice_bowl
+    count: 1
+    ingredients:
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    - minecraft:chorus_fruit|kaleidoscope_end:chorus_seed
+    carrier: kaleidoscopecookery:cooked_rice
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_end:imported/kaleidoscope_end/pot/optic_nerve_sweet_and_sour_pork:
+    result: kaleidoscope_end:optic_nerve_sweet_and_sour_pork
+    count: 1
+    ingredients:
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/roasted_endermite_meat:
+    result: kaleidoscope_end:roasted_endermite_meat
+    count: 1
+    ingredients:
+    - kaleidoscope_end:raw_endermite_meat
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_end:imported/kaleidoscope_end/pot/stir_fried_endermite_meat:
+    result: kaleidoscope_end:stir_fried_endermite_meat
+    count: 1
+    ingredients:
+    - '#c:raw_ender_mite_meat|kaleidoscope_end:raw_endermite_meat'
+    - '#c:raw_ender_mite_meat|kaleidoscope_end:raw_endermite_meat'
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - '#c:vegetables/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#c:vegetables/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_end:imported/kaleidoscope_end/pot/stir_fried_endermite_meat_rice_bowl:
+    result: kaleidoscope_end:stir_fried_endermite_meat_rice_bowl
+    count: 1
+    ingredients:
+    - '#c:raw_ender_mite_meat|kaleidoscope_end:raw_endermite_meat'
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - '#c:vegetables/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#c:vegetables/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: kaleidoscopecookery:cooked_rice
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_end:imported/kaleidoscope_end/pot/stuffed_shulker:
+    result: kaleidoscope_end:stuffed_shulker
+    count: 1
+    ingredients:
+    - minecraft:carrot
+    - minecraft:carrot
+    - minecraft:potato
+    - minecraft:potato
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    carrier: minecraft:shulker_shell
+    cooking_time: 450
+    stir_fry_count: 5
+  kaleidoscope_end:imported/kaleidoscope_end/pot/stuffed_void_conch:
+    result: kaleidoscope_end:stuffed_void_conch
+    count: 1
+    ingredients:
+    - '#c:raw_ender_mite_meat|kaleidoscope_end:raw_endermite_meat'
+    - '#c:raw_ender_mite_meat|kaleidoscope_end:raw_endermite_meat'
+    - '#c:raw_ender_mite_meat|kaleidoscope_end:raw_endermite_meat'
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    carrier: kaleidoscope_end:void_conch
+    cooking_time: 650
+    stir_fry_count: 6
+  kaleidoscope_end:imported/kaleidoscope_end/pot/void_mutton_steak:
+    result: kaleidoscope_end:void_mutton_steak
+    count: 1
+    ingredients:
+    - '#c:foods/raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#c:foods/raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - '#c:foods/raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - kaleidoscope_end:void_conch
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+stock_exact_foods:
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/chorus_flower_soup:
+    result: kaleidoscope_end:chorus_flower_soup
+    count: 3
+    ingredients:
+    - '#c:crops/chorus|minecraft:chorus_flower'
+    - '#c:crops/chorus|minecraft:chorus_flower'
+    - '#c:crops/chorus|minecraft:chorus_flower'
+    - '#c:fruits/chorus|minecraft:chorus_fruit'
+    - '#c:fruits/chorus|minecraft:chorus_fruit'
+    - '#c:fruits/chorus|minecraft:chorus_fruit'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/dark_dragon_egg_stew:
+    result: kaleidoscope_end:dark_dragon_egg_stew
+    count: 1
+    ingredients:
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - '#c:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#c:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#c:raw_dragon_meat|kaleidoscope_end:raw_ender_dragon_meat'
+    carrier: kaleidoscope_end:dragon_egg_shell
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/dragon_breath_chorus_soup:
+    result: kaleidoscope_end:dragon_breath_chorus_soup
+    count: 3
+    ingredients:
+    - '#c:fruits/chorus|minecraft:chorus_fruit'
+    - kaleidoscope_end:chorus_seed
+    - kaleidoscope_end:chorus_seed
+    - '#c:crops/chorus|minecraft:chorus_flower'
+    - kaleidoscope_end:chorus_petal
+    - '#c:crops/chorus|minecraft:chorus_flower'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - kaleidoscope_end:dragon_breath_bucket
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/dragon_egg_custard:
+    result: kaleidoscope_end:dragon_egg_custard
+    count: 1
+    ingredients:
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:dragon_egg_liquid
+    carrier: kaleidoscope_end:dragon_egg_shell
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/mint_noodle_soup:
+    result: kaleidoscope_end:mint_noodle_soup
+    count: 3
+    ingredients:
+    - kaleidoscope_end:ender_mint
+    - kaleidoscope_end:ender_mint
+    - '#c:cooked_eggs|farmersdelight:fried_egg|kaleidoscopecookery:fried_egg|mynethersdelight:boiled_egg'
+    - '#c:vegetables/lettuce|kaleidoscopecookery:lettuce'
+    - '#c:vegetables/lettuce|kaleidoscopecookery:lettuce'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/shulker_shell_stew:
+    result: kaleidoscope_end:shulker_shell_stew
+    count: 3
+    ingredients:
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - '#c:shulker_meat|kaleidoscope_end:shulker_shell_meat'
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - kaleidoscope_end:optic_nerve
+    - minecraft:shulker_shell
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_end:imported/kaleidoscope_end/stockpot/void_conch_noodle_soup:
+    result: kaleidoscope_end:void_conch_noodle_soup
+    count: 3
+    ingredients:
+    - kaleidoscope_end:void_conch
+    - '#c:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#c:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#c:crops|kaleidoscope_chinesefood:eggplant|kaleidoscope_grilling:canola_seeds|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:rice|kaleidoscopecookery:tomato|minecraft:beetroot|minecraft:cactus|minecraft:carrot|minecraft:chorus_flower|minecraft:cocoa_beans|minecraft:melon|minecraft:nether_wart|minecraft:potato|minecraft:pumpkin|minecraft:sugar_cane|minecraft:wheat'
+    - '#c:crops|kaleidoscope_chinesefood:eggplant|kaleidoscope_grilling:canola_seeds|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:rice|kaleidoscopecookery:tomato|minecraft:beetroot|minecraft:cactus|minecraft:carrot|minecraft:chorus_flower|minecraft:cocoa_beans|minecraft:melon|minecraft:nether_wart|minecraft:potato|minecraft:pumpkin|minecraft:sugar_cane|minecraft:wheat'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    - '#c:pasta|kaleidoscopecookery:raw_noodles'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+teapot_result:
+  kaleidoscope_end:imported/kaleidoscope_end/teapot/chorus_flower_tea:
+    fluid: minecraft:water
+    require: kaleidoscope_end:chorus_flower_tea_bag 1
+    result: kaleidoscope_end:chorus_flower_tea 1
+    time: 240
+    fixed_servings: 12
+  kaleidoscope_end:imported/kaleidoscope_end/teapot/ender_dragon_tea:
+    fluid: minecraft:water
+    require: kaleidoscope_end:ender_dragon_tea_bag 1
+    result: kaleidoscope_end:ender_dragon_tea 1
+    time: 240
+    fixed_servings: 12
+  kaleidoscope_end:imported/kaleidoscope_end/teapot/ender_mint_tea:
+    fluid: minecraft:water
+    require: kaleidoscope_end:ender_mint_tea_bag 1
+    result: kaleidoscope_end:ender_mint_tea 1
+    time: 240
+    fixed_servings: 12
+  kaleidoscope_end:imported/kaleidoscope_end/teapot/void_tea:
+    fluid: minecraft:water
+    require: kaleidoscope_end:void_tea_bag 1
+    result: kaleidoscope_end:void_tea 1
+    time: 240
+    fixed_servings: 12
+stock_food_raw:
+  liquid:
+  - item: kaleidoscope_end:dragon_breath_bucket
+    show: show:stove_water

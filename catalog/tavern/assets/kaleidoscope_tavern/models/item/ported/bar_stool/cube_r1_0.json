@@ -1,0 +1,77 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "skin": "kaleidoscope_tavern:entity/deco/bar_stool/white",
+    "particle": "kaleidoscope_tavern:entity/deco/bar_stool/white"
+  },
+  "elements": [
+    {
+      "from": [
+        7.0,
+        6.0,
+        4.5
+      ],
+      "to": [
+        9.0,
+        10.0,
+        11.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            13.25,
+            11.0,
+            11.5,
+            9.0
+          ],
+          "texture": "#skin"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            11.0,
+            13.25,
+            9.0
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            15.5,
+            11.0,
+            13.75,
+            9.0
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            16.0,
+            11.0,
+            15.5,
+            9.0
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            13.25,
+            5.5,
+            13.75,
+            9.0
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            13.75,
+            9.0,
+            14.25,
+            5.5
+          ],
+          "texture": "#skin"
+        }
+      }
+    }
+  ]
+}

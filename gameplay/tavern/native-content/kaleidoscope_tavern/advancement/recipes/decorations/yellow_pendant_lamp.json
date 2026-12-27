@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_chain":{"trigger":"minecraft:impossible"},"has_the_recipe":{"trigger":"minecraft:impossible"}},"requirements":[["has_the_recipe","has_chain"]],"rewards":{"recipes":["kaleidoscope_tavern:yellow_pendant_lamp"]}}

@@ -1,288 +1,76 @@
-# 开发与 API
+# KaleidoscopeLib 开发与运维
 
-[返回中文首页](../README.zh-CN.md) · [English](../README.md) · [配置与配方](CONFIGURATION.zh-CN.md) · [森罗厨房成就](ADVANCEMENTS.zh-CN.md)
+## 开发目录与发布
 
-- [项目结构](#project) · [构建](#build)
-- [事件](#api) · [运行时注册表](#registries)
-- [食谱菜单](#recipe-menu) · [自定义配置段](#custom-sections)
+七个玩法模块包括厨房、酒馆、烟火、国味、世界名酒、下界和末地。源码与 CE 资源独立维护。
 
-<a id="project"></a>
+- 在 `gameplay/<模块>/logic`、`tests`、`resources` 编写玩法、测试和模块资源。Gradle 仍使用 `:modules:<模块>`，通用依赖在 `gradle/gameplay.gradle`。
+- 在 `catalog/<模块>/features/<玩法>` 编写 CE 规则。文件名采用 `配置类型.名称.yml`，如 `mixology/display.shaker_models.yml`。模型、贴图和语言资源放在 `assets/<命名空间>`。`index.yml` 声明命名空间。厨房现在包含完整资源，`patch.list` 只限制旧版迁移工具可写入的文件。
+- `gradlew stageCatalog` 生成 `build/catalog`，供规则检查和旧版迁移工具读取。`moduleDistribution` 保留旧的分包和厨房补丁格式。不要直接编辑构建产物。
+- `gradlew releaseBundle` 在原有 Java 构建依赖之外需要 Python 3.10+、PyYAML 和 Pillow。可用 `-Ppython=路径` 指定解释器。任务从七份源码生成完整的 `build/distributions/Kaleidoscope-All-7-26.2.zip`，CE 单独包为 `Kaleidoscope-CE.zip`。详见 [安装说明](INSTALL_BUNDLE.md)。
+- `python -X utf8 -m unittest discover -s tools` 验证资源，`python tools/verify_distribution.py` 检查旧格式分发包、版本适配器和客户端依赖。
 
-## 项目结构
+## 当前能力
 
-| 项目 | 位置或标识 |
-| --- | --- |
-| 包名 | `net.kaleidoscope.cookery` |
-| 插件主类 | `net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin` |
-| 插件声明 | [plugin.yml](../src/main/resources/plugin.yml) |
-| 插件默认配置 | [config.yml](../src/main/resources/config.yml) |
-| 构建脚本 | [build.gradle](../build.gradle) |
-| 版本与 CE 编译基线 | [gradle.properties](../gradle.properties) |
-| 物品、方块及行为命名空间 | `kaleidoscopecookery:` |
-| 纯展示物品命名空间 | `show:` |
-
-修改 Key 的命名空间时，需要同步修改对应的 CraftEngine 内容配置与资源引用。
-
-构建完整多版本插件需要 JDK 21 与 JDK 25。Minecraft 1.21.x 服务端使用 Java 21，26.x 使用 Java 25。
-
-<a id="build"></a>
+- 模块发现、依赖排序、独立类加载器、缓存副本及重复加载检查。
+- 允许新增模块热加载；不提供热卸载、运行中替换或文件监听。
+- 模块拥有自己的目录、日志、监听器、命令、服务和任务。候选模块失败时自动清理。
+- Paper/Folia 的全局、区域、实体和异步调度接口；任务在提交后开始运行。
+- `entities()` 统一复活观察、旁观传送锁和普通实体传送；厨房只保留垃圾桶恢复逻辑，包适配随 Lib 提供。
+- `inventories()` 统一背包交付、手持消耗、世界掉落与失败回滚，并提供按模块隔离的持久化返还队列。
+- `clientViews()` 统一临时显示的连接监听和拦截器回收；玩法模块负责具体的显示规则。
+- CraftEngine 26.5–26.12.1 的独立编译适配器：物品创建、物品 ID、内容状态、物品目录及重载事件。不使用反射调用 CE API，不支持旧版 `buildItemStack()`。
+- 共享配方分页 GUI 和 AntiGriefLib 领地保护服务，模块通过统一接口调用。
+- `ModuleContext.messages()` 提供模块自己的 messages.yml、MiniMessage 参数和消息动作；`gui()` 提供模块命名空间菜单及可重载布局。
+- 按 Minecraft 版本选择原生桥，提供伤害类型注册、客户端配置同步、原生油、植被、标签和成就数据包接口。
+- AntiGriefLib 与 UltimateAdvancementAPI 由 Lib 对接，模块只使用公共接口。权限由各模块自行声明。
 
 ## 构建
 
-```bash
-./gradlew build
-# 产物：build/libs/KaleidoscopeCookeryPlugin-<version>.jar
+需要 JDK 21 和 JDK 25，Gradle Wrapper 为 9.7.0。常规模块和核心编译为 Java 21；26.x NMS 是单独的 Java 25 嵌套 JAR，仅在对应版本加载。
+
+```powershell
+# 不需要 NMS 开发环境即可构建 API、核心和普通示例
+.\gradlew.bat :KaleidoscopeLib-Bukkit:api:build :KaleidoscopeLib-Bukkit:core:build :examples:hello:build
+
+# 完整插件需要对应的 Mojang 映射 26.2 服务端开发 JAR
+.\gradlew.bat build "-PnmsServerJar=C:\development\mapped-server-26.2.jar" "-Pnms263ServerJar=C:\development\paper-server-26.3.jar"
 ```
 
-Windows 使用 `gradlew.bat build`。构建会编译正式插件源码和所有服务端适配模块并生成插件 JAR；Spigot NMS 依赖可从 CodeMC 获取，也可用 BuildTools 安装到本地 Maven 仓库。
+`nmsServerJar` 也可用环境变量 `KALEIDOSCOPE_NMS_26_2` 提供。使用 Paperweight 26.2.build.134-stable 开发包生成的映射服务端 JAR；不能使用启动器、未映射的 Spigot JAR 或任意 26.3 JAR 代替。仅作为编译依赖，服务端及其库不打进 Lib。
 
-[`gradle.properties`](../gradle.properties) 中的 `craftEngineVersion` 将 Bukkit、Core 和 Proxy 的编译基线设为 **26.9**。同一份插件 JAR 支持 **CraftEngine 26.9–26.11**。服务端也需要在所选 CE 构建支持的 Minecraft 版本范围内。
+26.4 和 26.4.1 共用 v26_4 玩家、玩法和原生适配器。请使用 Java 25 和支持相应游戏版本的 CraftEngine，开发基线为 CE 26.12.1。执行 `py tools/prepare_addon_dependencies.py --ce-libraries <CE依赖目录>` 准备 Paper 26.4 构建 71 和 26.4.1 构建 91。默认编译目标为 26.4.1，可追加 `-Ppaper264Version=26.4` 切换。`:KaleidoscopeLib-Bukkit:nms:v26_4:test` 会初始化当前目标版本的注册表，检查油液注册与流动等级。客户端多版本包见 [构建说明](../client/effect-hud/ports/README.md)。
 
-在 Minecraft 26.3 上，插件按运行中的 CraftEngine 是否提供 `AddTransientBlockListener` 选择蒸笼下落包的处理方式。26.11 由 CE 按客户端类型转换方块状态；26.9.2 和缺少该处理器的 26.10 快照由插件处理，包含 bundle 内的蒸笼包。旧版 Minecraft 没有这种包，会跳过监听器注册。
+26.3 玩法桥使用 `-Pnms263ServerJar` 指定的 Paper 26.3 服务端编译。该版本的物品复制和镜像方法与 Spigot 签名不同。
 
-食谱编辑器可以读取 26.11 加载的 ZIP 内容包中的模板。需要在菜单中保存的食谱仍应放在解压后的内容包目录中。
+完整构建会分别下载并编译 CE 26.5.3、26.6.4、26.7.4、26.8.2、26.9.1、26.10、26.11、26.12.1 的 API。使用预下载包时传 `-PceApiDirectory=<目录>`，目录按版本分文件夹，每个文件夹放 `craft-engine-core.jar`、`craft-engine-bukkit.jar`、`craft-engine-bukkit-proxy.jar`。编译每个适配器使用其对应依赖，服务器只加载匹配版本的那个。
 
-**Minecraft 26.3 蒸笼下落修复（1.2.3）**：旧版会把服务器专用的蒸笼状态编号写入 `add_transient_block` 数据包，原版客户端无法识别时会断线。1.2.3 补充该数据包及其所在 bundle 的转换，保留包内其他数据、原始方块状态、下落实体与落地食材恢复；CE 模组客户端沿用自身状态编号。未提供此新包的旧版 Minecraft 自动跳过处理。森罗资源包的模型、贴图和配置无需为本次修复修改。
+输出：
 
-1.1.9 迁移了作物掉落上下文、家具的 `IntConsumer` 交互实体接口和蒸笼下落实体接口；下落被取消时保留原蒸笼中的食材。升级时替换插件 JAR 并重启服务器，继续使用原有 CraftEngine 资源包。仓库附带资源包元数据和新增成就文本，完整模型、贴图及玩法配置需沿用已有资源包。
+- 完整插件：`KaleidoscopeLib-Bukkit/build/libs/`
+- 公共 API：`KaleidoscopeLib-Bukkit/api/build/libs/`
+- 普通示例：`examples/hello/build/libs/`，模块 ID `example_hello`，命令 `/khello`。
+- 原生示例：`examples/damage/build/libs/`，模块 ID `example_damage`，注册 `example_damage:heat`；不主动伤害玩家或改变世界。
 
-<a id="api"></a>
+完整构建时追加 `moduleDistribution` 任务可生成 `build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip`，内含 Lib、三个玩法模块、`client-mods/` 下的 Fabric HUD 模组及测试安装说明。单独构建 Minecraft 26.2 客户端模组可在工程根目录用 Java 25 执行 `./gradlew :client:effect-hud:build`，JAR 输出到 `client/effect-hud/build/libs/`。
 
-## 🧩 API / 事件
+## 迁移与客户端同步
 
-插件在 `net.kaleidoscope.cookery.api.event` 下提供 CraftEngine 风格的 Bukkit 事件，可被其它插件监听（玩法触发器）。事件通过 `net.kaleidoscope.cookery.util.EventUtils` 触发，可取消的事件被取消后会跳过对应行为，未取消时行为与原版一致。
+厨房的 `/kcrecipe` 与 `/kcfood` 保留。首次加载复制旧 `plugins/KaleidoscopeCookeryPlugin/` 中尚未存在的配置文件到 `plugins/KaleidoscopeLib/modules/cookery/`，保留原文件和既有持久化键。先移走独立厨房插件 JAR，再启动或加载厨房模块；同时存在会明确拒绝。完整 CE 厨房内容包仍由服主安装。请先在测试服使用，见迁移验收清单。
 
-| 事件                          | 触发时机                                              | 可取消                      |
-| ----------------------------- | ----------------------------------------------------- | --------------------------- |
-| `PotStirFryEvent`             | 玩家翻炒炒锅一次（`count` = 累计翻炒次数）            | ✅（取消则本次翻炒无效）     |
-| `PotExtractDishEvent`         | 玩家从炒锅盛出成品（可改写 `dish`）                   | ✅                           |
-| `StockpotExtractDishEvent`    | 玩家从高汤锅盛出成品（可改写 `dish`）                 | ✅                           |
-| `StockpotMatchRecipeEvent.Pre` | 高汤锅开始匹配自家配方前（可替换匹配结果）           | —                           |
-| `StockpotMatchRecipeEvent.Post` | 高汤锅匹配自家配方后（`rawOutput` 为空表示未匹配，可补匹配结果） | —              |
-| `ShawarmaExtractEvent`        | 玩家从沙威玛烤架取出成品（可改写 `product`）          | ✅                           |
-| `SteamerBreakFullEvent`       | 玩家打破装满成品的蒸笼（`products` = 即将掉落的成品） | ✅（取消则跳过成品特殊掉落） |
-| `MillstoneGrindCompleteEvent` | 石磨磨完一批产出成品（`player` 为空表示生物拉磨）     | ✅                           |
+需要客户端同步的加载会关闭打开的容器，让玩家短暂进入配置阶段，然后返回游戏，可能触发正常退出/加入事件。只有失败或超时时才断开受影响连接，避免一直停在配置页面。
 
-```java
-@EventHandler
-public void onExtract(PotExtractDishEvent event) {
-    event.setDish(event.dish());  // 可改写成品
-    // event.setCancelled(true);  // 或阻止盛出
-}
-```
+## 烧烤与酒馆
 
-高汤锅没有匹配到自家配方时，可以在这两个事件里补一个配方。KC 自家的配方始终优先，`Post.rawOutput()` 非空时直接返回即可；`setOutput` 接受 `FlexFoodRecipe`（可用 `FlexFoodRecipe.of(...)` 构造）和份数：
+产物位于 `gameplay/grilling/build/libs/` 和 `gameplay/tavern/build/libs/`。二者依赖厨房，保留 `/kg`、`/kgrilling`、`/kgrack` 与 `/kt`、`/ktavern`；`/kg recipes` 和 `/kt recipes` 使用 Lib 的公共分页菜单。模块设置只导入旧插件目录中缺失的文件。CraftEngine 内容包必须手动复制，运行时不解压、不下载、不补充包内文件。
 
-```java
-@EventHandler
-public void onStockpotMatch(StockpotMatchRecipeEvent.Post event) {
-    if (event.rawOutput() != null) {
-        return;  // KC 自家配方优先
-    }
-    // 按 event.ingredients() 和 event.soupBase() 匹配自己的配方
-    event.setOutput(FlexFoodRecipe.of(recipeId, resultId, ApplianceType.STOCKPOT,
-            Map.of(inputId, 1), List.of(waterBucketId), carrierId), 1);
-}
-```
+首次迁移先使用独立测试服。通过 `/kaleidoscope load <jar>` 加载新增模块；原生或 CE 注册后失败会要求重启。运行中替换和卸载仍不支持，详见[迁移说明](MODULE_MIGRATION.md)。
 
-<a id="registries"></a>
+### WorldGuard 区域权限
 
-### 运行时注册表
-
-`net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI` 是给别的插件用的唯一入口，**不要去 import controller / behavior 包里的类**。
-下面这些注册表由插件与配置共用，别的插件可以在自己 `onEnable` 阶段往里加东西。
-
-| 入口 | 返回 | 能做什么 |
-| ---- | ---- | -------- |
-| `KaleidoscopeCookeryAPI.plugin()` | `Plugin` | 拿到插件实例 |
-| `KaleidoscopeCookeryAPI.itemTags()` | `ItemTags` | 读写物品标签，就是配置里 `#kaleidoscopecookery:xxx` 那一套 |
-| `KaleidoscopeCookeryAPI.blockTags()` | `BlockTags` | 读写方块标签，如水田的 `kaleidoscopecookery:tillable` |
-| `KaleidoscopeCookeryAPI.entityProperties()` | `EntityProperties` | 给 `entity_properties` 战利品条件注册自定义实体状态 |
-| `KaleidoscopeCookeryAPI.choppingBoardKnives()` | `ChoppingBoardKnives` | 运行时往砧板加 / 删菜刀 |
-| `KaleidoscopeCookeryAPI.millstoneAnimals()` | `MillstoneAnimals` | 注册能拉磨的生物，或挂一个 `Provider` 动态判定（MythicMobs 之类） |
-| `KaleidoscopeCookeryAPI.potCookConditions()` | `PotCookConditions` | 追加炒锅的开火判定 |
-| `KaleidoscopeCookeryAPI.foodRecipes()` | `FoodRecipeRegistry` | 查已加载的全部烹饪配方 |
-| `KaleidoscopeCookeryAPI.applianceFoods()` | `ApplianceFoodRegistry` | 查 / 改各厨具的可下锅食材白名单 |
-| `KaleidoscopeCookeryAPI.soupBases()` | `SoupBaseRegistry` | 查 / 改高汤锅的汤底表 |
-| `KaleidoscopeCookeryAPI.heatSources()` | `HeatSourceRegistry` | 给不使用 `lit` 状态属性的自定义方块注册热源 |
-| `KaleidoscopeCookeryAPI.foodGroups()` | `FoodGroups` | 查 / 改等效食材与调味品分组 |
-| `KaleidoscopeCookeryAPI.recipeMenuStyle()` | `RecipeMenuStyle` | 换食谱菜单的按钮材质 / 标题 / 厨具名 |
-| `KaleidoscopeCookeryAPI.recipeMenuHooks()` | `RecipeMenuHooks` | 用自己的界面整个接管食谱菜单 |
-
-```java
-import net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI;
-import net.momirealms.craftengine.core.util.Key;
-
-// 往"菜刀"标签里加一把自己插件的刀 砧板立刻认它
-KaleidoscopeCookeryAPI.itemTags().add(
-        Key.of("kaleidoscopecookery:kitchen_knife"),
-        java.util.List.of("craftengine:myplugin:obsidian_knife"));
-
-// 让熊猫也能拉磨
-KaleidoscopeCookeryAPI.millstoneAnimals()
-        .register(org.bukkit.entity.EntityType.PANDA, 35, true, false);
-
-// 注册其它插件的实体状态 注册后重载 CE 配置即可在战利品条件中使用
-KaleidoscopeCookeryAPI.entityProperties().register(
-        "myplugin:is_special",
-        entity -> entity.getScoreboardTags().contains("special"));
-
-// 把带 fire 状态的自定义灶台声明为热源；不写状态属性表示该方块任何时候都算热源
-KaleidoscopeCookeryAPI.heatSources().register(Key.of("myplugin:stove"), "fire", true);
-
-// 让两边的食材互相顶替：先在物品标签里建组，再把这个标签声明为等效食材
-KaleidoscopeCookeryAPI.itemTags().add(
-        Key.of("kaleidoscopecookery:my_proteins"),
-        java.util.List.of("minecraft:beef", "craftengine:myplugin:steak"));
-KaleidoscopeCookeryAPI.foodGroups().put(
-        Key.of("kaleidoscopecookery:my_proteins"),
-        net.kaleidoscope.cookery.recipe.FoodGroups.Kind.EQUIVALENT);
-
-// 大批量食材一次登记：比逐条 register 少很多次白名单状态复制
-KaleidoscopeCookeryAPI.applianceFoods().registerAll(
-        net.kaleidoscope.cookery.recipe.ApplianceType.STOCKPOT,
-        java.util.List.of(Key.of("minecraft:beef"), Key.of("myplugin:steak")));
-```
-
-实体状态条件使用本插件命名空间，未写命名空间的 flag 按 `minecraft` 处理：
-
-```yaml
-- type: kaleidoscopecookery:entity_properties
-  predicate:
-    flags:
-      is_on_fire: true
-      myplugin:is_special: false
-```
-
-内置 flag 包括燃烧、潜行、疾跑、游泳、幼年/成年、着地、水下、岩浆、雨中、细雪、冰冻、隐身、发光、无敌、静音、重力、乘坐、死亡、有效、持久化、视觉火焰、滑翔、激流、睡眠、攀爬、AI、碰撞、拴绳、跳跃、使用物品、繁殖、年龄锁定、感知、攻击性、左利手、拾取物品、日光、驯服、坐下、飞行与格挡状态。未知 flag 会在配置解析期直接报错。
-
-> `itemTags()` 与配置文件里的 `item_tags` 段共用同一个注册表。执行 `/ce reload all` 会先清空再按配置重建，**代码里注册的内容会被冲掉**——所以要在重载后重新注册，或干脆写进 `configuration/tag/` 的 yml 里。
->
-> `heatSources()` 注册的规则会覆盖该方块的内置检测（原版热源与 `lit` 属性），未注册的方块保持原行为。`foodGroups()` 与 `configuration/tag/food_groups.yml` 共用分组表；重载内容后同样需要重新注册代码添加的分组。
->
-> `applianceFoods()` 的 `registerAll` / `unregisterAll` 把一批食材合并成一次原子更新；白名单很大时优先用批量方法，避免逐条复制配方状态。
-
-<a id="recipe-menu"></a>
-
-### 🎨 改食谱菜单（`/kcrecipe`）
-
-有三种改法，从简单到彻底：**改配置** → **调 API 换皮** → **自己写整个界面**。三者可以混用。
-
-#### 一、只改外观：写 `config.yml`（不用写代码）
-
-打开 `plugins/KaleidoscopeCookeryPlugin/config.yml`，找到 `recipe_menu` 段：
-
-```yaml
-recipe_menu:
-  # 按钮材质 原版 id 与 CraftEngine 自定义 id 都行
-  buttons:
-    back: "minecraft:barrier"
-    next_page: "minecraft:feather"
-    filler: "minecraft:black_stained_glass_pane"
-    quality_hint: "kaleidoscopecookery:recipe_quality_hint"
-
-  # 厨具图标与名字 两项都可以只写一个
-  appliances:
-    pot:
-      icon: "minecraft:cauldron"
-      name: "铁锅"
-    millstone:
-      name: "磨盘"
-
-  # 界面标题 支持 MiniMessage 标签
-  titles:
-    home_browse: "<gold><bold>菜谱大全"
-    list_browse: "<yellow><appliance></yellow> 共 <count> 道"
-```
-
-改完执行 `/ce reload all` 生效，**不用重启**。写错的按钮名、界面名或物品 id 会在控制台打一条警告并跳过那一条，不会影响其它项。
-
-可用的名字：
-
-| 类别 | 可用名 |
-| ---- | ------ |
-| `buttons` | `filler` `invalid` `back` `previous_page` `next_page` `create` `save` `delete` `add` `count` `mode` `rotation` `liquid` `carrier_none` `equivalent_foods` `seasonings` `quality_hint` |
-| `appliances` | `pot` `stockpot` `steamer` `shawarma` `millstone` `chopping_board` `teapot` |
-| `titles` | `home_browse` `home_edit` `list_browse` `list_edit` `create_pick_type` `detail_accurate` `detail_flex` `detail_chopping` `detail_teapot` `soup_base` |
-
-标题占位符：`<appliance>` 厨具名、`<count>` 条目数、`<recipe>` 成品物品名。不写颜色标签时保持内置的深灰色。键名同时支持下划线与连字符（`next_page` 与 `next-page` 等价）。
-
-#### 二、插件换皮：`RecipeMenuStyle`
-
-和上面能改的东西一样，只是从代码里改。适合做成"主题包"随插件分发。
-
-```java
-import net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI;
-import net.kaleidoscope.cookery.api.ui.*;
-import net.kaleidoscope.cookery.recipe.ApplianceType;
-import net.momirealms.craftengine.core.util.Key;
-
-RecipeMenuStyle style = KaleidoscopeCookeryAPI.recipeMenuStyle();
-style.icon(MenuButton.BACK, Key.of("myplugin:fancy_arrow"));
-style.applianceIcon(ApplianceType.POT, Key.of("minecraft:cauldron"));
-style.applianceName(ApplianceType.POT, "铁锅");
-style.title(MenuScreen.LIST_BROWSE, "<gold><appliance></gold> 共 <count> 条");
-
-// 自定义菜单显示具体液体时用这个：water/lava 与 water_bucket/lava_bucket 都支持
-Key liquidIcon = style.liquidIcon(recipe.fluid());
-
-style.icon(MenuButton.BACK, null);  // 传 null 还原这一项
-style.reset();                      // 还原全部 API 设置
-```
-
-> **优先级：API > config.yml > 内置默认。**
-> 两层是分开存的，所以 `/ce reload all` 重读配置**不会**冲掉插件设的值；反过来 `reset()` 也只清 API 那一层，配置里写的照常生效。
-
-#### 三、整个接管：`RecipeMenuProvider`
-
-想完全自己画界面就用这个。三个可接管点各自独立，**默认全部返回 `false` 表示不接管**，只重写想换掉的那个。
-
-```java
-KaleidoscopeCookeryAPI.recipeMenuHooks().provider(new RecipeMenuProvider() {
-    @Override
-    public boolean openHome(Player player, boolean editable) {
-        if (editable) {
-            return false;          // 编辑模式仍走内置菜单
-        }
-        myBrowseMenu.open(player);
-        return true;               // 浏览模式我自己来
-    }
-
-    @Override
-    public boolean openDetail(Player player, ApplianceType cook, Key recipeId) {
-        myDetailMenu.open(player, recipeId);
-        return true;
-    }
-});
-```
-
-| 方法 | 什么时候调 |
-| ---- | ---------- |
-| `openHome(player, editable)` | 玩家执行 `/kcrecipe`，选厨具那一屏 |
-| `openList(player, cook, editable)` | 点进某个厨具的配方列表 |
-| `openDetail(player, cook, recipeId)` | 点开某条配方的详情 |
-
-要用的数据从 `KaleidoscopeCookeryAPI.foodRecipes()` 拿，别去 import `ui` 包里的类。接管方显示配方的实际液体时应调用 `KaleidoscopeCookeryAPI.recipeMenuStyle().liquidIcon(liquid)`；茶壶配方给的是 `minecraft:water` / `minecraft:lava` 这类流体 ID，高汤锅给的是 `minecraft:water_bucket` / `minecraft:lava_bucket` 这类桶物品 ID。`icon(MenuButton.LIQUID)` 只表示通用入口或尚未选择液体时的默认图标，不能拿它画每条配方，否则岩浆也会显示成水桶。
-
-回调运行在**触发菜单的那个线程**，也就是拥有该玩家的 region 线程，直接 `player.openInventory(...)` 即可，不要自己切线程。
-
-外部实现如果抛异常，插件会打一条警告并**自动回落到内置菜单**，不会把玩家卡在没有界面的状态。同一时刻只能有一个 provider，重复注册会替换掉前一个；传 `null` 即撤销。
-
-<a id="custom-sections"></a>
-
-### 自定义配置段
-
-插件向 CraftEngine 注册了几个自己的配置段，可以出现在资源包的任意 yml 里：
-
-| 配置段 | 内容 | 现在写在哪 |
-| ------ | ---- | ---------- |
-| `item_tags` | 物品标签 | `configuration/tag/kitchenware.yml` |
-| `block_tags` | 方块标签 | `configuration/tag/blocks.yml` |
-| `millstone_animals` | 能拉磨的生物与转速 | `configuration/entity/millstone_animals.yml` |
-| `pot_food_raw` / `stock_food_raw` | 炒锅 / 高汤锅的可下锅食材白名单 | `configuration/recipe/pot.yml`、`stockpot.yml` |
-| `pot_flex_foods` / `stock_flex_foods` | 炒锅 / 高汤锅的模糊配方 | `configuration/recipe/` |
-| `accurate_foods` | 蒸笼 / 石磨 / 烤肉塔的精准配方 | `configuration/recipe/accurate.yml` 等 |
-| `chopping_board_raws` | 砧板配方 | `configuration/recipe/chopping_board.yml` 等 |
-| `teapot_liquid` / `tea_cup` / `teapot_result` | 茶壶液体、杯中展示、茶配方 | `configuration/recipe/teapot.yml` |
-| `dish_carrier` | 吃完退还什么容器 | `configuration/dish/dish_carrier.yml` |
-| `equivalent_foods` / `seasonings` | 等效食物表与调味品表 | `configuration/tag/food_groups.yml` |
+- `/rg flag <区域> kaleidoscope-use deny` 禁止空手右键取走茶杯、酒类、雪克杯、调料瓶、油脂和烤架上的成品。使用 `allow` 允许取物，省略值可清除设置。
+- `kaleidoscope-sit` 管理入座，`kaleidoscope-eat` 只管理已经摆放的食物。
+- 手持右键吃喝（含嬗变饭袋、虚空饭袋）遵循原生进食事件和服务器已有的 `eat` 状态旗标。未提供 `eat` 时，插件不会自行注册该旗标，其他插件仍可正常取消进食。
+- 爆炸、炽热冲撞、冰霜行者和燃烧瓶必须通过建造、使用、交互、放置、破坏权限检查。冒险和旁观模式默认无法使用这些危险酒。`kaleidoscope-use deny` 也可禁止这些操作。爆炸同时尊重 `tnt` 和 `other-explosion`，点火尊重 `lighter`，结冰尊重 `frosted-ice-form`。检查依据为实际酒效、品质和调酒时保存的效果，普通酒无需建造权限。
+- 玩家无权使用时保留原物品。爆炸、点火、冲撞和结冰还会按实际影响位置逐一检查，防止跨领地破坏。发射器等无玩家来源只在能确认允许自动操作的位置生效。OP 和 `kaleidoscope.protection.bypass` 保留原有豁免。
+- 未设置取物旗标时沿用原领地检查。其他领地插件的拒绝仍然生效。普通拆除、放置和储物容器保留原权限。

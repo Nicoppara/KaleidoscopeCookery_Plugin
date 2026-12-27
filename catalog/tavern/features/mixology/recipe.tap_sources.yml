@@ -1,0 +1,33 @@
+kaleidoscope_tavern:tap_sources:
+  minecraft:water_cauldron: {kind: water, bottle_block: kaleidoscope_tavern:water_bottle, bottle_item: minecraft:potion, lava_drip: false}
+  kaleidoscope_tavern:waterlogged: {kind: water, bottle_block: kaleidoscope_tavern:water_bottle, bottle_item: minecraft:potion, lava_drip: false}
+  minecraft:lava_cauldron:
+    kind: lava
+    bottle_block: kaleidoscope_tavern:molotov
+    bottle_item: kaleidoscope_tavern:molotov
+    lava_drip: true
+  minecraft:bee_nest:
+    kind: honey
+    bottle_block: kaleidoscope_tavern:honey_bottle
+    bottle_item: minecraft:honey_bottle
+    lava_drip: true
+  minecraft:beehive:
+    kind: honey
+    bottle_block: kaleidoscope_tavern:honey_bottle
+    bottle_item: minecraft:honey_bottle
+    lava_drip: true
+  minecraft:dragon_head:
+    kind: dragon_breath
+    bottle_block: kaleidoscope_tavern:dragon_breath_bottle
+    bottle_item: minecraft:dragon_breath
+    lava_drip: false
+  minecraft:dragon_wall_head:
+    kind: dragon_breath
+    bottle_block: kaleidoscope_tavern:dragon_breath_bottle
+    bottle_item: minecraft:dragon_breath
+    lava_drip: false
+  minecraft:melon:
+    kind: watermelon
+    bottle_block: kaleidoscope_tavern:watermelon_juice
+    bottle_item: kaleidoscope_tavern:watermelon_juice
+    lava_drip: false

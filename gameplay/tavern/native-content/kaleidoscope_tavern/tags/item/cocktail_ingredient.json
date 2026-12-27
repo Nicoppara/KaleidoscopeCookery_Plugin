@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#kaleidoscope_tavern:cocktail_ingredient_black",
+    "#kaleidoscope_tavern:cocktail_ingredient_dark_blue",
+    "#kaleidoscope_tavern:cocktail_ingredient_dark_green",
+    "#kaleidoscope_tavern:cocktail_ingredient_dark_aqua",
+    "#kaleidoscope_tavern:cocktail_ingredient_dark_red",
+    "#kaleidoscope_tavern:cocktail_ingredient_dark_purple",
+    "#kaleidoscope_tavern:cocktail_ingredient_gold",
+    "#kaleidoscope_tavern:cocktail_ingredient_gray",
+    "#kaleidoscope_tavern:cocktail_ingredient_dark_gray",
+    "#kaleidoscope_tavern:cocktail_ingredient_blue",
+    "#kaleidoscope_tavern:cocktail_ingredient_green",
+    "#kaleidoscope_tavern:cocktail_ingredient_aqua",
+    "#kaleidoscope_tavern:cocktail_ingredient_red",
+    "#kaleidoscope_tavern:cocktail_ingredient_light_purple",
+    "#kaleidoscope_tavern:cocktail_ingredient_yellow",
+    "#kaleidoscope_tavern:cocktail_ingredient_white",
+    "#kaleidoscope_tavern:cocktail_ingredient_brown",
+    "#kaleidoscope_tavern:cocktail_ingredient_orange",
+    "#kaleidoscope_tavern:cocktail_ingredient_light_blue",
+    "#kaleidoscope_tavern:cocktail_ingredient_pink"
+  ]
+}

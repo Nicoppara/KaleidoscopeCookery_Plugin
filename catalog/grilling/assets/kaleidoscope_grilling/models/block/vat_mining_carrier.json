@@ -1,0 +1,7 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "kaleidoscope_grilling:block/big_vat"
+  },
+  "elements": []
+}

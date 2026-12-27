@@ -1,0 +1,41 @@
+blocks:
+  kaleidoscope_grilling:oil_press:
+    settings:
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_grilling:oil_press
+      is_suffocating: false
+      is_view_blocking: false
+      tags:
+      - minecraft:mineable/axe
+      can_occlude: false
+      is_redstone_conductor: false
+      light_block: 0
+    behavior:
+      type: kaleidoscope_grilling:oil_appliance
+      station: oil_press
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: item
+          item: kaleidoscope_grilling:oil_press
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+      appearances:
+        device:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: device

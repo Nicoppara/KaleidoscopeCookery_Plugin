@@ -1,0 +1,4 @@
+dependencies {
+    compileOnly fileTree(rootProject.file('.tmp/paper-patch/libraries/ca/spottedleaf')) { include '**/concurrentutil-*.jar' }
+    compileOnly project(':modules:tavern')
+}

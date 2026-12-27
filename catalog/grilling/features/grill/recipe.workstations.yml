@@ -1,0 +1,132 @@
+kaleidoscope_grilling:recipes:
+  kaleidoscope_grilling:grill_raw_beef_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_beef_skewer]
+    result: kaleidoscope_grilling:grilled_beef_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_pork_belly_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_pork_belly_skewer]
+    result: kaleidoscope_grilling:grilled_pork_belly_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_chicken_skin_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_chicken_skin_skewer]
+    result: kaleidoscope_grilling:grilled_chicken_skin_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_mid_wing_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_mid_wing_skewer]
+    result: kaleidoscope_grilling:grilled_mid_wing_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_squid_tentacle_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_squid_tentacle_skewer]
+    result: kaleidoscope_grilling:grilled_squid_tentacle_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_fish_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_fish_skewer]
+    result: kaleidoscope_grilling:grilled_fish_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_sweet_potato_sheet_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_sweet_potato_sheet_skewer]
+    result: kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_potato_slice_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_potato_slice_skewer]
+    result: kaleidoscope_grilling:grilled_potato_slice_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_caterpillar_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_caterpillar_skewer]
+    result: kaleidoscope_grilling:grilled_caterpillar_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_mushroom_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_mushroom_skewer]
+    result: kaleidoscope_grilling:grilled_mushroom_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_bun_slice_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_bun_slice_skewer]
+    result: kaleidoscope_grilling:grilled_bun_slice_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_ender_pearl_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_ender_pearl_skewer]
+    result: kaleidoscope_grilling:grilled_ender_pearl_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_meatball_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_meatball_skewer]
+    result: kaleidoscope_grilling:grilled_meatball_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_slime_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_slime_skewer]
+    result: kaleidoscope_grilling:grilled_slime_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_meat_and_bone_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_meat_and_bone_skewer]
+    result: kaleidoscope_grilling:grilled_meat_and_bone_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_fried_egg_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_fried_egg_skewer]
+    result: kaleidoscope_grilling:grilled_fried_egg_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_gluten_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_gluten_skewer]
+    result: kaleidoscope_grilling:grilled_gluten_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_lamb_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_lamb_skewer]
+    result: kaleidoscope_grilling:grilled_lamb_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_raw_golden_skewer:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_golden_skewer]
+    result: kaleidoscope_grilling:grilled_golden_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:grill_secret:
+    station: grill
+    ingredients: [kaleidoscope_grilling:raw_secret_skewer]
+    result: kaleidoscope_grilling:secret_skewer
+    count: 1
+    ticks: 800
+  kaleidoscope_grilling:press_oil:
+    station: oil_press
+    ingredients:
+      - kaleidoscope_grilling:oil_cake
+      - kaleidoscope_grilling:oil_cake
+      - kaleidoscope_grilling:oil_cake
+      - kaleidoscope_grilling:oil_cake
+    result: kaleidoscope_grilling:canola_oil_bucket
+    count: 4
+    ticks: 160
+    remainder: kaleidoscope_grilling:oil_residue

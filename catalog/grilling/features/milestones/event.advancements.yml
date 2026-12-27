@@ -1,0 +1,75 @@
+kaleidoscope_grilling:advancements:
+  kaleidoscope_grilling:source:
+    inventory:
+    - advancement: kaleidoscope_grilling:human_fireworks
+      items: [kaleidoscope_grilling:grill]
+    - advancement: kaleidoscope_grilling:looking_the_part
+      items:
+      - kaleidoscope_grilling:raw_beef_skewer
+      - kaleidoscope_grilling:raw_pork_belly_skewer
+      - kaleidoscope_grilling:raw_chicken_skin_skewer
+      - kaleidoscope_grilling:raw_mid_wing_skewer
+      - kaleidoscope_grilling:raw_squid_tentacle_skewer
+      - kaleidoscope_grilling:raw_fish_skewer
+      - kaleidoscope_grilling:raw_sweet_potato_sheet_skewer
+      - kaleidoscope_grilling:raw_potato_slice_skewer
+      - kaleidoscope_grilling:raw_caterpillar_skewer
+      - kaleidoscope_grilling:raw_mushroom_skewer
+      - kaleidoscope_grilling:raw_bun_slice_skewer
+      - kaleidoscope_grilling:raw_ender_pearl_skewer
+      - kaleidoscope_grilling:raw_meatball_skewer
+      - kaleidoscope_grilling:raw_slime_skewer
+      - kaleidoscope_grilling:raw_meat_and_bone_skewer
+      - kaleidoscope_grilling:raw_fried_egg_skewer
+      - kaleidoscope_grilling:raw_gluten_skewer
+      - kaleidoscope_grilling:raw_lamb_skewer
+      - kaleidoscope_grilling:raw_golden_skewer
+    - advancement: kaleidoscope_grilling:better_write_it_down
+      items: [kaleidoscope_grilling:skewer_recipe_book]
+    - advancement: kaleidoscope_grilling:a_handful_of_canola
+      items: [kaleidoscope_grilling:canola_seeds]
+    - advancement: kaleidoscope_grilling:strength_makes_oil
+      items: [kaleidoscope_grilling:oil_residue]
+    - advancement: kaleidoscope_grilling:sweet_potato
+      items: [kaleidoscope_grilling:sweet_potato]
+    - advancement: kaleidoscope_grilling:nether_taste
+      items: [kaleidoscope_grilling:houttuynia]
+      nether_only: true
+    feast_foods:
+    - kaleidoscope_grilling:grilled_beef_skewer
+    - kaleidoscope_grilling:grilled_pork_belly_skewer
+    - kaleidoscope_grilling:grilled_chicken_skin_skewer
+    - kaleidoscope_grilling:grilled_mid_wing_skewer
+    - kaleidoscope_grilling:grilled_squid_tentacle_skewer
+    - kaleidoscope_grilling:grilled_fish_skewer
+    - kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer
+    - kaleidoscope_grilling:grilled_potato_slice_skewer
+    - kaleidoscope_grilling:grilled_caterpillar_skewer
+    - kaleidoscope_grilling:grilled_mushroom_skewer
+    - kaleidoscope_grilling:grilled_bun_slice_skewer
+    - kaleidoscope_grilling:grilled_ender_pearl_skewer
+    - kaleidoscope_grilling:grilled_meatball_skewer
+    - kaleidoscope_grilling:grilled_slime_skewer
+    - kaleidoscope_grilling:grilled_meat_and_bone_skewer
+    - kaleidoscope_grilling:grilled_fried_egg_skewer
+    - kaleidoscope_grilling:grilled_lamb_skewer
+    - kaleidoscope_grilling:grilled_gluten_skewer
+    - kaleidoscope_grilling:grilled_golden_skewer
+    - kaleidoscope_grilling:ordinary_skewer
+    - kaleidoscope_grilling:cold_houttuynia
+    - kaleidoscope_grilling:sugared_tomato
+    - kaleidoscope_grilling:pepper_honey
+    - kaleidoscope_grilling:houttuynia_stir_fried_pork
+    - kaleidoscope_grilling:green_pepper_squid_tentacles
+    - kaleidoscope_grilling:braised_chicken_wings
+    - kaleidoscope_grilling:potato_beef_stew
+    - kaleidoscope_grilling:red_sweet_potato_porridge
+    - kaleidoscope_grilling:sour_spicy_noodles
+    base_seasonings:
+    - kaleidoscope_grilling:green_chili_powder
+    - kaleidoscope_grilling:sichuan_pepper
+    - kaleidoscope_grilling:onion_powder
+    full_bottle_count: 8
+    shaking_rewards:
+    - {item: kaleidoscope_grilling:totem_powder, advancement: kaleidoscope_grilling:metallic_taste}
+    - {item: kaleidoscope_grilling:dragon_egg_powder, advancement: kaleidoscope_grilling:taste_of_dragon}

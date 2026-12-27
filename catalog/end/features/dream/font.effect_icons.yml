@@ -1,0 +1,12 @@
+config_factory#end_icons_kaleidoscope_end:
+  instances:
+    - {effect: "dream"}
+    - {effect: "mint"}
+    - {effect: "void_erosion"}
+  blueprint:
+    images:
+      kaleidoscope_end:status/kaleidoscope_end/${effect}:
+        font: kaleidoscope_end:effects
+        file: kaleidoscope_end:mob_effect/${effect}.png
+        height: 12
+        ascent: 10

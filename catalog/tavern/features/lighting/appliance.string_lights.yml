@@ -1,0 +1,1990 @@
+items:
+  kaleidoscope_tavern:string_lights_black:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（黑色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_black
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_black
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_blue:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（蓝色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_blue
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_blue
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_brown:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（棕色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_brown
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_brown
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_colorless:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（无色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_colorless
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_colorless
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_cyan:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（青色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_cyan
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_cyan
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_gray:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（灰色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_gray
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_gray
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_green:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（绿色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_green
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_green
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_light_blue:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（淡蓝色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_light_blue
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_light_blue
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_light_gray:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（淡灰色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_light_gray
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_light_gray
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_lime:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（黄绿色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_lime
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_lime
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_magenta:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（品红色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_magenta
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_magenta
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_orange:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（橙色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_orange
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_orange
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_pink:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（粉色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_pink
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_pink
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_purple:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（紫色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_purple
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_purple
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_red:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（红色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_red
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_red
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_white:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（白色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_white
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_white
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+  kaleidoscope_tavern:string_lights_yellow:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>小灯串（黄色）
+      components:
+        minecraft:equippable:
+          slot: chest
+          equip_sound: minecraft:intentionally_empty
+          swappable: false
+          dispensable: false
+          damage_on_hurt: false
+    model: kaleidoscope_tavern:item/string_lights_yellow
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          alignment: any
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:string_lights_yellow
+          hit_times: 3
+          sounds:
+            place: minecraft:block.chain.place
+            break: minecraft:block.chain.break
+            hit: minecraft:block.chain.hit
+            step: minecraft:block.chain.step
+            fall: minecraft:block.chain.fall
+        behaviors:
+        - type: kaleidoscope_tavern:string_lights
+        variants:
+          ground:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+          wall:
+            elements: []
+            hitboxes:
+            - type: interaction
+              position:
+              - -0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+            - type: interaction
+              position:
+              - 0.3125
+              - 0.25
+              - -0.3125
+              width: 0.375
+              height: 0.75
+              interactive: true
+              blocks_building: true
+              can_use_item_on: false
+        events:
+        - 'on': left_click
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        - 'on': furniture_break
+          functions:
+          - type: kaleidoscope_tavern:mine_light
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+blocks:
+  kaleidoscope_tavern:string_lights_colorless:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      luminance: 15
+      replaceable: false
+      is_suffocating: false
+      is_view_blocking: false
+      item: kaleidoscope_tavern:string_lights_colorless
+      sounds:
+        place: minecraft:block.chain.place
+        break: minecraft:block.chain.break
+        hit: minecraft:block.chain.hit
+        step: minecraft:block.chain.step
+        fall: minecraft:block.chain.fall
+    behavior:
+      type: kaleidoscope_tavern:string_lights
+      palette: true
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        facing=east,waterlogged=false:
+          state: minecraft:light[level=15,waterlogged=false]
+          transparent: true
+        facing=east,waterlogged=true:
+          state: minecraft:light[level=15,waterlogged=true]
+          transparent: true
+        facing=north,waterlogged=false:
+          state: minecraft:light[level=15,waterlogged=false]
+          transparent: true
+        facing=north,waterlogged=true:
+          state: minecraft:light[level=15,waterlogged=true]
+          transparent: true
+        facing=south,waterlogged=false:
+          state: minecraft:light[level=15,waterlogged=false]
+          transparent: true
+        facing=south,waterlogged=true:
+          state: minecraft:light[level=15,waterlogged=true]
+          transparent: true
+        facing=west,waterlogged=false:
+          state: minecraft:light[level=15,waterlogged=false]
+          transparent: true
+        facing=west,waterlogged=true:
+          state: minecraft:light[level=15,waterlogged=true]
+          transparent: true
+      variants:
+        facing=east,waterlogged=false:
+          appearance: facing=east,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/east
+        facing=east,waterlogged=true:
+          appearance: facing=east,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/east
+        facing=north,waterlogged=false:
+          appearance: facing=north,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/north
+        facing=north,waterlogged=true:
+          appearance: facing=north,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/north
+        facing=south,waterlogged=false:
+          appearance: facing=south,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/south
+        facing=south,waterlogged=true:
+          appearance: facing=south,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/south
+        facing=west,waterlogged=false:
+          appearance: facing=west,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/west
+        facing=west,waterlogged=true:
+          appearance: facing=west,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:light_break/west
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: kaleidoscope_tavern:light_item

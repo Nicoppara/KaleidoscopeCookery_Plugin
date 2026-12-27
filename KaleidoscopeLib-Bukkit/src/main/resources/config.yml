@@ -1,0 +1,6 @@
+# 扫描、校验并加载 modules/ 中的新模块。运行中不卸载或替换已有模块。
+load-modules-on-start: true
+
+# 未安装客户端效果模组时，酒馆与烟火的效果 BossBar 颜色。
+# 可选值：pink（粉）、blue（蓝）、red（红）、green（绿）、yellow（黄）、purple（紫）、white（白）。
+effect-bossbar-color: yellow

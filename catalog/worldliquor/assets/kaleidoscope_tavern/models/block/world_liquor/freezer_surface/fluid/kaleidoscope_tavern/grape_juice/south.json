@@ -1,0 +1,34 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "surface": "kaleidoscope_tavern:block/grape_juice_still",
+    "particle": "kaleidoscope_tavern:block/grape_juice_still"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        8,
+        2
+      ],
+      "to": [
+        15,
+        8,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 90,
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

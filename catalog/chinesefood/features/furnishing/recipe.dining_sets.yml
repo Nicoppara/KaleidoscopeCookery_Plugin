@@ -1,0 +1,28 @@
+recipes:
+  kaleidoscopecookery:stripped_bamboo_bench:
+    type: shaped
+    category: misc
+    ingredients:
+      T: minecraft:bamboo_fence
+      S: minecraft:bamboo_slab
+      F: minecraft:bamboo_planks
+    pattern:
+      - 'T  '
+      - 'SSS'
+      - 'F F'
+    result:
+      id: kaleidoscopecookery:stripped_bamboo_bench
+      count: 1
+  kaleidoscopecookery:stripped_bamboo_eight_immortals_table:
+    type: shaped
+    category: misc
+    ingredients:
+      F: minecraft:bamboo_fence
+      P: minecraft:bamboo_planks
+    pattern:
+      - 'FPF'
+      - 'PPP'
+      - 'FPF'
+    result:
+      id: kaleidoscopecookery:stripped_bamboo_eight_immortals_table
+      count: 1

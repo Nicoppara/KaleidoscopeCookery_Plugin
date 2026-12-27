@@ -1,0 +1,2449 @@
+items:
+  kaleidoscope_end:chorus_flower_cake:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_flower_cake>
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 9.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.chorus_flower_cake.maxim>
+    model: kaleidoscope_end:item/chorus_flower_cake
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:chorus_flower_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_flower_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.chorus_flower_soup.maxim>
+    model: kaleidoscope_end:item/chorus_flower_soup
+  kaleidoscope_end:chorus_flower_tea:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.chorus_flower_tea>
+      use_remainder:
+        id: kaleidoscopecookery:empty_cup
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:item.honey_bottle.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.chorus_flower_tea.maxim>
+    model: kaleidoscope_end:item/chorus_flower_tea
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:chorus_flower_tea
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/tea_tray/chorus_flower_tea/1_1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.38
+                height: 0.3
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+              item: kaleidoscope_end:chorus_flower_tea
+  kaleidoscope_end:chorus_flower_tea_bag:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_flower_tea_bag>
+    model: kaleidoscope_end:item/chorus_flower_tea_bag
+  kaleidoscope_end:chorus_pasta:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_pasta>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.chorus_pasta.maxim>
+    model: kaleidoscope_end:item/chorus_pasta
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:chorus_petal:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_petal>
+    model: kaleidoscope_end:item/chorus_petal
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:chorus_seed:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_seed>
+    model: kaleidoscope_end:item/chorus_seed
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:chorus_seed_cookie:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.chorus_seed_cookie>
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 2.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.chorus_seed_cookie.maxim>
+    model: kaleidoscope_end:item/chorus_seed_cookie
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:cooked_ender_dragon_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.cooked_ender_dragon_meat>
+      components:
+        minecraft:food:
+          nutrition: 26
+          saturation: 46.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/cooked_ender_dragon_meat
+    events:
+    - 'on': consume
+      functions:
+      - type: potion_effect
+        potion_effect: minecraft:regeneration
+        duration: 400
+        amplifier: 2
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dark_dragon_egg_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.dark_dragon_egg_stew>
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 57.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: kaleidoscope_end:dragon_egg_shell
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dark_dragon_egg_stew.maxim>
+    model: kaleidoscope_end:item/dark_dragon_egg_stew
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:dark_dragon_egg_stew
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_egg_stew/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_egg_stew/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_egg_stew/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_egg_stew/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_4:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_egg_stew/4
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:dark_dragon_egg_stew
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: kaleidoscope_end:dragon_egg_shell
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_4
+            functions:
+            - type: set_food
+              add: true
+              food: 4
+            - type: set_saturation
+              add: true
+              saturation: 14.4
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:dark_dragon_egg_stew
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: set_furniture_variant
+                variant: stage_4
+            - when: stage_4
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: kaleidoscope_end:dragon_egg_shell
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:dark_dragon_steak:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.dark_dragon_steak>
+      components:
+        minecraft:food:
+          nutrition: 24
+          saturation: 38.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dark_dragon_steak.maxim>
+    model: kaleidoscope_end:item/dark_dragon_steak
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:dark_dragon_steak
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_steak/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_steak/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_steak/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_steak/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_4:
+            elements:
+            - item: show:kaleidoscope_end/dish/dark_dragon_steak/4
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:dark_dragon_steak
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_4
+            functions:
+            - type: set_food
+              add: true
+              food: 6
+            - type: set_saturation
+              add: true
+              saturation: 9.6
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:dark_dragon_steak
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: set_furniture_variant
+                variant: stage_4
+            - when: stage_4
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:dragon_breath_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_breath_bucket>
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_end:item/dragon_breath_bucket
+    behavior:
+      type: kaleidoscope_end:dragon_breath_bucket
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dragon_breath_chorus_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_breath_chorus_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 20.576
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_breath_chorus_soup.maxim>
+    model: kaleidoscope_end:item/dragon_breath_chorus_soup
+  kaleidoscope_end:dragon_breath_mixed_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_breath_mixed_stew>
+      use_remainder:
+        id: minecraft:shulker_shell
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 22.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_breath_mixed_stew.maxim>
+    model: kaleidoscope_end:item/dragon_breath_mixed_stew
+  kaleidoscope_end:dragon_breath_popping_candy:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_breath_popping_candy>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_breath_popping_candy.maxim>
+    model: kaleidoscope_end:item/dragon_breath_popping_candy
+  kaleidoscope_end:dragon_dust:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_dust>
+      components:
+        minecraft:rarity: epic
+        minecraft:use_cooldown:
+          seconds: 5
+          cooldown_group: kaleidoscope_end:dragon_dust
+    model: kaleidoscope_end:item/dragon_dust
+    behavior:
+      type: kaleidoscope_end:dragon_dust
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dragon_egg_custard:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.dragon_egg_custard>
+      components:
+        minecraft:food:
+          nutrition: 20
+          saturation: 72.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: kaleidoscope_end:dragon_egg_shell
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_egg_custard.maxim>
+    model: kaleidoscope_end:item/dragon_egg_custard
+    settings:
+      trigger_advancement: true
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:dragon_egg_custard
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_custard/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_custard/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_custard/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_custard/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:dragon_egg_custard
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: kaleidoscope_end:dragon_egg_shell
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 5
+            - type: set_saturation
+              add: true
+              saturation: 18.0
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:dragon_egg_custard
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: kaleidoscope_end:dragon_egg_shell
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:dragon_egg_ice_cream:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.dragon_egg_ice_cream>
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 57.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: kaleidoscope_end:dragon_egg_shell
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_egg_ice_cream.maxim>
+    model: kaleidoscope_end:item/dragon_egg_ice_cream
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:dragon_egg_ice_cream
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_ice_cream/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_ice_cream/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_ice_cream/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_ice_cream/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.6875
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:dragon_egg_ice_cream
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: kaleidoscope_end:dragon_egg_shell
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 5
+            - type: set_saturation
+              add: true
+              saturation: 18.0
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:dragon_egg_ice_cream
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: kaleidoscope_end:dragon_egg_shell
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:dragon_egg_liquid:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_egg_liquid>
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:rarity: epic
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/dragon_egg_liquid
+    events:
+    - 'on': consume
+      functions:
+      - type: potion_effect
+        potion_effect: minecraft:regeneration
+        duration: 200
+        amplifier: 0
+        conditions:
+        - type: random
+          value: 0.3
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dragon_egg_shell:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.dragon_egg_shell>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.placeable>
+    model: kaleidoscope_end:item/dragon_egg_shell
+    behavior:
+      type: block_item
+      block: kaleidoscope_end:dragon_egg_shell
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dragon_head_with_sauce:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.dragon_head_with_sauce>
+      components:
+        minecraft:food:
+          nutrition: 24
+          saturation: 38.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_head_with_sauce.maxim>
+    model: kaleidoscope_end:item/dragon_head_with_sauce
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:dragon_head_with_sauce
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/0_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/0_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/1_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/1_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/2_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/2_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/3_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/3_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_4:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/4_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/4_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_5:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/5_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/5_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_6:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/6_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/6_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+          stage_7:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/7_0
+              scale: 1
+              position: 0,0.5,0
+              translation: -0.5,0,0
+            - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/7_1
+              scale: 1
+              position: 0,0.5,0
+              translation: 0.5,0,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 1.8
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:dragon_head_with_sauce
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_7
+            functions:
+            - type: set_food
+              add: true
+              food: 6
+            - type: set_saturation
+              add: true
+              saturation: 9.6
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:dragon_head_with_sauce
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: set_furniture_variant
+                variant: stage_4
+            - when: stage_4
+              functions:
+              - type: set_furniture_variant
+                variant: stage_5
+            - when: stage_5
+              functions:
+              - type: set_furniture_variant
+                variant: stage_6
+            - when: stage_6
+              functions:
+              - type: set_furniture_variant
+                variant: stage_7
+            - when: stage_7
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:dragon_souffle:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_souffle>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 14.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.dragon_souffle.maxim>
+    model: kaleidoscope_end:item/dragon_souffle
+  kaleidoscope_end:dragon_tooth:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_tooth>
+      components:
+        minecraft:rarity: epic
+    model: kaleidoscope_end:item/dragon_tooth
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dragon_tooth_knife:
+    material: minecraft:netherite_sword
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_tooth_knife>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:max_damage: 3542
+        $$>=1.21.2:
+          minecraft:enchantable:
+            value: 15
+          minecraft:damage_resistant:
+            types: '#minecraft:is_fire'
+        $$<1.21.2:
+          minecraft:fire_resistant: {}
+        $$>=1.21.5:
+          minecraft:weapon:
+            item_damage_per_attack: 1
+            disable_blocking_for_seconds: 0
+      $$>=1.21.2:
+        remove_components:
+        - minecraft:repairable
+      attribute_modifiers:
+      - type: minecraft:attack_damage
+        slot: mainhand
+        id: minecraft:base_attack_damage
+        amount: 11.0
+        operation: add_value
+      - type: minecraft:attack_speed
+        slot: mainhand
+        id: minecraft:base_attack_speed
+        amount: -2.4
+        operation: add_value
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_end.kitchen_knife>
+    model: kaleidoscope_end:item/dragon_tooth_knife
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dragon_tooth_sickle:
+    material: minecraft:netherite_sword
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dragon_tooth_sickle>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:max_damage: 3542
+        $$>=1.21.2:
+          minecraft:enchantable:
+            value: 15
+          minecraft:damage_resistant:
+            types: '#minecraft:is_fire'
+        $$<1.21.2:
+          minecraft:fire_resistant: {}
+        $$>=1.21.5:
+          minecraft:weapon:
+            item_damage_per_attack: 1
+            disable_blocking_for_seconds: 0
+      $$>=1.21.2:
+        remove_components:
+        - minecraft:repairable
+      attribute_modifiers:
+      - type: minecraft:attack_damage
+        slot: mainhand
+        id: minecraft:base_attack_damage
+        amount: 10.0
+        operation: add_value
+      - type: minecraft:attack_speed
+        slot: mainhand
+        id: minecraft:base_attack_speed
+        amount: -2.4
+        operation: add_value
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_end.dragon_tooth_sickle>
+    model: kaleidoscope_end:item/dragon_tooth_sickle
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:dream_berry:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.dream_berry>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.placeable>
+    model: kaleidoscope_end:item/dream_berry
+    behavior:
+      type: kaleidoscope_end:dream_berry
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:end_caterpillar:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.end_caterpillar>
+      components:
+        minecraft:food:
+          nutrition: 18
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/end_caterpillar
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:end_caterpillar_sashimi:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.end_caterpillar_sashimi>
+      components:
+        minecraft:food:
+          nutrition: 18
+          saturation: 64.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.end_caterpillar_sashimi.maxim>
+    model: kaleidoscope_end:item/end_caterpillar_sashimi
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:end_caterpillar_sashimi
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_caterpillar_sashimi/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_caterpillar_sashimi/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_caterpillar_sashimi/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_caterpillar_sashimi/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:end_caterpillar_sashimi
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 5
+            - type: set_saturation
+              add: true
+              saturation: 18.0
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:end_caterpillar_sashimi
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:end_salad:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.end_salad>
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 13.34
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.end_salad.maxim>
+    model: kaleidoscope_end:item/end_salad
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:end_salad
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_salad/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_salad/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_salad/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/end_salad/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:end_salad
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 3
+            - type: set_saturation
+              add: true
+              saturation: 4.002
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:end_salad
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:end_stove:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.end_stove>
+    model: kaleidoscope_end:item/end_stove
+    behavior:
+      type: block_item
+      block: kaleidoscope_end:end_stove
+  kaleidoscope_end:ender_dragon_smithing_template:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.ender_dragon_smithing_template>
+      lore:
+      - <!i><lang:item.kaleidoscope_end.ender_dragon_smithing_template.ingredients_description>
+      - ''
+      - <!i><gray><lang:item.minecraft.smithing_template.applies_to>
+      - <!i> <lang:item.kaleidoscope_end.ender_dragon_smithing_template.upgrade_description>
+      - <!i><gray><lang:item.minecraft.smithing_template.ingredients>
+      - <!i> <lang:item.kaleidoscope_end.ender_dragon_smithing_template.applies_to_description>
+    model: kaleidoscope_end:item/ender_dragon_smithing_template
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:ender_dragon_tea:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.ender_dragon_tea>
+      use_remainder:
+        id: kaleidoscopecookery:empty_cup
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:item.honey_bottle.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.ender_dragon_tea.maxim>
+    model: kaleidoscope_end:item/ender_dragon_tea
+    events:
+    - 'on': consume
+      functions:
+      - type: potion_effect
+        potion_effect: minecraft:strength
+        duration: 3600
+        amplifier: 2
+      - type: potion_effect
+        potion_effect: minecraft:resistance
+        duration: 3600
+        amplifier: 2
+      - type: potion_effect
+        potion_effect: minecraft:regeneration
+        duration: 3600
+        amplifier: 2
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:ender_dragon_tea
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/tea_tray/ender_dragon_tea/1_1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.38
+                height: 0.3
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+              item: kaleidoscope_end:ender_dragon_tea
+  kaleidoscope_end:ender_dragon_tea_bag:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.ender_dragon_tea_bag>
+    model: kaleidoscope_end:item/ender_dragon_tea_bag
+  kaleidoscope_end:ender_mint:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.ender_mint>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.placeable>
+    model: kaleidoscope_end:item/ender_mint
+    behavior:
+      type: block_item
+      block: kaleidoscope_end:ender_mint
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:ender_mint_candy:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.ender_mint_candy>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.ender_mint_candy.maxim>
+    model: kaleidoscope_end:item/ender_mint_candy
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:ender_mint_tea:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.ender_mint_tea>
+      use_remainder:
+        id: kaleidoscopecookery:empty_cup
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:item.honey_bottle.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.ender_mint_tea.maxim>
+    model: kaleidoscope_end:item/ender_mint_tea
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:ender_mint_tea
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/tea_tray/ender_mint_tea/1_1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.38
+                height: 0.3
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+              item: kaleidoscope_end:ender_mint_tea
+  kaleidoscope_end:ender_mint_tea_bag:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.ender_mint_tea_bag>
+    model: kaleidoscope_end:item/ender_mint_tea_bag
+  kaleidoscope_end:fried_dragon_egg:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.fried_dragon_egg>
+      components:
+        minecraft:food:
+          nutrition: 18
+          saturation: 28.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.fried_dragon_egg.maxim>
+    model: kaleidoscope_end:item/fried_dragon_egg
+  kaleidoscope_end:mint_chorus_mousse:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.mint_chorus_mousse>
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.mint_chorus_mousse.maxim>
+    model: kaleidoscope_end:item/mint_chorus_mousse
+  kaleidoscope_end:mint_noodle_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.mint_noodle_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.mint_noodle_soup.maxim>
+    model: kaleidoscope_end:item/mint_noodle_soup
+  kaleidoscope_end:mint_sauce_shulker_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.mint_sauce_shulker_meat>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.mint_sauce_shulker_meat.maxim>
+    model: kaleidoscope_end:item/mint_sauce_shulker_meat
+  kaleidoscope_end:mint_sauce_shulker_meat_rice_bowl:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.mint_sauce_shulker_meat_rice_bowl>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.mint_sauce_shulker_meat_rice_bowl.maxim>
+    model: kaleidoscope_end:item/mint_sauce_shulker_meat_rice_bowl
+  kaleidoscope_end:optic_nerve:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.optic_nerve>
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 2.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/optic_nerve
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:optic_nerve_sweet_and_sour_pork:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.optic_nerve_sweet_and_sour_pork>
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 22.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.optic_nerve_sweet_and_sour_pork.maxim>
+    model: kaleidoscope_end:item/optic_nerve_sweet_and_sour_pork
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:optic_nerve_sweet_and_sour_pork
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/optic_nerve_sweet_and_sour_pork/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/optic_nerve_sweet_and_sour_pork/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/optic_nerve_sweet_and_sour_pork/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/optic_nerve_sweet_and_sour_pork/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:optic_nerve_sweet_and_sour_pork
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 5
+            - type: set_saturation
+              add: true
+              saturation: 8.0
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:optic_nerve_sweet_and_sour_pork
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:raw_ender_dragon_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.raw_ender_dragon_meat>
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 9.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/raw_ender_dragon_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:raw_endermite_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.raw_endermite_meat>
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/raw_endermite_meat
+    events:
+    - 'on': consume
+      functions:
+      - type: potion_effect
+        potion_effect: minecraft:poison
+        duration: 100
+        amplifier: 0
+        conditions:
+        - type: random
+          value: 0.3
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:roasted_endermite_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.roasted_endermite_meat>
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 7.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/roasted_endermite_meat
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:shulker_ice_cream:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.shulker_ice_cream>
+      use_remainder:
+        id: minecraft:shulker_shell
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.shulker_ice_cream.maxim>
+    model: kaleidoscope_end:item/shulker_ice_cream
+  kaleidoscope_end:shulker_shell_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.shulker_shell_meat>
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 2.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_end:item/shulker_shell_meat
+    events:
+    - 'on': consume
+      functions:
+      - type: potion_effect
+        potion_effect: minecraft:levitation
+        duration: 60
+        amplifier: 0
+        conditions:
+        - type: random
+          value: 0.5
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:shulker_shell_stew:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.shulker_shell_stew>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 14.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.shulker_shell_stew.maxim>
+    model: kaleidoscope_end:item/shulker_shell_stew
+  kaleidoscope_end:stir_fried_endermite_meat:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.stir_fried_endermite_meat>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 9
+          saturation: 10.998
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.stir_fried_endermite_meat.maxim>
+    model: kaleidoscope_end:item/stir_fried_endermite_meat
+  kaleidoscope_end:stir_fried_endermite_meat_rice_bowl:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.stir_fried_endermite_meat_rice_bowl>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.stir_fried_endermite_meat_rice_bowl.maxim>
+    model: kaleidoscope_end:item/stir_fried_endermite_meat_rice_bowl
+  kaleidoscope_end:stuffed_shulker:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.stuffed_shulker>
+      use_remainder:
+        id: minecraft:shulker_shell
+      components:
+        minecraft:food:
+          nutrition: 13
+          saturation: 15.99
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.stuffed_shulker.maxim>
+    model: kaleidoscope_end:item/stuffed_shulker
+  kaleidoscope_end:stuffed_void_conch:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.stuffed_void_conch>
+      components:
+        minecraft:food:
+          nutrition: 12
+          saturation: 16.8
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.stuffed_void_conch.maxim>
+    model: kaleidoscope_end:item/stuffed_void_conch
+  kaleidoscope_end:suspicious_dragon_egg:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.suspicious_dragon_egg>
+      components:
+        minecraft:rarity: epic
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.placeable>
+    model: kaleidoscope_end:item/suspicious_dragon_egg
+    behavior:
+      type: kaleidoscope_end:suspicious_dragon_egg
+  kaleidoscope_end:suspicious_end_stone:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.suspicious_end_stone>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.placeable>
+    model: kaleidoscope_end:item/suspicious_end_stone
+    behavior:
+      type: kaleidoscope_end:suspicious_end_stone
+  kaleidoscope_end:suspicious_purpur_block:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.suspicious_purpur_block>
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.placeable>
+    model: kaleidoscope_end:item/suspicious_purpur_block
+    behavior:
+      type: kaleidoscope_end:suspicious_purpur_block
+  kaleidoscope_end:void_conch:
+    material: minecraft:lapis_lazuli
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.void_conch>
+      components:
+        minecraft:rarity: epic
+    model: kaleidoscope_end:item/void_conch
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:void_conch_noodle_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.void_conch_noodle_soup>
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 14
+          saturation: 18.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.void_conch_noodle_soup.maxim>
+    model: kaleidoscope_end:item/void_conch_noodle_soup
+  kaleidoscope_end:void_lunch_bag:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.void_lunch_bag>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:rarity: uncommon
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_end.void_lunch_bag.line1>
+      - <!i><gray><lang:tooltip.kaleidoscope_end.void_lunch_bag.line2>
+    model:
+      type: condition
+      property: custom_model_data
+      index: 0
+      on_true: kaleidoscope_end:item/void_lunch_bag_filled
+      on_false: kaleidoscope_end:item/void_lunch_bag
+    legacy_model:
+      path: kaleidoscope_end:item/void_lunch_bag
+    behavior:
+      type: kaleidoscope_end:void_lunch_bag
+    settings:
+      trigger_advancement: true
+  kaleidoscope_end:void_lunch_bag_eating:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.void_lunch_bag>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:rarity: uncommon
+        minecraft:food:
+          nutrition: 0
+          saturation: 0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+          has_consume_particles: true
+          sound: minecraft:entity.generic.eat
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_end.void_lunch_bag.line1>
+      - <!i><gray><lang:tooltip.kaleidoscope_end.void_lunch_bag.line2>
+    model: kaleidoscope_end:item/void_lunch_bag_filled
+  kaleidoscope_end:void_lunch_bag_drinking:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.void_lunch_bag>
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:rarity: uncommon
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          has_consume_particles: false
+          sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_end.void_lunch_bag.line1>
+      - <!i><gray><lang:tooltip.kaleidoscope_end.void_lunch_bag.line2>
+    model: kaleidoscope_end:item/void_lunch_bag_filled
+  kaleidoscope_end:void_mutton_steak:
+    material: minecraft:apple
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.void_mutton_steak>
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 38.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+        minecraft:max_stack_size: 16
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.void_mutton_steak.maxim>
+    model: kaleidoscope_end:item/void_mutton_steak
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:void_mutton_steak
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/dish/void_mutton_steak/0
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_1:
+            elements:
+            - item: show:kaleidoscope_end/dish/void_mutton_steak/1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_2:
+            elements:
+            - item: show:kaleidoscope_end/dish/void_mutton_steak/2
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/void_mutton_steak/3
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.125
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: alternatives
+              children:
+              - type: furniture_item
+                item: kaleidoscope_end:void_mutton_steak
+                conditions:
+                - type: match_furniture_variant
+                  variants: ground
+              - type: item
+                item: minecraft:bowl
+        events:
+        - 'on': right_click
+          conditions:
+          - type: kaleidoscopecookery:can_eat_dish
+          functions:
+          - type: run
+            conditions:
+            - type: '!match_furniture_variant'
+              variants: stage_3
+            functions:
+            - type: set_food
+              add: true
+              food: 4
+            - type: set_saturation
+              add: true
+              saturation: 9.6
+            - type: play_sound
+              sound: minecraft:entity.generic.eat
+            - type: swing_hand
+            - type: kaleidoscopecookery:dish_bite_effects
+              dish: kaleidoscope_end:void_mutton_steak
+          - type: when
+            source: <arg:furniture.variant>
+            cases:
+            - when: ground
+              functions:
+              - type: set_furniture_variant
+                variant: stage_1
+            - when: stage_1
+              functions:
+              - type: set_furniture_variant
+                variant: stage_2
+            - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_3
+            - when: stage_3
+              functions:
+              - type: drop_loot
+                loot:
+                  pools:
+                  - rolls: 1
+                    entries:
+                    - type: item
+                      item: minecraft:bowl
+              - type: remove_furniture
+                drop_loot: false
+  kaleidoscope_end:void_tea:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:block.kaleidoscope_end.void_tea>
+      use_remainder:
+        id: kaleidoscopecookery:empty_cup
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:item.honey_bottle.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      lore:
+      - <dark_gray><i><lang:tooltip.kaleidoscope_end.void_tea.maxim>
+    model: kaleidoscope_end:item/void_tea
+    behavior:
+      type: furniture_item
+      rules:
+        template: kaleidoscopecookery:furniture/rule_ground_any
+      furniture:
+        settings:
+          item: kaleidoscope_end:void_tea
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_end/tea_tray/void_tea/1_1
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.38
+                height: 0.3
+                interactive: true
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+              item: kaleidoscope_end:void_tea
+  kaleidoscope_end:void_tea_bag:
+    material: minecraft:paper
+    data:
+      item_name: <!i><lang:item.kaleidoscope_end.void_tea_bag>
+    model: kaleidoscope_end:item/void_tea_bag

@@ -1,0 +1,5 @@
+kaleidoscope_chinesefood/advancement/first_step.json
+kaleidoscope_chinesefood/advancement/lava_swim.json
+kaleidoscope_chinesefood/advancement/mid_autumn_festival.json
+kaleidoscope_chinesefood/advancement/new_year.json
+kaleidoscope_chinesefood/advancement/root.json

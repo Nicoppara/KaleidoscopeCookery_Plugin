@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_grapevine":{"trigger":"minecraft:impossible"},"has_the_recipe":{"trigger":"minecraft:impossible"}},"requirements":[["has_the_recipe","has_grapevine"]],"rewards":{"recipes":["kaleidoscope_tavern:cellar_cabinet"]}}

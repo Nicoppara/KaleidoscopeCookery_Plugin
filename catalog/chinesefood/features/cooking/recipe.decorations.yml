@@ -1,0 +1,36 @@
+recipes:
+  kaleidoscope_chinesefood:bowl_stack:
+    type: shaped
+    category: misc
+    ingredients:
+      S: minecraft:stick
+      O: minecraft:oak_planks
+    pattern:
+      - 'S S'
+      - 'OOO'
+    result:
+      id: kaleidoscope_chinesefood:bowl_stack
+      count: 1
+  kaleidoscope_chinesefood:kongming_lantern:
+    type: shaped
+    category: misc
+    ingredients:
+      P: minecraft:paper
+      T: minecraft:torch
+    pattern:
+      - ' P '
+      - 'PTP'
+      - ' P '
+    result:
+      id: kaleidoscope_chinesefood:kongming_lantern
+      count: 2
+  kaleidoscope_chinesefood:straw_bed:
+    type: shaped
+    category: misc
+    ingredients:
+      H: kaleidoscopecookery:straw_block
+    pattern:
+      - 'HHH'
+    result:
+      id: kaleidoscope_chinesefood:straw_bed
+      count: 4

@@ -1,0 +1,61 @@
+images:
+  kaleidoscopecookery:status/kaleidoscopecookery/flatulence:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/flatulence.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/hinder:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/hinder.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/mustard:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/mustard.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/preservation:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/preservation.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/projectile_dodge:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/projectile_dodge.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/sulfur:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/sulfur.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/tundra_strider:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/tundra_strider.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/vigor:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/vigor.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/warmth:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/warmth.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/instant_smelting:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/instant_smelting.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/satiated_shield:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/satiated_shield.png
+    height: 12
+    ascent: 10
+  kaleidoscopecookery:status/kaleidoscopecookery/vitality:
+    font: kaleidoscopecookery:effects
+    file: kaleidoscopecookery:mob_effect/vitality.png
+    height: 12
+    ascent: 10

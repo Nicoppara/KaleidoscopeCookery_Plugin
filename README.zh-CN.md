@@ -1,127 +1,135 @@
 <p align="center">
-  <img src=".github/assets/kaleidoscope-cookery-banner.svg" width="480" alt="森罗物语：厨房插件 · Kaleidoscope Cookery Plugin，支持 Paper 与 Folia">
+  <img src=".github/assets/kaleidoscope-lib.png" width="480" alt="KaleidoscopeLib">
 </p>
 
-<h1 align="center">森罗物语：厨房插件 · Kaleidoscope Cookery Plugin</h1>
+<h1 align="center">KaleidoscopeLib</h1>
 
-<p align="center">在 Paper 与 Folia 上，从切菜、翻炒到蒸煮摆盘，打造自己的中式厨房。</p>
+<p align="center">从厨房开火到酒馆调酒，在 Paper 和 Folia 上体验森罗物语。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/CraftEngine-26.9--26.11-4C8BF5" alt="CraftEngine 26.9–26.11">
-  <img src="https://img.shields.io/badge/Paper-1.21--26.3-5865F2" alt="Paper Minecraft 1.21–26.3">
-  <img src="https://img.shields.io/badge/Folia-supported-8b5cf6" alt="支持 Folia">
-  <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
+  <img src="https://img.shields.io/badge/Paper-1.21.2%E2%80%9326.4.1-5865F2" alt="Paper 1.21.2–26.4.1">
+  <img src="https://img.shields.io/badge/Folia-supported-8B5CF6" alt="Folia">
+  <img src="https://img.shields.io/badge/CraftEngine-26.9%E2%80%9326.12.1-3279B5" alt="CraftEngine 26.9–26.12.1">
+  <img src="https://img.shields.io/badge/Java-21%20%2F%2025-E78336" alt="Java 21 / 25">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/releases">下载与更新</a> ·
-  <a href="#installation">安装</a> ·
-  <a href="#documentation">文档</a> ·
-  <a href="https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/issues">问题反馈</a><br>
+  <a href="../../releases">版本下载</a> · <a href="#installation">安装</a> · <a href="#commands">命令</a> · <a href="#documentation">文档</a> · <a href="../../issues">问题反馈</a><br>
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-## 🍳 关于
+## 🍳 简介
 
-**KaleidoscopeCookeryPlugin** 是[森罗物语：厨房](https://github.com/KaleidoscopeMods/KaleidoscopeCookery)的 CraftEngine 服务端移植。玩家使用原版客户端并接受服务器资源包，即可体验切配、炒菜、炖汤、蒸制、研磨与摆盘，无需安装客户端模组。
+**KaleidoscopeLib** 是森罗物语的 Paper / Folia 模块宿主。先装厨房，再按服务器需要添加其他玩法。玩家使用原版客户端接受服务器资源包后，就可以推磨、炒菜、烤串和调酒。
 
-CraftEngine 提供自定义物品、方块与资源包，本插件负责厨具交互、加工流程、食谱菜单及成就联动。森罗物语与[农夫乐事](https://github.com/Nodemc-developing/Farmersdelight-Plugin-Pro)独立安装，也可配合服务器的内容包使用。
+CraftEngine 提供自定义物品、方块、家具和资源包。Lib 负责加载模块、调度区域任务，并为各模块提供配方菜单、背包交付和领地保护检查。[可选客户端模组](client/effect-hud/ports/README.md) 提供效果提示和额外的渲染功能。
 
-## 📊 使用统计
+## 🧩 玩法模块
 
-<p align="center">
-  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeCookeryPlugin/32444">
-    <img src="https://bstats.org/signatures/bukkit/KaleidoscopeCookeryPlugin.svg" width="800" alt="森罗物语厨房插件的 bStats 服务器与玩家统计">
-  </a>
-</p>
+| 模块 | 玩法 | 前置模块 |
+| --- | --- | --- |
+| [厨房](gameplay/cookery/README.zh-CN.md) · `cookery` | 切菜、翻炒、煲汤、蒸制、石磨加工 | — |
+| [酒馆](gameplay/tavern/README.zh-CN.md) · `tavern` | 葡萄种植、压榨、酒桶酿造、雪克杯调酒 | `cookery` |
+| [烟火](gameplay/grilling/README.zh-CN.md) · `grilling` | 串制食材、烤架翻面、榨油、调味 | `cookery` |
+| [国味](gameplay/chinesefood/README.zh-CN.md) · `chinesefood` | 地方菜、食材和特色配方 | `cookery` |
+| [世界名酒](gameplay/worldliquor/README.zh-CN.md) · `worldliquor` | 特色酒品、冰柜和饮酒效果 | `cookery` + `tavern` |
+| [下界](gameplay/nether/README.zh-CN.md) · `nether` | 下界作物、食材和食物效果 | `cookery` |
+| [末地](gameplay/end/README.zh-CN.md) · `end` | 末地食材、考古和末影螨繁殖 | `cookery` |
 
-统计来自启用 bStats 的服务器，每 30 分钟更新一次；页面图片缓存可能带来额外延迟。点击图表可查看完整统计。
+## 📦 运行环境
 
-## ✨ 功能
-
-| 功能 | 包含内容 |
+| 组件 | 玩法模块要求 |
 | --- | --- |
-| 🍳 中式烹饪 | 炒锅翻炒、高汤锅炖煮、蒸笼蒸制、沙威玛烤架、石磨、砧板与茶壶 |
-| 🥕 灵活配方 | 精准配方、食材分组、等效食材、调味品、投料配比与料理品质 |
-| ⏱️ 每配方加工设置 | 独立烹饪时间、翻炒次数、切配刀数与研磨圈数；修改从下一批次生效 |
-| 📖 食谱浏览 | 按厨具分类与翻页；成品保留 CE 原物品 Lore，品质说明通过独立注意图标悬停查看 |
-| 🛠️ 游戏内编辑 | 编辑配方与加工参数，恢复继承值，将修改保存回原配方文件 |
-| 🌾 田园与餐厅 | 水稻等作物、稻草人、可摆放菜品、桌椅、厨具架与垃圾桶；内容由所安装资源包提供 |
-| 🏆 森罗厨房成就 | 可选 UltimateAdvancementAPI 联动，包含烹饪、拉面、肉包打狗与鱼稻共生等目标 |
-| 🛡️ 领地保护 | 内置 AntiGriefLib，接入兼容的领地与保护插件 |
-| 🌐 本地化与扩展 | 多语言控制台、PlaceholderAPI 变量、玩法事件及食谱菜单 API |
+| Paper 或 Folia | Minecraft 1.21.2–26.4.1 |
+| Java | 1.21.x 使用 Java 21，26.x 使用 Java 25 |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | 26.9–26.12.1，搭配对应版本的内容包 |
+| 可选联动 | WorldGuard、PlaceholderAPI、UltimateAdvancementAPI |
 
-### 厨具玩法
-
-| 厨具 | 加工方式 | 配方可调参数 |
-| --- | --- | --- |
-| 炒锅 | 倒油、投料、翻炒后盛出 | `stir_fry_count` 翻炒次数 |
-| 高汤锅 | 加汤底、投料、盖盖炖煮 | `cooking_time` 炖煮时间 |
-| 蒸笼 | 分槽蒸制，可叠放 | `cooking_time` 每份食材独立计时 |
-| 沙威玛烤架 | 红石控制旋转，分层烤制 | `cooking_time` 每槽独立计时 |
-| 茶壶 | 加液体与茶料，熬煮后倒入茶杯 | `time`，兼容 `cooking_time` |
-| 砧板 | 手持菜刀逐次切配 | `stage` 刀数 |
-| 石磨 | 玩家推磨或生物拉磨 | `rotations` 圈数 |
-
-炉灶、搪瓷盆与厨具架提供控火、储油及收纳等配套交互。时间在 YAML 中使用整数 tick，菜单以秒编辑；详见[加工时间与次数](docs/CONFIGURATION.zh-CN.md#processing)。
-
-## 🧩 环境与依赖
-
-| 组件 | 版本或要求 | 用途 |
-| --- | --- | --- |
-| Paper 或 Folia | Minecraft **1.21–26.3** 的对应构建 | 服务端；Folia 需有相应版本的可用核心 |
-| Java | **1.21.x 用 Java 21；26.x 用 Java 25** | 服务端运行环境 |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **26.9–26.11**，选择支持当前 Minecraft 版本的构建 | 必需，加载物品、方块、配方与资源包 |
-| 完整森罗内容包 | 与插件版本匹配 | 必需，提供玩法配置、模型、贴图及音效 |
-| [UltimateAdvancementAPI](https://github.com/Nodemc-developing/UltimateAdvancementAPI) | 可选，兼容的 **2.8.1 Pro** 构建 | 森罗厨房成就 |
-| [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) | 可选 | 插件状态与配方统计变量，自动注册扩展 |
-
-以上为服务端适配范围，不代表每个 Minecraft 补丁版本与第三方插件组合都经过完整验收。CE 编译基线和多版本适配说明见[开发文档](docs/DEVELOPMENT.zh-CN.md#build)。
+请选用支持当前 Minecraft 版本的 CraftEngine。表中列出适配目标，具体核心和插件组合请在测试服验证后再上线。
 
 <a id="installation"></a>
 
 ## 🚀 安装
 
-1. 准备受支持的 Paper / Folia、对应 Java 与 CraftEngine，将森罗插件 JAR 放入 `plugins/`。
-2. 手动安装**匹配版本的完整森罗内容包**到 `plugins/CraftEngine/resources/`。包根的 `pack.yml` 必须声明 `namespace: kaleidoscopecookery`。
-3. 如需成就与新版菜单提示，将仓库 [`Kaleidoscope/kaleidoscopecookery/`](Kaleidoscope/kaleidoscopecookery/) 中的增补文件合并到这个完整内容包。该目录只包含包元数据、成就文本与品质提示图标，不能单独替代完整包。
-4. 按需安装可选依赖，启动服务器，确认 CraftEngine 正常加载内容。
-5. 按 CraftEngine 流程生成并分发客户端资源包，玩家接受后即可体验；使用 `/kcrecipe` 浏览食谱。
+1. 停服并备份世界、玩家数据、插件和内容包。从独立厨房迁移时，先移走旧厨房插件 JAR，保留原数据目录。
+2. 安装 CraftEngine，将 **KaleidoscopeLib.jar** 放到 `plugins/`，将厨房和其他所需模块的 JAR 放到 `plugins/KaleidoscopeLib/modules/`。
+3. 从配套 CE 压缩包的 `plugins/CraftEngine/resources/` 取出所需内容包，复制到服务器同名路径。升级前先将对应旧包移出资源目录，避免残留 YAML 重复注册，再从备份合并自定义配置。
+4. 启动服务器，执行 `/kaleidoscope status` 和 `/kaleidoscope modules` 检查加载情况。通过 CraftEngine 生成并分发资源包。
+5. 进入服务器接受资源包，执行 `/kcrecipe` 检查配方菜单。普通玩家需要下方的浏览权限。
 
-插件设置位于 `plugins/KaleidoscopeCookeryPlugin/config.yml`；厨具、食材与配方由 CraftEngine 内容包管理。插件不会自动释放完整森罗包或农夫乐事包。升级前备份现有配置、世界与玩家数据，替换 JAR 后重启；修改内容配置后执行 `/ce reload all`，模型、贴图和字体变更还需更新客户端资源包。
+以厨房和酒馆为例，安装后目录如下。
+
+```text
+plugins/
+├── KaleidoscopeLib.jar
+├── KaleidoscopeLib/
+│   └── modules/
+│       ├── KaleidoscopeCookeryModule-<version>.jar
+│       ├── KaleidoscopeTavernModule-<version>.jar
+│       ├── cookery/
+│       └── tavern/
+└── CraftEngine/
+    └── resources/
+        ├── kaleidoscopecookery/
+        └── kaleidoscope_tavern/
+```
 
 <a id="commands"></a>
 
 ## 🎮 命令与权限
 
-| 命令 | 用途 | 所需权限 |
+| 命令 | 用途 | 权限 |
 | --- | --- | --- |
-| `/kcrecipe` | 浏览食谱 | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit` | 编辑配方与加工设置 | `kaleidoscopecookery.recipe.edit` |
-| `/kcfood`、`/kcfood edit` | 上述命令的别名 | 与对应命令相同 |
-| `/ce reload all` | 重载 CraftEngine 内容及森罗配置 | CraftEngine 对应的管理权限 |
+| `/kaleidoscope modules` | 查看已加载模块和版本 | `kaleidoscope.admin` |
+| `/kaleidoscope status` | 检查服务端与 CE 适配状态 | `kaleidoscope.admin` |
+| `/kaleidoscope reload [ID\|all]` | 重载指定模块或全部模块的配置 | `kaleidoscope.admin` |
+| `/kaleidoscope load <file.jar>` | 加载新增模块，前置模块须已启用 | `kaleidoscope.admin` |
+| `/kcrecipe` | 浏览厨房配方 | `kaleidoscopecookery.recipe.browse` |
+| `/kcrecipe edit` | 编辑厨房配方 | `kaleidoscopecookery.recipe.edit` |
+| `/kt reload` | 重载酒馆配置与效果 | `kaleidoscope_tavern.admin` |
 
-食谱浏览和编辑权限默认均为 OP；开放给普通玩家时，仅授予浏览权限即可。领地交互的绕过权限为 `kaleidoscopecookery.antigrief.bypass`。
+烟火和酒馆配方分别使用 `/kg recipes` 和 `/kt recipes`。厨房配方浏览与编辑默认仅 OP 可用，给普通玩家开放时只授予浏览权限即可。
+
+### 修改后如何生效
+
+- **模块设置**　修改 `plugins/KaleidoscopeLib/modules/<id>/config.yml` 或模块提供的 `effects.yml`，执行 `/kaleidoscope reload <id>`。[酒馆默认配置](gameplay/tavern/resources/config.yml) 包含药水调酒上限和穿草隐身装备显示选项。
+- **配方与资源**　修改 CE 数据后执行 `/ce reload all`。换模型、贴图或字体后还要重新生成并分发资源包。
+- **更新 JAR**　替换后重启服务器。当前运行的模块会继续使用已加载的副本。
+
+## 📊 使用统计
+
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeCookeryPlugin/32444">
+    <img src="https://bstats.org/signatures/bukkit/KaleidoscopeCookeryPlugin.svg" width="800" alt="bStats 项目 32444 的服务器数与玩家数">
+  </a>
+</p>
+
+Lib 使用 [bStats 项目 32444](https://bstats.org/plugin/bukkit/KaleidoscopeCookeryPlugin/32444) 提交匿名使用统计，统计页沿用独立厨房插件的名称。若要关闭，在 `plugins/bStats/config.yml` 中设置 `enabled: false` 后重启服务器。
 
 <a id="documentation"></a>
 
 ## 📚 文档
 
-| 文档 | 内容 |
-| --- | --- |
-| [配置与配方](docs/CONFIGURATION.zh-CN.md) | 内容目录、模板、工厂、标签、厨具行为与配方格式 |
-| [加工时间与次数](docs/CONFIGURATION.zh-CN.md#processing) | 各厨具字段、默认值、继承与批次生效规则 |
-| [食材组与调味品](docs/CONFIGURATION.zh-CN.md#food-groups) | 等效食材、调味品及相关开关 |
-| [森罗厨房成就](docs/ADVANCEMENTS.zh-CN.md) | 成就范围、条件、安装与开关 |
-| [开发与 API](docs/DEVELOPMENT.zh-CN.md) | 构建、事件、注册表与食谱菜单扩展 |
-| [菜单外观](docs/DEVELOPMENT.zh-CN.md#recipe-menu) · [PlaceholderAPI](docs/CONFIGURATION.zh-CN.md#placeholders) | 菜单配置、界面接管及可用变量 |
+- [安装与升级](docs/INSTALL_BUNDLE.md)
+- [独立插件迁移](docs/MODULE_MIGRATION.md)
+- [构建、内容包与 WorldGuard](docs/DEVELOPMENT.zh-CN.md)
+- [模块 API 与示例](docs/MODULES.md)
+- [CraftEngine 版本适配](docs/CRAFTENGINE.md)
+- [实服验收清单](docs/VALIDATION.md)
+- [源码结构](docs/ARCHITECTURE.md)
 
 ## 🙏 致谢与许可
 
-[LICENSE-OWN-CODE.txt](LICENSE-OWN-CODE.txt) 明确列出的独立源码文件标记为 `LicenseRef-ARR`（保留所有权利）。该声明不将整个插件改为 ARR，其他内容仍保留各自现有条款。
+感谢**森罗物语官方制作组**创作的[厨房](https://github.com/KaleidoscopeMods/KaleidoscopeCookery)和[酒馆](https://github.com/KaleidoscopeMods/KaleidoscopeTavern)。同时感谢以下扩展模组的作者与 Fabric 移植维护者。
 
-感谢 **Kaleidoscope Official Production Team（森罗物语官方制作组）**提供[原模组](https://github.com/KaleidoscopeMods/KaleidoscopeCookery)的玩法、美术与游戏文本，以及 [CraftEngine](https://github.com/Xiao-MoMi/craft-engine)、[AntiGriefLib](https://github.com/Xiao-MoMi/AntiGriefLib) 等项目。
+| 扩展模组 | 作者与移植维护者 |
+| --- | --- |
+| [烟火](https://github.com/breezeth-CN/KaleidoscopeGrilling) | [breezeth](https://github.com/breezeth-CN) |
+| [国味](https://github.com/Dobelring/KaleidoscopeChineseFood-Refabricated) | 原作：辰笺渡月（ChenjdyUltra）、白馒头（BmtUltra）、白帆小喵L（bf_meow）、witzig梦行粥。Fabric 移植：Dobelring |
+| [世界名酒](https://github.com/Dobelring/KaleidoscopeWorldLiquor-Refabricated) | 原作：白馒头（BmtUltra）、辰笺渡月（ChenjdyUltra）、白帆小喵L（bf_meow）。Fabric 移植：Dobelring |
+| [下界](https://github.com/NightEpiphany/KaleidoscopeNether-Refabricated) | Fabric 版署名：BmtUltra、NightEpiphany |
+| [末地](https://github.com/NightEpiphany/KaleidoscopeEnd-Refabricated) | Fabric 版署名：BmtUltra、NightEpiphany |
 
-上游代码采用 [BSD-3-Clause](src/main/resources/licenses/KaleidoscopeCookery-LICENSE-CODE.txt)，上游美术与游戏文本采用 [CC BY-NC-SA 4.0](src/main/resources/licenses/KaleidoscopeCookery-LICENSE-ASSETS.txt)，保留各自署名及许可；移植范围见[来源说明](src/main/resources/licenses/KaleidoscopeCookery-NOTICE.txt)。
+项目来源见 [NOTICE](NOTICE.md)，各模块与内容包的授权以 [gameplay](gameplay) 和 [catalog](catalog) 中随附的许可文件为准。
 
-首页厨房 Logo 取自[原模组 MC 百科页面](https://www.mcmod.cn/class/20850.html)；Paper / Folia 图标来自 [PaperMC 官网](https://github.com/PaperMC/website/tree/ff5fe868b2ceec6456eaa42368e46afa72a28381/src/assets/brand)，用于标示兼容平台。
+厨房原模组的[代码](gameplay/cookery/resources/licenses/KaleidoscopeCookery-LICENSE-CODE.txt)使用 BSD-3-Clause，[美术与游戏文本](gameplay/cookery/resources/licenses/KaleidoscopeCookery-LICENSE-ASSETS.txt)使用 CC BY-NC-SA 4.0。详见[厨房来源声明](gameplay/cookery/resources/licenses/KaleidoscopeCookery-NOTICE.txt)。

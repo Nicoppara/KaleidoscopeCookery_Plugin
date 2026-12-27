@@ -1,0 +1,11 @@
+kaleidoscope_world_liquor/enchantment/brew_accelerator.json
+kaleidoscope_world_liquor/jukebox_song/random_disc.json
+kaleidoscope_world_liquor/tags/item/empty_enchantable.json
+minecraft/tags/enchantment/in_enchanting_table.json
+minecraft/tags/enchantment/on_random_loot.json
+minecraft/tags/enchantment/tradeable.json
+kaleidoscope_world_liquor/advancement/cheers.json
+kaleidoscope_world_liquor/advancement/global_liquor_collection.json
+kaleidoscope_world_liquor/advancement/lonely_rock.json
+kaleidoscope_world_liquor/advancement/rusty_lake.json
+kaleidoscope_world_liquor/advancement/root.json

@@ -1,0 +1,32 @@
+blocks:
+  kaleidoscope_grilling:big_vat:
+    settings:
+      sounds:
+        break: minecraft:block.stone.break
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        step: minecraft:block.stone.step
+        fall: minecraft:block.stone.fall
+      hardness: 2
+      resistance: 2
+      push_reaction: immoveable
+      item: kaleidoscope_grilling:big_vat
+      is_suffocating: false
+      is_view_blocking: false
+      require_correct_tools: true
+      respect_tool_component: true
+      tags:
+      - minecraft:mineable/pickaxe
+      can_occlude: false
+      is_redstone_conductor: false
+      light_block: 0
+    behavior:
+      type: kaleidoscope_grilling:oil_appliance
+      station: big_vat
+    state:
+      state: minecraft:barrier
+      transparent: true
+      entity_renderer:
+        item: kaleidoscope_grilling:big_vat
+    loot:
+      pools: []

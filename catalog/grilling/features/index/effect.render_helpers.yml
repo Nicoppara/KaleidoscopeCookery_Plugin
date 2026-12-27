@@ -1,0 +1,10 @@
+blocks:
+  kaleidoscope_grilling:powder_snow_surface:
+    settings:
+      hardness: -1
+      resistance: 3600000
+    state:
+      auto_state: solid
+      model: kaleidoscope_grilling:block/effects/powder_snow_surface
+    loot:
+      pools: []

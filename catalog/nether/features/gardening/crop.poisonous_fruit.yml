@@ -1,0 +1,167 @@
+items:
+  show:kaleidoscope_nether/poisonous_fruit/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage0
+  show:kaleidoscope_nether/poisonous_fruit/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage1
+  show:kaleidoscope_nether/poisonous_fruit/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage2
+  show:kaleidoscope_nether/poisonous_fruit/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage3
+  show:kaleidoscope_nether/poisonous_fruit/4:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage4
+  show:kaleidoscope_nether/poisonous_fruit/5:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage5
+  show:kaleidoscope_nether/poisonous_fruit/6:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage6
+  show:kaleidoscope_nether/poisonous_fruit/7:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/poisonous_fruit/stage7
+blocks:
+  kaleidoscope_nether:poisonous_fruit:
+    settings:
+      item: kaleidoscope_nether:poisonous_fruit
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: liquid_flowable_block
+      - type: bush_block
+        bottom_blocks:
+          - minecraft:soul_soil
+          - minecraft:soul_sand
+      - type: kaleidoscope_nether:poisonous_fruit
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 2
+          max: 5
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/0
+            yaw: 180
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/1
+            yaw: 180
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/2
+            yaw: 180
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/3
+            yaw: 180
+        '4':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/4
+            yaw: 180
+        '5':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/5
+            yaw: 180
+        '6':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/6
+            yaw: 180
+        '7':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/poisonous_fruit/7
+            yaw: 180
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+        age=4:
+          appearance: '4'
+        age=5:
+          appearance: '5'
+        age=6:
+          appearance: '6'
+        age=7:
+          appearance: '7'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:poisonous_fruit
+              functions:
+                - type: explosion_decay
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '7'
+          entries:
+            - type: item
+              item: kaleidoscope_nether:poisonous_fruit
+              functions:
+                - type: apply_bonus
+                  enchantment: minecraft:fortune
+                  formula:
+                    type: binomial_with_bonus_count
+                    extra: 3
+                    probability: 0.5714286
+                - type: explosion_decay

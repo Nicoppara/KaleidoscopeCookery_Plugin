@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_tavern:item/ported/bar_stool/cube_r1_0",
+  "textures": {
+    "skin": "kaleidoscope_tavern:entity/deco/bar_stool/white",
+    "particle": "kaleidoscope_tavern:entity/deco/bar_stool/white"
+  }
+}

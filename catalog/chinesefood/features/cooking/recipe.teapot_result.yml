@@ -1,0 +1,11 @@
+teapot_result:
+  kaleidoscope_chinesefood:teapot_dianhong_tea:
+    fluid: minecraft:water
+    require: kaleidoscope_chinesefood:dianhong_tea_bag 1
+    result: kaleidoscope_chinesefood:dianhong_tea
+    time: 240
+  kaleidoscope_chinesefood:teapot_hk_milk_tea:
+    fluid: minecraft:milk
+    require: kaleidoscope_chinesefood:dianhong_tea_bag 1
+    result: kaleidoscope_chinesefood:hk_milk_tea
+    time: 240

@@ -1,0 +1,163 @@
+items:
+  show:chinese_jar_open:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/jar_open
+  show:chinese_jar_close:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/jar_close
+  show:chinese_eggplant_0:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_0
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_0
+  show:chinese_eggplant_1:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_1
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_1
+  show:chinese_eggplant_2:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_2
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_2
+  show:chinese_eggplant_3:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_3
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_3
+  show:chinese_eggplant_4:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_4
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_4
+  show:chinese_eggplant_5:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_5
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_5
+  show:chinese_eggplant_6:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_6
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_6
+  show:chinese_eggplant_7:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/eggplant_crop_stage_7
+      generation:
+        parent: minecraft:block/cross
+        textures:
+          cross: kaleidoscope_chinesefood:block/eggplant_crop_stage_7
+  show:chinese_dianhong_tea:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/teacup/lapsang/count1_1
+  show:chinese_hk_milk_tea:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/teacup/hk_milk_tea/count1_1
+  show:candied_golden_apple_skewer_side_1:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/side_1
+  show:candied_golden_apple_skewer_side_2:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/side_2
+  show:candied_golden_apple_skewer_side_3:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/side_3
+  show:candied_golden_apple_skewer_side_4:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/side_4
+  show:candied_golden_apple_skewer_upright_1:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/upright_1
+  show:candied_golden_apple_skewer_upright_2:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/upright_2
+  show:candied_golden_apple_skewer_upright_3:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/upright_3
+  show:candied_golden_apple_skewer_upright_4:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/upright_4
+  show:candied_golden_apple_skewer_upright_5:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/candied_skewers/candied_golden_apple_skewer/upright_5
+  show:chinese_platter_0:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/plate/golden_apple_platter/golden_apple_platter_0
+  show:chinese_platter_1:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/plate/golden_apple_platter/golden_apple_platter_1
+  show:chinese_platter_2:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/plate/golden_apple_platter/golden_apple_platter_2
+  show:chinese_platter_3:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/plate/golden_apple_platter/golden_apple_platter_3
+  show:chinese_platter_4:
+    material: minecraft:nether_brick
+    model:
+      type: minecraft:model
+      path: kaleidoscope_chinesefood:block/plate/golden_apple_platter/golden_apple_platter_4

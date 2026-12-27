@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168" role="img" aria-labelledby="title">
+  <title id="title">KaleidoscopeLib • Gameplay modules for Paper and Folia</title>
+  <rect width="760" height="168" rx="22" fill="#132c32"/>
+  <g transform="translate(94 84)">
+    <path id="petal" d="M0-60 17-43 8-21H-8L-17-43Z" fill="#ffd488"/>
+    <path d="M0-60 17-43 8-21H-8L-17-43Z" transform="rotate(51.43)" fill="#fc967a"/>
+    <path d="M0-60 17-43 8-21H-8L-17-43Z" transform="rotate(102.86)" fill="#ef87af"/>
+    <path d="M0-60 17-43 8-21H-8L-17-43Z" transform="rotate(154.29)" fill="#b5a1ed"/>
+    <path d="M0-60 17-43 8-21H-8L-17-43Z" transform="rotate(205.71)" fill="#8cc9fc"/>
+    <path d="M0-60 17-43 8-21H-8L-17-43Z" transform="rotate(257.14)" fill="#6cd6bd"/>
+    <path d="M0-60 17-43 8-21H-8L-17-43Z" transform="rotate(308.57)" fill="#b9df91"/>
+    <path d="M0-13 13 0 0 13-13 0Z" fill="#fff5dc"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="187" y="91" font-weight="700" font-size="62" fill="#fff7e7">Kaleidoscope<tspan fill="#7be1bd">Lib</tspan></text>
+    <text x="190" y="127" font-size="17" letter-spacing="3" fill="#b9dad3">PAPER  /  FOLIA  /  CRAFTENGINE</text>
+  </g>
+</svg>

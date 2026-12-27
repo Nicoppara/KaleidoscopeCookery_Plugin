@@ -1,0 +1,208 @@
+items:
+  kaleidoscope_nether:giant_beast_croissant:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>巨兽牛角包
+      components:
+        $$>=1.21.2:
+          minecraft:damage_resistant:
+            types: '#minecraft:is_fire'
+        $$<1.21.2:
+          minecraft:fire_resistant: {}
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/giant_beast_croissant
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:magma_sweet_and_sour_pork:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>魔眼咕噜肉
+      components:
+        $$>=1.21.2:
+          minecraft:damage_resistant:
+            types: '#minecraft:is_fire'
+        $$<1.21.2:
+          minecraft:fire_resistant: {}
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/magma_sweet_and_sour_pork
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:glowing_soup:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>菌光浓汤
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 8.004
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/glowing_soup
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:glowing_salad:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>菌光沙拉
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.6
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/glowing_salad
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:glowing_pudding:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>菌光布丁
+      use_remainder:
+        id: minecraft:bowl
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/glowing_pudding
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:glowing_kabob:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>菌光烤串
+      use_remainder:
+        id: minecraft:stick
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 4.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      $$>=26.3:
+        remove_components:
+        - minecraft:compostable
+    model: kaleidoscope_nether:item/glowing_kabob
+    settings:
+      trigger_advancement: true
+  kaleidoscope_nether:crimson_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>绯红果汁桶
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_nether:item/crimson_bucket
+  kaleidoscope_nether:warped_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>诡异果汁桶
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_nether:item/warped_bucket
+recipes:
+  kaleidoscope_nether:giant_beast_croissant:
+    type: shaped
+    pattern:
+      - HXH
+      - HBH
+      - HHH
+    ingredients:
+      H: kaleidoscope_nether:strider_rock_shell
+      X: kaleidoscope_nether:blaze_heart
+      B: minecraft:bread
+    result:
+      id: kaleidoscope_nether:giant_beast_croissant
+      count: 1
+kaleidoscope_nether:effects:
+  kaleidoscope_nether:glowing_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:glowing_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:glowing_pudding:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_nether:glowing_kabob:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 900
+        amplifier: 0
+        probability: 1.0
+kaleidoscope_tavern:barrel_fluids:
+  kaleidoscope_nether:crimson_bucket:
+    fluid: kaleidoscope_nether:crimson_juice
+    empty: minecraft:bucket
+    amount: 1000
+  kaleidoscope_nether:warped_bucket:
+    fluid: kaleidoscope_nether:warped_juice
+    empty: minecraft:bucket
+    amount: 1000
+kaleidoscope_tavern:pressing_recipes:
+  kaleidoscope_nether:pressing_tub/crimson_bucket:
+    ingredients:
+      - kaleidoscope_nether:crimson_fruit
+    fluid: kaleidoscope_nether:crimson_juice
+    amount: 125
+  kaleidoscope_nether:pressing_tub/warped_bucket:
+    ingredients:
+      - kaleidoscope_nether:warped_fruit
+    fluid: kaleidoscope_nether:warped_juice
+    amount: 125

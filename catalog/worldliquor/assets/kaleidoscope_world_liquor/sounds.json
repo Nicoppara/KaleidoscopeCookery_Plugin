@@ -1,0 +1,43 @@
+{
+  "music_disc_friends_drink": {
+    "sounds": [{"type": "event", "name": "kaleidoscope_world_liquor:music_disc.random_disc"}]
+  },
+  "pochi_pudding_feed": {
+    "sounds": ["kaleidoscope_world_liquor:pochi_pudding_feed"]
+  },
+  "duck_toy": {
+    "sounds": [{"type": "event", "name": "minecraft:entity.chicken.ambient", "pitch": 1.45}]
+  },
+  "ice_tea_eat": {
+    "subtitle": "subtitles.kaleidoscope_world_liquor.ice_tea_eat",
+    "sounds": [
+      "kaleidoscope_world_liquor:ice_tea_eat"
+    ]
+  },
+  "cool_ice_tea_drink": {
+    "subtitle": "subtitles.kaleidoscope_world_liquor.cool_ice_tea_drink",
+    "sounds": [
+      "kaleidoscope_world_liquor:cool_ice_tea_drink"
+    ]
+  },
+  "sour_plum_drink": {
+    "subtitle": "subtitles.kaleidoscope_world_liquor.sour_plum_drink",
+    "sounds": [
+      "kaleidoscope_world_liquor:sour_plum_drink"
+    ]
+  },
+    "music_disc.random_disc": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_world_liquor:custom_music_1",
+        "stream": true,
+        "weight": 1
+      },
+      {
+        "name": "kaleidoscope_world_liquor:custom_music_2",
+        "stream": true,
+        "weight": 1
+      }
+    ]
+  }
+}

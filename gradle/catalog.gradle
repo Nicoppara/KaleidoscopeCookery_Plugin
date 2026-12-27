@@ -1,0 +1,51 @@
+// Keep CE's runtime layout out of the editable sources.
+tasks.register('stageCatalog', Sync) {
+    into layout.buildDirectory.dir('catalog')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    products.keySet().each { id ->
+        def base = file("catalog/$id")
+        def namespace = file("$base/index.yml").readLines('UTF-8').find { it.startsWith('namespace:') }.split(':', 2)[1].trim()
+        if (!(namespace ==~ /[a-z0-9_]+/)) throw new GradleException("Invalid CE namespace for $id")
+        into(namespace) {
+            from("$base/index.yml") { rename { 'pack.yml' } }
+            // Author by feature, export by CE section. The original section is
+            // part of the filename so a feature can move without changing paths.
+            from("$base/features") {
+                includeEmptyDirs = false
+                eachFile { entry ->
+                    def parts = entry.name.split('[.]', 2)
+                    if (parts.length != 2 || !parts[1].endsWith('.yml') || !(parts[0] ==~ /[a-z_]+/))
+                        throw new GradleException("Invalid CE rule filename: $entry.name")
+                    entry.path = "$namespace/" + (parts[0] == 'root' ? "configuration/${parts[1]}" : "configuration/${parts[0]}/${parts[1]}")
+                }
+            }
+            from("$base/assets") { into 'resourcepack/assets' }
+            from(base) { include 'licenses/**', 'migrations/**', '*.md' }
+        }
+    }
+}
+
+tasks.register('compactCatalog', Exec) {
+    dependsOn 'stageCatalog'
+    def stage = layout.buildDirectory.dir('catalog')
+    def archive = layout.buildDirectory.file('distributions/Kaleidoscope-CE.zip')
+    inputs.dir(stage)
+    inputs.files('tools/slim_ce.py', 'tools/ce_yaml.py', 'tools/compact_ce_config.py', 'tools/compact_ce_release.py')
+    outputs.file(archive)
+    commandLine providers.gradleProperty('python').getOrElse('python'), '-X', 'utf8', 'tools/slim_ce.py',
+        stage.get().asFile, archive.get().asFile
+}
+
+tasks.register('releaseBundle', Zip) {
+    dependsOn 'compactCatalog', 'moduleDistribution'
+    archiveFileName = 'Kaleidoscope-All-7-26.2.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from({ zipTree(tasks.named('moduleDistribution').get().archiveFile.get().asFile) }) {
+        include 'plugins/**', 'client-mods/**'
+    }
+    from({ zipTree(layout.buildDirectory.file('distributions/Kaleidoscope-CE.zip').get().asFile) })
+    from('docs/INSTALL_BUNDLE.md') { rename { 'INSTALL.md' } }
+}

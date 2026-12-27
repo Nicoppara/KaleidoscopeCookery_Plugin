@@ -1,0 +1,1329 @@
+items:
+  show:kaleidoscope_tavern/bar_stool/white/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/white/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/white/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/white/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/white/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/orange/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/orange/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/orange/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/orange/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/orange/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/magenta/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/magenta/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/magenta/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/magenta/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/magenta/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/light_blue/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_blue/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_blue/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_blue/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_blue/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/yellow/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/yellow/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/yellow/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/yellow/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/yellow/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/lime/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/lime/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/lime/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/lime/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/lime/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/pink/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/pink/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/pink/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/pink/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/pink/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/gray/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/gray/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/gray/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/gray/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/gray/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/light_gray/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_gray/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_gray/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_gray/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/light_gray/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/cyan/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/cyan/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/cyan/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/cyan/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/cyan/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/purple/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/purple/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/purple/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/purple/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/purple/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/blue/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/blue/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/blue/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/blue/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/blue/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/brown/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/brown/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/brown/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/brown/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/brown/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/green/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/green/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/green/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/green/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/green/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/red/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/red/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/red/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/red/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/red/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/bar_stool/black/body:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/black/bone_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.34375
+        - 0
+        - 0
+        - 1
+        - 0.03125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/black/bone_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 1.625
+        - 0
+        - 0
+        - 1
+        - 0.28125
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/black/cube_r1_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.625
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/bar_stool/black/cube_r1_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -0.923879181092213
+        - 0.38268428076468186
+        - 1.2214837769363707
+        - 0
+        - 0.38268428076468186
+        - 0.923879181092213
+        - -0.09865507960675851
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）

@@ -1,0 +1,64 @@
+kaleidoscope_nether:boot_anvil_upgrades:
+  kaleidoscope_nether:lava_walker_boots:
+    ingredient: kaleidoscope_nether:strider_rock_shell
+    enchantment: kaleidoscope_nether:lava_walker
+    level: 1
+    experience_cost: 1
+    material_cost: 1
+
+kaleidoscope_nether:conditional_crafting:
+  kaleidoscope_nether:optional/farmersdelight/honey_glazed_ham_block_from_kaleidoscope:
+    required-items: [farmersdelight:honey_glazed_ham_block]
+    recipe:
+      type: shapeless
+      category: misc
+      result: {id: farmersdelight:honey_glazed_ham_block, count: 1}
+      ingredients:
+        - minecraft:sweet_berries
+        - minecraft:honey_bottle
+        - minecraft:sweet_berries
+        - minecraft:sweet_berries
+        -   [kaleidoscope_nether:roasted_ham, "#c:foods/cooked_ham"]
+        - minecraft:sweet_berries
+        -   [kaleidoscopecookery:cooked_rice, "#c:foods/cooked_rice"]
+        - minecraft:bowl
+        -   [kaleidoscopecookery:cooked_rice, "#c:foods/cooked_rice"]
+  kaleidoscope_nether:optional/mynethersdelight/crafting/hoglin_trophy_from_kaleidoscope:
+    required-items: [mynethersdelight:hoglin_trophy]
+    recipe:
+      type: shaped
+      category: building
+      result: {id: mynethersdelight:hoglin_trophy, count: 1}
+      pattern: ["W#W", bBb, WGW]
+      ingredients:
+        '#': [kaleidoscope_nether:hoglin_hide, "#c:hoglin_hide"]
+        B: minecraft:bone_block
+        G: minecraft:gold_ingot
+        W: '#minecraft:planks'
+        b: minecraft:bone
+      group: nether_trophy
+      show_notification: true
+  kaleidoscope_nether:optional/mynethersdelight/crafting/raw_stuffed_hoglin_from_kaleidoscope:
+    required-items: [mynethersdelight:raw_stuffed_hoglin]
+    recipe:
+      type: shaped
+      category: misc
+      result: {id: mynethersdelight:raw_stuffed_hoglin, count: 1}
+      pattern: [hwh, "l#l", hch]
+      ingredients:
+        '#': [kaleidoscope_nether:hoglin_hide, "#c:hoglin_hide"]
+        c: ["#mynethersdelight:crimson_colony"]
+        h: [kaleidoscope_nether:ham, kaleidoscope_nether:ham_slice, "#c:raw_ham"]
+        l: ["#mynethersdelight:raw_hoglin_loin"]
+        w: ["#mynethersdelight:warped_colony"]
+      show_notification: true
+  kaleidoscope_nether:optional/mynethersdelight/crafting/skoglin_trophy_from_kaleidoscope:
+    required-items: [mynethersdelight:hoglin_trophy, mynethersdelight:skoglin_trophy]
+    recipe:
+      type: shapeless
+      category: building
+      result: {id: mynethersdelight:hoglin_trophy, count: 1}
+      ingredients:
+        - mynethersdelight:skoglin_trophy
+        -   [kaleidoscope_nether:hoglin_hide, "#c:hoglin_hide"]
+      group: nether_trophy

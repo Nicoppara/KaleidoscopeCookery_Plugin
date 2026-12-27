@@ -1,0 +1,476 @@
+items:
+  show:kaleidoscope_nether/fruit_vine/twisting_cave_vines/false:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/twisting_cave_vines
+  show:kaleidoscope_nether/fruit_vine/twisting_cave_vines/true:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/twisting_cave_vines_berries
+  show:kaleidoscope_nether/fruit_vine/twisting_cave_vines_plant/false:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/twisting_cave_vines_plant
+  show:kaleidoscope_nether/fruit_vine/twisting_cave_vines_plant/true:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/twisting_cave_vines_plant_berries
+  show:kaleidoscope_nether/fruit_vine/weeping_cave_vines/false:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/weeping_cave_vines
+  show:kaleidoscope_nether/fruit_vine/weeping_cave_vines/true:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/weeping_cave_vines_berries
+  show:kaleidoscope_nether/fruit_vine/weeping_cave_vines_plant/false:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/weeping_cave_vines_plant
+  show:kaleidoscope_nether/fruit_vine/weeping_cave_vines_plant/true:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/weeping_cave_vines_plant_berries
+blocks:
+  kaleidoscope_nether:twisting_cave_vines:
+    settings:
+      item: kaleidoscope_nether:warped_fruit
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      tags:
+        - minecraft:climbable
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.weeping_vines.break
+        step: minecraft:block.weeping_vines.step
+        place: minecraft:block.weeping_vines.place
+        hit: minecraft:block.weeping_vines.hit
+        fall: minecraft:block.weeping_vines.fall
+    behaviors:
+      - type: liquid_flowable_block
+      - type: kaleidoscope_nether:twisting_cave_vines
+    states:
+      properties:
+        berries:
+          type: boolean
+          default: false
+        age:
+          type: int
+          min: 0
+          max: 25
+          default: 0
+      appearances:
+        berries=false:
+          auto_state:
+            type: twisting_vines
+            id: kaleidoscope/hidden_twisting_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/twisting_cave_vines/false
+        berries=true:
+          auto_state:
+            type: twisting_vines
+            id: kaleidoscope/hidden_twisting_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/twisting_cave_vines/true
+      variants:
+        berries=false,age=0:
+          appearance: berries=false
+        berries=false,age=1:
+          appearance: berries=false
+        berries=false,age=2:
+          appearance: berries=false
+        berries=false,age=3:
+          appearance: berries=false
+        berries=false,age=4:
+          appearance: berries=false
+        berries=false,age=5:
+          appearance: berries=false
+        berries=false,age=6:
+          appearance: berries=false
+        berries=false,age=7:
+          appearance: berries=false
+        berries=false,age=8:
+          appearance: berries=false
+        berries=false,age=9:
+          appearance: berries=false
+        berries=false,age=10:
+          appearance: berries=false
+        berries=false,age=11:
+          appearance: berries=false
+        berries=false,age=12:
+          appearance: berries=false
+        berries=false,age=13:
+          appearance: berries=false
+        berries=false,age=14:
+          appearance: berries=false
+        berries=false,age=15:
+          appearance: berries=false
+        berries=false,age=16:
+          appearance: berries=false
+        berries=false,age=17:
+          appearance: berries=false
+        berries=false,age=18:
+          appearance: berries=false
+        berries=false,age=19:
+          appearance: berries=false
+        berries=false,age=20:
+          appearance: berries=false
+        berries=false,age=21:
+          appearance: berries=false
+        berries=false,age=22:
+          appearance: berries=false
+        berries=false,age=23:
+          appearance: berries=false
+        berries=false,age=24:
+          appearance: berries=false
+        berries=false,age=25:
+          appearance: berries=false
+        berries=true,age=0:
+          appearance: berries=true
+        berries=true,age=1:
+          appearance: berries=true
+        berries=true,age=2:
+          appearance: berries=true
+        berries=true,age=3:
+          appearance: berries=true
+        berries=true,age=4:
+          appearance: berries=true
+        berries=true,age=5:
+          appearance: berries=true
+        berries=true,age=6:
+          appearance: berries=true
+        berries=true,age=7:
+          appearance: berries=true
+        berries=true,age=8:
+          appearance: berries=true
+        berries=true,age=9:
+          appearance: berries=true
+        berries=true,age=10:
+          appearance: berries=true
+        berries=true,age=11:
+          appearance: berries=true
+        berries=true,age=12:
+          appearance: berries=true
+        berries=true,age=13:
+          appearance: berries=true
+        berries=true,age=14:
+          appearance: berries=true
+        berries=true,age=15:
+          appearance: berries=true
+        berries=true,age=16:
+          appearance: berries=true
+        berries=true,age=17:
+          appearance: berries=true
+        berries=true,age=18:
+          appearance: berries=true
+        berries=true,age=19:
+          appearance: berries=true
+        berries=true,age=20:
+          appearance: berries=true
+        berries=true,age=21:
+          appearance: berries=true
+        berries=true,age=22:
+          appearance: berries=true
+        berries=true,age=23:
+          appearance: berries=true
+        berries=true,age=24:
+          appearance: berries=true
+        berries=true,age=25:
+          appearance: berries=true
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                berries: 'true'
+          entries:
+            - type: item
+              item: kaleidoscope_nether:warped_fruit
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:twisting_vines
+  kaleidoscope_nether:twisting_cave_vines_plant:
+    settings:
+      item: kaleidoscope_nether:warped_fruit
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: false
+      tags:
+        - minecraft:climbable
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.weeping_vines.break
+        step: minecraft:block.weeping_vines.step
+        place: minecraft:block.weeping_vines.place
+        hit: minecraft:block.weeping_vines.hit
+        fall: minecraft:block.weeping_vines.fall
+    behaviors:
+      - type: liquid_flowable_block
+      - type: kaleidoscope_nether:twisting_cave_vines_plant
+    states:
+      properties:
+        berries:
+          type: boolean
+          default: false
+      appearances:
+        berries=false:
+          auto_state:
+            type: twisting_vines
+            id: kaleidoscope/hidden_twisting_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/twisting_cave_vines_plant/false
+        berries=true:
+          auto_state:
+            type: twisting_vines
+            id: kaleidoscope/hidden_twisting_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/twisting_cave_vines_plant/true
+      variants:
+        berries=false:
+          appearance: berries=false
+        berries=true:
+          appearance: berries=true
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                berries: 'true'
+          entries:
+            - type: item
+              item: kaleidoscope_nether:warped_fruit
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:twisting_vines
+  kaleidoscope_nether:weeping_cave_vines:
+    settings:
+      item: kaleidoscope_nether:crimson_fruit
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      tags:
+        - minecraft:climbable
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.weeping_vines.break
+        step: minecraft:block.weeping_vines.step
+        place: minecraft:block.weeping_vines.place
+        hit: minecraft:block.weeping_vines.hit
+        fall: minecraft:block.weeping_vines.fall
+    behaviors:
+      - type: liquid_flowable_block
+      - type: kaleidoscope_nether:weeping_cave_vines
+    states:
+      properties:
+        berries:
+          type: boolean
+          default: false
+        age:
+          type: int
+          min: 0
+          max: 25
+          default: 0
+      appearances:
+        berries=false:
+          auto_state:
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/weeping_cave_vines/false
+        berries=true:
+          auto_state:
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/weeping_cave_vines/true
+      variants:
+        berries=false,age=0:
+          appearance: berries=false
+        berries=false,age=1:
+          appearance: berries=false
+        berries=false,age=2:
+          appearance: berries=false
+        berries=false,age=3:
+          appearance: berries=false
+        berries=false,age=4:
+          appearance: berries=false
+        berries=false,age=5:
+          appearance: berries=false
+        berries=false,age=6:
+          appearance: berries=false
+        berries=false,age=7:
+          appearance: berries=false
+        berries=false,age=8:
+          appearance: berries=false
+        berries=false,age=9:
+          appearance: berries=false
+        berries=false,age=10:
+          appearance: berries=false
+        berries=false,age=11:
+          appearance: berries=false
+        berries=false,age=12:
+          appearance: berries=false
+        berries=false,age=13:
+          appearance: berries=false
+        berries=false,age=14:
+          appearance: berries=false
+        berries=false,age=15:
+          appearance: berries=false
+        berries=false,age=16:
+          appearance: berries=false
+        berries=false,age=17:
+          appearance: berries=false
+        berries=false,age=18:
+          appearance: berries=false
+        berries=false,age=19:
+          appearance: berries=false
+        berries=false,age=20:
+          appearance: berries=false
+        berries=false,age=21:
+          appearance: berries=false
+        berries=false,age=22:
+          appearance: berries=false
+        berries=false,age=23:
+          appearance: berries=false
+        berries=false,age=24:
+          appearance: berries=false
+        berries=false,age=25:
+          appearance: berries=false
+        berries=true,age=0:
+          appearance: berries=true
+        berries=true,age=1:
+          appearance: berries=true
+        berries=true,age=2:
+          appearance: berries=true
+        berries=true,age=3:
+          appearance: berries=true
+        berries=true,age=4:
+          appearance: berries=true
+        berries=true,age=5:
+          appearance: berries=true
+        berries=true,age=6:
+          appearance: berries=true
+        berries=true,age=7:
+          appearance: berries=true
+        berries=true,age=8:
+          appearance: berries=true
+        berries=true,age=9:
+          appearance: berries=true
+        berries=true,age=10:
+          appearance: berries=true
+        berries=true,age=11:
+          appearance: berries=true
+        berries=true,age=12:
+          appearance: berries=true
+        berries=true,age=13:
+          appearance: berries=true
+        berries=true,age=14:
+          appearance: berries=true
+        berries=true,age=15:
+          appearance: berries=true
+        berries=true,age=16:
+          appearance: berries=true
+        berries=true,age=17:
+          appearance: berries=true
+        berries=true,age=18:
+          appearance: berries=true
+        berries=true,age=19:
+          appearance: berries=true
+        berries=true,age=20:
+          appearance: berries=true
+        berries=true,age=21:
+          appearance: berries=true
+        berries=true,age=22:
+          appearance: berries=true
+        berries=true,age=23:
+          appearance: berries=true
+        berries=true,age=24:
+          appearance: berries=true
+        berries=true,age=25:
+          appearance: berries=true
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                berries: 'true'
+          entries:
+            - type: item
+              item: kaleidoscope_nether:crimson_fruit
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:weeping_vines
+  kaleidoscope_nether:weeping_cave_vines_plant:
+    settings:
+      item: kaleidoscope_nether:crimson_fruit
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: false
+      tags:
+        - minecraft:climbable
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.weeping_vines.break
+        step: minecraft:block.weeping_vines.step
+        place: minecraft:block.weeping_vines.place
+        hit: minecraft:block.weeping_vines.hit
+        fall: minecraft:block.weeping_vines.fall
+    behaviors:
+      - type: liquid_flowable_block
+      - type: kaleidoscope_nether:weeping_cave_vines_plant
+    states:
+      properties:
+        berries:
+          type: boolean
+          default: false
+      appearances:
+        berries=false:
+          auto_state:
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/weeping_cave_vines_plant/false
+        berries=true:
+          auto_state:
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/fruit_vine/weeping_cave_vines_plant/true
+      variants:
+        berries=false:
+          appearance: berries=false
+        berries=true:
+          appearance: berries=true
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                berries: 'true'
+          entries:
+            - type: item
+              item: kaleidoscope_nether:crimson_fruit
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:weeping_vines

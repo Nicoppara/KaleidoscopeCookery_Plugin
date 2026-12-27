@@ -1,0 +1,176 @@
+furniture:
+  kaleidoscope_tavern:drink_collision:
+    settings:
+      hit_times: 1
+      sounds:
+        hit: minecraft:block.glass.hit
+    behaviors:
+      - type: kaleidoscope_tavern:drink_collision
+    loot:
+      pools: []
+    variants:
+      ground:
+        elements:
+          - type: item_display
+            item: minecraft:paper
+            position: 0,0.5,0
+            copy_data:
+              - minecraft:item_model
+              - minecraft:custom_model_data
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            scale: 0.5
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+          - type: shulker
+            position: 0,0.5,0
+            scale: 0.5
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+  kaleidoscope_tavern:drink_collision_wide:
+    settings:
+      hit_times: 1
+      sounds:
+        hit: minecraft:block.glass.hit
+    behaviors:
+      - type: kaleidoscope_tavern:drink_collision
+    loot:
+      pools: []
+    variants:
+      ground:
+        elements:
+          - type: item_display
+            item: minecraft:paper
+            position: 0,0.5,0
+            copy_data:
+              - minecraft:item_model
+              - minecraft:custom_model_data
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            scale: 0.625
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+          - type: shulker
+            position: 0,0.1875,0
+            scale: 0.625
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+  kaleidoscope_tavern:drink_collision_broad:
+    settings:
+      hit_times: 1
+      sounds:
+        hit: minecraft:block.glass.hit
+    behaviors:
+      - type: kaleidoscope_tavern:drink_collision
+    loot:
+      pools: []
+    variants:
+      ground:
+        elements:
+          - type: item_display
+            item: minecraft:paper
+            position: 0,0.5,0
+            copy_data:
+              - minecraft:item_model
+              - minecraft:custom_model_data
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            scale: 0.75
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+  kaleidoscope_tavern:drink_collision_group:
+    settings:
+      hit_times: 1
+      sounds:
+        hit: minecraft:block.glass.hit
+    behaviors:
+      - type: kaleidoscope_tavern:drink_collision
+    loot:
+      pools: []
+    variants:
+      ground:
+        elements:
+          - type: item_display
+            item: minecraft:paper
+            position: 0,0.5,0
+            copy_data:
+              - minecraft:item_model
+              - minecraft:custom_model_data
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            scale: 0.875
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+  kaleidoscope_tavern:shaker_collision:
+    settings:
+      hit_times: 1
+      sounds:
+        hit: minecraft:block.lantern.hit
+    behaviors:
+      - type: kaleidoscope_tavern:drink_collision
+    loot:
+      pools: []
+    variants:
+      ground:
+        elements:
+          - type: item_display
+            item: show:kaleidoscope_tavern/shaker/idle
+            position: 0,0.5,0
+            copy_data:
+              - minecraft:item_model
+              - minecraft:custom_model_data
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            scale: 0.5
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true
+          - type: shulker
+            position: 0,0.5,0
+            scale: 0.5
+            peek: 0
+            direction: up
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            blocks_building: true
+            invisible: true

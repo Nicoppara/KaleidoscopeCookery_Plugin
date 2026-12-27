@@ -1,0 +1,1557 @@
+recipes:
+  kaleidoscope_tavern:allium_sandwich_board_from_allium:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:allium
+    result:
+      id: kaleidoscope_tavern:allium_sandwich_board
+      count: 1
+  kaleidoscope_tavern:azure_bluet_sandwich_board_from_azure_bluet:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:azure_bluet
+    result:
+      id: kaleidoscope_tavern:azure_bluet_sandwich_board
+      count: 1
+  kaleidoscope_tavern:azure_bluet_sandwich_board_from_lily_of_the_valley:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:lily_of_the_valley
+    result:
+      id: kaleidoscope_tavern:azure_bluet_sandwich_board
+      count: 1
+  kaleidoscope_tavern:azure_bluet_sandwich_board_from_oxeye_daisy:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:oxeye_daisy
+    result:
+      id: kaleidoscope_tavern:azure_bluet_sandwich_board
+      count: 1
+  kaleidoscope_tavern:barrel:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - BBB
+      - BBB
+      - BBB
+    ingredients:
+      B: minecraft:barrel
+    result:
+      id: kaleidoscope_tavern:barrel
+      count: 1
+  kaleidoscope_tavern:bar_cabinet:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - GGG
+      - G G
+      - GGG
+    ingredients:
+      G: kaleidoscope_tavern:grapevine
+    result:
+      id: kaleidoscope_tavern:bar_cabinet
+      count: 1
+  kaleidoscope_tavern:bar_counter:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - NNN
+      - WWW
+      - WWW
+    ingredients:
+      N: minecraft:gold_nugget
+      W:
+        - minecraft:acacia_planks
+        - minecraft:bamboo_planks
+        - minecraft:birch_planks
+        - minecraft:cherry_planks
+        - minecraft:crimson_planks
+        - minecraft:dark_oak_planks
+        - minecraft:jungle_planks
+        - minecraft:mangrove_planks
+        - minecraft:oak_planks
+        - minecraft:pale_oak_planks
+        - minecraft:spruce_planks
+        - minecraft:warped_planks
+    result:
+      id: kaleidoscope_tavern:bar_counter
+      count: 1
+  kaleidoscope_tavern:base_sandwich_board:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - I
+      - S
+    ingredients:
+      I: minecraft:ink_sac
+      S:
+        - minecraft:acacia_slab
+        - minecraft:bamboo_slab
+        - minecraft:birch_slab
+        - minecraft:cherry_slab
+        - minecraft:crimson_slab
+        - minecraft:dark_oak_slab
+        - minecraft:jungle_slab
+        - minecraft:mangrove_slab
+        - minecraft:oak_slab
+        - minecraft:pale_oak_slab
+        - minecraft:spruce_slab
+        - minecraft:warped_slab
+    result:
+      id: kaleidoscope_tavern:base_sandwich_board
+      count: 1
+  kaleidoscope_tavern:bell_pendant_lamp:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - C
+      - C
+      - B
+    ingredients:
+      B: minecraft:bell
+      C: minecraft:iron_chain
+    result:
+      id: kaleidoscope_tavern:bell_pendant_lamp
+      count: 8
+  kaleidoscope_tavern:black_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:black_wool
+    result:
+      id: kaleidoscope_tavern:black_bar_stool
+      count: 1
+  kaleidoscope_tavern:black_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:black_wool
+    result:
+      id: kaleidoscope_tavern:black_sofa
+      count: 1
+  kaleidoscope_tavern:blue_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:blue_wool
+    result:
+      id: kaleidoscope_tavern:blue_bar_stool
+      count: 1
+  kaleidoscope_tavern:blue_pendant_lamp:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - C
+      - C
+      - B
+    ingredients:
+      B: minecraft:soul_lantern
+      C: minecraft:iron_chain
+    result:
+      id: kaleidoscope_tavern:blue_pendant_lamp
+      count: 4
+  kaleidoscope_tavern:blue_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:blue_wool
+    result:
+      id: kaleidoscope_tavern:blue_sofa
+      count: 1
+  kaleidoscope_tavern:brown_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:brown_wool
+    result:
+      id: kaleidoscope_tavern:brown_bar_stool
+      count: 1
+  kaleidoscope_tavern:brown_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:brown_wool
+    result:
+      id: kaleidoscope_tavern:brown_sofa
+      count: 1
+  kaleidoscope_tavern:butterfly_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:pitcher_plant
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:butterfly_incense
+      count: 1
+  kaleidoscope_tavern:catnip_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:allium
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:catnip_incense
+      count: 1
+  kaleidoscope_tavern:cellar_cabinet:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - GGG
+      - GTG
+      - GGG
+    ingredients:
+      G: kaleidoscope_tavern:grapevine
+      T:
+        - minecraft:acacia_trapdoor
+        - minecraft:bamboo_trapdoor
+        - minecraft:birch_trapdoor
+        - minecraft:cherry_trapdoor
+        - minecraft:crimson_trapdoor
+        - minecraft:dark_oak_trapdoor
+        - minecraft:jungle_trapdoor
+        - minecraft:mangrove_trapdoor
+        - minecraft:oak_trapdoor
+        - minecraft:pale_oak_trapdoor
+        - minecraft:spruce_trapdoor
+        - minecraft:warped_trapdoor
+    result:
+      id: kaleidoscope_tavern:cellar_cabinet
+      count: 1
+  kaleidoscope_tavern:chalkboard:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - III
+      - ISI
+      - III
+    ingredients:
+      I: minecraft:ink_sac
+      S:
+        - minecraft:acacia_sign
+        - minecraft:bamboo_sign
+        - minecraft:birch_sign
+        - minecraft:cherry_sign
+        - minecraft:crimson_sign
+        - minecraft:dark_oak_sign
+        - minecraft:jungle_sign
+        - minecraft:mangrove_sign
+        - minecraft:oak_sign
+        - minecraft:pale_oak_sign
+        - minecraft:spruce_sign
+        - minecraft:warped_sign
+    result:
+      id: kaleidoscope_tavern:chalkboard
+      count: 1
+  kaleidoscope_tavern:circular_rack:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - IRI
+      - IRI
+      - IRI
+    ingredients:
+      I: minecraft:iron_ingot
+      R: minecraft:end_rod
+    result:
+      id: kaleidoscope_tavern:circular_rack
+      count: 2
+  kaleidoscope_tavern:cornflower_sandwich_board_from_cornflower:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:cornflower
+    result:
+      id: kaleidoscope_tavern:cornflower_sandwich_board
+      count: 1
+  kaleidoscope_tavern:cr019_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:red_dye
+    result:
+      id: kaleidoscope_tavern:cr019_painting
+      count: 1
+  kaleidoscope_tavern:cyan_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:cyan_wool
+    result:
+      id: kaleidoscope_tavern:cyan_bar_stool
+      count: 1
+  kaleidoscope_tavern:cyan_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:cyan_wool
+    result:
+      id: kaleidoscope_tavern:cyan_sofa
+      count: 1
+  kaleidoscope_tavern:david_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:white_dye
+    result:
+      id: kaleidoscope_tavern:david_painting
+      count: 1
+  kaleidoscope_tavern:empty_bottle:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:glass_bottle
+    result:
+      id: kaleidoscope_tavern:empty_bottle
+      count: 1
+  kaleidoscope_tavern:empty_glassware:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - G G
+      - ' G '
+    ingredients:
+      G: minecraft:glass_pane
+    result:
+      id: kaleidoscope_tavern:empty_glassware
+      count: 1
+  kaleidoscope_tavern:father_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:iron_hoe
+    result:
+      id: kaleidoscope_tavern:father_painting
+      count: 1
+  kaleidoscope_tavern:firefly_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:glowstone_dust
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:firefly_incense
+      count: 1
+  kaleidoscope_tavern:ginkgo_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:yellow_dye
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:ginkgo_incense
+      count: 1
+  kaleidoscope_tavern:girl_with_pearl_earring_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:ender_pearl
+    result:
+      id: kaleidoscope_tavern:girl_with_pearl_earring_painting
+      count: 1
+  kaleidoscope_tavern:glassware_holder:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - NNN
+      - CCC
+      - NNN
+    ingredients:
+      C: minecraft:iron_chain
+      N: minecraft:iron_nugget
+    result:
+      id: kaleidoscope_tavern:glassware_holder
+      count: 1
+  kaleidoscope_tavern:glass_bar_cabinet:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - GGG
+      - GPG
+      - GGG
+    ingredients:
+      G: kaleidoscope_tavern:grapevine
+      P: minecraft:glass_pane
+    result:
+      id: kaleidoscope_tavern:glass_bar_cabinet
+      count: 1
+  kaleidoscope_tavern:grass_sandwich_board_from_grass:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:short_grass
+    result:
+      id: kaleidoscope_tavern:grass_sandwich_board
+      count: 1
+  kaleidoscope_tavern:gray_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:gray_wool
+    result:
+      id: kaleidoscope_tavern:gray_bar_stool
+      count: 1
+  kaleidoscope_tavern:gray_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:gray_wool
+    result:
+      id: kaleidoscope_tavern:gray_sofa
+      count: 1
+  kaleidoscope_tavern:great_wave_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:bamboo_raft
+    result:
+      id: kaleidoscope_tavern:great_wave_painting
+      count: 1
+  kaleidoscope_tavern:green_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:green_wool
+    result:
+      id: kaleidoscope_tavern:green_bar_stool
+      count: 1
+  kaleidoscope_tavern:green_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:green_wool
+    result:
+      id: kaleidoscope_tavern:green_sofa
+      count: 1
+  kaleidoscope_tavern:holder:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - ' C '
+      - ' C '
+      - I I
+    ingredients:
+      C: minecraft:iron_chain
+      I: minecraft:iron_ingot
+    result:
+      id: kaleidoscope_tavern:holder
+      count: 1
+  kaleidoscope_tavern:light_blue_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:light_blue_wool
+    result:
+      id: kaleidoscope_tavern:light_blue_bar_stool
+      count: 1
+  kaleidoscope_tavern:light_blue_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:light_blue_wool
+    result:
+      id: kaleidoscope_tavern:light_blue_sofa
+      count: 1
+  kaleidoscope_tavern:light_gray_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:light_gray_wool
+    result:
+      id: kaleidoscope_tavern:light_gray_bar_stool
+      count: 1
+  kaleidoscope_tavern:light_gray_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:light_gray_wool
+    result:
+      id: kaleidoscope_tavern:light_gray_sofa
+      count: 1
+  kaleidoscope_tavern:lime_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:lime_wool
+    result:
+      id: kaleidoscope_tavern:lime_bar_stool
+      count: 1
+  kaleidoscope_tavern:lime_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:lime_wool
+    result:
+      id: kaleidoscope_tavern:lime_sofa
+      count: 1
+  kaleidoscope_tavern:magenta_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:magenta_wool
+    result:
+      id: kaleidoscope_tavern:magenta_bar_stool
+      count: 1
+  kaleidoscope_tavern:magenta_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:magenta_wool
+    result:
+      id: kaleidoscope_tavern:magenta_sofa
+      count: 1
+  kaleidoscope_tavern:master_marisa_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:purple_dye
+    result:
+      id: kaleidoscope_tavern:master_marisa_painting
+      count: 1
+  kaleidoscope_tavern:mona_lisa_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:diamond
+    result:
+      id: kaleidoscope_tavern:mona_lisa_painting
+      count: 1
+  kaleidoscope_tavern:mondrian_painting:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - ' B '
+      - WFY
+      - ' R '
+    ingredients:
+      B: minecraft:blue_dye
+      F: minecraft:item_frame
+      R: minecraft:red_dye
+      W: minecraft:white_dye
+      Y: minecraft:yellow_dye
+    result:
+      id: kaleidoscope_tavern:mondrian_painting
+      count: 1
+  kaleidoscope_tavern:orange_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:orange_wool
+    result:
+      id: kaleidoscope_tavern:orange_bar_stool
+      count: 1
+  kaleidoscope_tavern:orange_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:orange_wool
+    result:
+      id: kaleidoscope_tavern:orange_sofa
+      count: 1
+  kaleidoscope_tavern:orchid_sandwich_board_from_blue_orchid:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:blue_orchid
+    result:
+      id: kaleidoscope_tavern:orchid_sandwich_board
+      count: 1
+  kaleidoscope_tavern:peony_sandwich_board_from_lilac:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:lilac
+    result:
+      id: kaleidoscope_tavern:peony_sandwich_board
+      count: 1
+  kaleidoscope_tavern:peony_sandwich_board_from_peony:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:peony
+    result:
+      id: kaleidoscope_tavern:peony_sandwich_board
+      count: 1
+  kaleidoscope_tavern:pine_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:spruce_sapling
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:pine_incense
+      count: 1
+  kaleidoscope_tavern:pink_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:pink_wool
+    result:
+      id: kaleidoscope_tavern:pink_bar_stool
+      count: 1
+  kaleidoscope_tavern:pink_petals_sandwich_board_from_pink_petals:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:pink_petals
+    result:
+      id: kaleidoscope_tavern:pink_petals_sandwich_board
+      count: 1
+  kaleidoscope_tavern:pink_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:pink_wool
+    result:
+      id: kaleidoscope_tavern:pink_sofa
+      count: 1
+  kaleidoscope_tavern:pitcher_plant_sandwich_board_from_pitcher_plant:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:pitcher_plant
+    result:
+      id: kaleidoscope_tavern:pitcher_plant_sandwich_board
+      count: 1
+  kaleidoscope_tavern:poppy_sandwich_board_from_poppy:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:poppy
+    result:
+      id: kaleidoscope_tavern:poppy_sandwich_board
+      count: 1
+  kaleidoscope_tavern:poppy_sandwich_board_from_rose_bush:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:rose_bush
+    result:
+      id: kaleidoscope_tavern:poppy_sandwich_board
+      count: 1
+  kaleidoscope_tavern:pressing_tub:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:barrel
+    result:
+      id: kaleidoscope_tavern:pressing_tub
+      count: 2
+  kaleidoscope_tavern:purple_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:purple_wool
+    result:
+      id: kaleidoscope_tavern:purple_bar_stool
+      count: 1
+  kaleidoscope_tavern:purple_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:purple_wool
+    result:
+      id: kaleidoscope_tavern:purple_sofa
+      count: 1
+  kaleidoscope_tavern:red_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:red_wool
+    result:
+      id: kaleidoscope_tavern:red_bar_stool
+      count: 1
+  kaleidoscope_tavern:red_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:red_wool
+    result:
+      id: kaleidoscope_tavern:red_sofa
+      count: 1
+  kaleidoscope_tavern:sakura_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:cherry_sapling
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:sakura_incense
+      count: 1
+  kaleidoscope_tavern:shaker:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - I
+      - B
+    ingredients:
+      B: minecraft:bucket
+      I: minecraft:iron_ingot
+    result:
+      id: kaleidoscope_tavern:shaker
+      count: 1
+  kaleidoscope_tavern:snow_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:snowball
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:snow_incense
+      count: 1
+  kaleidoscope_tavern:son_of_man_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:apple
+    result:
+      id: kaleidoscope_tavern:son_of_man_painting
+      count: 1
+  kaleidoscope_tavern:spore_incense:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - F
+      - C
+      - B
+    ingredients:
+      B: minecraft:glass_bottle
+      C: minecraft:spore_blossom
+      F: minecraft:feather
+    result:
+      id: kaleidoscope_tavern:spore_incense
+      count: 1
+  kaleidoscope_tavern:starry_night_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:echo_shard
+    result:
+      id: kaleidoscope_tavern:starry_night_painting
+      count: 1
+  kaleidoscope_tavern:stepladder:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - 'L  '
+      - 'LL '
+      - LLL
+    ingredients:
+      L: minecraft:ladder
+    result:
+      id: kaleidoscope_tavern:stepladder
+      count: 1
+  kaleidoscope_tavern:string_lights_black:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:black_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_black
+      count: 8
+  kaleidoscope_tavern:string_lights_blue:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:blue_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_blue
+      count: 8
+  kaleidoscope_tavern:string_lights_brown:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:brown_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_brown
+      count: 8
+  kaleidoscope_tavern:string_lights_colorless:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_colorless
+      count: 8
+  kaleidoscope_tavern:string_lights_cyan:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:cyan_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_cyan
+      count: 8
+  kaleidoscope_tavern:string_lights_gray:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:gray_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_gray
+      count: 8
+  kaleidoscope_tavern:string_lights_green:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:green_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_green
+      count: 8
+  kaleidoscope_tavern:string_lights_light_blue:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:light_blue_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_light_blue
+      count: 8
+  kaleidoscope_tavern:string_lights_light_gray:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:light_gray_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_light_gray
+      count: 8
+  kaleidoscope_tavern:string_lights_lime:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:lime_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_lime
+      count: 8
+  kaleidoscope_tavern:string_lights_magenta:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:magenta_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_magenta
+      count: 8
+  kaleidoscope_tavern:string_lights_orange:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:orange_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_orange
+      count: 8
+  kaleidoscope_tavern:string_lights_pink:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:pink_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_pink
+      count: 8
+  kaleidoscope_tavern:string_lights_purple:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:purple_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_purple
+      count: 8
+  kaleidoscope_tavern:string_lights_red:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:red_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_red
+      count: 8
+  kaleidoscope_tavern:string_lights_white:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:white_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_white
+      count: 8
+  kaleidoscope_tavern:string_lights_yellow:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - CCC
+      - LLL
+      - DDD
+    ingredients:
+      C: minecraft:iron_chain
+      D: minecraft:yellow_dye
+      L: minecraft:lantern
+    result:
+      id: kaleidoscope_tavern:string_lights_yellow
+      count: 8
+  kaleidoscope_tavern:sunflower_sandwich_board_from_dandelion:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:dandelion
+    result:
+      id: kaleidoscope_tavern:sunflower_sandwich_board
+      count: 1
+  kaleidoscope_tavern:sunflower_sandwich_board_from_sunflower:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:sunflower
+    result:
+      id: kaleidoscope_tavern:sunflower_sandwich_board
+      count: 1
+  kaleidoscope_tavern:table:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - WWW
+      - ' F '
+      - ' I '
+    ingredients:
+      F:
+        - minecraft:acacia_fence
+        - minecraft:bamboo_fence
+        - minecraft:birch_fence
+        - minecraft:cherry_fence
+        - minecraft:crimson_fence
+        - minecraft:dark_oak_fence
+        - minecraft:jungle_fence
+        - minecraft:mangrove_fence
+        - minecraft:oak_fence
+        - minecraft:pale_oak_fence
+        - minecraft:spruce_fence
+        - minecraft:warped_fence
+      I: minecraft:iron_ingot
+      W:
+        - minecraft:acacia_planks
+        - minecraft:bamboo_planks
+        - minecraft:birch_planks
+        - minecraft:cherry_planks
+        - minecraft:crimson_planks
+        - minecraft:dark_oak_planks
+        - minecraft:jungle_planks
+        - minecraft:mangrove_planks
+        - minecraft:oak_planks
+        - minecraft:pale_oak_planks
+        - minecraft:spruce_planks
+        - minecraft:warped_planks
+    result:
+      id: kaleidoscope_tavern:table
+      count: 1
+  kaleidoscope_tavern:tap:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - L
+      - H
+    ingredients:
+      H: minecraft:hopper
+      L: minecraft:lever
+    result:
+      id: kaleidoscope_tavern:tap
+      count: 1
+  kaleidoscope_tavern:tartaric_acid_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:light_blue_dye
+    result:
+      id: kaleidoscope_tavern:tartaric_acid_painting
+      count: 1
+  kaleidoscope_tavern:tilted_rack:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - 'I  '
+      - 'CI '
+      - C I
+    ingredients:
+      C: minecraft:iron_chain
+      I: minecraft:iron_ingot
+    result:
+      id: kaleidoscope_tavern:tilted_rack
+      count: 3
+  kaleidoscope_tavern:torchflower_sandwich_board_from_torchflower:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:torchflower
+    result:
+      id: kaleidoscope_tavern:torchflower_sandwich_board
+      count: 1
+  kaleidoscope_tavern:trellis:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - G
+      - G
+      - G
+    ingredients:
+      G: kaleidoscope_tavern:grapevine
+    result:
+      id: kaleidoscope_tavern:trellis
+      count: 8
+  kaleidoscope_tavern:tulip_sandwich_board_from_orange_tulip:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:orange_tulip
+    result:
+      id: kaleidoscope_tavern:tulip_sandwich_board
+      count: 1
+  kaleidoscope_tavern:tulip_sandwich_board_from_pink_tulip:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:pink_tulip
+    result:
+      id: kaleidoscope_tavern:tulip_sandwich_board
+      count: 1
+  kaleidoscope_tavern:tulip_sandwich_board_from_red_tulip:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:red_tulip
+    result:
+      id: kaleidoscope_tavern:tulip_sandwich_board
+      count: 1
+  kaleidoscope_tavern:tulip_sandwich_board_from_white_tulip:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:white_tulip
+    result:
+      id: kaleidoscope_tavern:tulip_sandwich_board
+      count: 1
+  kaleidoscope_tavern:unknown_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:yellow_dye
+    result:
+      id: kaleidoscope_tavern:unknown_painting
+      count: 1
+  kaleidoscope_tavern:van_gogh_self_portrait_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:painting
+    result:
+      id: kaleidoscope_tavern:van_gogh_self_portrait_painting
+      count: 1
+  kaleidoscope_tavern:white_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:white_wool
+    result:
+      id: kaleidoscope_tavern:white_bar_stool
+      count: 1
+  kaleidoscope_tavern:white_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:white_wool
+    result:
+      id: kaleidoscope_tavern:white_sofa
+      count: 1
+  kaleidoscope_tavern:wither_rose_sandwich_board_from_wither_rose:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - kaleidoscope_tavern:base_sandwich_board
+      - minecraft:wither_rose
+    result:
+      id: kaleidoscope_tavern:wither_rose_sandwich_board
+      count: 1
+  kaleidoscope_tavern:yellow_bar_stool:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W
+      - C
+      - L
+    ingredients:
+      C: minecraft:iron_chain
+      L: minecraft:iron_ingot
+      W: minecraft:yellow_wool
+    result:
+      id: kaleidoscope_tavern:yellow_bar_stool
+      count: 1
+  kaleidoscope_tavern:yellow_pendant_lamp:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - C
+      - C
+      - B
+    ingredients:
+      B: minecraft:lantern
+      C: minecraft:iron_chain
+    result:
+      id: kaleidoscope_tavern:yellow_pendant_lamp
+      count: 4
+  kaleidoscope_tavern:yellow_sofa:
+    type: shaped
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    pattern:
+      - W W
+      - WWW
+      - L L
+    ingredients:
+      L: minecraft:iron_ingot
+      W: minecraft:yellow_wool
+    result:
+      id: kaleidoscope_tavern:yellow_sofa
+      count: 1
+  kaleidoscope_tavern:ysbb_painting:
+    type: shapeless
+    unlock_on_ingredient_obtained: false
+    unlock_on_join: false
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:lime_dye
+    result:
+      id: kaleidoscope_tavern:ysbb_painting
+      count: 1

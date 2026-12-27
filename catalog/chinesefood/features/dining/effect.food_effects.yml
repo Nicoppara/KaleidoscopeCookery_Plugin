@@ -1,0 +1,8 @@
+kaleidoscopecookery:effects:
+  kaleidoscope_twilight:frozen_bun:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 3600
+        amplifier: 0

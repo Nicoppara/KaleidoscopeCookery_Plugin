@@ -1,0 +1,442 @@
+kaleidoscope_end:effects:
+  kaleidoscope_end:chorus_flower_cake:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:preservation
+        duration: 2400
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:chorus_flower_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:projectile_dodge
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:chorus_flower_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:dream
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:chorus_pasta:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:sulfur
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:chorus_seed_cookie:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:dream
+        duration: 600
+        amplifier: 0
+        probability: 0.5
+  kaleidoscope_end:dark_dragon_egg_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 2400
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 2400
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dark_dragon_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_breath_chorus_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_breath_mixed_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_breath_popping_candy:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:projectile_dodge
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_egg_custard:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_egg_ice_cream:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_head_with_sauce:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dream_berry:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:dream
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:end_caterpillar_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:water_breathing
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:end_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:dream
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:ender_mint_candy:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:mint
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:ender_mint_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:mint
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:fried_dragon_egg:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:resistance
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+  kaleidoscope_end:mint_chorus_mousse:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:mint
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:mint_noodle_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:mint
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:mint_sauce_shulker_meat:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:mint_sauce_shulker_meat_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:optic_nerve_sweet_and_sour_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:night_vision
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:shulker_ice_cream:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:tundra_strider
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:shulker_shell_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:slow_falling
+        duration: 3200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:stir_fried_endermite_meat:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:stir_fried_endermite_meat_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:stuffed_shulker:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:stuffed_void_conch:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:void_erosion
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:void_conch_noodle_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:void_erosion
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:void_mutton_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:void_erosion
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:void_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:void_erosion
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:dragon_souffle:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: -1
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:resistance
+        duration: -1
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: -1
+        amplifier: 1
+        probability: 1.0
+kaleidoscopecookery:effects:
+  kaleidoscope_end:placed/end_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:dream
+        duration: 2000
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/dark_dragon_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/optic_nerve_sweet_and_sour_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:night_vision
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/void_mutton_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_end:void_erosion
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/dragon_head_with_sauce:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/end_caterpillar_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:water_breathing
+        duration: 2400
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/dark_dragon_egg_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 2600
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 2600
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/dragon_egg_custard:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 800
+        amplifier: 0
+        probability: 1.0
+  kaleidoscope_end:placed/dragon_egg_ice_cream:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: minecraft:regeneration
+        duration: 6000
+        amplifier: 1
+        probability: 1.0
+      - effect: kaleidoscope_end:void_erosion
+        duration: 800
+        amplifier: 0
+        probability: 1.0

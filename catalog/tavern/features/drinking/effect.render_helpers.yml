@@ -1,0 +1,10 @@
+blocks:
+  kaleidoscope_tavern:powder_snow_surface:
+    settings:
+      hardness: -1
+      resistance: 3600000
+    state:
+      auto_state: solid
+      model: kaleidoscope_tavern:block/effects/powder_snow_surface
+    loot:
+      pools: []

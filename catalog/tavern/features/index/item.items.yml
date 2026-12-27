@@ -1,0 +1,2147 @@
+items:
+  kaleidoscope_tavern:allium_garden:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>绒球葱花园
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/allium_garden
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:allium_garden
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:barrel:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒桶
+      lore:
+      - <!i><gray>四桶同种液体，最多四槽原料，每槽十六件
+      - <!i><gray>关盖后发酵，龙头取酒时才消耗容器
+    model: kaleidoscope_tavern:item/barrel
+    behavior:
+      type: block_item
+      block: kaleidoscope_tavern:barrel
+  kaleidoscope_tavern:bloody_mary:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>血腥玛丽
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/bloody_mary
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:bloody_mary
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:brandy:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>白兰地
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/brandy
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_purple
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:brandy
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:brass_heart:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>黄铜心脏
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/brass_heart
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:brass_heart
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:carignan:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>佳丽私酿
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/carignan
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_purple
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:carignan
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:champagne:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>香槟
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/champagne
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_purple
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:champagne
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:depth_charge:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>深水炸弹
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/depth_charge
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:depth_charge
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:emerald:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>翡翠
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/emerald
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:emerald
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:empty_bottle:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>空瓶子
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_tavern:item/empty_bottle
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:empty_bottle
+      drinkable: false
+  kaleidoscope_tavern:empty_glassware:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>空酒杯
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_tavern:item/empty_glassware
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:empty_glassware
+      drinkable: false
+  kaleidoscope_tavern:glow_berries_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>发光浆果桶
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.glow_berries_bucket>
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: minecraft:bucket
+        count: 1
+    model: kaleidoscope_tavern:item/glow_berries_bucket
+    settings:
+      craft_remainder: minecraft:bucket
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:glowflower_brew:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>萤花酿
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/glowflower_brew
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_yellow
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:glowflower_brew
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:godfather:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>教父
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/godfather
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:godfather
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:gold_grape:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>黄金葡萄
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 2.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.gold_grape>
+    model: kaleidoscope_tavern:item/gold_grape
+    settings:
+      compost_probability: 0.5
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:gold_grape_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>黄金葡萄桶
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.gold_grape_bucket>
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: minecraft:bucket
+        count: 1
+    model: kaleidoscope_tavern:item/gold_grape_bucket
+    settings:
+      craft_remainder: minecraft:bucket
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:grape:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>葡萄
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 2.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.grape>
+    model: kaleidoscope_tavern:item/grape
+    settings:
+      compost_probability: 0.5
+      tags:
+      - forge:fruits/grapes
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:grape_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>葡萄桶
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.grape_bucket>
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: minecraft:bucket
+        count: 1
+    model: kaleidoscope_tavern:item/grape_bucket
+    settings:
+      craft_remainder: minecraft:bucket
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:grasshopper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>绿色蚱蜢
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/grasshopper
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:grasshopper
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:green_grape:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>青提葡萄
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 2.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.green_grape>
+    model: kaleidoscope_tavern:item/green_grape
+    settings:
+      compost_probability: 0.5
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:green_grape_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>青提葡萄桶
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.green_grape_bucket>
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: minecraft:bucket
+        count: 1
+    model: kaleidoscope_tavern:item/green_grape_bucket
+    settings:
+      craft_remainder: minecraft:bucket
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:honey_wine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>蜂蜜葡萄酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/honey_wine
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_gold
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:honey_wine
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:ice_grape:
+    material: minecraft:apple
+    data:
+      item_name: <!i><white>冰葡萄
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 2.0
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.ice_grape>
+    model: kaleidoscope_tavern:item/ice_grape
+    settings:
+      compost_probability: 0.5
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:ice_grape_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>冰葡萄桶
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.ice_grape_bucket>
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: minecraft:bucket
+        count: 1
+    model: kaleidoscope_tavern:item/ice_grape_bucket
+    settings:
+      craft_remainder: minecraft:bucket
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:ice_wine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>冰葡萄酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/ice_wine
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:ice_wine
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:luminous_bride:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>夜光新娘
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/luminous_bride
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_yellow
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:luminous_bride
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:madame_shexiang:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>奢香夫人
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/madame_shexiang
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_gold
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:madame_shexiang
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:miners_star:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>矿工之星
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/miners_star
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_gold
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:miners_star
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:mojito:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>莫吉托
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/mojito
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:mojito
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:molotov:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>莫洛托夫鸡尾酒
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 3600
+          animation: trident
+          has_consume_particles: false
+          sound: minecraft:intentionally_empty
+      lore:
+      - <!i><gray>对空气按住右键至少0.5秒，松手投掷
+      - <!i><gray>右键方块摆放；被投射物击中会引燃
+    model: kaleidoscope_tavern:item/molotov
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:molotov
+      drinkable: false
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+      - type: run
+        conditions:
+        - type: kaleidoscope_tavern:enabled
+        functions:
+        - type: cancel_event
+    settings:
+      tags:
+      - kaleidoscope_tavern:alcohol
+  kaleidoscope_tavern:mother_snow:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>雪婆婆
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/mother_snow
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:mother_snow
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:mystery_cocktail:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>谜之鸡尾酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/mystery_cocktail
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:mystery_cocktail
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:nether_special:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>下界特调
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/nether_special
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:nether_special
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:plum_wine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>梅酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/plum_wine
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_red
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:plum_wine
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:polaris_sweet_white:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>北极星甜白
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/polaris_sweet_white
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:polaris_sweet_white
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:pressing_tub:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>果盆
+      lore:
+      - <!i><gray>右键放入整组原料，跳踩每次消耗一件压汁
+      - <!i><gray>满1000 mB后用空桶取液；空手取一件，潜行取整组
+      - <!i><dark_gray>侧面放置会倾斜，倾斜时不能踩踏压汁
+    model: kaleidoscope_tavern:item/pressing_tub
+    behavior:
+      type: block_item
+      block: kaleidoscope_tavern:pressing_tub
+  kaleidoscope_tavern:red_queen:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>红皇后
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/red_queen
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_red
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:red_queen
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:riesling_dry_white:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>雷司令干白
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/riesling_dry_white
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_green
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:riesling_dry_white
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:rum:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>朗姆酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/rum
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_white
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:rum
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:sakura_wine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>樱花葡萄酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/sakura_wine
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_purple
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:sakura_wine
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:sauvignon_blanc_dry_white:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>长相思干白
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/sauvignon_blanc_dry_white
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_green
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:sauvignon_blanc_dry_white
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:screwdriver:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>螺丝起子
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/screwdriver
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:screwdriver
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:sculk_special:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>幽匿特调
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/sculk_special
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:sculk_special
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:shaker:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>雪克杯
+      components:
+        minecraft:max_stack_size: 1
+      lore:
+      - <!i><gray>放置装入三份材料（瓶装酒品质至少4/6），空手拿起
+      - <!i><gray>手持右键摇制，松手确定成品；右键已放置空酒杯倒出
+      - <!i><dark_gray>潜行左击空气清空内容，也可按交换副手键
+    model:
+      type: condition
+      property: using_item
+      on_false: kaleidoscope_tavern:item/shaker
+      on_true:
+        type: select
+        property: display_context
+        fallback: kaleidoscope_tavern:item/shaker
+        cases:
+        - when:
+          - firstperson_righthand
+          - firstperson_lefthand
+          model:
+            type: range_dispatch
+            property: use_cycle
+            source: 4.1887902047863905
+            fallback: kaleidoscope_tavern:item/shaker
+            entries:
+            - threshold: 0.0
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_00
+            - threshold: 0.06544984694978735
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_01
+            - threshold: 0.1308996938995747
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_02
+            - threshold: 0.19634954084936207
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_03
+            - threshold: 0.2617993877991494
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_04
+            - threshold: 0.32724923474893675
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_05
+            - threshold: 0.39269908169872414
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_06
+            - threshold: 0.4581489286485115
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_07
+            - threshold: 0.5235987755982988
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_08
+            - threshold: 0.5890486225480862
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_09
+            - threshold: 0.6544984694978735
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_10
+            - threshold: 0.7199483164476609
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_11
+            - threshold: 0.7853981633974483
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_12
+            - threshold: 0.8508480103472356
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_13
+            - threshold: 0.916297857297023
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_14
+            - threshold: 0.9817477042468102
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_15
+            - threshold: 1.0471975511965976
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_16
+            - threshold: 1.112647398146385
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_17
+            - threshold: 1.1780972450961724
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_18
+            - threshold: 1.2435470920459597
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_19
+            - threshold: 1.308996938995747
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_20
+            - threshold: 1.3744467859455345
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_21
+            - threshold: 1.4398966328953218
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_22
+            - threshold: 1.505346479845109
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_23
+            - threshold: 1.5707963267948966
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_24
+            - threshold: 1.6362461737446838
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_25
+            - threshold: 1.7016960206944711
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_26
+            - threshold: 1.7671458676442584
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_27
+            - threshold: 1.832595714594046
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_28
+            - threshold: 1.8980455615438332
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_29
+            - threshold: 1.9634954084936205
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_30
+            - threshold: 2.028945255443408
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_31
+            - threshold: 2.0943951023931953
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_32
+            - threshold: 2.1598449493429825
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_33
+            - threshold: 2.22529479629277
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_34
+            - threshold: 2.290744643242557
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_35
+            - threshold: 2.356194490192345
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_36
+            - threshold: 2.421644337142132
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_37
+            - threshold: 2.4870941840919194
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_38
+            - threshold: 2.5525440310417067
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_39
+            - threshold: 2.617993877991494
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_40
+            - threshold: 2.6834437249412812
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_41
+            - threshold: 2.748893571891069
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_42
+            - threshold: 2.8143434188408563
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_43
+            - threshold: 2.8797932657906435
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_44
+            - threshold: 2.945243112740431
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_45
+            - threshold: 3.010692959690218
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_46
+            - threshold: 3.0761428066400054
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_47
+            - threshold: 3.141592653589793
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_48
+            - threshold: 3.2070425005395804
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_49
+            - threshold: 3.2724923474893677
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_50
+            - threshold: 3.337942194439155
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_51
+            - threshold: 3.4033920413889422
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_52
+            - threshold: 3.4688418883387295
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_53
+            - threshold: 3.534291735288517
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_54
+            - threshold: 3.5997415822383045
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_55
+            - threshold: 3.665191429188092
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_56
+            - threshold: 3.730641276137879
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_57
+            - threshold: 3.7960911230876664
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_58
+            - threshold: 3.8615409700374537
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_59
+            - threshold: 3.926990816987241
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_60
+            - threshold: 3.9924406639370287
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_61
+            - threshold: 4.057890510886816
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_62
+            - threshold: 4.123340357836603
+              model: kaleidoscope_tavern:item/ported/shaker_hand/frame_63
+    behavior:
+      type: kaleidoscope_tavern:shaker
+      block: kaleidoscope_tavern:shaker
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+      - type: run
+        conditions:
+        - type: kaleidoscope_tavern:enabled
+        functions:
+        - type: cancel_event
+  kaleidoscope_tavern:sherry:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>雪莉
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/sherry
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_blue
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:sherry
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:signature_cocktail:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>特调鸡尾酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model:
+      type: model
+      model: kaleidoscope_tavern:item/signature_cocktail
+      tints:
+      - type: constant
+        value: 16777215
+      - type: custom_model_data
+        index: 0
+        default: 5592575
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:signature_cocktail
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:sunset_glow:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>落日余晖
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/sunset_glow
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_gold
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:sunset_glow
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:sweet_berries_bucket:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>甜浆果桶
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.sweet_berries_bucket>
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: minecraft:bucket
+        count: 1
+    model: kaleidoscope_tavern:item/sweet_berries_bucket
+    settings:
+      craft_remainder: minecraft:bucket
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:sweet_berry_wine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>甜浆果酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/sweet_berry_wine
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_red
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:sweet_berry_wine
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:tap:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>龙头
+      lore:
+      - <!i><gray>装在酒桶第二层正面中央，与酒桶朝向一致
+      - <!i><gray>右键开关；打开后持续等待来源和下方容器
+      - <!i><gray>每次滴液灌装约1.5秒，没有容器不消耗液体
+      - <!i><gray>下方先放空瓶或炼药锅；酒桶也支持投入空瓶
+      - <!i><gray>背后的水炼药锅或含水方块可作为水源
+    model: kaleidoscope_tavern:item/tap
+    behavior:
+      type: block_item
+      block: kaleidoscope_tavern:tap
+  kaleidoscope_tavern:vinegar:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>醋
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/vinegar
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:vinegar
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:vodka:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>伏特加
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/vodka
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_white
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:vodka
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:watermelon_juice:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>西瓜汁
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/watermelon_juice
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:watermelon_juice
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:whiskey:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>威士忌
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/whiskey
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_white
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:whiskey
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:white_lady:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>白色佳人
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_glassware
+    model: kaleidoscope_tavern:item/white_lady
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:white_lady
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  kaleidoscope_tavern:wine:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>葡萄酒
+      components:
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+          has_consume_particles: false
+        minecraft:max_stack_size: 16
+      use_remainder:
+        id: kaleidoscope_tavern:empty_bottle
+    model: kaleidoscope_tavern:item/wine
+    settings:
+      craft_remainder: kaleidoscope_tavern:empty_bottle
+      tags:
+      - kaleidoscope_tavern:alcohol
+      - kaleidoscope_tavern:cocktail_ingredient_light_purple
+    behavior:
+      type: kaleidoscope_tavern:drink
+      block: kaleidoscope_tavern:wine
+      drinkable: true
+    events:
+    - 'on': consume
+      functions:
+      - type: cancel_event
+        conditions:
+        - type: '!kaleidoscope_tavern:enabled'
+  show:kaleidoscope_tavern/molotov_carrier:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/ported/molotov_carrier
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/tap/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/open
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/tap/close:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tap/close
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/barrel_closed:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/close_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -1
+        - 0
+        - 3.4375
+        - 0
+        - 0
+        - 1
+        - 0.0
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - -1.0625
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 2.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - -1.0625
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_2
+        transformation:
+        - -1.75
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -1.75
+        - 0
+        - 1.25
+        - 0
+        - 0
+        - 1.75
+        - -1.375
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_3
+        transformation:
+        - -1.75
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -1.75
+        - 0
+        - 1.25
+        - 0
+        - 0
+        - 1.75
+        - 0.5
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_4
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - 0.9375
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_5
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 2.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - 0.9375
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_6
+        transformation:
+        - -3.0
+        - 0
+        - 0
+        - 2.0
+        - 0
+        - -3.0
+        - 0
+        - 3.25
+        - 0
+        - 0
+        - 3.0
+        - -1.0
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/interior
+        transformation:
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+        - 0
+        - 2
+        - 0
+        - 0
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/barrel_open:
+    material: minecraft:paper
+    model:
+      type: composite
+      models:
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/close_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 1.0
+        - 0
+        - -0.25881904510252074
+        - 0.9659258262890683
+        - 3.113233332232353
+        - 0
+        - 0.9659258262890683
+        - 0.25881904510252074
+        - -0.4225925490014673
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_0
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - -1.0625
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_1
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 2.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - -1.0625
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_2
+        transformation:
+        - -1.75
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -1.75
+        - 0
+        - 1.25
+        - 0
+        - 0
+        - 1.75
+        - -1.375
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_3
+        transformation:
+        - -1.75
+        - 0
+        - 0
+        - 1.375
+        - 0
+        - -1.75
+        - 0
+        - 1.25
+        - 0
+        - 0
+        - 1.75
+        - 0.5
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_4
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 0.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - 0.9375
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_5
+        transformation:
+        - -1
+        - 0
+        - 0
+        - 2.0
+        - 0
+        - -1
+        - 0
+        - 0.75
+        - 0
+        - 0
+        - 1
+        - 0.9375
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/body_6
+        transformation:
+        - -3.0
+        - 0
+        - 0
+        - 2.0
+        - 0
+        - -3.0
+        - 0
+        - 3.25
+        - 0
+        - 0
+        - 3.0
+        - -1.0
+        - 0
+        - 0
+        - 0
+        - 1
+      - type: model
+        model: kaleidoscope_tavern:item/ported/barrel/interior
+        transformation:
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+        - 0
+        - 2
+        - 0
+        - 0
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/pressing_tub/flat:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/pressing_tub
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/pressing_tub/tilted:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/brew/tilt_pressing_tub
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:trellis:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>藤架
+      lore:
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.trellis.1>
+      - <!i><gray><lang:tooltip.kaleidoscope_tavern.trellis.2>
+    model: kaleidoscope_tavern:item/trellis
+    behavior:
+      type: block_item
+      block: kaleidoscope_tavern:grapevine_trellis
+  show:kaleidoscope_tavern/plant/grapevine_trellis/cross_east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/cross_east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/cross_north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/cross_north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/cross_up_down:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/cross_up_down
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/single_stage0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage0
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/six_direction:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/six_direction
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/single_stage1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/single_stage2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage2
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/grapevine_trellis/single_stage3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage3
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/cross_east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/cross_east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/cross_north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/cross_north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/cross_up_down:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/cross_up_down
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/single_stage0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage0
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/six_direction:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/six_direction
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/single_stage1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/single_stage2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage2
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/ice_grapevine_trellis/single_stage3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage3
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/cross_east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/cross_east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/cross_north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/cross_north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/cross_up_down:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/cross_up_down
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/single_stage0:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage0
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/six_direction:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/six_direction
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/single_stage1:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage1
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/single_stage2:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage2
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/gold_grapevine_trellis/single_stage3:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage3
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/cross_east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/cross_east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/cross_north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/cross_north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/cross_up_down:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/cross_up_down
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/east_west:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/east_west
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/north_south:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/north_south
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/single:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/single
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/plant/trellis/six_direction:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/plant/trellis/six_direction
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）

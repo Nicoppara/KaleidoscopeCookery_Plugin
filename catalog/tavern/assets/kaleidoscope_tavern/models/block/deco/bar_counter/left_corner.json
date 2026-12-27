@@ -1,0 +1,109 @@
+{
+  "format_version": "1.21.6",
+  "credit": "Made with Blockbench",
+  "texture_size": [
+    64,
+    32
+  ],
+  "textures": {
+    "texture": "kaleidoscope_tavern:block/deco/bar_counter",
+    "particle": "kaleidoscope_tavern:block/deco/bar_counter"
+  },
+  "elements": [
+    {
+      "name": "left_corner",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "color": 5,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            0,
+            8
+          ],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            0,
+            8
+          ],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            0,
+            8
+          ],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            0,
+            8
+          ],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            12,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            4,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#texture"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "left_corner",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "color": 5,
+      "children": [
+        0
+      ]
+    }
+  ]
+}

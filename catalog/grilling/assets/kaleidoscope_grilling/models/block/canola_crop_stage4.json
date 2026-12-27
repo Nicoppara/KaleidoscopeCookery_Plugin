@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_grilling:block/tall_crop",
+  "render_type": "cutout",
+  "textures": {
+    "crop": "kaleidoscope_grilling:block/crop/canola/stage4"
+  }
+}

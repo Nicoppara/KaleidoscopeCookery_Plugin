@@ -1,0 +1,25 @@
+kaleidoscope_tavern:cocktail_ingredients:
+  kaleidoscope_tavern:brandy: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:carignan: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:champagne: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:glowflower_brew: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:honey_wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:ice_wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:luminous_bride: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:madame_shexiang: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:miners_star: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:mother_snow: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:plum_wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:polaris_sweet_white: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:red_queen: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:riesling_dry_white: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:rum: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:sakura_wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:sauvignon_blanc_dry_white: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:sherry: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:sunset_glow: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:sweet_berry_wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:vodka: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:whiskey: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  kaleidoscope_tavern:wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
+  minecraft:potion: {container: minecraft:glass_bottle, metadata_only: true}

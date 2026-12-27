@@ -1,0 +1,77 @@
+# Each serving coats one skewer. Only coated skewers can be placed.
+stock_flex_foods:
+  kaleidoscopecookery:sugar_syrup:
+    result: kaleidoscopecookery:sugar_syrup
+    liquid:
+    - minecraft:water_bucket
+    perfect:
+      minecraft:sugar: 1
+    use_seasonings: false
+    use_equivalent_foods: false
+    allow_extra_ingredients: false
+    cooking_time: 300
+recipes:
+  kaleidoscopecookery:glow_berry_skewer:
+    type: shaped
+    category: misc
+    pattern:
+    - F
+    - F
+    - S
+    ingredients:
+      F: minecraft:glow_berries
+      S: minecraft:stick
+    result:
+      id: kaleidoscopecookery:glow_berry_skewer
+      count: 1
+  kaleidoscopecookery:sweet_berry_skewer:
+    type: shaped
+    category: misc
+    pattern:
+    - F
+    - F
+    - S
+    ingredients:
+      F: minecraft:sweet_berries
+      S: minecraft:stick
+    result:
+      id: kaleidoscopecookery:sweet_berry_skewer
+      count: 1
+  kaleidoscopecookery:chorus_fruit_skewer:
+    type: shaped
+    category: misc
+    pattern:
+    - F
+    - F
+    - S
+    ingredients:
+      F: minecraft:chorus_fruit
+      S: minecraft:stick
+    result:
+      id: kaleidoscopecookery:chorus_fruit_skewer
+      count: 1
+  kaleidoscopecookery:apple_skewer:
+    type: shaped
+    category: misc
+    pattern:
+    - F
+    - F
+    - S
+    ingredients:
+      F: minecraft:apple
+      S: minecraft:stick
+    result:
+      id: kaleidoscopecookery:apple_skewer
+      count: 1
+  kaleidoscopecookery:caterpillar_skewer:
+    type: shaped
+    category: misc
+    pattern:
+    - F
+    - S
+    ingredients:
+      F: kaleidoscopecookery:caterpillar
+      S: minecraft:stick
+    result:
+      id: kaleidoscopecookery:caterpillar_skewer
+      count: 1

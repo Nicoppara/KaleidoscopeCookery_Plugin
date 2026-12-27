@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": "Kaleidoscope World Liquor: native registry content",
+    "pack_format": 48,
+    "supported_formats": [48, 121],
+    "min_format": [48, 0],
+    "max_format": [121, 0]
+  }
+}

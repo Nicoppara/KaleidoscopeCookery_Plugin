@@ -1,0 +1,70 @@
+# 按不同食材种类匹配，品质比例由原始配方 ID 和世界种子决定。
+source_proportional_foods:
+  kaleidoscope_grilling:flex_pot/braised_chicken_wings:
+    cook: pot
+    result: kaleidoscope_grilling:braised_chicken_wings
+    count: 1
+    ingredients:
+    - '#kaleidoscope_grilling:ingredients/chicken_wings|kaleidoscope_grilling:chicken_wing'
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_grilling:flex_pot/green_pepper_squid_tentacles:
+    cook: pot
+    result: kaleidoscope_grilling:green_pepper_squid_tentacles
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:green_chili
+    - '#kaleidoscope_grilling:ingredients/squid_tentacles|kaleidoscope_grilling:squid_tentacle'
+    - '#kaleidoscope_grilling:ingredients/onions|kaleidoscope_grilling:onion'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_grilling:flex_pot/houttuynia_stir_fried_pork:
+    cook: pot
+    result: kaleidoscope_grilling:houttuynia_stir_fried_pork
+    count: 1
+    ingredients:
+    - '#kaleidoscope_grilling:ingredients/houttuynia|kaleidoscope_grilling:houttuynia'
+    - minecraft:porkchop
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_grilling:flex_stockpot/potato_beef_stew:
+    cook: stockpot
+    result: kaleidoscope_grilling:potato_beef_stew
+    count: 1
+    ingredients:
+    - '#kaleidoscope_grilling:ingredients/beef_chunks|kaleidoscope_grilling:beef_chunks'
+    - minecraft:potato
+    - '#kaleidoscope_grilling:ingredients/carrot_dice|kaleidoscope_grilling:carrot_dice'
+    - '#kaleidoscope_grilling:ingredients/onions|kaleidoscope_grilling:onion'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_grilling:flex_stockpot/red_sweet_potato_porridge:
+    cook: stockpot
+    result: kaleidoscope_grilling:red_sweet_potato_porridge
+    count: 1
+    ingredients:
+    - '#kaleidoscope_grilling:ingredients/sweet_potatoes|kaleidoscope_grilling:sweet_potato'
+    - kaleidoscopecookery:rice
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscope_grilling:flex_stockpot/sour_spicy_noodles:
+    cook: stockpot
+    result: kaleidoscope_grilling:sour_spicy_noodles
+    count: 1
+    ingredients:
+    - kaleidoscope_tavern:vinegar
+    - kaleidoscopecookery:red_chili
+    - kaleidoscope_grilling:raw_sweet_potato_sheet
+    - '#kaleidoscope_grilling:ingredients/leafy_greens|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket

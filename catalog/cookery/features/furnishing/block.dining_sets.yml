@@ -1,0 +1,308 @@
+items:
+  kaleidoscopecookery:long_bench:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>长板凳
+    model: kaleidoscopecookery:item/long_bench
+    behavior:
+      type: block_item
+      block: kaleidoscopecookery:long_bench
+    settings:
+      $$<26.3:
+        fuel_time: 300
+  kaleidoscopecookery:eight_immortals_table:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>八仙桌
+    model: kaleidoscopecookery:item/eight_immortals_table
+    behavior:
+      type: block_item
+      block: kaleidoscopecookery:eight_immortals_table
+    settings:
+      $$<26.3:
+        fuel_time: 1200
+blocks:
+  kaleidoscopecookery:long_bench:
+    settings:
+      item: kaleidoscopecookery:long_bench
+      hardness: 2
+      resistance: 3
+      push_reaction: block
+      can_occlude: false
+      is_suffocating: false
+      is_redstone_conductor: false
+      is_view_blocking: false
+      light_block: 0
+      tags: [minecraft:mineable/axe]
+    behavior:
+      type: kaleidoscopecookery:long_bench
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        position:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        facing=north,position=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_0
+        facing=north,position=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_1
+        facing=north,position=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_2
+        facing=north,position=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_3
+        facing=east,position=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_0
+            y: 90
+        facing=east,position=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_1
+            y: 90
+        facing=east,position=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_2
+            y: 90
+        facing=east,position=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_3
+            y: 90
+        facing=south,position=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_0
+            y: 180
+        facing=south,position=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_3
+            y: 180
+        facing=south,position=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_2
+            y: 180
+        facing=south,position=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_1
+            y: 180
+        facing=west,position=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_0
+            y: 270
+        facing=west,position=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_3
+            y: 270
+        facing=west,position=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_2
+            y: 270
+        facing=west,position=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/long_bench_1
+            y: 270
+      variants:
+        facing=north,position=0:
+          appearance: facing=north,position=0
+        facing=north,position=1:
+          appearance: facing=north,position=1
+        facing=north,position=2:
+          appearance: facing=north,position=2
+        facing=north,position=3:
+          appearance: facing=north,position=3
+        facing=east,position=0:
+          appearance: facing=east,position=0
+        facing=east,position=1:
+          appearance: facing=east,position=1
+        facing=east,position=2:
+          appearance: facing=east,position=2
+        facing=east,position=3:
+          appearance: facing=east,position=3
+        facing=south,position=0:
+          appearance: facing=south,position=0
+        facing=south,position=1:
+          appearance: facing=south,position=1
+        facing=south,position=2:
+          appearance: facing=south,position=2
+        facing=south,position=3:
+          appearance: facing=south,position=3
+        facing=west,position=0:
+          appearance: facing=west,position=0
+        facing=west,position=1:
+          appearance: facing=west,position=1
+        facing=west,position=2:
+          appearance: facing=west,position=2
+        facing=west,position=3:
+          appearance: facing=west,position=3
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscopecookery:long_bench
+  kaleidoscopecookery:eight_immortals_table:
+    settings:
+      item: kaleidoscopecookery:eight_immortals_table
+      hardness: 2
+      resistance: 3
+      push_reaction: block
+      can_occlude: false
+      is_suffocating: false
+      is_redstone_conductor: false
+      is_view_blocking: false
+      light_block: 0
+      tags: [minecraft:mineable/axe]
+    behavior:
+      type: kaleidoscopecookery:eight_immortals_table
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        corner:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        facing=north,corner=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_0
+        facing=north,corner=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_1
+        facing=north,corner=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_2
+        facing=north,corner=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_3
+        facing=east,corner=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_0
+            y: 90
+        facing=east,corner=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_1
+            y: 90
+        facing=east,corner=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_2
+            y: 90
+        facing=east,corner=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_3
+            y: 90
+        facing=south,corner=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_0
+            y: 180
+        facing=south,corner=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_1
+            y: 180
+        facing=south,corner=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_2
+            y: 180
+        facing=south,corner=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_3
+            y: 180
+        facing=west,corner=0:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_0
+            y: 270
+        facing=west,corner=1:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_1
+            y: 270
+        facing=west,corner=2:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_2
+            y: 270
+        facing=west,corner=3:
+          auto_state: solid
+          model:
+            path: kaleidoscopecookery:block/eight_immortals_table_3
+            y: 270
+      variants:
+        facing=north,corner=0:
+          appearance: facing=north,corner=0
+        facing=north,corner=1:
+          appearance: facing=north,corner=1
+        facing=north,corner=2:
+          appearance: facing=north,corner=2
+        facing=north,corner=3:
+          appearance: facing=north,corner=3
+        facing=east,corner=0:
+          appearance: facing=east,corner=0
+        facing=east,corner=1:
+          appearance: facing=east,corner=1
+        facing=east,corner=2:
+          appearance: facing=east,corner=2
+        facing=east,corner=3:
+          appearance: facing=east,corner=3
+        facing=south,corner=0:
+          appearance: facing=south,corner=0
+        facing=south,corner=1:
+          appearance: facing=south,corner=1
+        facing=south,corner=2:
+          appearance: facing=south,corner=2
+        facing=south,corner=3:
+          appearance: facing=south,corner=3
+        facing=west,corner=0:
+          appearance: facing=west,corner=0
+        facing=west,corner=1:
+          appearance: facing=west,corner=1
+        facing=west,corner=2:
+          appearance: facing=west,corner=2
+        facing=west,corner=3:
+          appearance: facing=west,corner=3
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscopecookery:eight_immortals_table

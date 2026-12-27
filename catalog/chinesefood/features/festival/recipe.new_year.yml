@@ -1,0 +1,890 @@
+items:
+  kaleidoscope_chinesefood:firecracker:
+    material: minecraft:paper
+    texture: kaleidoscope_chinesefood:item/firecracker
+    data:
+      item_name: <!i><white>鞭炮
+      lore:
+      - <dark_gray><i>可直接扔出，或潜行放置后点燃
+    behavior:
+      type: kaleidoscope_chinesefood:festival_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_chinesefood:firecracker
+          hit_times: 1
+        variants:
+          ground:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/firecracker
+              display_transform: NONE
+              position: 0,0.5,0
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.25
+              height: 0.5
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_chinesefood:festival
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: kaleidoscope_chinesefood:festival_drop
+              item: kaleidoscope_chinesefood:firecracker
+  kaleidoscope_chinesefood:fu_character:
+    material: minecraft:paper
+    texture: kaleidoscope_chinesefood:item/fu_character
+    data:
+      item_name: <!i><white>福字
+      lore:
+      - <dark_gray><i>可贴于墙面、门及活版门
+    behavior:
+      type: kaleidoscope_chinesefood:festival_item
+      rules:
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_chinesefood:fu_character
+          hit_times: 1
+        variants:
+          wall:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/fu_character
+              display_transform: NONE
+              position: 0,0,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+          back:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/fu_character
+              display_transform: NONE
+              position: 0,0,-0.811
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+          left:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/fu_character
+              display_transform: NONE
+              position: 0.309,0,-0.5
+              rotation: 0,0.707107,0,0.707107
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+          right:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/fu_character
+              display_transform: NONE
+              position: -0.309,0,-0.5
+              rotation: 0,0.707107,0,0.707107
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+          top:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/fu_character
+              display_transform: NONE
+              position: 0,0.309,-0.5
+              rotation: 0.707107,0,0,0.707107
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+          bottom:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/fu_character
+              display_transform: NONE
+              position: 0,-0.309,-0.5
+              rotation: 0.707107,0,0,0.707107
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.5,0.125
+              width: 0.248
+              height: 1
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_chinesefood:festival
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: kaleidoscope_chinesefood:festival_drop
+              item: kaleidoscope_chinesefood:fu_character
+  kaleidoscope_chinesefood:horizontal_scroll:
+    material: minecraft:paper
+    texture: kaleidoscope_chinesefood:item/horizontal_scroll
+    data:
+      item_name: <!i><white>横批
+      lore:
+      - <dark_gray><i>可横向拼接至多三格，点击编辑文字
+    behavior:
+      type: kaleidoscope_chinesefood:festival_item
+      rules:
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_chinesefood:horizontal_scroll
+          hit_times: 1
+        variants:
+          wall:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_single
+              display_transform: NONE
+              position: 0,0,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+          wall_0_1:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_left
+              display_transform: NONE
+              position: 0,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_right
+              display_transform: NONE
+              position: -1,0,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+          wall_1_0:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_left
+              display_transform: NONE
+              position: 1,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_right
+              display_transform: NONE
+              position: 0,0,0.009
+            hitboxes:
+            - type: interaction
+              position: 0.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+          wall_0_2:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_left
+              display_transform: NONE
+              position: 0,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_middle
+              display_transform: NONE
+              position: -1,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_right
+              display_transform: NONE
+              position: -2,0,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -2.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -2.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+          wall_1_1:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_left
+              display_transform: NONE
+              position: 1,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_middle
+              display_transform: NONE
+              position: 0,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_right
+              display_transform: NONE
+              position: -1,0,0.009
+            hitboxes:
+            - type: interaction
+              position: 0.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -1.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+          wall_2_0:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_left
+              display_transform: NONE
+              position: 2,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_middle
+              display_transform: NONE
+              position: 1,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/horizontal_banner_right
+              display_transform: NONE
+              position: 0,0,0.009
+            hitboxes:
+            - type: interaction
+              position: 1.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 2.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 2.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.625,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.875,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 1.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.375,-0.375,0.125
+              width: 0.248
+              height: 0.5
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_chinesefood:festival
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: kaleidoscope_chinesefood:festival_drop
+              item: kaleidoscope_chinesefood:horizontal_scroll
+  kaleidoscope_chinesefood:couplet:
+    material: minecraft:paper
+    texture: kaleidoscope_chinesefood:item/couplet
+    data:
+      item_name: <!i><white>对联
+      lore:
+      - <dark_gray><i>可竖向拼接至多三格，点击编辑文字
+    behavior:
+      type: kaleidoscope_chinesefood:festival_item
+      rules:
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_chinesefood:couplet
+          hit_times: 1
+        variants:
+          wall:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_lower
+              display_transform: NONE
+              position: 0,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_upper
+              display_transform: NONE
+              position: 0,1,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.125,-0.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,0.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,0.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+          wall_0_2:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_lower
+              display_transform: NONE
+              position: 0,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_middle
+              display_transform: NONE
+              position: 0,1,0.009
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_upper
+              display_transform: NONE
+              position: 0,2,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.125,-0.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,0.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,0.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,1.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,1.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+          wall_1_1:
+            elements:
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_lower
+              display_transform: NONE
+              position: 0,-1,0.009
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_middle
+              display_transform: NONE
+              position: 0,0,0.009
+            - item: show:kaleidoscope_chinesefood/festival/couplet_block_upper
+              display_transform: NONE
+              position: 0,1,0.009
+            hitboxes:
+            - type: interaction
+              position: -0.125,-1.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-1.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,-0.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,-0.496,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: -0.125,0.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+            - type: interaction
+              position: 0.125,0.504,0.125
+              width: 0.248
+              height: 0.992
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_chinesefood:festival
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: kaleidoscope_chinesefood:festival_drop
+              item: kaleidoscope_chinesefood:couplet
+  show:kaleidoscope_chinesefood/festival/firecracker:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/firecracker
+  show:kaleidoscope_chinesefood/festival/fu_character:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/fu_character
+  show:kaleidoscope_chinesefood/festival/horizontal_banner_single:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/horizontal_banner_single
+  show:kaleidoscope_chinesefood/festival/horizontal_banner_left:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/horizontal_banner_left
+  show:kaleidoscope_chinesefood/festival/horizontal_banner_right:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/horizontal_banner_right
+  show:kaleidoscope_chinesefood/festival/horizontal_banner_middle:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/horizontal_banner_middle
+  show:kaleidoscope_chinesefood/festival/couplet_block_lower:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/couplet_block_lower
+  show:kaleidoscope_chinesefood/festival/couplet_block_upper:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/couplet_block_upper
+  show:kaleidoscope_chinesefood/festival/couplet_block_middle:
+    material: minecraft:paper
+    model: kaleidoscope_chinesefood:block/festival/couplet_block_middle
+recipes:
+  kaleidoscope_chinesefood:firecracker:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:paper
+    - minecraft:gunpowder
+    - minecraft:red_dye
+    result:
+      id: kaleidoscope_chinesefood:firecracker
+      count: 8
+  kaleidoscope_chinesefood:fu_character:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:paper
+    - minecraft:red_dye
+    - minecraft:black_dye
+    result:
+      id: kaleidoscope_chinesefood:fu_character
+      count: 1
+  kaleidoscope_chinesefood:horizontal_scroll:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:paper
+    - minecraft:red_dye
+    result:
+      id: kaleidoscope_chinesefood:horizontal_scroll
+      count: 1
+  kaleidoscope_chinesefood:couplet:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:paper
+    - minecraft:paper
+    - minecraft:red_dye
+    result:
+      id: kaleidoscope_chinesefood:couplet
+      count: 1

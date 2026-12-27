@@ -1,0 +1,77 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "skin": "kaleidoscope_tavern:block/mixology/shaker",
+    "particle": "kaleidoscope_tavern:block/mixology/shaker"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        6.0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        10.0,
+        11.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.25,
+            8.5,
+            5.75,
+            9.5
+          ],
+          "texture": "#skin"
+        },
+        "north": {
+          "uv": [
+            8.75,
+            8.5,
+            7.25,
+            9.5
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            10.25,
+            8.5,
+            8.75,
+            9.5
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            11.75,
+            8.5,
+            10.25,
+            9.5
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            7.25,
+            7.0,
+            8.75,
+            8.5
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            8.75,
+            8.5,
+            10.25,
+            7.0
+          ],
+          "texture": "#skin"
+        }
+      }
+    }
+  ]
+}

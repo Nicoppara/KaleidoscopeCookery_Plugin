@@ -1,0 +1,5995 @@
+templates:
+  kaleidoscope_grilling:shared/skewer/tints_01:
+    - type: custom_model_data
+      index: 0
+      default: 12086085
+    - type: custom_model_data
+      index: 2
+      default: 12086085
+    - type: custom_model_data
+      index: 3
+      default: 12086085
+    - type: custom_model_data
+      index: 12
+      default: 12086085
+    - type: custom_model_data
+      index: 14
+      default: 12086085
+    - type: custom_model_data
+      index: 15
+      default: 12086085
+    - type: custom_model_data
+      index: 16
+      default: 12086085
+    - type: custom_model_data
+      index: 18
+      default: 12086085
+    - type: custom_model_data
+      index: 19
+      default: 12086085
+    - type: custom_model_data
+      index: 28
+      default: 12086085
+    - type: custom_model_data
+      index: 30
+      default: 12086085
+    - type: custom_model_data
+      index: 31
+      default: 12086085
+    - type: custom_model_data
+      index: 32
+      default: 12086085
+    - type: custom_model_data
+      index: 34
+      default: 12086085
+    - type: custom_model_data
+      index: 35
+      default: 12086085
+    - type: custom_model_data
+      index: 44
+      default: 12086085
+    - type: custom_model_data
+      index: 46
+      default: 12086085
+    - type: custom_model_data
+      index: 47
+      default: 12086085
+    - type: custom_model_data
+      index: 48
+      default: 12086085
+    - type: custom_model_data
+      index: 50
+      default: 12086085
+    - type: custom_model_data
+      index: 51
+      default: 12086085
+    - type: custom_model_data
+      index: 60
+      default: 12086085
+    - type: custom_model_data
+      index: 62
+      default: 12086085
+    - type: custom_model_data
+      index: 63
+      default: 12086085
+    - type: custom_model_data
+      index: 64
+      default: 12086085
+    - type: custom_model_data
+      index: 67
+      default: 12086085
+    - type: custom_model_data
+      index: 76
+      default: 12086085
+    - type: custom_model_data
+      index: 79
+      default: 12086085
+    - type: custom_model_data
+      index: 80
+      default: 12086085
+    - type: custom_model_data
+      index: 83
+      default: 12086085
+    - type: custom_model_data
+      index: 92
+      default: 12086085
+    - type: custom_model_data
+      index: 95
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_02:
+    - type: custom_model_data
+      index: 0
+      default: 12086085
+    - type: custom_model_data
+      index: 2
+      default: 12086085
+    - type: custom_model_data
+      index: 3
+      default: 12086085
+    - type: custom_model_data
+      index: 8
+      default: 12086085
+    - type: custom_model_data
+      index: 10
+      default: 12086085
+    - type: custom_model_data
+      index: 11
+      default: 12086085
+    - type: custom_model_data
+      index: 12
+      default: 12086085
+    - type: custom_model_data
+      index: 14
+      default: 12086085
+    - type: custom_model_data
+      index: 15
+      default: 12086085
+    - type: custom_model_data
+      index: 16
+      default: 12086085
+    - type: custom_model_data
+      index: 18
+      default: 12086085
+    - type: custom_model_data
+      index: 19
+      default: 12086085
+    - type: custom_model_data
+      index: 24
+      default: 12086085
+    - type: custom_model_data
+      index: 26
+      default: 12086085
+    - type: custom_model_data
+      index: 27
+      default: 12086085
+    - type: custom_model_data
+      index: 28
+      default: 12086085
+    - type: custom_model_data
+      index: 30
+      default: 12086085
+    - type: custom_model_data
+      index: 31
+      default: 12086085
+    - type: custom_model_data
+      index: 32
+      default: 12086085
+    - type: custom_model_data
+      index: 34
+      default: 12086085
+    - type: custom_model_data
+      index: 35
+      default: 12086085
+    - type: custom_model_data
+      index: 44
+      default: 12086085
+    - type: custom_model_data
+      index: 46
+      default: 12086085
+    - type: custom_model_data
+      index: 47
+      default: 12086085
+    - type: custom_model_data
+      index: 48
+      default: 12086085
+    - type: custom_model_data
+      index: 50
+      default: 12086085
+    - type: custom_model_data
+      index: 51
+      default: 12086085
+    - type: custom_model_data
+      index: 60
+      default: 12086085
+    - type: custom_model_data
+      index: 62
+      default: 12086085
+    - type: custom_model_data
+      index: 63
+      default: 12086085
+    - type: custom_model_data
+      index: 64
+      default: 12086085
+    - type: custom_model_data
+      index: 66
+      default: 12086085
+    - type: custom_model_data
+      index: 67
+      default: 12086085
+    - type: custom_model_data
+      index: 76
+      default: 12086085
+    - type: custom_model_data
+      index: 78
+      default: 12086085
+    - type: custom_model_data
+      index: 79
+      default: 12086085
+    - type: custom_model_data
+      index: 80
+      default: 12086085
+    - type: custom_model_data
+      index: 82
+      default: 12086085
+    - type: custom_model_data
+      index: 83
+      default: 12086085
+    - type: custom_model_data
+      index: 92
+      default: 12086085
+    - type: custom_model_data
+      index: 94
+      default: 12086085
+    - type: custom_model_data
+      index: 95
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_03:
+    - type: custom_model_data
+      index: 128
+      default: 12086085
+    - type: custom_model_data
+      index: 130
+      default: 12086085
+    - type: custom_model_data
+      index: 131
+      default: 12086085
+    - type: custom_model_data
+      index: 136
+      default: 12086085
+    - type: custom_model_data
+      index: 138
+      default: 12086085
+    - type: custom_model_data
+      index: 139
+      default: 12086085
+    - type: custom_model_data
+      index: 140
+      default: 12086085
+    - type: custom_model_data
+      index: 142
+      default: 12086085
+    - type: custom_model_data
+      index: 143
+      default: 12086085
+    - type: custom_model_data
+      index: 144
+      default: 12086085
+    - type: custom_model_data
+      index: 146
+      default: 12086085
+    - type: custom_model_data
+      index: 147
+      default: 12086085
+    - type: custom_model_data
+      index: 152
+      default: 12086085
+    - type: custom_model_data
+      index: 154
+      default: 12086085
+    - type: custom_model_data
+      index: 155
+      default: 12086085
+    - type: custom_model_data
+      index: 156
+      default: 12086085
+    - type: custom_model_data
+      index: 158
+      default: 12086085
+    - type: custom_model_data
+      index: 159
+      default: 12086085
+    - type: custom_model_data
+      index: 160
+      default: 12086085
+    - type: custom_model_data
+      index: 162
+      default: 12086085
+    - type: custom_model_data
+      index: 163
+      default: 12086085
+    - type: custom_model_data
+      index: 172
+      default: 12086085
+    - type: custom_model_data
+      index: 174
+      default: 12086085
+    - type: custom_model_data
+      index: 175
+      default: 12086085
+    - type: custom_model_data
+      index: 176
+      default: 12086085
+    - type: custom_model_data
+      index: 178
+      default: 12086085
+    - type: custom_model_data
+      index: 179
+      default: 12086085
+    - type: custom_model_data
+      index: 188
+      default: 12086085
+    - type: custom_model_data
+      index: 190
+      default: 12086085
+    - type: custom_model_data
+      index: 191
+      default: 12086085
+    - type: custom_model_data
+      index: 192
+      default: 12086085
+    - type: custom_model_data
+      index: 194
+      default: 12086085
+    - type: custom_model_data
+      index: 195
+      default: 12086085
+    - type: custom_model_data
+      index: 204
+      default: 12086085
+    - type: custom_model_data
+      index: 206
+      default: 12086085
+    - type: custom_model_data
+      index: 207
+      default: 12086085
+    - type: custom_model_data
+      index: 208
+      default: 12086085
+    - type: custom_model_data
+      index: 210
+      default: 12086085
+    - type: custom_model_data
+      index: 211
+      default: 12086085
+    - type: custom_model_data
+      index: 220
+      default: 12086085
+    - type: custom_model_data
+      index: 222
+      default: 12086085
+    - type: custom_model_data
+      index: 223
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_04:
+    - type: custom_model_data
+      index: 128
+      default: 12086085
+    - type: custom_model_data
+      index: 129
+      default: 12086085
+    - type: custom_model_data
+      index: 130
+      default: 12086085
+    - type: custom_model_data
+      index: 131
+      default: 12086085
+    - type: custom_model_data
+      index: 136
+      default: 12086085
+    - type: custom_model_data
+      index: 137
+      default: 12086085
+    - type: custom_model_data
+      index: 138
+      default: 12086085
+    - type: custom_model_data
+      index: 139
+      default: 12086085
+    - type: custom_model_data
+      index: 140
+      default: 12086085
+    - type: custom_model_data
+      index: 141
+      default: 12086085
+    - type: custom_model_data
+      index: 142
+      default: 12086085
+    - type: custom_model_data
+      index: 143
+      default: 12086085
+    - type: custom_model_data
+      index: 144
+      default: 12086085
+    - type: custom_model_data
+      index: 145
+      default: 12086085
+    - type: custom_model_data
+      index: 146
+      default: 12086085
+    - type: custom_model_data
+      index: 147
+      default: 12086085
+    - type: custom_model_data
+      index: 152
+      default: 12086085
+    - type: custom_model_data
+      index: 153
+      default: 12086085
+    - type: custom_model_data
+      index: 154
+      default: 12086085
+    - type: custom_model_data
+      index: 155
+      default: 12086085
+    - type: custom_model_data
+      index: 156
+      default: 12086085
+    - type: custom_model_data
+      index: 157
+      default: 12086085
+    - type: custom_model_data
+      index: 158
+      default: 12086085
+    - type: custom_model_data
+      index: 159
+      default: 12086085
+    - type: custom_model_data
+      index: 160
+      default: 12086085
+    - type: custom_model_data
+      index: 161
+      default: 12086085
+    - type: custom_model_data
+      index: 162
+      default: 12086085
+    - type: custom_model_data
+      index: 163
+      default: 12086085
+    - type: custom_model_data
+      index: 172
+      default: 12086085
+    - type: custom_model_data
+      index: 173
+      default: 12086085
+    - type: custom_model_data
+      index: 174
+      default: 12086085
+    - type: custom_model_data
+      index: 175
+      default: 12086085
+    - type: custom_model_data
+      index: 176
+      default: 12086085
+    - type: custom_model_data
+      index: 177
+      default: 12086085
+    - type: custom_model_data
+      index: 178
+      default: 12086085
+    - type: custom_model_data
+      index: 179
+      default: 12086085
+    - type: custom_model_data
+      index: 188
+      default: 12086085
+    - type: custom_model_data
+      index: 189
+      default: 12086085
+    - type: custom_model_data
+      index: 190
+      default: 12086085
+    - type: custom_model_data
+      index: 191
+      default: 12086085
+    - type: custom_model_data
+      index: 192
+      default: 12086085
+    - type: custom_model_data
+      index: 194
+      default: 12086085
+    - type: custom_model_data
+      index: 195
+      default: 12086085
+    - type: custom_model_data
+      index: 204
+      default: 12086085
+    - type: custom_model_data
+      index: 206
+      default: 12086085
+    - type: custom_model_data
+      index: 207
+      default: 12086085
+    - type: custom_model_data
+      index: 208
+      default: 12086085
+    - type: custom_model_data
+      index: 210
+      default: 12086085
+    - type: custom_model_data
+      index: 211
+      default: 12086085
+    - type: custom_model_data
+      index: 220
+      default: 12086085
+    - type: custom_model_data
+      index: 222
+      default: 12086085
+    - type: custom_model_data
+      index: 223
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_05:
+    - type: custom_model_data
+      index: 256
+      default: 12086085
+    - type: custom_model_data
+      index: 258
+      default: 12086085
+    - type: custom_model_data
+      index: 259
+      default: 12086085
+    - type: custom_model_data
+      index: 264
+      default: 12086085
+    - type: custom_model_data
+      index: 266
+      default: 12086085
+    - type: custom_model_data
+      index: 267
+      default: 12086085
+    - type: custom_model_data
+      index: 268
+      default: 12086085
+    - type: custom_model_data
+      index: 270
+      default: 12086085
+    - type: custom_model_data
+      index: 271
+      default: 12086085
+    - type: custom_model_data
+      index: 272
+      default: 12086085
+    - type: custom_model_data
+      index: 274
+      default: 12086085
+    - type: custom_model_data
+      index: 275
+      default: 12086085
+    - type: custom_model_data
+      index: 280
+      default: 12086085
+    - type: custom_model_data
+      index: 282
+      default: 12086085
+    - type: custom_model_data
+      index: 283
+      default: 12086085
+    - type: custom_model_data
+      index: 284
+      default: 12086085
+    - type: custom_model_data
+      index: 286
+      default: 12086085
+    - type: custom_model_data
+      index: 287
+      default: 12086085
+    - type: custom_model_data
+      index: 288
+      default: 12086085
+    - type: custom_model_data
+      index: 290
+      default: 12086085
+    - type: custom_model_data
+      index: 291
+      default: 12086085
+    - type: custom_model_data
+      index: 300
+      default: 12086085
+    - type: custom_model_data
+      index: 302
+      default: 12086085
+    - type: custom_model_data
+      index: 303
+      default: 12086085
+    - type: custom_model_data
+      index: 304
+      default: 12086085
+    - type: custom_model_data
+      index: 306
+      default: 12086085
+    - type: custom_model_data
+      index: 307
+      default: 12086085
+    - type: custom_model_data
+      index: 316
+      default: 12086085
+    - type: custom_model_data
+      index: 318
+      default: 12086085
+    - type: custom_model_data
+      index: 319
+      default: 12086085
+    - type: custom_model_data
+      index: 320
+      default: 12086085
+    - type: custom_model_data
+      index: 322
+      default: 12086085
+    - type: custom_model_data
+      index: 323
+      default: 12086085
+    - type: custom_model_data
+      index: 332
+      default: 12086085
+    - type: custom_model_data
+      index: 334
+      default: 12086085
+    - type: custom_model_data
+      index: 335
+      default: 12086085
+    - type: custom_model_data
+      index: 336
+      default: 12086085
+    - type: custom_model_data
+      index: 338
+      default: 12086085
+    - type: custom_model_data
+      index: 339
+      default: 12086085
+    - type: custom_model_data
+      index: 348
+      default: 12086085
+    - type: custom_model_data
+      index: 350
+      default: 12086085
+    - type: custom_model_data
+      index: 351
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_06:
+    - type: custom_model_data
+      index: 256
+      default: 12086085
+    - type: custom_model_data
+      index: 258
+      default: 12086085
+    - type: custom_model_data
+      index: 259
+      default: 12086085
+    - type: custom_model_data
+      index: 264
+      default: 12086085
+    - type: custom_model_data
+      index: 266
+      default: 12086085
+    - type: custom_model_data
+      index: 267
+      default: 12086085
+    - type: custom_model_data
+      index: 268
+      default: 12086085
+    - type: custom_model_data
+      index: 270
+      default: 12086085
+    - type: custom_model_data
+      index: 271
+      default: 12086085
+    - type: custom_model_data
+      index: 272
+      default: 12086085
+    - type: custom_model_data
+      index: 274
+      default: 12086085
+    - type: custom_model_data
+      index: 275
+      default: 12086085
+    - type: custom_model_data
+      index: 280
+      default: 12086085
+    - type: custom_model_data
+      index: 282
+      default: 12086085
+    - type: custom_model_data
+      index: 283
+      default: 12086085
+    - type: custom_model_data
+      index: 284
+      default: 12086085
+    - type: custom_model_data
+      index: 286
+      default: 12086085
+    - type: custom_model_data
+      index: 287
+      default: 12086085
+    - type: custom_model_data
+      index: 288
+      default: 12086085
+    - type: custom_model_data
+      index: 290
+      default: 12086085
+    - type: custom_model_data
+      index: 291
+      default: 12086085
+    - type: custom_model_data
+      index: 296
+      default: 12086085
+    - type: custom_model_data
+      index: 298
+      default: 12086085
+    - type: custom_model_data
+      index: 299
+      default: 12086085
+    - type: custom_model_data
+      index: 300
+      default: 12086085
+    - type: custom_model_data
+      index: 302
+      default: 12086085
+    - type: custom_model_data
+      index: 303
+      default: 12086085
+    - type: custom_model_data
+      index: 304
+      default: 12086085
+    - type: custom_model_data
+      index: 306
+      default: 12086085
+    - type: custom_model_data
+      index: 307
+      default: 12086085
+    - type: custom_model_data
+      index: 312
+      default: 12086085
+    - type: custom_model_data
+      index: 314
+      default: 12086085
+    - type: custom_model_data
+      index: 315
+      default: 12086085
+    - type: custom_model_data
+      index: 316
+      default: 12086085
+    - type: custom_model_data
+      index: 318
+      default: 12086085
+    - type: custom_model_data
+      index: 319
+      default: 12086085
+    - type: custom_model_data
+      index: 320
+      default: 12086085
+    - type: custom_model_data
+      index: 322
+      default: 12086085
+    - type: custom_model_data
+      index: 323
+      default: 12086085
+    - type: custom_model_data
+      index: 328
+      default: 12086085
+    - type: custom_model_data
+      index: 330
+      default: 12086085
+    - type: custom_model_data
+      index: 331
+      default: 12086085
+    - type: custom_model_data
+      index: 332
+      default: 12086085
+    - type: custom_model_data
+      index: 334
+      default: 12086085
+    - type: custom_model_data
+      index: 335
+      default: 12086085
+    - type: custom_model_data
+      index: 336
+      default: 12086085
+    - type: custom_model_data
+      index: 338
+      default: 12086085
+    - type: custom_model_data
+      index: 339
+      default: 12086085
+    - type: custom_model_data
+      index: 344
+      default: 12086085
+    - type: custom_model_data
+      index: 346
+      default: 12086085
+    - type: custom_model_data
+      index: 347
+      default: 12086085
+    - type: custom_model_data
+      index: 348
+      default: 12086085
+    - type: custom_model_data
+      index: 350
+      default: 12086085
+    - type: custom_model_data
+      index: 351
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_07:
+    - type: custom_model_data
+      index: 352
+      default: 12086085
+    - type: custom_model_data
+      index: 354
+      default: 12086085
+    - type: custom_model_data
+      index: 355
+      default: 12086085
+    - type: custom_model_data
+      index: 364
+      default: 12086085
+    - type: custom_model_data
+      index: 366
+      default: 12086085
+    - type: custom_model_data
+      index: 367
+      default: 12086085
+    - type: custom_model_data
+      index: 368
+      default: 12086085
+    - type: custom_model_data
+      index: 370
+      default: 12086085
+    - type: custom_model_data
+      index: 371
+      default: 12086085
+    - type: custom_model_data
+      index: 380
+      default: 12086085
+    - type: custom_model_data
+      index: 382
+      default: 12086085
+    - type: custom_model_data
+      index: 383
+      default: 12086085
+    - type: custom_model_data
+      index: 384
+      default: 12086085
+    - type: custom_model_data
+      index: 386
+      default: 12086085
+    - type: custom_model_data
+      index: 387
+      default: 12086085
+    - type: custom_model_data
+      index: 396
+      default: 12086085
+    - type: custom_model_data
+      index: 398
+      default: 12086085
+    - type: custom_model_data
+      index: 399
+      default: 12086085
+    - type: custom_model_data
+      index: 400
+      default: 12086085
+    - type: custom_model_data
+      index: 402
+      default: 12086085
+    - type: custom_model_data
+      index: 403
+      default: 12086085
+    - type: custom_model_data
+      index: 412
+      default: 12086085
+    - type: custom_model_data
+      index: 414
+      default: 12086085
+    - type: custom_model_data
+      index: 415
+      default: 12086085
+    - type: custom_model_data
+      index: 416
+      default: 12086085
+    - type: custom_model_data
+      index: 419
+      default: 12086085
+    - type: custom_model_data
+      index: 428
+      default: 12086085
+    - type: custom_model_data
+      index: 431
+      default: 12086085
+    - type: custom_model_data
+      index: 432
+      default: 12086085
+    - type: custom_model_data
+      index: 435
+      default: 12086085
+    - type: custom_model_data
+      index: 444
+      default: 12086085
+    - type: custom_model_data
+      index: 447
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_08:
+    - type: custom_model_data
+      index: 352
+      default: 12086085
+    - type: custom_model_data
+      index: 354
+      default: 12086085
+    - type: custom_model_data
+      index: 355
+      default: 12086085
+    - type: custom_model_data
+      index: 360
+      default: 12086085
+    - type: custom_model_data
+      index: 362
+      default: 12086085
+    - type: custom_model_data
+      index: 363
+      default: 12086085
+    - type: custom_model_data
+      index: 364
+      default: 12086085
+    - type: custom_model_data
+      index: 366
+      default: 12086085
+    - type: custom_model_data
+      index: 367
+      default: 12086085
+    - type: custom_model_data
+      index: 368
+      default: 12086085
+    - type: custom_model_data
+      index: 370
+      default: 12086085
+    - type: custom_model_data
+      index: 371
+      default: 12086085
+    - type: custom_model_data
+      index: 376
+      default: 12086085
+    - type: custom_model_data
+      index: 378
+      default: 12086085
+    - type: custom_model_data
+      index: 379
+      default: 12086085
+    - type: custom_model_data
+      index: 380
+      default: 12086085
+    - type: custom_model_data
+      index: 382
+      default: 12086085
+    - type: custom_model_data
+      index: 383
+      default: 12086085
+    - type: custom_model_data
+      index: 384
+      default: 12086085
+    - type: custom_model_data
+      index: 386
+      default: 12086085
+    - type: custom_model_data
+      index: 387
+      default: 12086085
+    - type: custom_model_data
+      index: 396
+      default: 12086085
+    - type: custom_model_data
+      index: 398
+      default: 12086085
+    - type: custom_model_data
+      index: 399
+      default: 12086085
+    - type: custom_model_data
+      index: 400
+      default: 12086085
+    - type: custom_model_data
+      index: 402
+      default: 12086085
+    - type: custom_model_data
+      index: 403
+      default: 12086085
+    - type: custom_model_data
+      index: 412
+      default: 12086085
+    - type: custom_model_data
+      index: 414
+      default: 12086085
+    - type: custom_model_data
+      index: 415
+      default: 12086085
+    - type: custom_model_data
+      index: 416
+      default: 12086085
+    - type: custom_model_data
+      index: 418
+      default: 12086085
+    - type: custom_model_data
+      index: 419
+      default: 12086085
+    - type: custom_model_data
+      index: 428
+      default: 12086085
+    - type: custom_model_data
+      index: 430
+      default: 12086085
+    - type: custom_model_data
+      index: 431
+      default: 12086085
+    - type: custom_model_data
+      index: 432
+      default: 12086085
+    - type: custom_model_data
+      index: 434
+      default: 12086085
+    - type: custom_model_data
+      index: 435
+      default: 12086085
+    - type: custom_model_data
+      index: 444
+      default: 12086085
+    - type: custom_model_data
+      index: 446
+      default: 12086085
+    - type: custom_model_data
+      index: 447
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_09:
+    - type: custom_model_data
+      index: 480
+      default: 12086085
+    - type: custom_model_data
+      index: 482
+      default: 12086085
+    - type: custom_model_data
+      index: 483
+      default: 12086085
+    - type: custom_model_data
+      index: 488
+      default: 12086085
+    - type: custom_model_data
+      index: 490
+      default: 12086085
+    - type: custom_model_data
+      index: 491
+      default: 12086085
+    - type: custom_model_data
+      index: 492
+      default: 12086085
+    - type: custom_model_data
+      index: 494
+      default: 12086085
+    - type: custom_model_data
+      index: 495
+      default: 12086085
+    - type: custom_model_data
+      index: 496
+      default: 12086085
+    - type: custom_model_data
+      index: 498
+      default: 12086085
+    - type: custom_model_data
+      index: 499
+      default: 12086085
+    - type: custom_model_data
+      index: 504
+      default: 12086085
+    - type: custom_model_data
+      index: 506
+      default: 12086085
+    - type: custom_model_data
+      index: 507
+      default: 12086085
+    - type: custom_model_data
+      index: 508
+      default: 12086085
+    - type: custom_model_data
+      index: 510
+      default: 12086085
+    - type: custom_model_data
+      index: 511
+      default: 12086085
+    - type: custom_model_data
+      index: 512
+      default: 12086085
+    - type: custom_model_data
+      index: 514
+      default: 12086085
+    - type: custom_model_data
+      index: 515
+      default: 12086085
+    - type: custom_model_data
+      index: 524
+      default: 12086085
+    - type: custom_model_data
+      index: 526
+      default: 12086085
+    - type: custom_model_data
+      index: 527
+      default: 12086085
+    - type: custom_model_data
+      index: 528
+      default: 12086085
+    - type: custom_model_data
+      index: 530
+      default: 12086085
+    - type: custom_model_data
+      index: 531
+      default: 12086085
+    - type: custom_model_data
+      index: 540
+      default: 12086085
+    - type: custom_model_data
+      index: 542
+      default: 12086085
+    - type: custom_model_data
+      index: 543
+      default: 12086085
+    - type: custom_model_data
+      index: 544
+      default: 12086085
+    - type: custom_model_data
+      index: 546
+      default: 12086085
+    - type: custom_model_data
+      index: 547
+      default: 12086085
+    - type: custom_model_data
+      index: 556
+      default: 12086085
+    - type: custom_model_data
+      index: 558
+      default: 12086085
+    - type: custom_model_data
+      index: 559
+      default: 12086085
+    - type: custom_model_data
+      index: 560
+      default: 12086085
+    - type: custom_model_data
+      index: 562
+      default: 12086085
+    - type: custom_model_data
+      index: 563
+      default: 12086085
+    - type: custom_model_data
+      index: 572
+      default: 12086085
+    - type: custom_model_data
+      index: 574
+      default: 12086085
+    - type: custom_model_data
+      index: 575
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_10:
+    - type: custom_model_data
+      index: 480
+      default: 12086085
+    - type: custom_model_data
+      index: 481
+      default: 12086085
+    - type: custom_model_data
+      index: 482
+      default: 12086085
+    - type: custom_model_data
+      index: 483
+      default: 12086085
+    - type: custom_model_data
+      index: 488
+      default: 12086085
+    - type: custom_model_data
+      index: 489
+      default: 12086085
+    - type: custom_model_data
+      index: 490
+      default: 12086085
+    - type: custom_model_data
+      index: 491
+      default: 12086085
+    - type: custom_model_data
+      index: 492
+      default: 12086085
+    - type: custom_model_data
+      index: 493
+      default: 12086085
+    - type: custom_model_data
+      index: 494
+      default: 12086085
+    - type: custom_model_data
+      index: 495
+      default: 12086085
+    - type: custom_model_data
+      index: 496
+      default: 12086085
+    - type: custom_model_data
+      index: 497
+      default: 12086085
+    - type: custom_model_data
+      index: 498
+      default: 12086085
+    - type: custom_model_data
+      index: 499
+      default: 12086085
+    - type: custom_model_data
+      index: 504
+      default: 12086085
+    - type: custom_model_data
+      index: 505
+      default: 12086085
+    - type: custom_model_data
+      index: 506
+      default: 12086085
+    - type: custom_model_data
+      index: 507
+      default: 12086085
+    - type: custom_model_data
+      index: 508
+      default: 12086085
+    - type: custom_model_data
+      index: 509
+      default: 12086085
+    - type: custom_model_data
+      index: 510
+      default: 12086085
+    - type: custom_model_data
+      index: 511
+      default: 12086085
+    - type: custom_model_data
+      index: 512
+      default: 12086085
+    - type: custom_model_data
+      index: 513
+      default: 12086085
+    - type: custom_model_data
+      index: 514
+      default: 12086085
+    - type: custom_model_data
+      index: 515
+      default: 12086085
+    - type: custom_model_data
+      index: 524
+      default: 12086085
+    - type: custom_model_data
+      index: 525
+      default: 12086085
+    - type: custom_model_data
+      index: 526
+      default: 12086085
+    - type: custom_model_data
+      index: 527
+      default: 12086085
+    - type: custom_model_data
+      index: 528
+      default: 12086085
+    - type: custom_model_data
+      index: 529
+      default: 12086085
+    - type: custom_model_data
+      index: 530
+      default: 12086085
+    - type: custom_model_data
+      index: 531
+      default: 12086085
+    - type: custom_model_data
+      index: 540
+      default: 12086085
+    - type: custom_model_data
+      index: 541
+      default: 12086085
+    - type: custom_model_data
+      index: 542
+      default: 12086085
+    - type: custom_model_data
+      index: 543
+      default: 12086085
+    - type: custom_model_data
+      index: 544
+      default: 12086085
+    - type: custom_model_data
+      index: 546
+      default: 12086085
+    - type: custom_model_data
+      index: 547
+      default: 12086085
+    - type: custom_model_data
+      index: 556
+      default: 12086085
+    - type: custom_model_data
+      index: 558
+      default: 12086085
+    - type: custom_model_data
+      index: 559
+      default: 12086085
+    - type: custom_model_data
+      index: 560
+      default: 12086085
+    - type: custom_model_data
+      index: 562
+      default: 12086085
+    - type: custom_model_data
+      index: 563
+      default: 12086085
+    - type: custom_model_data
+      index: 572
+      default: 12086085
+    - type: custom_model_data
+      index: 574
+      default: 12086085
+    - type: custom_model_data
+      index: 575
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_11:
+    - type: custom_model_data
+      index: 608
+      default: 12086085
+    - type: custom_model_data
+      index: 610
+      default: 12086085
+    - type: custom_model_data
+      index: 611
+      default: 12086085
+    - type: custom_model_data
+      index: 616
+      default: 12086085
+    - type: custom_model_data
+      index: 618
+      default: 12086085
+    - type: custom_model_data
+      index: 619
+      default: 12086085
+    - type: custom_model_data
+      index: 620
+      default: 12086085
+    - type: custom_model_data
+      index: 622
+      default: 12086085
+    - type: custom_model_data
+      index: 623
+      default: 12086085
+    - type: custom_model_data
+      index: 624
+      default: 12086085
+    - type: custom_model_data
+      index: 626
+      default: 12086085
+    - type: custom_model_data
+      index: 627
+      default: 12086085
+    - type: custom_model_data
+      index: 632
+      default: 12086085
+    - type: custom_model_data
+      index: 634
+      default: 12086085
+    - type: custom_model_data
+      index: 635
+      default: 12086085
+    - type: custom_model_data
+      index: 636
+      default: 12086085
+    - type: custom_model_data
+      index: 638
+      default: 12086085
+    - type: custom_model_data
+      index: 639
+      default: 12086085
+    - type: custom_model_data
+      index: 640
+      default: 12086085
+    - type: custom_model_data
+      index: 642
+      default: 12086085
+    - type: custom_model_data
+      index: 643
+      default: 12086085
+    - type: custom_model_data
+      index: 652
+      default: 12086085
+    - type: custom_model_data
+      index: 654
+      default: 12086085
+    - type: custom_model_data
+      index: 655
+      default: 12086085
+    - type: custom_model_data
+      index: 656
+      default: 12086085
+    - type: custom_model_data
+      index: 658
+      default: 12086085
+    - type: custom_model_data
+      index: 659
+      default: 12086085
+    - type: custom_model_data
+      index: 668
+      default: 12086085
+    - type: custom_model_data
+      index: 670
+      default: 12086085
+    - type: custom_model_data
+      index: 671
+      default: 12086085
+    - type: custom_model_data
+      index: 672
+      default: 12086085
+    - type: custom_model_data
+      index: 674
+      default: 12086085
+    - type: custom_model_data
+      index: 675
+      default: 12086085
+    - type: custom_model_data
+      index: 684
+      default: 12086085
+    - type: custom_model_data
+      index: 686
+      default: 12086085
+    - type: custom_model_data
+      index: 687
+      default: 12086085
+    - type: custom_model_data
+      index: 688
+      default: 12086085
+    - type: custom_model_data
+      index: 690
+      default: 12086085
+    - type: custom_model_data
+      index: 691
+      default: 12086085
+    - type: custom_model_data
+      index: 700
+      default: 12086085
+    - type: custom_model_data
+      index: 702
+      default: 12086085
+    - type: custom_model_data
+      index: 703
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_12:
+    - type: custom_model_data
+      index: 608
+      default: 12086085
+    - type: custom_model_data
+      index: 610
+      default: 12086085
+    - type: custom_model_data
+      index: 611
+      default: 12086085
+    - type: custom_model_data
+      index: 616
+      default: 12086085
+    - type: custom_model_data
+      index: 618
+      default: 12086085
+    - type: custom_model_data
+      index: 619
+      default: 12086085
+    - type: custom_model_data
+      index: 620
+      default: 12086085
+    - type: custom_model_data
+      index: 622
+      default: 12086085
+    - type: custom_model_data
+      index: 623
+      default: 12086085
+    - type: custom_model_data
+      index: 624
+      default: 12086085
+    - type: custom_model_data
+      index: 626
+      default: 12086085
+    - type: custom_model_data
+      index: 627
+      default: 12086085
+    - type: custom_model_data
+      index: 632
+      default: 12086085
+    - type: custom_model_data
+      index: 634
+      default: 12086085
+    - type: custom_model_data
+      index: 635
+      default: 12086085
+    - type: custom_model_data
+      index: 636
+      default: 12086085
+    - type: custom_model_data
+      index: 638
+      default: 12086085
+    - type: custom_model_data
+      index: 639
+      default: 12086085
+    - type: custom_model_data
+      index: 640
+      default: 12086085
+    - type: custom_model_data
+      index: 642
+      default: 12086085
+    - type: custom_model_data
+      index: 643
+      default: 12086085
+    - type: custom_model_data
+      index: 648
+      default: 12086085
+    - type: custom_model_data
+      index: 650
+      default: 12086085
+    - type: custom_model_data
+      index: 651
+      default: 12086085
+    - type: custom_model_data
+      index: 652
+      default: 12086085
+    - type: custom_model_data
+      index: 654
+      default: 12086085
+    - type: custom_model_data
+      index: 655
+      default: 12086085
+    - type: custom_model_data
+      index: 656
+      default: 12086085
+    - type: custom_model_data
+      index: 658
+      default: 12086085
+    - type: custom_model_data
+      index: 659
+      default: 12086085
+    - type: custom_model_data
+      index: 664
+      default: 12086085
+    - type: custom_model_data
+      index: 666
+      default: 12086085
+    - type: custom_model_data
+      index: 667
+      default: 12086085
+    - type: custom_model_data
+      index: 668
+      default: 12086085
+    - type: custom_model_data
+      index: 670
+      default: 12086085
+    - type: custom_model_data
+      index: 671
+      default: 12086085
+    - type: custom_model_data
+      index: 672
+      default: 12086085
+    - type: custom_model_data
+      index: 674
+      default: 12086085
+    - type: custom_model_data
+      index: 675
+      default: 12086085
+    - type: custom_model_data
+      index: 680
+      default: 12086085
+    - type: custom_model_data
+      index: 682
+      default: 12086085
+    - type: custom_model_data
+      index: 683
+      default: 12086085
+    - type: custom_model_data
+      index: 684
+      default: 12086085
+    - type: custom_model_data
+      index: 686
+      default: 12086085
+    - type: custom_model_data
+      index: 687
+      default: 12086085
+    - type: custom_model_data
+      index: 688
+      default: 12086085
+    - type: custom_model_data
+      index: 690
+      default: 12086085
+    - type: custom_model_data
+      index: 691
+      default: 12086085
+    - type: custom_model_data
+      index: 696
+      default: 12086085
+    - type: custom_model_data
+      index: 698
+      default: 12086085
+    - type: custom_model_data
+      index: 699
+      default: 12086085
+    - type: custom_model_data
+      index: 700
+      default: 12086085
+    - type: custom_model_data
+      index: 702
+      default: 12086085
+    - type: custom_model_data
+      index: 703
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_13:
+    - type: custom_model_data
+      index: 704
+      default: 12086085
+    - type: custom_model_data
+      index: 706
+      default: 12086085
+    - type: custom_model_data
+      index: 707
+      default: 12086085
+    - type: custom_model_data
+      index: 716
+      default: 12086085
+    - type: custom_model_data
+      index: 718
+      default: 12086085
+    - type: custom_model_data
+      index: 719
+      default: 12086085
+    - type: custom_model_data
+      index: 720
+      default: 12086085
+    - type: custom_model_data
+      index: 722
+      default: 12086085
+    - type: custom_model_data
+      index: 723
+      default: 12086085
+    - type: custom_model_data
+      index: 732
+      default: 12086085
+    - type: custom_model_data
+      index: 734
+      default: 12086085
+    - type: custom_model_data
+      index: 735
+      default: 12086085
+    - type: custom_model_data
+      index: 736
+      default: 12086085
+    - type: custom_model_data
+      index: 738
+      default: 12086085
+    - type: custom_model_data
+      index: 739
+      default: 12086085
+    - type: custom_model_data
+      index: 748
+      default: 12086085
+    - type: custom_model_data
+      index: 750
+      default: 12086085
+    - type: custom_model_data
+      index: 751
+      default: 12086085
+    - type: custom_model_data
+      index: 752
+      default: 12086085
+    - type: custom_model_data
+      index: 754
+      default: 12086085
+    - type: custom_model_data
+      index: 755
+      default: 12086085
+    - type: custom_model_data
+      index: 764
+      default: 12086085
+    - type: custom_model_data
+      index: 766
+      default: 12086085
+    - type: custom_model_data
+      index: 767
+      default: 12086085
+    - type: custom_model_data
+      index: 768
+      default: 12086085
+    - type: custom_model_data
+      index: 771
+      default: 12086085
+    - type: custom_model_data
+      index: 780
+      default: 12086085
+    - type: custom_model_data
+      index: 783
+      default: 12086085
+    - type: custom_model_data
+      index: 784
+      default: 12086085
+    - type: custom_model_data
+      index: 787
+      default: 12086085
+    - type: custom_model_data
+      index: 796
+      default: 12086085
+    - type: custom_model_data
+      index: 799
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_14:
+    - type: custom_model_data
+      index: 704
+      default: 12086085
+    - type: custom_model_data
+      index: 706
+      default: 12086085
+    - type: custom_model_data
+      index: 707
+      default: 12086085
+    - type: custom_model_data
+      index: 712
+      default: 12086085
+    - type: custom_model_data
+      index: 714
+      default: 12086085
+    - type: custom_model_data
+      index: 715
+      default: 12086085
+    - type: custom_model_data
+      index: 716
+      default: 12086085
+    - type: custom_model_data
+      index: 718
+      default: 12086085
+    - type: custom_model_data
+      index: 719
+      default: 12086085
+    - type: custom_model_data
+      index: 720
+      default: 12086085
+    - type: custom_model_data
+      index: 722
+      default: 12086085
+    - type: custom_model_data
+      index: 723
+      default: 12086085
+    - type: custom_model_data
+      index: 728
+      default: 12086085
+    - type: custom_model_data
+      index: 730
+      default: 12086085
+    - type: custom_model_data
+      index: 731
+      default: 12086085
+    - type: custom_model_data
+      index: 732
+      default: 12086085
+    - type: custom_model_data
+      index: 734
+      default: 12086085
+    - type: custom_model_data
+      index: 735
+      default: 12086085
+    - type: custom_model_data
+      index: 736
+      default: 12086085
+    - type: custom_model_data
+      index: 738
+      default: 12086085
+    - type: custom_model_data
+      index: 739
+      default: 12086085
+    - type: custom_model_data
+      index: 748
+      default: 12086085
+    - type: custom_model_data
+      index: 750
+      default: 12086085
+    - type: custom_model_data
+      index: 751
+      default: 12086085
+    - type: custom_model_data
+      index: 752
+      default: 12086085
+    - type: custom_model_data
+      index: 754
+      default: 12086085
+    - type: custom_model_data
+      index: 755
+      default: 12086085
+    - type: custom_model_data
+      index: 764
+      default: 12086085
+    - type: custom_model_data
+      index: 766
+      default: 12086085
+    - type: custom_model_data
+      index: 767
+      default: 12086085
+    - type: custom_model_data
+      index: 768
+      default: 12086085
+    - type: custom_model_data
+      index: 770
+      default: 12086085
+    - type: custom_model_data
+      index: 771
+      default: 12086085
+    - type: custom_model_data
+      index: 780
+      default: 12086085
+    - type: custom_model_data
+      index: 782
+      default: 12086085
+    - type: custom_model_data
+      index: 783
+      default: 12086085
+    - type: custom_model_data
+      index: 784
+      default: 12086085
+    - type: custom_model_data
+      index: 786
+      default: 12086085
+    - type: custom_model_data
+      index: 787
+      default: 12086085
+    - type: custom_model_data
+      index: 796
+      default: 12086085
+    - type: custom_model_data
+      index: 798
+      default: 12086085
+    - type: custom_model_data
+      index: 799
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_15:
+    - type: custom_model_data
+      index: 832
+      default: 12086085
+    - type: custom_model_data
+      index: 834
+      default: 12086085
+    - type: custom_model_data
+      index: 835
+      default: 12086085
+    - type: custom_model_data
+      index: 840
+      default: 12086085
+    - type: custom_model_data
+      index: 842
+      default: 12086085
+    - type: custom_model_data
+      index: 843
+      default: 12086085
+    - type: custom_model_data
+      index: 844
+      default: 12086085
+    - type: custom_model_data
+      index: 846
+      default: 12086085
+    - type: custom_model_data
+      index: 847
+      default: 12086085
+    - type: custom_model_data
+      index: 848
+      default: 12086085
+    - type: custom_model_data
+      index: 850
+      default: 12086085
+    - type: custom_model_data
+      index: 851
+      default: 12086085
+    - type: custom_model_data
+      index: 856
+      default: 12086085
+    - type: custom_model_data
+      index: 858
+      default: 12086085
+    - type: custom_model_data
+      index: 859
+      default: 12086085
+    - type: custom_model_data
+      index: 860
+      default: 12086085
+    - type: custom_model_data
+      index: 862
+      default: 12086085
+    - type: custom_model_data
+      index: 863
+      default: 12086085
+    - type: custom_model_data
+      index: 864
+      default: 12086085
+    - type: custom_model_data
+      index: 866
+      default: 12086085
+    - type: custom_model_data
+      index: 867
+      default: 12086085
+    - type: custom_model_data
+      index: 876
+      default: 12086085
+    - type: custom_model_data
+      index: 878
+      default: 12086085
+    - type: custom_model_data
+      index: 879
+      default: 12086085
+    - type: custom_model_data
+      index: 880
+      default: 12086085
+    - type: custom_model_data
+      index: 882
+      default: 12086085
+    - type: custom_model_data
+      index: 883
+      default: 12086085
+    - type: custom_model_data
+      index: 892
+      default: 12086085
+    - type: custom_model_data
+      index: 894
+      default: 12086085
+    - type: custom_model_data
+      index: 895
+      default: 12086085
+    - type: custom_model_data
+      index: 896
+      default: 12086085
+    - type: custom_model_data
+      index: 898
+      default: 12086085
+    - type: custom_model_data
+      index: 899
+      default: 12086085
+    - type: custom_model_data
+      index: 908
+      default: 12086085
+    - type: custom_model_data
+      index: 910
+      default: 12086085
+    - type: custom_model_data
+      index: 911
+      default: 12086085
+    - type: custom_model_data
+      index: 912
+      default: 12086085
+    - type: custom_model_data
+      index: 914
+      default: 12086085
+    - type: custom_model_data
+      index: 915
+      default: 12086085
+    - type: custom_model_data
+      index: 924
+      default: 12086085
+    - type: custom_model_data
+      index: 926
+      default: 12086085
+    - type: custom_model_data
+      index: 927
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_16:
+    - type: custom_model_data
+      index: 832
+      default: 12086085
+    - type: custom_model_data
+      index: 833
+      default: 12086085
+    - type: custom_model_data
+      index: 834
+      default: 12086085
+    - type: custom_model_data
+      index: 835
+      default: 12086085
+    - type: custom_model_data
+      index: 840
+      default: 12086085
+    - type: custom_model_data
+      index: 841
+      default: 12086085
+    - type: custom_model_data
+      index: 842
+      default: 12086085
+    - type: custom_model_data
+      index: 843
+      default: 12086085
+    - type: custom_model_data
+      index: 844
+      default: 12086085
+    - type: custom_model_data
+      index: 845
+      default: 12086085
+    - type: custom_model_data
+      index: 846
+      default: 12086085
+    - type: custom_model_data
+      index: 847
+      default: 12086085
+    - type: custom_model_data
+      index: 848
+      default: 12086085
+    - type: custom_model_data
+      index: 849
+      default: 12086085
+    - type: custom_model_data
+      index: 850
+      default: 12086085
+    - type: custom_model_data
+      index: 851
+      default: 12086085
+    - type: custom_model_data
+      index: 856
+      default: 12086085
+    - type: custom_model_data
+      index: 857
+      default: 12086085
+    - type: custom_model_data
+      index: 858
+      default: 12086085
+    - type: custom_model_data
+      index: 859
+      default: 12086085
+    - type: custom_model_data
+      index: 860
+      default: 12086085
+    - type: custom_model_data
+      index: 861
+      default: 12086085
+    - type: custom_model_data
+      index: 862
+      default: 12086085
+    - type: custom_model_data
+      index: 863
+      default: 12086085
+    - type: custom_model_data
+      index: 864
+      default: 12086085
+    - type: custom_model_data
+      index: 865
+      default: 12086085
+    - type: custom_model_data
+      index: 866
+      default: 12086085
+    - type: custom_model_data
+      index: 867
+      default: 12086085
+    - type: custom_model_data
+      index: 876
+      default: 12086085
+    - type: custom_model_data
+      index: 877
+      default: 12086085
+    - type: custom_model_data
+      index: 878
+      default: 12086085
+    - type: custom_model_data
+      index: 879
+      default: 12086085
+    - type: custom_model_data
+      index: 880
+      default: 12086085
+    - type: custom_model_data
+      index: 881
+      default: 12086085
+    - type: custom_model_data
+      index: 882
+      default: 12086085
+    - type: custom_model_data
+      index: 883
+      default: 12086085
+    - type: custom_model_data
+      index: 892
+      default: 12086085
+    - type: custom_model_data
+      index: 893
+      default: 12086085
+    - type: custom_model_data
+      index: 894
+      default: 12086085
+    - type: custom_model_data
+      index: 895
+      default: 12086085
+    - type: custom_model_data
+      index: 896
+      default: 12086085
+    - type: custom_model_data
+      index: 898
+      default: 12086085
+    - type: custom_model_data
+      index: 899
+      default: 12086085
+    - type: custom_model_data
+      index: 908
+      default: 12086085
+    - type: custom_model_data
+      index: 910
+      default: 12086085
+    - type: custom_model_data
+      index: 911
+      default: 12086085
+    - type: custom_model_data
+      index: 912
+      default: 12086085
+    - type: custom_model_data
+      index: 914
+      default: 12086085
+    - type: custom_model_data
+      index: 915
+      default: 12086085
+    - type: custom_model_data
+      index: 924
+      default: 12086085
+    - type: custom_model_data
+      index: 926
+      default: 12086085
+    - type: custom_model_data
+      index: 927
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_17:
+    - type: custom_model_data
+      index: 960
+      default: 12086085
+    - type: custom_model_data
+      index: 962
+      default: 12086085
+    - type: custom_model_data
+      index: 963
+      default: 12086085
+    - type: custom_model_data
+      index: 968
+      default: 12086085
+    - type: custom_model_data
+      index: 970
+      default: 12086085
+    - type: custom_model_data
+      index: 971
+      default: 12086085
+    - type: custom_model_data
+      index: 972
+      default: 12086085
+    - type: custom_model_data
+      index: 974
+      default: 12086085
+    - type: custom_model_data
+      index: 975
+      default: 12086085
+    - type: custom_model_data
+      index: 976
+      default: 12086085
+    - type: custom_model_data
+      index: 978
+      default: 12086085
+    - type: custom_model_data
+      index: 979
+      default: 12086085
+    - type: custom_model_data
+      index: 984
+      default: 12086085
+    - type: custom_model_data
+      index: 986
+      default: 12086085
+    - type: custom_model_data
+      index: 987
+      default: 12086085
+    - type: custom_model_data
+      index: 988
+      default: 12086085
+    - type: custom_model_data
+      index: 990
+      default: 12086085
+    - type: custom_model_data
+      index: 991
+      default: 12086085
+    - type: custom_model_data
+      index: 992
+      default: 12086085
+    - type: custom_model_data
+      index: 994
+      default: 12086085
+    - type: custom_model_data
+      index: 995
+      default: 12086085
+    - type: custom_model_data
+      index: 1004
+      default: 12086085
+    - type: custom_model_data
+      index: 1006
+      default: 12086085
+    - type: custom_model_data
+      index: 1007
+      default: 12086085
+    - type: custom_model_data
+      index: 1008
+      default: 12086085
+    - type: custom_model_data
+      index: 1010
+      default: 12086085
+    - type: custom_model_data
+      index: 1011
+      default: 12086085
+    - type: custom_model_data
+      index: 1020
+      default: 12086085
+    - type: custom_model_data
+      index: 1022
+      default: 12086085
+    - type: custom_model_data
+      index: 1023
+      default: 12086085
+    - type: custom_model_data
+      index: 1024
+      default: 12086085
+    - type: custom_model_data
+      index: 1026
+      default: 12086085
+    - type: custom_model_data
+      index: 1027
+      default: 12086085
+    - type: custom_model_data
+      index: 1036
+      default: 12086085
+    - type: custom_model_data
+      index: 1038
+      default: 12086085
+    - type: custom_model_data
+      index: 1039
+      default: 12086085
+    - type: custom_model_data
+      index: 1040
+      default: 12086085
+    - type: custom_model_data
+      index: 1042
+      default: 12086085
+    - type: custom_model_data
+      index: 1043
+      default: 12086085
+    - type: custom_model_data
+      index: 1052
+      default: 12086085
+    - type: custom_model_data
+      index: 1054
+      default: 12086085
+    - type: custom_model_data
+      index: 1055
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_18:
+    - type: custom_model_data
+      index: 960
+      default: 12086085
+    - type: custom_model_data
+      index: 962
+      default: 12086085
+    - type: custom_model_data
+      index: 963
+      default: 12086085
+    - type: custom_model_data
+      index: 968
+      default: 12086085
+    - type: custom_model_data
+      index: 970
+      default: 12086085
+    - type: custom_model_data
+      index: 971
+      default: 12086085
+    - type: custom_model_data
+      index: 972
+      default: 12086085
+    - type: custom_model_data
+      index: 974
+      default: 12086085
+    - type: custom_model_data
+      index: 975
+      default: 12086085
+    - type: custom_model_data
+      index: 976
+      default: 12086085
+    - type: custom_model_data
+      index: 978
+      default: 12086085
+    - type: custom_model_data
+      index: 979
+      default: 12086085
+    - type: custom_model_data
+      index: 984
+      default: 12086085
+    - type: custom_model_data
+      index: 986
+      default: 12086085
+    - type: custom_model_data
+      index: 987
+      default: 12086085
+    - type: custom_model_data
+      index: 988
+      default: 12086085
+    - type: custom_model_data
+      index: 990
+      default: 12086085
+    - type: custom_model_data
+      index: 991
+      default: 12086085
+    - type: custom_model_data
+      index: 992
+      default: 12086085
+    - type: custom_model_data
+      index: 994
+      default: 12086085
+    - type: custom_model_data
+      index: 995
+      default: 12086085
+    - type: custom_model_data
+      index: 1000
+      default: 12086085
+    - type: custom_model_data
+      index: 1002
+      default: 12086085
+    - type: custom_model_data
+      index: 1003
+      default: 12086085
+    - type: custom_model_data
+      index: 1004
+      default: 12086085
+    - type: custom_model_data
+      index: 1006
+      default: 12086085
+    - type: custom_model_data
+      index: 1007
+      default: 12086085
+    - type: custom_model_data
+      index: 1008
+      default: 12086085
+    - type: custom_model_data
+      index: 1010
+      default: 12086085
+    - type: custom_model_data
+      index: 1011
+      default: 12086085
+    - type: custom_model_data
+      index: 1016
+      default: 12086085
+    - type: custom_model_data
+      index: 1018
+      default: 12086085
+    - type: custom_model_data
+      index: 1019
+      default: 12086085
+    - type: custom_model_data
+      index: 1020
+      default: 12086085
+    - type: custom_model_data
+      index: 1022
+      default: 12086085
+    - type: custom_model_data
+      index: 1023
+      default: 12086085
+    - type: custom_model_data
+      index: 1024
+      default: 12086085
+    - type: custom_model_data
+      index: 1026
+      default: 12086085
+    - type: custom_model_data
+      index: 1027
+      default: 12086085
+    - type: custom_model_data
+      index: 1032
+      default: 12086085
+    - type: custom_model_data
+      index: 1034
+      default: 12086085
+    - type: custom_model_data
+      index: 1035
+      default: 12086085
+    - type: custom_model_data
+      index: 1036
+      default: 12086085
+    - type: custom_model_data
+      index: 1038
+      default: 12086085
+    - type: custom_model_data
+      index: 1039
+      default: 12086085
+    - type: custom_model_data
+      index: 1040
+      default: 12086085
+    - type: custom_model_data
+      index: 1042
+      default: 12086085
+    - type: custom_model_data
+      index: 1043
+      default: 12086085
+    - type: custom_model_data
+      index: 1048
+      default: 12086085
+    - type: custom_model_data
+      index: 1050
+      default: 12086085
+    - type: custom_model_data
+      index: 1051
+      default: 12086085
+    - type: custom_model_data
+      index: 1052
+      default: 12086085
+    - type: custom_model_data
+      index: 1054
+      default: 12086085
+    - type: custom_model_data
+      index: 1055
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_19:
+    - type: custom_model_data
+      index: 1056
+      default: 12086085
+    - type: custom_model_data
+      index: 1058
+      default: 12086085
+    - type: custom_model_data
+      index: 1059
+      default: 12086085
+    - type: custom_model_data
+      index: 1068
+      default: 12086085
+    - type: custom_model_data
+      index: 1070
+      default: 12086085
+    - type: custom_model_data
+      index: 1071
+      default: 12086085
+    - type: custom_model_data
+      index: 1072
+      default: 12086085
+    - type: custom_model_data
+      index: 1074
+      default: 12086085
+    - type: custom_model_data
+      index: 1075
+      default: 12086085
+    - type: custom_model_data
+      index: 1084
+      default: 12086085
+    - type: custom_model_data
+      index: 1086
+      default: 12086085
+    - type: custom_model_data
+      index: 1087
+      default: 12086085
+    - type: custom_model_data
+      index: 1088
+      default: 12086085
+    - type: custom_model_data
+      index: 1090
+      default: 12086085
+    - type: custom_model_data
+      index: 1091
+      default: 12086085
+    - type: custom_model_data
+      index: 1100
+      default: 12086085
+    - type: custom_model_data
+      index: 1102
+      default: 12086085
+    - type: custom_model_data
+      index: 1103
+      default: 12086085
+    - type: custom_model_data
+      index: 1104
+      default: 12086085
+    - type: custom_model_data
+      index: 1106
+      default: 12086085
+    - type: custom_model_data
+      index: 1107
+      default: 12086085
+    - type: custom_model_data
+      index: 1116
+      default: 12086085
+    - type: custom_model_data
+      index: 1118
+      default: 12086085
+    - type: custom_model_data
+      index: 1119
+      default: 12086085
+    - type: custom_model_data
+      index: 1120
+      default: 12086085
+    - type: custom_model_data
+      index: 1123
+      default: 12086085
+    - type: custom_model_data
+      index: 1132
+      default: 12086085
+    - type: custom_model_data
+      index: 1135
+      default: 12086085
+    - type: custom_model_data
+      index: 1136
+      default: 12086085
+    - type: custom_model_data
+      index: 1139
+      default: 12086085
+    - type: custom_model_data
+      index: 1148
+      default: 12086085
+    - type: custom_model_data
+      index: 1151
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_20:
+    - type: custom_model_data
+      index: 1056
+      default: 12086085
+    - type: custom_model_data
+      index: 1058
+      default: 12086085
+    - type: custom_model_data
+      index: 1059
+      default: 12086085
+    - type: custom_model_data
+      index: 1064
+      default: 12086085
+    - type: custom_model_data
+      index: 1066
+      default: 12086085
+    - type: custom_model_data
+      index: 1067
+      default: 12086085
+    - type: custom_model_data
+      index: 1068
+      default: 12086085
+    - type: custom_model_data
+      index: 1070
+      default: 12086085
+    - type: custom_model_data
+      index: 1071
+      default: 12086085
+    - type: custom_model_data
+      index: 1072
+      default: 12086085
+    - type: custom_model_data
+      index: 1074
+      default: 12086085
+    - type: custom_model_data
+      index: 1075
+      default: 12086085
+    - type: custom_model_data
+      index: 1080
+      default: 12086085
+    - type: custom_model_data
+      index: 1082
+      default: 12086085
+    - type: custom_model_data
+      index: 1083
+      default: 12086085
+    - type: custom_model_data
+      index: 1084
+      default: 12086085
+    - type: custom_model_data
+      index: 1086
+      default: 12086085
+    - type: custom_model_data
+      index: 1087
+      default: 12086085
+    - type: custom_model_data
+      index: 1088
+      default: 12086085
+    - type: custom_model_data
+      index: 1090
+      default: 12086085
+    - type: custom_model_data
+      index: 1091
+      default: 12086085
+    - type: custom_model_data
+      index: 1100
+      default: 12086085
+    - type: custom_model_data
+      index: 1102
+      default: 12086085
+    - type: custom_model_data
+      index: 1103
+      default: 12086085
+    - type: custom_model_data
+      index: 1104
+      default: 12086085
+    - type: custom_model_data
+      index: 1106
+      default: 12086085
+    - type: custom_model_data
+      index: 1107
+      default: 12086085
+    - type: custom_model_data
+      index: 1116
+      default: 12086085
+    - type: custom_model_data
+      index: 1118
+      default: 12086085
+    - type: custom_model_data
+      index: 1119
+      default: 12086085
+    - type: custom_model_data
+      index: 1120
+      default: 12086085
+    - type: custom_model_data
+      index: 1122
+      default: 12086085
+    - type: custom_model_data
+      index: 1123
+      default: 12086085
+    - type: custom_model_data
+      index: 1132
+      default: 12086085
+    - type: custom_model_data
+      index: 1134
+      default: 12086085
+    - type: custom_model_data
+      index: 1135
+      default: 12086085
+    - type: custom_model_data
+      index: 1136
+      default: 12086085
+    - type: custom_model_data
+      index: 1138
+      default: 12086085
+    - type: custom_model_data
+      index: 1139
+      default: 12086085
+    - type: custom_model_data
+      index: 1148
+      default: 12086085
+    - type: custom_model_data
+      index: 1150
+      default: 12086085
+    - type: custom_model_data
+      index: 1151
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_21:
+    - type: custom_model_data
+      index: 1184
+      default: 12086085
+    - type: custom_model_data
+      index: 1186
+      default: 12086085
+    - type: custom_model_data
+      index: 1187
+      default: 12086085
+    - type: custom_model_data
+      index: 1192
+      default: 12086085
+    - type: custom_model_data
+      index: 1194
+      default: 12086085
+    - type: custom_model_data
+      index: 1195
+      default: 12086085
+    - type: custom_model_data
+      index: 1196
+      default: 12086085
+    - type: custom_model_data
+      index: 1198
+      default: 12086085
+    - type: custom_model_data
+      index: 1199
+      default: 12086085
+    - type: custom_model_data
+      index: 1200
+      default: 12086085
+    - type: custom_model_data
+      index: 1202
+      default: 12086085
+    - type: custom_model_data
+      index: 1203
+      default: 12086085
+    - type: custom_model_data
+      index: 1208
+      default: 12086085
+    - type: custom_model_data
+      index: 1210
+      default: 12086085
+    - type: custom_model_data
+      index: 1211
+      default: 12086085
+    - type: custom_model_data
+      index: 1212
+      default: 12086085
+    - type: custom_model_data
+      index: 1214
+      default: 12086085
+    - type: custom_model_data
+      index: 1215
+      default: 12086085
+    - type: custom_model_data
+      index: 1216
+      default: 12086085
+    - type: custom_model_data
+      index: 1218
+      default: 12086085
+    - type: custom_model_data
+      index: 1219
+      default: 12086085
+    - type: custom_model_data
+      index: 1228
+      default: 12086085
+    - type: custom_model_data
+      index: 1230
+      default: 12086085
+    - type: custom_model_data
+      index: 1231
+      default: 12086085
+    - type: custom_model_data
+      index: 1232
+      default: 12086085
+    - type: custom_model_data
+      index: 1234
+      default: 12086085
+    - type: custom_model_data
+      index: 1235
+      default: 12086085
+    - type: custom_model_data
+      index: 1244
+      default: 12086085
+    - type: custom_model_data
+      index: 1246
+      default: 12086085
+    - type: custom_model_data
+      index: 1247
+      default: 12086085
+    - type: custom_model_data
+      index: 1248
+      default: 12086085
+    - type: custom_model_data
+      index: 1250
+      default: 12086085
+    - type: custom_model_data
+      index: 1251
+      default: 12086085
+    - type: custom_model_data
+      index: 1260
+      default: 12086085
+    - type: custom_model_data
+      index: 1262
+      default: 12086085
+    - type: custom_model_data
+      index: 1263
+      default: 12086085
+    - type: custom_model_data
+      index: 1264
+      default: 12086085
+    - type: custom_model_data
+      index: 1266
+      default: 12086085
+    - type: custom_model_data
+      index: 1267
+      default: 12086085
+    - type: custom_model_data
+      index: 1276
+      default: 12086085
+    - type: custom_model_data
+      index: 1278
+      default: 12086085
+    - type: custom_model_data
+      index: 1279
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_22:
+    - type: custom_model_data
+      index: 1184
+      default: 12086085
+    - type: custom_model_data
+      index: 1185
+      default: 12086085
+    - type: custom_model_data
+      index: 1186
+      default: 12086085
+    - type: custom_model_data
+      index: 1187
+      default: 12086085
+    - type: custom_model_data
+      index: 1192
+      default: 12086085
+    - type: custom_model_data
+      index: 1193
+      default: 12086085
+    - type: custom_model_data
+      index: 1194
+      default: 12086085
+    - type: custom_model_data
+      index: 1195
+      default: 12086085
+    - type: custom_model_data
+      index: 1196
+      default: 12086085
+    - type: custom_model_data
+      index: 1197
+      default: 12086085
+    - type: custom_model_data
+      index: 1198
+      default: 12086085
+    - type: custom_model_data
+      index: 1199
+      default: 12086085
+    - type: custom_model_data
+      index: 1200
+      default: 12086085
+    - type: custom_model_data
+      index: 1201
+      default: 12086085
+    - type: custom_model_data
+      index: 1202
+      default: 12086085
+    - type: custom_model_data
+      index: 1203
+      default: 12086085
+    - type: custom_model_data
+      index: 1208
+      default: 12086085
+    - type: custom_model_data
+      index: 1209
+      default: 12086085
+    - type: custom_model_data
+      index: 1210
+      default: 12086085
+    - type: custom_model_data
+      index: 1211
+      default: 12086085
+    - type: custom_model_data
+      index: 1212
+      default: 12086085
+    - type: custom_model_data
+      index: 1213
+      default: 12086085
+    - type: custom_model_data
+      index: 1214
+      default: 12086085
+    - type: custom_model_data
+      index: 1215
+      default: 12086085
+    - type: custom_model_data
+      index: 1216
+      default: 12086085
+    - type: custom_model_data
+      index: 1217
+      default: 12086085
+    - type: custom_model_data
+      index: 1218
+      default: 12086085
+    - type: custom_model_data
+      index: 1219
+      default: 12086085
+    - type: custom_model_data
+      index: 1228
+      default: 12086085
+    - type: custom_model_data
+      index: 1229
+      default: 12086085
+    - type: custom_model_data
+      index: 1230
+      default: 12086085
+    - type: custom_model_data
+      index: 1231
+      default: 12086085
+    - type: custom_model_data
+      index: 1232
+      default: 12086085
+    - type: custom_model_data
+      index: 1233
+      default: 12086085
+    - type: custom_model_data
+      index: 1234
+      default: 12086085
+    - type: custom_model_data
+      index: 1235
+      default: 12086085
+    - type: custom_model_data
+      index: 1244
+      default: 12086085
+    - type: custom_model_data
+      index: 1245
+      default: 12086085
+    - type: custom_model_data
+      index: 1246
+      default: 12086085
+    - type: custom_model_data
+      index: 1247
+      default: 12086085
+    - type: custom_model_data
+      index: 1248
+      default: 12086085
+    - type: custom_model_data
+      index: 1250
+      default: 12086085
+    - type: custom_model_data
+      index: 1251
+      default: 12086085
+    - type: custom_model_data
+      index: 1260
+      default: 12086085
+    - type: custom_model_data
+      index: 1262
+      default: 12086085
+    - type: custom_model_data
+      index: 1263
+      default: 12086085
+    - type: custom_model_data
+      index: 1264
+      default: 12086085
+    - type: custom_model_data
+      index: 1266
+      default: 12086085
+    - type: custom_model_data
+      index: 1267
+      default: 12086085
+    - type: custom_model_data
+      index: 1276
+      default: 12086085
+    - type: custom_model_data
+      index: 1278
+      default: 12086085
+    - type: custom_model_data
+      index: 1279
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_23:
+    - type: custom_model_data
+      index: 1312
+      default: 12086085
+    - type: custom_model_data
+      index: 1314
+      default: 12086085
+    - type: custom_model_data
+      index: 1315
+      default: 12086085
+    - type: custom_model_data
+      index: 1320
+      default: 12086085
+    - type: custom_model_data
+      index: 1322
+      default: 12086085
+    - type: custom_model_data
+      index: 1323
+      default: 12086085
+    - type: custom_model_data
+      index: 1324
+      default: 12086085
+    - type: custom_model_data
+      index: 1326
+      default: 12086085
+    - type: custom_model_data
+      index: 1327
+      default: 12086085
+    - type: custom_model_data
+      index: 1328
+      default: 12086085
+    - type: custom_model_data
+      index: 1330
+      default: 12086085
+    - type: custom_model_data
+      index: 1331
+      default: 12086085
+    - type: custom_model_data
+      index: 1336
+      default: 12086085
+    - type: custom_model_data
+      index: 1338
+      default: 12086085
+    - type: custom_model_data
+      index: 1339
+      default: 12086085
+    - type: custom_model_data
+      index: 1340
+      default: 12086085
+    - type: custom_model_data
+      index: 1342
+      default: 12086085
+    - type: custom_model_data
+      index: 1343
+      default: 12086085
+    - type: custom_model_data
+      index: 1344
+      default: 12086085
+    - type: custom_model_data
+      index: 1346
+      default: 12086085
+    - type: custom_model_data
+      index: 1347
+      default: 12086085
+    - type: custom_model_data
+      index: 1356
+      default: 12086085
+    - type: custom_model_data
+      index: 1358
+      default: 12086085
+    - type: custom_model_data
+      index: 1359
+      default: 12086085
+    - type: custom_model_data
+      index: 1360
+      default: 12086085
+    - type: custom_model_data
+      index: 1362
+      default: 12086085
+    - type: custom_model_data
+      index: 1363
+      default: 12086085
+    - type: custom_model_data
+      index: 1372
+      default: 12086085
+    - type: custom_model_data
+      index: 1374
+      default: 12086085
+    - type: custom_model_data
+      index: 1375
+      default: 12086085
+    - type: custom_model_data
+      index: 1376
+      default: 12086085
+    - type: custom_model_data
+      index: 1378
+      default: 12086085
+    - type: custom_model_data
+      index: 1379
+      default: 12086085
+    - type: custom_model_data
+      index: 1388
+      default: 12086085
+    - type: custom_model_data
+      index: 1390
+      default: 12086085
+    - type: custom_model_data
+      index: 1391
+      default: 12086085
+    - type: custom_model_data
+      index: 1392
+      default: 12086085
+    - type: custom_model_data
+      index: 1394
+      default: 12086085
+    - type: custom_model_data
+      index: 1395
+      default: 12086085
+    - type: custom_model_data
+      index: 1404
+      default: 12086085
+    - type: custom_model_data
+      index: 1406
+      default: 12086085
+    - type: custom_model_data
+      index: 1407
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_24:
+    - type: custom_model_data
+      index: 1312
+      default: 12086085
+    - type: custom_model_data
+      index: 1314
+      default: 12086085
+    - type: custom_model_data
+      index: 1315
+      default: 12086085
+    - type: custom_model_data
+      index: 1320
+      default: 12086085
+    - type: custom_model_data
+      index: 1322
+      default: 12086085
+    - type: custom_model_data
+      index: 1323
+      default: 12086085
+    - type: custom_model_data
+      index: 1324
+      default: 12086085
+    - type: custom_model_data
+      index: 1326
+      default: 12086085
+    - type: custom_model_data
+      index: 1327
+      default: 12086085
+    - type: custom_model_data
+      index: 1328
+      default: 12086085
+    - type: custom_model_data
+      index: 1330
+      default: 12086085
+    - type: custom_model_data
+      index: 1331
+      default: 12086085
+    - type: custom_model_data
+      index: 1336
+      default: 12086085
+    - type: custom_model_data
+      index: 1338
+      default: 12086085
+    - type: custom_model_data
+      index: 1339
+      default: 12086085
+    - type: custom_model_data
+      index: 1340
+      default: 12086085
+    - type: custom_model_data
+      index: 1342
+      default: 12086085
+    - type: custom_model_data
+      index: 1343
+      default: 12086085
+    - type: custom_model_data
+      index: 1344
+      default: 12086085
+    - type: custom_model_data
+      index: 1346
+      default: 12086085
+    - type: custom_model_data
+      index: 1347
+      default: 12086085
+    - type: custom_model_data
+      index: 1352
+      default: 12086085
+    - type: custom_model_data
+      index: 1354
+      default: 12086085
+    - type: custom_model_data
+      index: 1355
+      default: 12086085
+    - type: custom_model_data
+      index: 1356
+      default: 12086085
+    - type: custom_model_data
+      index: 1358
+      default: 12086085
+    - type: custom_model_data
+      index: 1359
+      default: 12086085
+    - type: custom_model_data
+      index: 1360
+      default: 12086085
+    - type: custom_model_data
+      index: 1362
+      default: 12086085
+    - type: custom_model_data
+      index: 1363
+      default: 12086085
+    - type: custom_model_data
+      index: 1368
+      default: 12086085
+    - type: custom_model_data
+      index: 1370
+      default: 12086085
+    - type: custom_model_data
+      index: 1371
+      default: 12086085
+    - type: custom_model_data
+      index: 1372
+      default: 12086085
+    - type: custom_model_data
+      index: 1374
+      default: 12086085
+    - type: custom_model_data
+      index: 1375
+      default: 12086085
+    - type: custom_model_data
+      index: 1376
+      default: 12086085
+    - type: custom_model_data
+      index: 1378
+      default: 12086085
+    - type: custom_model_data
+      index: 1379
+      default: 12086085
+    - type: custom_model_data
+      index: 1384
+      default: 12086085
+    - type: custom_model_data
+      index: 1386
+      default: 12086085
+    - type: custom_model_data
+      index: 1387
+      default: 12086085
+    - type: custom_model_data
+      index: 1388
+      default: 12086085
+    - type: custom_model_data
+      index: 1390
+      default: 12086085
+    - type: custom_model_data
+      index: 1391
+      default: 12086085
+    - type: custom_model_data
+      index: 1392
+      default: 12086085
+    - type: custom_model_data
+      index: 1394
+      default: 12086085
+    - type: custom_model_data
+      index: 1395
+      default: 12086085
+    - type: custom_model_data
+      index: 1400
+      default: 12086085
+    - type: custom_model_data
+      index: 1402
+      default: 12086085
+    - type: custom_model_data
+      index: 1403
+      default: 12086085
+    - type: custom_model_data
+      index: 1404
+      default: 12086085
+    - type: custom_model_data
+      index: 1406
+      default: 12086085
+    - type: custom_model_data
+      index: 1407
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_25:
+    - type: custom_model_data
+      index: 1408
+      default: 12086085
+    - type: custom_model_data
+      index: 1410
+      default: 12086085
+    - type: custom_model_data
+      index: 1411
+      default: 12086085
+    - type: custom_model_data
+      index: 1420
+      default: 12086085
+    - type: custom_model_data
+      index: 1422
+      default: 12086085
+    - type: custom_model_data
+      index: 1423
+      default: 12086085
+    - type: custom_model_data
+      index: 1424
+      default: 12086085
+    - type: custom_model_data
+      index: 1426
+      default: 12086085
+    - type: custom_model_data
+      index: 1427
+      default: 12086085
+    - type: custom_model_data
+      index: 1436
+      default: 12086085
+    - type: custom_model_data
+      index: 1438
+      default: 12086085
+    - type: custom_model_data
+      index: 1439
+      default: 12086085
+    - type: custom_model_data
+      index: 1440
+      default: 12086085
+    - type: custom_model_data
+      index: 1442
+      default: 12086085
+    - type: custom_model_data
+      index: 1443
+      default: 12086085
+    - type: custom_model_data
+      index: 1452
+      default: 12086085
+    - type: custom_model_data
+      index: 1454
+      default: 12086085
+    - type: custom_model_data
+      index: 1455
+      default: 12086085
+    - type: custom_model_data
+      index: 1456
+      default: 12086085
+    - type: custom_model_data
+      index: 1458
+      default: 12086085
+    - type: custom_model_data
+      index: 1459
+      default: 12086085
+    - type: custom_model_data
+      index: 1468
+      default: 12086085
+    - type: custom_model_data
+      index: 1470
+      default: 12086085
+    - type: custom_model_data
+      index: 1471
+      default: 12086085
+    - type: custom_model_data
+      index: 1472
+      default: 12086085
+    - type: custom_model_data
+      index: 1475
+      default: 12086085
+    - type: custom_model_data
+      index: 1484
+      default: 12086085
+    - type: custom_model_data
+      index: 1487
+      default: 12086085
+    - type: custom_model_data
+      index: 1488
+      default: 12086085
+    - type: custom_model_data
+      index: 1491
+      default: 12086085
+    - type: custom_model_data
+      index: 1500
+      default: 12086085
+    - type: custom_model_data
+      index: 1503
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_26:
+    - type: custom_model_data
+      index: 1408
+      default: 12086085
+    - type: custom_model_data
+      index: 1410
+      default: 12086085
+    - type: custom_model_data
+      index: 1411
+      default: 12086085
+    - type: custom_model_data
+      index: 1416
+      default: 12086085
+    - type: custom_model_data
+      index: 1418
+      default: 12086085
+    - type: custom_model_data
+      index: 1419
+      default: 12086085
+    - type: custom_model_data
+      index: 1420
+      default: 12086085
+    - type: custom_model_data
+      index: 1422
+      default: 12086085
+    - type: custom_model_data
+      index: 1423
+      default: 12086085
+    - type: custom_model_data
+      index: 1424
+      default: 12086085
+    - type: custom_model_data
+      index: 1426
+      default: 12086085
+    - type: custom_model_data
+      index: 1427
+      default: 12086085
+    - type: custom_model_data
+      index: 1432
+      default: 12086085
+    - type: custom_model_data
+      index: 1434
+      default: 12086085
+    - type: custom_model_data
+      index: 1435
+      default: 12086085
+    - type: custom_model_data
+      index: 1436
+      default: 12086085
+    - type: custom_model_data
+      index: 1438
+      default: 12086085
+    - type: custom_model_data
+      index: 1439
+      default: 12086085
+    - type: custom_model_data
+      index: 1440
+      default: 12086085
+    - type: custom_model_data
+      index: 1442
+      default: 12086085
+    - type: custom_model_data
+      index: 1443
+      default: 12086085
+    - type: custom_model_data
+      index: 1452
+      default: 12086085
+    - type: custom_model_data
+      index: 1454
+      default: 12086085
+    - type: custom_model_data
+      index: 1455
+      default: 12086085
+    - type: custom_model_data
+      index: 1456
+      default: 12086085
+    - type: custom_model_data
+      index: 1458
+      default: 12086085
+    - type: custom_model_data
+      index: 1459
+      default: 12086085
+    - type: custom_model_data
+      index: 1468
+      default: 12086085
+    - type: custom_model_data
+      index: 1470
+      default: 12086085
+    - type: custom_model_data
+      index: 1471
+      default: 12086085
+    - type: custom_model_data
+      index: 1472
+      default: 12086085
+    - type: custom_model_data
+      index: 1474
+      default: 12086085
+    - type: custom_model_data
+      index: 1475
+      default: 12086085
+    - type: custom_model_data
+      index: 1484
+      default: 12086085
+    - type: custom_model_data
+      index: 1486
+      default: 12086085
+    - type: custom_model_data
+      index: 1487
+      default: 12086085
+    - type: custom_model_data
+      index: 1488
+      default: 12086085
+    - type: custom_model_data
+      index: 1490
+      default: 12086085
+    - type: custom_model_data
+      index: 1491
+      default: 12086085
+    - type: custom_model_data
+      index: 1500
+      default: 12086085
+    - type: custom_model_data
+      index: 1502
+      default: 12086085
+    - type: custom_model_data
+      index: 1503
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_27:
+    - type: custom_model_data
+      index: 1536
+      default: 12086085
+    - type: custom_model_data
+      index: 1538
+      default: 12086085
+    - type: custom_model_data
+      index: 1539
+      default: 12086085
+    - type: custom_model_data
+      index: 1544
+      default: 12086085
+    - type: custom_model_data
+      index: 1546
+      default: 12086085
+    - type: custom_model_data
+      index: 1547
+      default: 12086085
+    - type: custom_model_data
+      index: 1548
+      default: 12086085
+    - type: custom_model_data
+      index: 1550
+      default: 12086085
+    - type: custom_model_data
+      index: 1551
+      default: 12086085
+    - type: custom_model_data
+      index: 1552
+      default: 12086085
+    - type: custom_model_data
+      index: 1554
+      default: 12086085
+    - type: custom_model_data
+      index: 1555
+      default: 12086085
+    - type: custom_model_data
+      index: 1560
+      default: 12086085
+    - type: custom_model_data
+      index: 1562
+      default: 12086085
+    - type: custom_model_data
+      index: 1563
+      default: 12086085
+    - type: custom_model_data
+      index: 1564
+      default: 12086085
+    - type: custom_model_data
+      index: 1566
+      default: 12086085
+    - type: custom_model_data
+      index: 1567
+      default: 12086085
+    - type: custom_model_data
+      index: 1568
+      default: 12086085
+    - type: custom_model_data
+      index: 1570
+      default: 12086085
+    - type: custom_model_data
+      index: 1571
+      default: 12086085
+    - type: custom_model_data
+      index: 1580
+      default: 12086085
+    - type: custom_model_data
+      index: 1582
+      default: 12086085
+    - type: custom_model_data
+      index: 1583
+      default: 12086085
+    - type: custom_model_data
+      index: 1584
+      default: 12086085
+    - type: custom_model_data
+      index: 1586
+      default: 12086085
+    - type: custom_model_data
+      index: 1587
+      default: 12086085
+    - type: custom_model_data
+      index: 1596
+      default: 12086085
+    - type: custom_model_data
+      index: 1598
+      default: 12086085
+    - type: custom_model_data
+      index: 1599
+      default: 12086085
+    - type: custom_model_data
+      index: 1600
+      default: 12086085
+    - type: custom_model_data
+      index: 1602
+      default: 12086085
+    - type: custom_model_data
+      index: 1603
+      default: 12086085
+    - type: custom_model_data
+      index: 1612
+      default: 12086085
+    - type: custom_model_data
+      index: 1614
+      default: 12086085
+    - type: custom_model_data
+      index: 1615
+      default: 12086085
+    - type: custom_model_data
+      index: 1616
+      default: 12086085
+    - type: custom_model_data
+      index: 1618
+      default: 12086085
+    - type: custom_model_data
+      index: 1619
+      default: 12086085
+    - type: custom_model_data
+      index: 1628
+      default: 12086085
+    - type: custom_model_data
+      index: 1630
+      default: 12086085
+    - type: custom_model_data
+      index: 1631
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_28:
+    - type: custom_model_data
+      index: 1536
+      default: 12086085
+    - type: custom_model_data
+      index: 1537
+      default: 12086085
+    - type: custom_model_data
+      index: 1538
+      default: 12086085
+    - type: custom_model_data
+      index: 1539
+      default: 12086085
+    - type: custom_model_data
+      index: 1544
+      default: 12086085
+    - type: custom_model_data
+      index: 1545
+      default: 12086085
+    - type: custom_model_data
+      index: 1546
+      default: 12086085
+    - type: custom_model_data
+      index: 1547
+      default: 12086085
+    - type: custom_model_data
+      index: 1548
+      default: 12086085
+    - type: custom_model_data
+      index: 1549
+      default: 12086085
+    - type: custom_model_data
+      index: 1550
+      default: 12086085
+    - type: custom_model_data
+      index: 1551
+      default: 12086085
+    - type: custom_model_data
+      index: 1552
+      default: 12086085
+    - type: custom_model_data
+      index: 1553
+      default: 12086085
+    - type: custom_model_data
+      index: 1554
+      default: 12086085
+    - type: custom_model_data
+      index: 1555
+      default: 12086085
+    - type: custom_model_data
+      index: 1560
+      default: 12086085
+    - type: custom_model_data
+      index: 1561
+      default: 12086085
+    - type: custom_model_data
+      index: 1562
+      default: 12086085
+    - type: custom_model_data
+      index: 1563
+      default: 12086085
+    - type: custom_model_data
+      index: 1564
+      default: 12086085
+    - type: custom_model_data
+      index: 1565
+      default: 12086085
+    - type: custom_model_data
+      index: 1566
+      default: 12086085
+    - type: custom_model_data
+      index: 1567
+      default: 12086085
+    - type: custom_model_data
+      index: 1568
+      default: 12086085
+    - type: custom_model_data
+      index: 1569
+      default: 12086085
+    - type: custom_model_data
+      index: 1570
+      default: 12086085
+    - type: custom_model_data
+      index: 1571
+      default: 12086085
+    - type: custom_model_data
+      index: 1580
+      default: 12086085
+    - type: custom_model_data
+      index: 1581
+      default: 12086085
+    - type: custom_model_data
+      index: 1582
+      default: 12086085
+    - type: custom_model_data
+      index: 1583
+      default: 12086085
+    - type: custom_model_data
+      index: 1584
+      default: 12086085
+    - type: custom_model_data
+      index: 1585
+      default: 12086085
+    - type: custom_model_data
+      index: 1586
+      default: 12086085
+    - type: custom_model_data
+      index: 1587
+      default: 12086085
+    - type: custom_model_data
+      index: 1596
+      default: 12086085
+    - type: custom_model_data
+      index: 1597
+      default: 12086085
+    - type: custom_model_data
+      index: 1598
+      default: 12086085
+    - type: custom_model_data
+      index: 1599
+      default: 12086085
+    - type: custom_model_data
+      index: 1600
+      default: 12086085
+    - type: custom_model_data
+      index: 1602
+      default: 12086085
+    - type: custom_model_data
+      index: 1603
+      default: 12086085
+    - type: custom_model_data
+      index: 1612
+      default: 12086085
+    - type: custom_model_data
+      index: 1614
+      default: 12086085
+    - type: custom_model_data
+      index: 1615
+      default: 12086085
+    - type: custom_model_data
+      index: 1616
+      default: 12086085
+    - type: custom_model_data
+      index: 1618
+      default: 12086085
+    - type: custom_model_data
+      index: 1619
+      default: 12086085
+    - type: custom_model_data
+      index: 1628
+      default: 12086085
+    - type: custom_model_data
+      index: 1630
+      default: 12086085
+    - type: custom_model_data
+      index: 1631
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_29:
+    - type: custom_model_data
+      index: 1664
+      default: 12086085
+    - type: custom_model_data
+      index: 1666
+      default: 12086085
+    - type: custom_model_data
+      index: 1667
+      default: 12086085
+    - type: custom_model_data
+      index: 1672
+      default: 12086085
+    - type: custom_model_data
+      index: 1674
+      default: 12086085
+    - type: custom_model_data
+      index: 1675
+      default: 12086085
+    - type: custom_model_data
+      index: 1676
+      default: 12086085
+    - type: custom_model_data
+      index: 1678
+      default: 12086085
+    - type: custom_model_data
+      index: 1679
+      default: 12086085
+    - type: custom_model_data
+      index: 1680
+      default: 12086085
+    - type: custom_model_data
+      index: 1682
+      default: 12086085
+    - type: custom_model_data
+      index: 1683
+      default: 12086085
+    - type: custom_model_data
+      index: 1688
+      default: 12086085
+    - type: custom_model_data
+      index: 1690
+      default: 12086085
+    - type: custom_model_data
+      index: 1691
+      default: 12086085
+    - type: custom_model_data
+      index: 1692
+      default: 12086085
+    - type: custom_model_data
+      index: 1694
+      default: 12086085
+    - type: custom_model_data
+      index: 1695
+      default: 12086085
+    - type: custom_model_data
+      index: 1696
+      default: 12086085
+    - type: custom_model_data
+      index: 1698
+      default: 12086085
+    - type: custom_model_data
+      index: 1699
+      default: 12086085
+    - type: custom_model_data
+      index: 1708
+      default: 12086085
+    - type: custom_model_data
+      index: 1710
+      default: 12086085
+    - type: custom_model_data
+      index: 1711
+      default: 12086085
+    - type: custom_model_data
+      index: 1712
+      default: 12086085
+    - type: custom_model_data
+      index: 1714
+      default: 12086085
+    - type: custom_model_data
+      index: 1715
+      default: 12086085
+    - type: custom_model_data
+      index: 1724
+      default: 12086085
+    - type: custom_model_data
+      index: 1726
+      default: 12086085
+    - type: custom_model_data
+      index: 1727
+      default: 12086085
+    - type: custom_model_data
+      index: 1728
+      default: 12086085
+    - type: custom_model_data
+      index: 1730
+      default: 12086085
+    - type: custom_model_data
+      index: 1731
+      default: 12086085
+    - type: custom_model_data
+      index: 1740
+      default: 12086085
+    - type: custom_model_data
+      index: 1742
+      default: 12086085
+    - type: custom_model_data
+      index: 1743
+      default: 12086085
+    - type: custom_model_data
+      index: 1744
+      default: 12086085
+    - type: custom_model_data
+      index: 1746
+      default: 12086085
+    - type: custom_model_data
+      index: 1747
+      default: 12086085
+    - type: custom_model_data
+      index: 1756
+      default: 12086085
+    - type: custom_model_data
+      index: 1758
+      default: 12086085
+    - type: custom_model_data
+      index: 1759
+      default: 12086085
+  kaleidoscope_grilling:shared/skewer/tints_30:
+    - type: custom_model_data
+      index: 1664
+      default: 12086085
+    - type: custom_model_data
+      index: 1666
+      default: 12086085
+    - type: custom_model_data
+      index: 1667
+      default: 12086085
+    - type: custom_model_data
+      index: 1672
+      default: 12086085
+    - type: custom_model_data
+      index: 1674
+      default: 12086085
+    - type: custom_model_data
+      index: 1675
+      default: 12086085
+    - type: custom_model_data
+      index: 1676
+      default: 12086085
+    - type: custom_model_data
+      index: 1678
+      default: 12086085
+    - type: custom_model_data
+      index: 1679
+      default: 12086085
+    - type: custom_model_data
+      index: 1680
+      default: 12086085
+    - type: custom_model_data
+      index: 1682
+      default: 12086085
+    - type: custom_model_data
+      index: 1683
+      default: 12086085
+    - type: custom_model_data
+      index: 1688
+      default: 12086085
+    - type: custom_model_data
+      index: 1690
+      default: 12086085
+    - type: custom_model_data
+      index: 1691
+      default: 12086085
+    - type: custom_model_data
+      index: 1692
+      default: 12086085
+    - type: custom_model_data
+      index: 1694
+      default: 12086085
+    - type: custom_model_data
+      index: 1695
+      default: 12086085
+    - type: custom_model_data
+      index: 1696
+      default: 12086085
+    - type: custom_model_data
+      index: 1698
+      default: 12086085
+    - type: custom_model_data
+      index: 1699
+      default: 12086085
+    - type: custom_model_data
+      index: 1704
+      default: 12086085
+    - type: custom_model_data
+      index: 1706
+      default: 12086085
+    - type: custom_model_data
+      index: 1707
+      default: 12086085
+    - type: custom_model_data
+      index: 1708
+      default: 12086085
+    - type: custom_model_data
+      index: 1710
+      default: 12086085
+    - type: custom_model_data
+      index: 1711
+      default: 12086085
+    - type: custom_model_data
+      index: 1712
+      default: 12086085
+    - type: custom_model_data
+      index: 1714
+      default: 12086085
+    - type: custom_model_data
+      index: 1715
+      default: 12086085
+    - type: custom_model_data
+      index: 1720
+      default: 12086085
+    - type: custom_model_data
+      index: 1722
+      default: 12086085
+    - type: custom_model_data
+      index: 1723
+      default: 12086085
+    - type: custom_model_data
+      index: 1724
+      default: 12086085
+    - type: custom_model_data
+      index: 1726
+      default: 12086085
+    - type: custom_model_data
+      index: 1727
+      default: 12086085
+    - type: custom_model_data
+      index: 1728
+      default: 12086085
+    - type: custom_model_data
+      index: 1730
+      default: 12086085
+    - type: custom_model_data
+      index: 1731
+      default: 12086085
+    - type: custom_model_data
+      index: 1736
+      default: 12086085
+    - type: custom_model_data
+      index: 1738
+      default: 12086085
+    - type: custom_model_data
+      index: 1739
+      default: 12086085
+    - type: custom_model_data
+      index: 1740
+      default: 12086085
+    - type: custom_model_data
+      index: 1742
+      default: 12086085
+    - type: custom_model_data
+      index: 1743
+      default: 12086085
+    - type: custom_model_data
+      index: 1744
+      default: 12086085
+    - type: custom_model_data
+      index: 1746
+      default: 12086085
+    - type: custom_model_data
+      index: 1747
+      default: 12086085
+    - type: custom_model_data
+      index: 1752
+      default: 12086085
+    - type: custom_model_data
+      index: 1754
+      default: 12086085
+    - type: custom_model_data
+      index: 1755
+      default: 12086085
+    - type: custom_model_data
+      index: 1756
+      default: 12086085
+    - type: custom_model_data
+      index: 1758
+      default: 12086085
+    - type: custom_model_data
+      index: 1759
+      default: 12086085
+  kaleidoscope_grilling:skewer_food_model:
+    type: model
+    tints:
+      - type: custom_model_data
+        index: 0
+        default: 12086085
+      - type: custom_model_data
+        index: 1
+        default: 12086085
+      - type: custom_model_data
+        index: 2
+        default: 12086085
+      - type: custom_model_data
+        index: 3
+        default: 12086085
+      - type: custom_model_data
+        index: 4
+        default: 12086085
+      - type: custom_model_data
+        index: 5
+        default: 12086085
+      - type: custom_model_data
+        index: 6
+        default: 12086085
+      - type: custom_model_data
+        index: 7
+        default: 12086085
+      - type: custom_model_data
+        index: 8
+        default: 12086085
+      - type: custom_model_data
+        index: 9
+        default: 12086085
+      - type: custom_model_data
+        index: 10
+        default: 12086085
+      - type: custom_model_data
+        index: 11
+        default: 12086085
+      - type: custom_model_data
+        index: 12
+        default: 12086085
+      - type: custom_model_data
+        index: 13
+        default: 12086085
+      - type: custom_model_data
+        index: 14
+        default: 12086085
+      - type: custom_model_data
+        index: 15
+        default: 12086085
+      - type: custom_model_data
+        index: 16
+        default: 12086085
+      - type: custom_model_data
+        index: 17
+        default: 12086085
+      - type: custom_model_data
+        index: 18
+        default: 12086085
+      - type: custom_model_data
+        index: 19
+        default: 12086085
+      - type: custom_model_data
+        index: 20
+        default: 12086085
+      - type: custom_model_data
+        index: 21
+        default: 12086085
+      - type: custom_model_data
+        index: 22
+        default: 12086085
+      - type: custom_model_data
+        index: 23
+        default: 12086085
+      - type: custom_model_data
+        index: 24
+        default: 12086085
+      - type: custom_model_data
+        index: 25
+        default: 12086085
+      - type: custom_model_data
+        index: 26
+        default: 12086085
+      - type: custom_model_data
+        index: 27
+        default: 12086085
+      - type: custom_model_data
+        index: 28
+        default: 12086085
+      - type: custom_model_data
+        index: 29
+        default: 12086085
+      - type: custom_model_data
+        index: 30
+        default: 12086085
+      - type: custom_model_data
+        index: 31
+        default: 12086085
+      - type: custom_model_data
+        index: 32
+        default: 12086085
+      - type: custom_model_data
+        index: 33
+        default: 12086085
+      - type: custom_model_data
+        index: 34
+        default: 12086085
+      - type: custom_model_data
+        index: 35
+        default: 12086085
+      - type: custom_model_data
+        index: 36
+        default: 12086085
+      - type: custom_model_data
+        index: 37
+        default: 12086085
+      - type: custom_model_data
+        index: 38
+        default: 12086085
+      - type: custom_model_data
+        index: 39
+        default: 12086085
+      - type: custom_model_data
+        index: 40
+        default: 12086085
+      - type: custom_model_data
+        index: 41
+        default: 12086085
+      - type: custom_model_data
+        index: 42
+        default: 12086085
+      - type: custom_model_data
+        index: 43
+        default: 12086085
+      - type: custom_model_data
+        index: 44
+        default: 12086085
+      - type: custom_model_data
+        index: 45
+        default: 12086085
+      - type: custom_model_data
+        index: 46
+        default: 12086085
+      - type: custom_model_data
+        index: 47
+        default: 12086085
+      - type: custom_model_data
+        index: 48
+        default: 12086085
+      - type: custom_model_data
+        index: 49
+        default: 12086085
+      - type: custom_model_data
+        index: 50
+        default: 12086085
+      - type: custom_model_data
+        index: 51
+        default: 12086085
+      - type: custom_model_data
+        index: 52
+        default: 12086085
+      - type: custom_model_data
+        index: 53
+        default: 12086085
+      - type: custom_model_data
+        index: 54
+        default: 12086085
+      - type: custom_model_data
+        index: 55
+        default: 12086085
+      - type: custom_model_data
+        index: 56
+        default: 12086085
+      - type: custom_model_data
+        index: 57
+        default: 12086085
+      - type: custom_model_data
+        index: 58
+        default: 12086085
+      - type: custom_model_data
+        index: 59
+        default: 12086085
+      - type: custom_model_data
+        index: 60
+        default: 12086085
+      - type: custom_model_data
+        index: 61
+        default: 12086085
+      - type: custom_model_data
+        index: 62
+        default: 12086085
+      - type: custom_model_data
+        index: 63
+        default: 12086085
+      - type: custom_model_data
+        index: 64
+        default: 12086085
+      - type: custom_model_data
+        index: 65
+        default: 12086085
+      - type: custom_model_data
+        index: 66
+        default: 12086085
+      - type: custom_model_data
+        index: 67
+        default: 12086085
+      - type: custom_model_data
+        index: 68
+        default: 12086085
+      - type: custom_model_data
+        index: 69
+        default: 12086085
+      - type: custom_model_data
+        index: 70
+        default: 12086085
+      - type: custom_model_data
+        index: 71
+        default: 12086085
+      - type: custom_model_data
+        index: 72
+        default: 12086085
+      - type: custom_model_data
+        index: 73
+        default: 12086085
+      - type: custom_model_data
+        index: 74
+        default: 12086085
+      - type: custom_model_data
+        index: 75
+        default: 12086085
+      - type: custom_model_data
+        index: 76
+        default: 12086085
+      - type: custom_model_data
+        index: 77
+        default: 12086085
+      - type: custom_model_data
+        index: 78
+        default: 12086085
+      - type: custom_model_data
+        index: 79
+        default: 12086085
+      - type: custom_model_data
+        index: 80
+        default: 12086085
+      - type: custom_model_data
+        index: 81
+        default: 12086085
+      - type: custom_model_data
+        index: 82
+        default: 12086085
+      - type: custom_model_data
+        index: 83
+        default: 12086085
+      - type: custom_model_data
+        index: 84
+        default: 12086085
+      - type: custom_model_data
+        index: 85
+        default: 12086085
+      - type: custom_model_data
+        index: 86
+        default: 12086085
+      - type: custom_model_data
+        index: 87
+        default: 12086085
+      - type: custom_model_data
+        index: 88
+        default: 12086085
+      - type: custom_model_data
+        index: 89
+        default: 12086085
+      - type: custom_model_data
+        index: 90
+        default: 12086085
+      - type: custom_model_data
+        index: 91
+        default: 12086085
+      - type: custom_model_data
+        index: 92
+        default: 12086085
+      - type: custom_model_data
+        index: 93
+        default: 12086085
+      - type: custom_model_data
+        index: 94
+        default: 12086085
+      - type: custom_model_data
+        index: 95
+        default: 12086085
+      - type: custom_model_data
+        index: 96
+        default: 12086085
+      - type: custom_model_data
+        index: 97
+        default: 12086085
+      - type: custom_model_data
+        index: 98
+        default: 12086085
+      - type: custom_model_data
+        index: 99
+        default: 12086085
+      - type: custom_model_data
+        index: 100
+        default: 12086085
+      - type: custom_model_data
+        index: 101
+        default: 12086085
+      - type: custom_model_data
+        index: 102
+        default: 12086085
+      - type: custom_model_data
+        index: 103
+        default: 12086085
+      - type: custom_model_data
+        index: 104
+        default: 12086085
+      - type: custom_model_data
+        index: 105
+        default: 12086085
+      - type: custom_model_data
+        index: 106
+        default: 12086085
+      - type: custom_model_data
+        index: 107
+        default: 12086085
+      - type: custom_model_data
+        index: 108
+        default: 12086085
+      - type: custom_model_data
+        index: 109
+        default: 12086085
+      - type: custom_model_data
+        index: 110
+        default: 12086085
+      - type: custom_model_data
+        index: 111
+        default: 12086085
+      - type: custom_model_data
+        index: 112
+        default: 12086085
+      - type: custom_model_data
+        index: 113
+        default: 12086085
+      - type: custom_model_data
+        index: 114
+        default: 12086085
+      - type: custom_model_data
+        index: 115
+        default: 12086085
+      - type: custom_model_data
+        index: 116
+        default: 12086085
+      - type: custom_model_data
+        index: 117
+        default: 12086085
+      - type: custom_model_data
+        index: 118
+        default: 12086085
+      - type: custom_model_data
+        index: 119
+        default: 12086085
+      - type: custom_model_data
+        index: 120
+        default: 12086085
+      - type: custom_model_data
+        index: 121
+        default: 12086085
+      - type: custom_model_data
+        index: 122
+        default: 12086085
+      - type: custom_model_data
+        index: 123
+        default: 12086085
+      - type: custom_model_data
+        index: 124
+        default: 12086085
+      - type: custom_model_data
+        index: 125
+        default: 12086085
+      - type: custom_model_data
+        index: 126
+        default: 12086085
+      - type: custom_model_data
+        index: 127
+        default: 12086085
+      - type: custom_model_data
+        index: 128
+        default: 12086085
+      - type: custom_model_data
+        index: 129
+        default: 12086085
+      - type: custom_model_data
+        index: 130
+        default: 12086085
+      - type: custom_model_data
+        index: 131
+        default: 12086085
+      - type: custom_model_data
+        index: 132
+        default: 12086085
+      - type: custom_model_data
+        index: 133
+        default: 12086085
+      - type: custom_model_data
+        index: 134
+        default: 12086085
+      - type: custom_model_data
+        index: 135
+        default: 12086085
+      - type: custom_model_data
+        index: 136
+        default: 12086085
+      - type: custom_model_data
+        index: 137
+        default: 12086085
+      - type: custom_model_data
+        index: 138
+        default: 12086085
+      - type: custom_model_data
+        index: 139
+        default: 12086085
+      - type: custom_model_data
+        index: 140
+        default: 12086085
+      - type: custom_model_data
+        index: 141
+        default: 12086085
+      - type: custom_model_data
+        index: 142
+        default: 12086085
+      - type: custom_model_data
+        index: 143
+        default: 12086085
+      - type: custom_model_data
+        index: 144
+        default: 12086085
+      - type: custom_model_data
+        index: 145
+        default: 12086085
+      - type: custom_model_data
+        index: 146
+        default: 12086085
+      - type: custom_model_data
+        index: 147
+        default: 12086085
+      - type: custom_model_data
+        index: 148
+        default: 12086085
+      - type: custom_model_data
+        index: 149
+        default: 12086085
+      - type: custom_model_data
+        index: 150
+        default: 12086085
+      - type: custom_model_data
+        index: 151
+        default: 12086085
+      - type: custom_model_data
+        index: 152
+        default: 12086085
+      - type: custom_model_data
+        index: 153
+        default: 12086085
+      - type: custom_model_data
+        index: 154
+        default: 12086085
+      - type: custom_model_data
+        index: 155
+        default: 12086085
+      - type: custom_model_data
+        index: 156
+        default: 12086085
+      - type: custom_model_data
+        index: 157
+        default: 12086085
+      - type: custom_model_data
+        index: 158
+        default: 12086085
+      - type: custom_model_data
+        index: 159
+        default: 12086085
+      - type: custom_model_data
+        index: 160
+        default: 12086085
+      - type: custom_model_data
+        index: 161
+        default: 12086085
+      - type: custom_model_data
+        index: 162
+        default: 12086085
+      - type: custom_model_data
+        index: 163
+        default: 12086085
+      - type: custom_model_data
+        index: 164
+        default: 12086085
+      - type: custom_model_data
+        index: 165
+        default: 12086085
+      - type: custom_model_data
+        index: 166
+        default: 12086085
+      - type: custom_model_data
+        index: 167
+        default: 12086085
+      - type: custom_model_data
+        index: 168
+        default: 12086085
+      - type: custom_model_data
+        index: 169
+        default: 12086085
+      - type: custom_model_data
+        index: 170
+        default: 12086085
+      - type: custom_model_data
+        index: 171
+        default: 12086085
+      - type: custom_model_data
+        index: 172
+        default: 12086085
+      - type: custom_model_data
+        index: 173
+        default: 12086085
+      - type: custom_model_data
+        index: 174
+        default: 12086085
+      - type: custom_model_data
+        index: 175
+        default: 12086085
+      - type: custom_model_data
+        index: 176
+        default: 12086085
+      - type: custom_model_data
+        index: 177
+        default: 12086085
+      - type: custom_model_data
+        index: 178
+        default: 12086085
+      - type: custom_model_data
+        index: 179
+        default: 12086085
+      - type: custom_model_data
+        index: 180
+        default: 12086085
+      - type: custom_model_data
+        index: 181
+        default: 12086085
+      - type: custom_model_data
+        index: 182
+        default: 12086085
+      - type: custom_model_data
+        index: 183
+        default: 12086085
+      - type: custom_model_data
+        index: 184
+        default: 12086085
+      - type: custom_model_data
+        index: 185
+        default: 12086085
+      - type: custom_model_data
+        index: 186
+        default: 12086085
+      - type: custom_model_data
+        index: 187
+        default: 12086085
+      - type: custom_model_data
+        index: 188
+        default: 12086085
+      - type: custom_model_data
+        index: 189
+        default: 12086085
+      - type: custom_model_data
+        index: 190
+        default: 12086085
+      - type: custom_model_data
+        index: 191
+        default: 12086085
+      - type: custom_model_data
+        index: 192
+        default: 12086085
+      - type: custom_model_data
+        index: 193
+        default: 12086085
+      - type: custom_model_data
+        index: 194
+        default: 12086085
+      - type: custom_model_data
+        index: 195
+        default: 12086085
+      - type: custom_model_data
+        index: 196
+        default: 12086085
+      - type: custom_model_data
+        index: 197
+        default: 12086085
+      - type: custom_model_data
+        index: 198
+        default: 12086085
+      - type: custom_model_data
+        index: 199
+        default: 12086085
+      - type: custom_model_data
+        index: 200
+        default: 12086085
+      - type: custom_model_data
+        index: 201
+        default: 12086085
+      - type: custom_model_data
+        index: 202
+        default: 12086085
+      - type: custom_model_data
+        index: 203
+        default: 12086085
+      - type: custom_model_data
+        index: 204
+        default: 12086085
+      - type: custom_model_data
+        index: 205
+        default: 12086085
+      - type: custom_model_data
+        index: 206
+        default: 12086085
+      - type: custom_model_data
+        index: 207
+        default: 12086085
+      - type: custom_model_data
+        index: 208
+        default: 12086085
+      - type: custom_model_data
+        index: 209
+        default: 12086085
+      - type: custom_model_data
+        index: 210
+        default: 12086085
+      - type: custom_model_data
+        index: 211
+        default: 12086085
+      - type: custom_model_data
+        index: 212
+        default: 12086085
+      - type: custom_model_data
+        index: 213
+        default: 12086085
+      - type: custom_model_data
+        index: 214
+        default: 12086085
+      - type: custom_model_data
+        index: 215
+        default: 12086085
+      - type: custom_model_data
+        index: 216
+        default: 12086085
+      - type: custom_model_data
+        index: 217
+        default: 12086085
+      - type: custom_model_data
+        index: 218
+        default: 12086085
+      - type: custom_model_data
+        index: 219
+        default: 12086085
+      - type: custom_model_data
+        index: 220
+        default: 12086085
+      - type: custom_model_data
+        index: 221
+        default: 12086085
+      - type: custom_model_data
+        index: 222
+        default: 12086085
+      - type: custom_model_data
+        index: 223
+        default: 12086085
+      - type: custom_model_data
+        index: 224
+        default: 12086085
+      - type: custom_model_data
+        index: 225
+        default: 12086085
+      - type: custom_model_data
+        index: 226
+        default: 12086085
+      - type: custom_model_data
+        index: 227
+        default: 12086085
+      - type: custom_model_data
+        index: 228
+        default: 12086085
+      - type: custom_model_data
+        index: 229
+        default: 12086085
+      - type: custom_model_data
+        index: 230
+        default: 12086085
+      - type: custom_model_data
+        index: 231
+        default: 12086085
+      - type: custom_model_data
+        index: 232
+        default: 12086085
+      - type: custom_model_data
+        index: 233
+        default: 12086085
+      - type: custom_model_data
+        index: 234
+        default: 12086085
+      - type: custom_model_data
+        index: 235
+        default: 12086085
+      - type: custom_model_data
+        index: 236
+        default: 12086085
+      - type: custom_model_data
+        index: 237
+        default: 12086085
+      - type: custom_model_data
+        index: 238
+        default: 12086085
+      - type: custom_model_data
+        index: 239
+        default: 12086085
+      - type: custom_model_data
+        index: 240
+        default: 12086085
+      - type: custom_model_data
+        index: 241
+        default: 12086085
+      - type: custom_model_data
+        index: 242
+        default: 12086085
+      - type: custom_model_data
+        index: 243
+        default: 12086085
+      - type: custom_model_data
+        index: 244
+        default: 12086085
+      - type: custom_model_data
+        index: 245
+        default: 12086085
+      - type: custom_model_data
+        index: 246
+        default: 12086085
+      - type: custom_model_data
+        index: 247
+        default: 12086085
+      - type: custom_model_data
+        index: 248
+        default: 12086085
+      - type: custom_model_data
+        index: 249
+        default: 12086085
+      - type: custom_model_data
+        index: 250
+        default: 12086085
+      - type: custom_model_data
+        index: 251
+        default: 12086085
+      - type: custom_model_data
+        index: 252
+        default: 12086085
+      - type: custom_model_data
+        index: 253
+        default: 12086085
+      - type: custom_model_data
+        index: 254
+        default: 12086085
+      - type: custom_model_data
+        index: 255
+        default: 12086085
+      - type: custom_model_data
+        index: 256
+        default: 12086085
+      - type: custom_model_data
+        index: 257
+        default: 12086085
+      - type: custom_model_data
+        index: 258
+        default: 12086085
+      - type: custom_model_data
+        index: 259
+        default: 12086085
+      - type: custom_model_data
+        index: 260
+        default: 12086085
+      - type: custom_model_data
+        index: 261
+        default: 12086085
+      - type: custom_model_data
+        index: 262
+        default: 12086085
+      - type: custom_model_data
+        index: 263
+        default: 12086085
+      - type: custom_model_data
+        index: 264
+        default: 12086085
+      - type: custom_model_data
+        index: 265
+        default: 12086085
+      - type: custom_model_data
+        index: 266
+        default: 12086085
+      - type: custom_model_data
+        index: 267
+        default: 12086085
+      - type: custom_model_data
+        index: 268
+        default: 12086085
+      - type: custom_model_data
+        index: 269
+        default: 12086085
+      - type: custom_model_data
+        index: 270
+        default: 12086085
+      - type: custom_model_data
+        index: 271
+        default: 12086085
+      - type: custom_model_data
+        index: 272
+        default: 12086085
+      - type: custom_model_data
+        index: 273
+        default: 12086085
+      - type: custom_model_data
+        index: 274
+        default: 12086085
+      - type: custom_model_data
+        index: 275
+        default: 12086085
+      - type: custom_model_data
+        index: 276
+        default: 12086085
+      - type: custom_model_data
+        index: 277
+        default: 12086085
+      - type: custom_model_data
+        index: 278
+        default: 12086085
+      - type: custom_model_data
+        index: 279
+        default: 12086085
+      - type: custom_model_data
+        index: 280
+        default: 12086085
+      - type: custom_model_data
+        index: 281
+        default: 12086085
+      - type: custom_model_data
+        index: 282
+        default: 12086085
+      - type: custom_model_data
+        index: 283
+        default: 12086085
+      - type: custom_model_data
+        index: 284
+        default: 12086085
+      - type: custom_model_data
+        index: 285
+        default: 12086085
+      - type: custom_model_data
+        index: 286
+        default: 12086085
+      - type: custom_model_data
+        index: 287
+        default: 12086085
+      - type: custom_model_data
+        index: 288
+        default: 12086085
+      - type: custom_model_data
+        index: 289
+        default: 12086085
+      - type: custom_model_data
+        index: 290
+        default: 12086085
+      - type: custom_model_data
+        index: 291
+        default: 12086085
+      - type: custom_model_data
+        index: 292
+        default: 12086085
+      - type: custom_model_data
+        index: 293
+        default: 12086085
+      - type: custom_model_data
+        index: 294
+        default: 12086085
+      - type: custom_model_data
+        index: 295
+        default: 12086085
+      - type: custom_model_data
+        index: 296
+        default: 12086085
+      - type: custom_model_data
+        index: 297
+        default: 12086085
+      - type: custom_model_data
+        index: 298
+        default: 12086085
+      - type: custom_model_data
+        index: 299
+        default: 12086085
+      - type: custom_model_data
+        index: 300
+        default: 12086085
+      - type: custom_model_data
+        index: 301
+        default: 12086085
+      - type: custom_model_data
+        index: 302
+        default: 12086085
+      - type: custom_model_data
+        index: 303
+        default: 12086085
+      - type: custom_model_data
+        index: 304
+        default: 12086085
+      - type: custom_model_data
+        index: 305
+        default: 12086085
+      - type: custom_model_data
+        index: 306
+        default: 12086085
+      - type: custom_model_data
+        index: 307
+        default: 12086085
+      - type: custom_model_data
+        index: 308
+        default: 12086085
+      - type: custom_model_data
+        index: 309
+        default: 12086085
+      - type: custom_model_data
+        index: 310
+        default: 12086085
+      - type: custom_model_data
+        index: 311
+        default: 12086085
+      - type: custom_model_data
+        index: 312
+        default: 12086085
+      - type: custom_model_data
+        index: 313
+        default: 12086085
+      - type: custom_model_data
+        index: 314
+        default: 12086085
+      - type: custom_model_data
+        index: 315
+        default: 12086085
+      - type: custom_model_data
+        index: 316
+        default: 12086085
+      - type: custom_model_data
+        index: 317
+        default: 12086085
+      - type: custom_model_data
+        index: 318
+        default: 12086085
+      - type: custom_model_data
+        index: 319
+        default: 12086085
+      - type: custom_model_data
+        index: 320
+        default: 12086085
+      - type: custom_model_data
+        index: 321
+        default: 12086085
+      - type: custom_model_data
+        index: 322
+        default: 12086085
+      - type: custom_model_data
+        index: 323
+        default: 12086085
+      - type: custom_model_data
+        index: 324
+        default: 12086085
+      - type: custom_model_data
+        index: 325
+        default: 12086085
+      - type: custom_model_data
+        index: 326
+        default: 12086085
+      - type: custom_model_data
+        index: 327
+        default: 12086085
+      - type: custom_model_data
+        index: 328
+        default: 12086085
+      - type: custom_model_data
+        index: 329
+        default: 12086085
+      - type: custom_model_data
+        index: 330
+        default: 12086085
+      - type: custom_model_data
+        index: 331
+        default: 12086085
+      - type: custom_model_data
+        index: 332
+        default: 12086085
+      - type: custom_model_data
+        index: 333
+        default: 12086085
+      - type: custom_model_data
+        index: 334
+        default: 12086085
+      - type: custom_model_data
+        index: 335
+        default: 12086085
+      - type: custom_model_data
+        index: 336
+        default: 12086085
+      - type: custom_model_data
+        index: 337
+        default: 12086085
+      - type: custom_model_data
+        index: 338
+        default: 12086085
+      - type: custom_model_data
+        index: 339
+        default: 12086085
+      - type: custom_model_data
+        index: 340
+        default: 12086085
+      - type: custom_model_data
+        index: 341
+        default: 12086085
+      - type: custom_model_data
+        index: 342
+        default: 12086085
+      - type: custom_model_data
+        index: 343
+        default: 12086085
+      - type: custom_model_data
+        index: 344
+        default: 12086085
+      - type: custom_model_data
+        index: 345
+        default: 12086085
+      - type: custom_model_data
+        index: 346
+        default: 12086085
+      - type: custom_model_data
+        index: 347
+        default: 12086085
+      - type: custom_model_data
+        index: 348
+        default: 12086085
+      - type: custom_model_data
+        index: 349
+        default: 12086085
+      - type: custom_model_data
+        index: 350
+        default: 12086085
+      - type: custom_model_data
+        index: 351
+        default: 12086085
+  kaleidoscope_grilling:plate_food_0_secret_0_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_01}
+  kaleidoscope_grilling:plate_food_0_secret_0_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_01}
+  kaleidoscope_grilling:plate_food_0_secret_0_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_01}
+  kaleidoscope_grilling:plate_food_0_secret_0_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_02}
+  kaleidoscope_grilling:plate_food_0_secret_0_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_02}
+  kaleidoscope_grilling:plate_food_0_secret_0_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_02}
+  kaleidoscope_grilling:plate_food_0_secret_0_6:
+    type: model
+    tints:
+      - type: custom_model_data
+        index: 0
+        default: 12086085
+      - type: custom_model_data
+        index: 3
+        default: 12086085
+      - type: custom_model_data
+        index: 8
+        default: 12086085
+      - type: custom_model_data
+        index: 11
+        default: 12086085
+      - type: custom_model_data
+        index: 12
+        default: 12086085
+      - type: custom_model_data
+        index: 15
+        default: 12086085
+      - type: custom_model_data
+        index: 16
+        default: 12086085
+      - type: custom_model_data
+        index: 19
+        default: 12086085
+      - type: custom_model_data
+        index: 24
+        default: 12086085
+      - type: custom_model_data
+        index: 27
+        default: 12086085
+      - type: custom_model_data
+        index: 28
+        default: 12086085
+      - type: custom_model_data
+        index: 31
+        default: 12086085
+      - type: custom_model_data
+        index: 32
+        default: 12086085
+      - type: custom_model_data
+        index: 35
+        default: 12086085
+      - type: custom_model_data
+        index: 44
+        default: 12086085
+      - type: custom_model_data
+        index: 47
+        default: 12086085
+      - type: custom_model_data
+        index: 48
+        default: 12086085
+      - type: custom_model_data
+        index: 51
+        default: 12086085
+      - type: custom_model_data
+        index: 60
+        default: 12086085
+      - type: custom_model_data
+        index: 63
+        default: 12086085
+      - type: custom_model_data
+        index: 64
+        default: 12086085
+      - type: custom_model_data
+        index: 66
+        default: 12086085
+      - type: custom_model_data
+        index: 67
+        default: 12086085
+      - type: custom_model_data
+        index: 76
+        default: 12086085
+      - type: custom_model_data
+        index: 78
+        default: 12086085
+      - type: custom_model_data
+        index: 79
+        default: 12086085
+      - type: custom_model_data
+        index: 80
+        default: 12086085
+      - type: custom_model_data
+        index: 82
+        default: 12086085
+      - type: custom_model_data
+        index: 83
+        default: 12086085
+      - type: custom_model_data
+        index: 92
+        default: 12086085
+      - type: custom_model_data
+        index: 94
+        default: 12086085
+      - type: custom_model_data
+        index: 95
+        default: 12086085
+  kaleidoscope_grilling:plate_food_0_secret_1_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_03}
+  kaleidoscope_grilling:plate_food_0_secret_1_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_03}
+  kaleidoscope_grilling:plate_food_0_secret_1_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_03}
+  kaleidoscope_grilling:plate_food_0_secret_1_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_03}
+  kaleidoscope_grilling:plate_food_0_secret_1_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_03}
+  kaleidoscope_grilling:plate_food_0_secret_1_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_9:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_10:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_11:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_03}
+  kaleidoscope_grilling:plate_food_0_secret_1_12:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_13:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_1_14:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_04}
+  kaleidoscope_grilling:plate_food_0_secret_2_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_05}
+  kaleidoscope_grilling:plate_food_0_secret_2_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_05}
+  kaleidoscope_grilling:plate_food_0_secret_2_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_06}
+  kaleidoscope_grilling:plate_food_0_secret_2_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_05}
+  kaleidoscope_grilling:plate_food_0_secret_2_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_05}
+  kaleidoscope_grilling:plate_food_0_secret_2_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_06}
+  kaleidoscope_grilling:plate_food_0_secret_2_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_05}
+  kaleidoscope_grilling:plate_food_0_secret_2_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_05}
+  kaleidoscope_grilling:plate_food_0_secret_2_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_06}
+  kaleidoscope_grilling:plate_food_1_secret_0_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_07}
+  kaleidoscope_grilling:plate_food_1_secret_0_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_07}
+  kaleidoscope_grilling:plate_food_1_secret_0_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_07}
+  kaleidoscope_grilling:plate_food_1_secret_0_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_08}
+  kaleidoscope_grilling:plate_food_1_secret_0_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_08}
+  kaleidoscope_grilling:plate_food_1_secret_0_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_08}
+  kaleidoscope_grilling:plate_food_1_secret_0_6:
+    type: model
+    tints:
+      - type: custom_model_data
+        index: 352
+        default: 12086085
+      - type: custom_model_data
+        index: 355
+        default: 12086085
+      - type: custom_model_data
+        index: 360
+        default: 12086085
+      - type: custom_model_data
+        index: 363
+        default: 12086085
+      - type: custom_model_data
+        index: 364
+        default: 12086085
+      - type: custom_model_data
+        index: 367
+        default: 12086085
+      - type: custom_model_data
+        index: 368
+        default: 12086085
+      - type: custom_model_data
+        index: 371
+        default: 12086085
+      - type: custom_model_data
+        index: 376
+        default: 12086085
+      - type: custom_model_data
+        index: 379
+        default: 12086085
+      - type: custom_model_data
+        index: 380
+        default: 12086085
+      - type: custom_model_data
+        index: 383
+        default: 12086085
+      - type: custom_model_data
+        index: 384
+        default: 12086085
+      - type: custom_model_data
+        index: 387
+        default: 12086085
+      - type: custom_model_data
+        index: 396
+        default: 12086085
+      - type: custom_model_data
+        index: 399
+        default: 12086085
+      - type: custom_model_data
+        index: 400
+        default: 12086085
+      - type: custom_model_data
+        index: 403
+        default: 12086085
+      - type: custom_model_data
+        index: 412
+        default: 12086085
+      - type: custom_model_data
+        index: 415
+        default: 12086085
+      - type: custom_model_data
+        index: 416
+        default: 12086085
+      - type: custom_model_data
+        index: 418
+        default: 12086085
+      - type: custom_model_data
+        index: 419
+        default: 12086085
+      - type: custom_model_data
+        index: 428
+        default: 12086085
+      - type: custom_model_data
+        index: 430
+        default: 12086085
+      - type: custom_model_data
+        index: 431
+        default: 12086085
+      - type: custom_model_data
+        index: 432
+        default: 12086085
+      - type: custom_model_data
+        index: 434
+        default: 12086085
+      - type: custom_model_data
+        index: 435
+        default: 12086085
+      - type: custom_model_data
+        index: 444
+        default: 12086085
+      - type: custom_model_data
+        index: 446
+        default: 12086085
+      - type: custom_model_data
+        index: 447
+        default: 12086085
+  kaleidoscope_grilling:plate_food_1_secret_1_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_09}
+  kaleidoscope_grilling:plate_food_1_secret_1_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_09}
+  kaleidoscope_grilling:plate_food_1_secret_1_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_09}
+  kaleidoscope_grilling:plate_food_1_secret_1_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_09}
+  kaleidoscope_grilling:plate_food_1_secret_1_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_09}
+  kaleidoscope_grilling:plate_food_1_secret_1_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_9:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_10:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_11:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_09}
+  kaleidoscope_grilling:plate_food_1_secret_1_12:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_13:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_1_14:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_10}
+  kaleidoscope_grilling:plate_food_1_secret_2_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_11}
+  kaleidoscope_grilling:plate_food_1_secret_2_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_11}
+  kaleidoscope_grilling:plate_food_1_secret_2_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_12}
+  kaleidoscope_grilling:plate_food_1_secret_2_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_11}
+  kaleidoscope_grilling:plate_food_1_secret_2_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_11}
+  kaleidoscope_grilling:plate_food_1_secret_2_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_12}
+  kaleidoscope_grilling:plate_food_1_secret_2_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_11}
+  kaleidoscope_grilling:plate_food_1_secret_2_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_11}
+  kaleidoscope_grilling:plate_food_1_secret_2_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_12}
+  kaleidoscope_grilling:plate_food_2_secret_0_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_13}
+  kaleidoscope_grilling:plate_food_2_secret_0_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_13}
+  kaleidoscope_grilling:plate_food_2_secret_0_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_13}
+  kaleidoscope_grilling:plate_food_2_secret_0_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_14}
+  kaleidoscope_grilling:plate_food_2_secret_0_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_14}
+  kaleidoscope_grilling:plate_food_2_secret_0_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_14}
+  kaleidoscope_grilling:plate_food_2_secret_0_6:
+    type: model
+    tints:
+      - type: custom_model_data
+        index: 704
+        default: 12086085
+      - type: custom_model_data
+        index: 707
+        default: 12086085
+      - type: custom_model_data
+        index: 712
+        default: 12086085
+      - type: custom_model_data
+        index: 715
+        default: 12086085
+      - type: custom_model_data
+        index: 716
+        default: 12086085
+      - type: custom_model_data
+        index: 719
+        default: 12086085
+      - type: custom_model_data
+        index: 720
+        default: 12086085
+      - type: custom_model_data
+        index: 723
+        default: 12086085
+      - type: custom_model_data
+        index: 728
+        default: 12086085
+      - type: custom_model_data
+        index: 731
+        default: 12086085
+      - type: custom_model_data
+        index: 732
+        default: 12086085
+      - type: custom_model_data
+        index: 735
+        default: 12086085
+      - type: custom_model_data
+        index: 736
+        default: 12086085
+      - type: custom_model_data
+        index: 739
+        default: 12086085
+      - type: custom_model_data
+        index: 748
+        default: 12086085
+      - type: custom_model_data
+        index: 751
+        default: 12086085
+      - type: custom_model_data
+        index: 752
+        default: 12086085
+      - type: custom_model_data
+        index: 755
+        default: 12086085
+      - type: custom_model_data
+        index: 764
+        default: 12086085
+      - type: custom_model_data
+        index: 767
+        default: 12086085
+      - type: custom_model_data
+        index: 768
+        default: 12086085
+      - type: custom_model_data
+        index: 770
+        default: 12086085
+      - type: custom_model_data
+        index: 771
+        default: 12086085
+      - type: custom_model_data
+        index: 780
+        default: 12086085
+      - type: custom_model_data
+        index: 782
+        default: 12086085
+      - type: custom_model_data
+        index: 783
+        default: 12086085
+      - type: custom_model_data
+        index: 784
+        default: 12086085
+      - type: custom_model_data
+        index: 786
+        default: 12086085
+      - type: custom_model_data
+        index: 787
+        default: 12086085
+      - type: custom_model_data
+        index: 796
+        default: 12086085
+      - type: custom_model_data
+        index: 798
+        default: 12086085
+      - type: custom_model_data
+        index: 799
+        default: 12086085
+  kaleidoscope_grilling:plate_food_2_secret_1_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_15}
+  kaleidoscope_grilling:plate_food_2_secret_1_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_15}
+  kaleidoscope_grilling:plate_food_2_secret_1_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_15}
+  kaleidoscope_grilling:plate_food_2_secret_1_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_15}
+  kaleidoscope_grilling:plate_food_2_secret_1_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_15}
+  kaleidoscope_grilling:plate_food_2_secret_1_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_9:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_10:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_11:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_15}
+  kaleidoscope_grilling:plate_food_2_secret_1_12:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_13:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_1_14:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_16}
+  kaleidoscope_grilling:plate_food_2_secret_2_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_17}
+  kaleidoscope_grilling:plate_food_2_secret_2_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_17}
+  kaleidoscope_grilling:plate_food_2_secret_2_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_18}
+  kaleidoscope_grilling:plate_food_2_secret_2_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_17}
+  kaleidoscope_grilling:plate_food_2_secret_2_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_17}
+  kaleidoscope_grilling:plate_food_2_secret_2_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_18}
+  kaleidoscope_grilling:plate_food_2_secret_2_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_17}
+  kaleidoscope_grilling:plate_food_2_secret_2_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_17}
+  kaleidoscope_grilling:plate_food_2_secret_2_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_18}
+  kaleidoscope_grilling:plate_food_3_secret_0_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_19}
+  kaleidoscope_grilling:plate_food_3_secret_0_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_19}
+  kaleidoscope_grilling:plate_food_3_secret_0_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_19}
+  kaleidoscope_grilling:plate_food_3_secret_0_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_20}
+  kaleidoscope_grilling:plate_food_3_secret_0_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_20}
+  kaleidoscope_grilling:plate_food_3_secret_0_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_20}
+  kaleidoscope_grilling:plate_food_3_secret_0_6:
+    type: model
+    tints:
+      - type: custom_model_data
+        index: 1056
+        default: 12086085
+      - type: custom_model_data
+        index: 1059
+        default: 12086085
+      - type: custom_model_data
+        index: 1064
+        default: 12086085
+      - type: custom_model_data
+        index: 1067
+        default: 12086085
+      - type: custom_model_data
+        index: 1068
+        default: 12086085
+      - type: custom_model_data
+        index: 1071
+        default: 12086085
+      - type: custom_model_data
+        index: 1072
+        default: 12086085
+      - type: custom_model_data
+        index: 1075
+        default: 12086085
+      - type: custom_model_data
+        index: 1080
+        default: 12086085
+      - type: custom_model_data
+        index: 1083
+        default: 12086085
+      - type: custom_model_data
+        index: 1084
+        default: 12086085
+      - type: custom_model_data
+        index: 1087
+        default: 12086085
+      - type: custom_model_data
+        index: 1088
+        default: 12086085
+      - type: custom_model_data
+        index: 1091
+        default: 12086085
+      - type: custom_model_data
+        index: 1100
+        default: 12086085
+      - type: custom_model_data
+        index: 1103
+        default: 12086085
+      - type: custom_model_data
+        index: 1104
+        default: 12086085
+      - type: custom_model_data
+        index: 1107
+        default: 12086085
+      - type: custom_model_data
+        index: 1116
+        default: 12086085
+      - type: custom_model_data
+        index: 1119
+        default: 12086085
+      - type: custom_model_data
+        index: 1120
+        default: 12086085
+      - type: custom_model_data
+        index: 1122
+        default: 12086085
+      - type: custom_model_data
+        index: 1123
+        default: 12086085
+      - type: custom_model_data
+        index: 1132
+        default: 12086085
+      - type: custom_model_data
+        index: 1134
+        default: 12086085
+      - type: custom_model_data
+        index: 1135
+        default: 12086085
+      - type: custom_model_data
+        index: 1136
+        default: 12086085
+      - type: custom_model_data
+        index: 1138
+        default: 12086085
+      - type: custom_model_data
+        index: 1139
+        default: 12086085
+      - type: custom_model_data
+        index: 1148
+        default: 12086085
+      - type: custom_model_data
+        index: 1150
+        default: 12086085
+      - type: custom_model_data
+        index: 1151
+        default: 12086085
+  kaleidoscope_grilling:plate_food_3_secret_1_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_21}
+  kaleidoscope_grilling:plate_food_3_secret_1_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_21}
+  kaleidoscope_grilling:plate_food_3_secret_1_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_21}
+  kaleidoscope_grilling:plate_food_3_secret_1_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_21}
+  kaleidoscope_grilling:plate_food_3_secret_1_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_21}
+  kaleidoscope_grilling:plate_food_3_secret_1_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_9:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_10:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_11:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_21}
+  kaleidoscope_grilling:plate_food_3_secret_1_12:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_13:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_1_14:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_22}
+  kaleidoscope_grilling:plate_food_3_secret_2_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_23}
+  kaleidoscope_grilling:plate_food_3_secret_2_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_23}
+  kaleidoscope_grilling:plate_food_3_secret_2_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_24}
+  kaleidoscope_grilling:plate_food_3_secret_2_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_23}
+  kaleidoscope_grilling:plate_food_3_secret_2_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_23}
+  kaleidoscope_grilling:plate_food_3_secret_2_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_24}
+  kaleidoscope_grilling:plate_food_3_secret_2_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_23}
+  kaleidoscope_grilling:plate_food_3_secret_2_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_23}
+  kaleidoscope_grilling:plate_food_3_secret_2_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_24}
+  kaleidoscope_grilling:plate_food_4_secret_0_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_25}
+  kaleidoscope_grilling:plate_food_4_secret_0_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_25}
+  kaleidoscope_grilling:plate_food_4_secret_0_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_25}
+  kaleidoscope_grilling:plate_food_4_secret_0_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_26}
+  kaleidoscope_grilling:plate_food_4_secret_0_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_26}
+  kaleidoscope_grilling:plate_food_4_secret_0_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_26}
+  kaleidoscope_grilling:plate_food_4_secret_0_6:
+    type: model
+    tints:
+      - type: custom_model_data
+        index: 1408
+        default: 12086085
+      - type: custom_model_data
+        index: 1411
+        default: 12086085
+      - type: custom_model_data
+        index: 1416
+        default: 12086085
+      - type: custom_model_data
+        index: 1419
+        default: 12086085
+      - type: custom_model_data
+        index: 1420
+        default: 12086085
+      - type: custom_model_data
+        index: 1423
+        default: 12086085
+      - type: custom_model_data
+        index: 1424
+        default: 12086085
+      - type: custom_model_data
+        index: 1427
+        default: 12086085
+      - type: custom_model_data
+        index: 1432
+        default: 12086085
+      - type: custom_model_data
+        index: 1435
+        default: 12086085
+      - type: custom_model_data
+        index: 1436
+        default: 12086085
+      - type: custom_model_data
+        index: 1439
+        default: 12086085
+      - type: custom_model_data
+        index: 1440
+        default: 12086085
+      - type: custom_model_data
+        index: 1443
+        default: 12086085
+      - type: custom_model_data
+        index: 1452
+        default: 12086085
+      - type: custom_model_data
+        index: 1455
+        default: 12086085
+      - type: custom_model_data
+        index: 1456
+        default: 12086085
+      - type: custom_model_data
+        index: 1459
+        default: 12086085
+      - type: custom_model_data
+        index: 1468
+        default: 12086085
+      - type: custom_model_data
+        index: 1471
+        default: 12086085
+      - type: custom_model_data
+        index: 1472
+        default: 12086085
+      - type: custom_model_data
+        index: 1474
+        default: 12086085
+      - type: custom_model_data
+        index: 1475
+        default: 12086085
+      - type: custom_model_data
+        index: 1484
+        default: 12086085
+      - type: custom_model_data
+        index: 1486
+        default: 12086085
+      - type: custom_model_data
+        index: 1487
+        default: 12086085
+      - type: custom_model_data
+        index: 1488
+        default: 12086085
+      - type: custom_model_data
+        index: 1490
+        default: 12086085
+      - type: custom_model_data
+        index: 1491
+        default: 12086085
+      - type: custom_model_data
+        index: 1500
+        default: 12086085
+      - type: custom_model_data
+        index: 1502
+        default: 12086085
+      - type: custom_model_data
+        index: 1503
+        default: 12086085
+  kaleidoscope_grilling:plate_food_4_secret_1_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_27}
+  kaleidoscope_grilling:plate_food_4_secret_1_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_27}
+  kaleidoscope_grilling:plate_food_4_secret_1_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_27}
+  kaleidoscope_grilling:plate_food_4_secret_1_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_27}
+  kaleidoscope_grilling:plate_food_4_secret_1_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_27}
+  kaleidoscope_grilling:plate_food_4_secret_1_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_9:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_10:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_11:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_27}
+  kaleidoscope_grilling:plate_food_4_secret_1_12:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_13:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_1_14:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_28}
+  kaleidoscope_grilling:plate_food_4_secret_2_0:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_29}
+  kaleidoscope_grilling:plate_food_4_secret_2_1:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_29}
+  kaleidoscope_grilling:plate_food_4_secret_2_2:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_30}
+  kaleidoscope_grilling:plate_food_4_secret_2_3:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_29}
+  kaleidoscope_grilling:plate_food_4_secret_2_4:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_29}
+  kaleidoscope_grilling:plate_food_4_secret_2_5:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_30}
+  kaleidoscope_grilling:plate_food_4_secret_2_6:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_29}
+  kaleidoscope_grilling:plate_food_4_secret_2_7:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_29}
+  kaleidoscope_grilling:plate_food_4_secret_2_8:
+    type: model
+    tints: {template: kaleidoscope_grilling:shared/skewer/tints_30}

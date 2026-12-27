@@ -1,0 +1,36 @@
+{
+  "parent": "kaleidoscope_chinesefood:root",
+  "criteria": {
+    "has_pickle_jar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_chinesefood:pickle_jar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancement.kaleidoscope_chinesefood.first_step.title"
+    },
+    "description": {
+      "translate": "advancement.kaleidoscope_chinesefood.first_step.description"
+    },
+    "icon": {
+      "id": "kaleidoscope_chinesefood:pickle_jar",
+      "count": 1
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "has_pickle_jar"
+    ]
+  ]
+}

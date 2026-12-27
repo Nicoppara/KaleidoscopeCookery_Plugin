@@ -1,0 +1,22 @@
+# 本模块自定义效果管理，修改后重启服务器。enabled 为模块效果总开关。
+# 每项 enabled 单独开关。chance 为获得概率 (0~1)，与食物自身概率相乘。
+# 模组原行为不作额外概率判定。恢复时使用 enabled: true、chance: 1.0、level: 0，再按各项注释恢复强度。
+# level 为指定等级 (0 沿用原等级，1~256 强制等级)，只影响使用等级计算的能力。
+enabled: true
+effects:
+  # 梦境
+  kaleidoscope_end:dream:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 薄荷。CE 末地 configuration/effect.yml 的 mint_damage_multiplier 默认 0.6（承受 60%），原版模组 0.2。
+  kaleidoscope_end:mint:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 虚空侵蚀。CE 末地 configuration/effect.yml 的 void_erosion_survival_chance 与 void_erosion_bypass_chance 默认均为 0.25。
+  # 原版模组普通致命伤保命、穿透均为 1.0，void_erosion_consume_on_save 改 false 可保留效果。不会恢复免疫强制击杀。
+  kaleidoscope_end:void_erosion:
+    enabled: true
+    chance: 1.0
+    level: 0

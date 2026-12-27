@@ -1,0 +1,54 @@
+blocks:
+  kaleidoscope_end:dragon_egg_shell:
+    settings:
+      item: kaleidoscope_end:dragon_egg_shell
+      hardness: 0.5
+      resistance: 0.5
+      push_reaction: immoveable
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.bone_block.break
+        step: minecraft:block.bone_block.step
+        place: minecraft:block.bone_block.place
+        hit: minecraft:block.bone_block.hit
+        fall: minecraft:block.bone_block.fall
+    behavior:
+      type: kaleidoscope_end:dragon_egg_shell
+    states:
+      properties:
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        'false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/dragon_egg_shell
+            yaw: 180
+        'true':
+          state: minecraft:barrier[waterlogged=true]
+          entity_renderer:
+            item: show:kaleidoscope_end/dragon_egg_shell
+            yaw: 180
+      variants:
+        waterlogged=false:
+          appearance: 'false'
+        waterlogged=true:
+          appearance: 'true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_end:dragon_egg_shell
+
+items:
+  show:kaleidoscope_end/dragon_egg_shell:
+    material: minecraft:paper
+    model: kaleidoscope_end:block/food/dragon_egg_ice_cream/dragon_egg_ice_cream_3

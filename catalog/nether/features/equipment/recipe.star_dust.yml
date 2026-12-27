@@ -1,0 +1,36 @@
+kaleidoscope_nether:star_dust:
+  kaleidoscope_nether:imported/kaleidoscope_nether/star_dust/eggs:
+    ingredients: ["#c:eggs", kaleidoscopecookery:fried_egg, minecraft:egg, minecraft:turtle_egg]
+    result: minecraft:sniffer_egg
+    count: 1
+  kaleidoscope_nether:imported/kaleidoscope_nether/star_dust/golden_apple:
+    ingredients: [minecraft:golden_apple]
+    result: minecraft:enchanted_golden_apple
+    count: 1
+  kaleidoscope_nether:imported/kaleidoscope_nether/star_dust/skull:
+    ingredients: [minecraft:skeleton_skull]
+    result: minecraft:wither_skeleton_skull
+    count: 1
+  kaleidoscope_nether:imported/kaleidoscope_nether/star_dust/templates:
+    ingredients: ["#minecraft:trim_templates"]
+    result: minecraft:netherite_upgrade_smithing_template
+    count: 1
+    missing-tag-fallback:
+      - minecraft:bolt_armor_trim_smithing_template
+      - minecraft:coast_armor_trim_smithing_template
+      - minecraft:dune_armor_trim_smithing_template
+      - minecraft:eye_armor_trim_smithing_template
+      - minecraft:flow_armor_trim_smithing_template
+      - minecraft:host_armor_trim_smithing_template
+      - minecraft:raiser_armor_trim_smithing_template
+      - minecraft:rib_armor_trim_smithing_template
+      - minecraft:sentry_armor_trim_smithing_template
+      - minecraft:shaper_armor_trim_smithing_template
+      - minecraft:silence_armor_trim_smithing_template
+      - minecraft:snout_armor_trim_smithing_template
+      - minecraft:spire_armor_trim_smithing_template
+      - minecraft:tide_armor_trim_smithing_template
+      - minecraft:vex_armor_trim_smithing_template
+      - minecraft:ward_armor_trim_smithing_template
+      - minecraft:wayfinder_armor_trim_smithing_template
+      - minecraft:wild_armor_trim_smithing_template

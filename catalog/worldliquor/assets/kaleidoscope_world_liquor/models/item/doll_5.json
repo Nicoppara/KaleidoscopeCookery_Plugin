@@ -1,0 +1,22 @@
+{
+  "parent": "kaleidoscope_world_liquor:block/doll_5",
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        211,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    }
+  }
+}

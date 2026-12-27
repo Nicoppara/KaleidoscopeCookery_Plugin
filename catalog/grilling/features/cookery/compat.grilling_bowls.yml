@@ -1,0 +1,27 @@
+dish_carrier:
+  kaleidoscope_grilling:braised_chicken_wings: minecraft:air
+  kaleidoscope_grilling:cold_houttuynia: minecraft:air
+  kaleidoscope_grilling:green_pepper_squid_tentacles: minecraft:air
+  kaleidoscope_grilling:houttuynia_stir_fried_pork: minecraft:air
+  kaleidoscope_grilling:pepper_honey: minecraft:air
+  kaleidoscope_grilling:potato_beef_stew: minecraft:air
+  kaleidoscope_grilling:red_sweet_potato_porridge: minecraft:air
+  kaleidoscope_grilling:sour_spicy_noodles: minecraft:air
+  kaleidoscope_grilling:sugared_tomato: minecraft:air
+recipes:
+  kaleidoscope_grilling:cold_houttuynia:
+    type: shapeless_transform
+    merge_components: false
+    ingredients:
+      - items: [kaleidoscopecookery:oil_pot, kaleidoscope_grilling:oil_pot]
+        source: true
+        predicate:
+          - type: kaleidoscope_grilling:cold_houttuynia_oil
+      - '#kaleidoscope_grilling:ingredients/houttuynia'
+      - '#kaleidoscope_grilling:ingredients/houttuynia'
+      - '#kaleidoscope_grilling:ingredients/houttuynia'
+    result: {id: kaleidoscope_grilling:cold_houttuynia, count: 1}
+    transform_processors:
+      - type: kaleidoscope_grilling:cold_houttuynia
+    conditions:
+      - type: kaleidoscope_grilling:enabled

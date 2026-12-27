@@ -1,0 +1,685 @@
+blocks:
+  kaleidoscope_tavern:barrel:
+    settings:
+      tags:
+      - minecraft:mineable/axe
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+      hardness: 1.5
+      resistance: 6
+      push_reaction: immoveable
+      item: kaleidoscope_tavern:barrel
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+    behavior:
+      type: kaleidoscope_tavern:barrel
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:barrel
+          conditions:
+          - type: kaleidoscope_tavern:barrel_root
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        part:
+          type: string
+          values:
+          - root_open
+          - root_closed
+          default: root_open
+      appearances:
+        north_false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_closed
+            yaw: 180
+        north_true:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_open
+            yaw: 180
+        east_false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_closed
+            yaw: 270
+        east_true:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_open
+            yaw: 270
+        south_false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_closed
+            yaw: 0
+        south_true:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_open
+            yaw: 0
+        west_false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_closed
+            yaw: 90
+        west_true:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/barrel_open
+            yaw: 90
+        part:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        part=root_open,facing=north:
+          appearance: north_true
+        part=root_closed,facing=north:
+          appearance: north_false
+        part=root_open,facing=east:
+          appearance: east_true
+        part=root_closed,facing=east:
+          appearance: east_false
+        part=root_open,facing=south:
+          appearance: south_true
+        part=root_closed,facing=south:
+          appearance: south_false
+        part=root_open,facing=west:
+          appearance: west_true
+        part=root_closed,facing=west:
+          appearance: west_false
+  kaleidoscope_tavern:pressing_tub:
+    settings:
+      tags:
+      - minecraft:mineable/axe
+      hardness: 0.8
+      resistance: 0.8
+      push_reaction: immoveable
+      item: kaleidoscope_tavern:pressing_tub
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+      can_occlude: false
+      is_redstone_conductor: false
+      light_block: 0
+    behavior:
+      type: kaleidoscope_tavern:pressing_tub
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:pressing_tub
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        tilt:
+          type: boolean
+          default: false
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        facing=north,tilt=false,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 0
+        facing=north,tilt=false,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 0
+        facing=north,tilt=true,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 0
+        facing=north,tilt=true,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 0
+        facing=east,tilt=false,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 90
+        facing=east,tilt=false,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 90
+        facing=east,tilt=true,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 90
+        facing=east,tilt=true,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 90
+        facing=south,tilt=false,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 180
+        facing=south,tilt=false,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 180
+        facing=south,tilt=true,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 180
+        facing=south,tilt=true,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 180
+        facing=west,tilt=false,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 270
+        facing=west,tilt=false,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/flat
+            yaw: 270
+        facing=west,tilt=true,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 270
+        facing=west,tilt=true,waterlogged=true:
+          state: minecraft:light[level=0,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pressing_tub/tilted
+            yaw: 270
+      variants:
+        facing=north,tilt=false,waterlogged=false:
+          appearance: facing=north,tilt=false,waterlogged=false
+        facing=north,tilt=false,waterlogged=true:
+          appearance: facing=north,tilt=false,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=north,tilt=true,waterlogged=false:
+          appearance: facing=north,tilt=true,waterlogged=false
+        facing=north,tilt=true,waterlogged=true:
+          appearance: facing=north,tilt=true,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=east,tilt=false,waterlogged=false:
+          appearance: facing=east,tilt=false,waterlogged=false
+        facing=east,tilt=false,waterlogged=true:
+          appearance: facing=east,tilt=false,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=east,tilt=true,waterlogged=false:
+          appearance: facing=east,tilt=true,waterlogged=false
+        facing=east,tilt=true,waterlogged=true:
+          appearance: facing=east,tilt=true,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=south,tilt=false,waterlogged=false:
+          appearance: facing=south,tilt=false,waterlogged=false
+        facing=south,tilt=false,waterlogged=true:
+          appearance: facing=south,tilt=false,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=south,tilt=true,waterlogged=false:
+          appearance: facing=south,tilt=true,waterlogged=false
+        facing=south,tilt=true,waterlogged=true:
+          appearance: facing=south,tilt=true,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=west,tilt=false,waterlogged=false:
+          appearance: facing=west,tilt=false,waterlogged=false
+        facing=west,tilt=false,waterlogged=true:
+          appearance: facing=west,tilt=false,waterlogged=true
+          settings:
+            fluid_state: water
+        facing=west,tilt=true,waterlogged=false:
+          appearance: facing=west,tilt=true,waterlogged=false
+        facing=west,tilt=true,waterlogged=true:
+          appearance: facing=west,tilt=true,waterlogged=true
+          settings:
+            fluid_state: water
+  kaleidoscope_tavern:shaker:
+    settings:
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      item: kaleidoscope_tavern:shaker
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        place: minecraft:block.lantern.place
+        break: minecraft:block.lantern.break
+        hit: minecraft:block.lantern.hit
+        step: minecraft:block.lantern.step
+        fall: minecraft:block.lantern.fall
+    behavior:
+      type: kaleidoscope_tavern:workstation
+      station: shaker
+    state:
+      state: minecraft:light[level=0,waterlogged=false]
+      transparent: true
+    loot:
+      pools: []
+  kaleidoscope_tavern:tap:
+    template: []
+    arguments:
+      tap_state_north_dry:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: north
+        waterlogged: false
+      tap_state_north_wet:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: north
+        waterlogged: true
+      tap_state_east_dry:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: east
+        waterlogged: false
+      tap_state_east_wet:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: east
+        waterlogged: true
+      tap_state_south_dry:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: south
+        waterlogged: false
+      tap_state_south_wet:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: south
+        waterlogged: true
+      tap_state_west_dry:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: west
+        waterlogged: false
+      tap_state_west_wet:
+        type: kaleidoscope_tavern:tap_carrier
+        facing: west
+        waterlogged: true
+    settings:
+      sounds:
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
+      hardness: 0.8
+      resistance: 6
+      push_reaction: immoveable
+      item: kaleidoscope_tavern:tap
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+    behavior:
+      type: kaleidoscope_tavern:tap
+    loot:
+      pools:
+      - rolls: 1
+        entries:
+        - type: item
+          item: kaleidoscope_tavern:tap
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+        triggered:
+          type: boolean
+          default: false
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        facing=north,open=false,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 180
+            display_context: none
+          state: ${tap_state_north_dry}
+        facing=north,open=false,waterlogged=true:
+          state: ${tap_state_north_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 180
+            display_context: none
+        facing=north,open=true,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 180
+            display_context: none
+          state: ${tap_state_north_dry}
+        facing=north,open=true,waterlogged=true:
+          state: ${tap_state_north_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 180
+            display_context: none
+        facing=east,open=false,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 270
+            display_context: none
+          state: ${tap_state_east_dry}
+        facing=east,open=false,waterlogged=true:
+          state: ${tap_state_east_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 270
+            display_context: none
+        facing=east,open=true,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 270
+            display_context: none
+          state: ${tap_state_east_dry}
+        facing=east,open=true,waterlogged=true:
+          state: ${tap_state_east_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 270
+            display_context: none
+        facing=south,open=false,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 0
+            display_context: none
+          state: ${tap_state_south_dry}
+        facing=south,open=false,waterlogged=true:
+          state: ${tap_state_south_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 0
+            display_context: none
+        facing=south,open=true,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 0
+            display_context: none
+          state: ${tap_state_south_dry}
+        facing=south,open=true,waterlogged=true:
+          state: ${tap_state_south_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 0
+            display_context: none
+        facing=west,open=false,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 90
+            display_context: none
+          state: ${tap_state_west_dry}
+        facing=west,open=false,waterlogged=true:
+          state: ${tap_state_west_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/close
+            yaw: 90
+            display_context: none
+        facing=west,open=true,waterlogged=false:
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 90
+            display_context: none
+          state: ${tap_state_west_dry}
+        facing=west,open=true,waterlogged=true:
+          state: ${tap_state_west_wet}
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/tap/open
+            yaw: 90
+            display_context: none
+      variants:
+        facing=north,open=false,waterlogged=false:
+          appearance: facing=north,open=false,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 180
+        facing=north,open=false,waterlogged=true:
+          appearance: facing=north,open=false,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 180
+        facing=north,open=true,waterlogged=false:
+          appearance: facing=north,open=true,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 180
+        facing=north,open=true,waterlogged=true:
+          appearance: facing=north,open=true,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 180
+        facing=east,open=false,waterlogged=false:
+          appearance: facing=east,open=false,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 270
+        facing=east,open=false,waterlogged=true:
+          appearance: facing=east,open=false,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 270
+        facing=east,open=true,waterlogged=false:
+          appearance: facing=east,open=true,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 270
+        facing=east,open=true,waterlogged=true:
+          appearance: facing=east,open=true,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 270
+        facing=south,open=false,waterlogged=false:
+          appearance: facing=south,open=false,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 0
+        facing=south,open=false,waterlogged=true:
+          appearance: facing=south,open=false,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 0
+        facing=south,open=true,waterlogged=false:
+          appearance: facing=south,open=true,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 0
+        facing=south,open=true,waterlogged=true:
+          appearance: facing=south,open=true,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 0
+        facing=west,open=false,waterlogged=false:
+          appearance: facing=west,open=false,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 90
+        facing=west,open=false,waterlogged=true:
+          appearance: facing=west,open=false,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/close
+              arguments:
+                tap_yaw: 90
+        facing=west,open=true,waterlogged=false:
+          appearance: facing=west,open=true,waterlogged=false
+          settings:
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 90
+        facing=west,open=true,waterlogged=true:
+          appearance: facing=west,open=true,waterlogged=true
+          settings:
+            fluid_state: water
+            destroy_stages:
+              template: kaleidoscope_tavern:tap_break/open
+              arguments:
+                tap_yaw: 90
+  kaleidoscope_tavern:barrel_part:
+    settings:
+      tags:
+      - minecraft:mineable/axe
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+      hardness: 1.5
+      resistance: 6
+      push_reaction: immoveable
+      item: kaleidoscope_tavern:barrel
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+    behavior:
+      type: kaleidoscope_tavern:barrel
+    loot:
+      pools: []
+    states:
+      properties:
+        part:
+          type: string
+          values:
+          - part_0_0
+          - part_0_1
+          - part_0_2
+          - part_0_3
+          - part_0_5
+          - part_0_6
+          - part_0_7
+          - part_0_8
+          - part_1_0
+          - part_1_1
+          - part_1_2
+          - part_1_3
+          - part_1_4
+          - part_1_5
+          - part_1_6
+          - part_1_7
+          - part_1_8
+          - part_2_0
+          - part_2_1
+          - part_2_2
+          - part_2_3
+          - part_2_4
+          - part_2_5
+          - part_2_6
+          - part_2_7
+          - part_2_8
+          default: part_0_0
+      appearances:
+        part:
+          state: minecraft:barrier
+          transparent: true
+      variants:
+        ? ''
+        : appearance: part

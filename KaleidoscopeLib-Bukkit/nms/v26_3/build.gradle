@@ -1,0 +1,17 @@
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+def serverJar = providers.gradleProperty('nms263ServerJar').orElse(providers.environmentVariable('KALEIDOSCOPE_NMS_26_3'))
+dependencies {
+    implementation project(':KaleidoscopeLib-Bukkit:api')
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.273-stable'
+    compileOnly files(rootProject.file(serverJar.orElse('local-server/mapped-server-26.3.jar').get()))
+    compileOnly 'it.unimi.dsi:fastutil:8.5.18'
+    compileOnly 'com.mojang:datafixerupper:9.0.19'
+    compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    compileOnly 'io.netty:netty-codec-base:4.2.7.Final'
+}
+compileJava.doFirst {
+    if (!rootProject.file(serverJar.orElse('local-server/mapped-server-26.3.jar').get()).isFile())
+        throw new GradleException('Supply -Pnms263ServerJar=<26.3 Mojang-mapped server JAR> or KALEIDOSCOPE_NMS_26_3. See README.md.')
+}
+jar { archiveBaseName = 'kaleidoscope-nms-v26_3' }

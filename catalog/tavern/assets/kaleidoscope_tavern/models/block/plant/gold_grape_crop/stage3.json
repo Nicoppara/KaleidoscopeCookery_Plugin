@@ -1,0 +1,114 @@
+{
+  "format_version": "1.21.6",
+  "credit": "Made with Blockbench",
+  "render_type": "cutout",
+  "texture_size": [
+    64,
+    64
+  ],
+  "textures": {
+    "0": "kaleidoscope_tavern:block/plant/gold_grape_crop",
+    "particle": "kaleidoscope_tavern:block/plant/grape/particle_1"
+  },
+  "elements": [
+    {
+      "name": "stage3",
+      "from": [
+        7.75,
+        3,
+        -1.35
+      ],
+      "to": [
+        7.75,
+        21,
+        16.65
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.75,
+          13,
+          7.65
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "stage3",
+      "from": [
+        7.75,
+        3,
+        -1.35
+      ],
+      "to": [
+        7.75,
+        21,
+        16.65
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          7.75,
+          13,
+          7.65
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "stage3",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [
+        0,
+        1
+      ]
+    }
+  ]
+}

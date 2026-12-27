@@ -1,0 +1,54 @@
+dependencies {
+    compileOnly project(':KaleidoscopeLib-Bukkit:api')
+    compileOnly "io.papermc.paper:paper-api:${providers.gradleProperty('gameplayPaperVersion').getOrElse('1.21.3-R0.1-SNAPSHOT')}"
+    compileOnly fileTree(new File(rootProject.file(providers.gradleProperty('ceApiDirectory').getOrElse('.tmp/ce-api')), providers.gradleProperty('gameplayCeVersion').getOrElse('26.10'))) { include '*.jar'; exclude '*sources*' }
+    compileOnly fileTree(rootProject.file('.tmp/addon-deps')) { include '*.jar'; exclude '*server*.jar' }
+    compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    compileOnly 'io.netty:netty-codec-base:4.2.7.Final'
+    compileOnly 'com.mojang:datafixerupper:9.0.19'
+    testImplementation 'org.mockito:mockito-core:5.17.0'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+configurations.testImplementation.extendsFrom(configurations.compileOnly)
+tasks.named('test') {
+    systemProperty 'net.bytebuddy.experimental', 'true'
+    systemProperty 'kaleidoscope.nmsInputs', rootProject.file('.tmp/nms-codemc').absolutePath
+    systemProperty 'kaleidoscope.projectRoot', rootProject.projectDir.absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+jar { archiveBaseName = 'kaleidoscope-content-runtime' }
+
+// Keep the fallback in sync with the packs without embedding their other strings.
+def effectNames = tasks.register('generateEffectNames') {
+    def languages = ['tavern', 'grilling'].collect { module ->
+        rootProject.file("catalog/${module}/assets/kaleidoscope_${module}/lang/zh_cn.json")
+    }
+    languages.add(rootProject.file('catalog/cookery/assets/kaleidoscopecookery/lang/zh_cn.json'))
+    def output = layout.buildDirectory.file('generated/effect-names/com/dirges/kaleidoscope/runtime/effect/names.properties')
+    inputs.files(languages)
+    outputs.file(output)
+    doLast {
+        def names = new TreeMap()
+        languages.each { file ->
+            names.putAll(new groovy.json.JsonSlurper().parse(file, 'UTF-8').findAll { key, text -> key.startsWith('effect.') })
+        }
+        output.get().asFile.withWriter('UTF-8') { writer ->
+            names.each { key, text -> writer.write("${key}=${text}\n") }
+        }
+    }
+}
+processResources {
+    dependsOn effectNames
+    from(layout.buildDirectory.dir('generated/effect-names'))
+}
+
+sourceSets.create('modern') {
+    java.srcDir('src/modern/java')
+    compileClasspath += sourceSets.main.output
+}
+dependencies {
+    modernCompileOnly project(':KaleidoscopeLib-Bukkit:api')
+    modernCompileOnly 'io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT'
+}
+jar { from sourceSets.modern.output }

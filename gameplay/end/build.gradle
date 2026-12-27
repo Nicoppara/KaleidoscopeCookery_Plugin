@@ -1,0 +1,13 @@
+// Keep the main module on the shared 1.21 API. Paper added resetFlyingTicks later.
+sourceSets {
+    paper262 { java.srcDirs = ['paper262'] }
+    main.compileClasspath += paper262.output
+    test.runtimeClasspath += paper262.output
+}
+dependencies {
+    paper262CompileOnly 'io.papermc.paper:paper-api:26.2.build.134-stable'
+}
+configurations.paper262CompileClasspath.attributes {
+    attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+}
+jar { from sourceSets.paper262.output }

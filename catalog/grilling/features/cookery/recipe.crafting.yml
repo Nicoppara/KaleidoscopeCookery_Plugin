@@ -1,0 +1,276 @@
+recipes:
+  # 空油壶由前置模块厨房注册，烟火仍兼容已有的旧版油壶物品。
+  kaleidoscope_grilling:clear_seasoning_empty:
+    type: shapeless_transform
+    merge_components: false
+    ingredients:
+      - items: kaleidoscope_grilling:empty_seasoning_bottle
+        source: true
+        predicate:
+          - type: kaleidoscope_grilling:clear_seasoning
+    conditions:
+      - type: kaleidoscope_grilling:enabled
+    transform_processors:
+      - type: kaleidoscope_grilling:clear_seasoning
+    result:
+      id: kaleidoscope_grilling:empty_seasoning_bottle
+      count: 1
+  kaleidoscope_grilling:clear_seasoning_pending:
+    type: shapeless_transform
+    merge_components: false
+    ingredients:
+      - items: kaleidoscope_grilling:pending_seasoning
+        source: true
+        predicate:
+          - type: kaleidoscope_grilling:clear_seasoning
+    conditions:
+      - type: kaleidoscope_grilling:enabled
+    transform_processors:
+      - type: kaleidoscope_grilling:clear_seasoning
+    result:
+      id: kaleidoscope_grilling:empty_seasoning_bottle
+      count: 1
+  kaleidoscope_grilling:clear_seasoning_special:
+    type: shapeless_transform
+    merge_components: false
+    ingredients:
+      - items: kaleidoscope_grilling:special_seasoning
+        source: true
+        predicate:
+          - type: kaleidoscope_grilling:clear_seasoning
+    conditions:
+      - type: kaleidoscope_grilling:enabled
+    transform_processors:
+      - type: kaleidoscope_grilling:clear_seasoning
+    result:
+      id: kaleidoscope_grilling:empty_seasoning_bottle
+      count: 1
+  kaleidoscope_grilling:advanced_rack:
+    type: shaped
+    pattern:
+      - III
+      - ' R '
+      - SSS
+    ingredients:
+      I: minecraft:iron_ingot
+      S:
+        - minecraft:acacia_slab
+        - minecraft:bamboo_slab
+        - minecraft:birch_slab
+        - minecraft:cherry_slab
+        - minecraft:crimson_slab
+        - minecraft:dark_oak_slab
+        - minecraft:jungle_slab
+        - minecraft:mangrove_slab
+        - minecraft:oak_slab
+        - minecraft:pale_oak_slab
+        - minecraft:spruce_slab
+        - minecraft:warped_slab
+      R: kaleidoscopecookery:kitchenware_racks
+    result:
+      id: kaleidoscope_grilling:advanced_rack
+      count: 1
+  kaleidoscope_grilling:big_vat:
+    type: shaped
+    pattern:
+      - B B
+      - BUB
+      - BBB
+    ingredients:
+      B: minecraft:brick
+      U: minecraft:bucket
+    result:
+      id: kaleidoscope_grilling:big_vat
+      count: 1
+  kaleidoscope_grilling:empty_seasoning_bottle:
+    type: shaped
+    pattern:
+      - ' B '
+      - GGG
+      - GGG
+    ingredients:
+      B:
+        - minecraft:acacia_button
+        - minecraft:bamboo_button
+        - minecraft:birch_button
+        - minecraft:cherry_button
+        - minecraft:crimson_button
+        - minecraft:dark_oak_button
+        - minecraft:jungle_button
+        - minecraft:mangrove_button
+        - minecraft:oak_button
+        - minecraft:pale_oak_button
+        - minecraft:spruce_button
+        - minecraft:warped_button
+      G: minecraft:glass
+    result:
+      id: kaleidoscope_grilling:empty_seasoning_bottle
+      count: 1
+  kaleidoscope_grilling:grill:
+    type: shaped
+    pattern:
+      - III
+      - BCB
+      - I I
+    ingredients:
+      I: minecraft:iron_ingot
+      B: minecraft:brick
+      C:
+        - minecraft:charcoal
+        - minecraft:coal
+    result:
+      id: kaleidoscope_grilling:grill
+      count: 1
+  kaleidoscope_grilling:oak_planks_from_pepper_log:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_grilling:pepper_log
+    result:
+      id: minecraft:oak_planks
+      count: 4
+  kaleidoscope_grilling:oil_cake:
+    type: shaped
+    pattern:
+      - PPP
+      - PWP
+      - PPP
+    ingredients:
+      P: kaleidoscope_grilling:canola_powder
+      W: minecraft:wheat
+    result:
+      id: kaleidoscope_grilling:oil_cake
+      count: 1
+  kaleidoscope_grilling:oil_press:
+    type: shaped
+    pattern:
+      - LIL
+      - F F
+      - LHL
+    ingredients:
+      L:
+        - minecraft:acacia_log
+        - minecraft:birch_log
+        - minecraft:cherry_log
+        - minecraft:dark_oak_log
+        - minecraft:jungle_log
+        - minecraft:mangrove_log
+        - minecraft:oak_log
+        - minecraft:pale_oak_log
+        - minecraft:spruce_log
+      I: minecraft:iron_ingot
+      F:
+        - minecraft:acacia_fence
+        - minecraft:bamboo_fence
+        - minecraft:birch_fence
+        - minecraft:cherry_fence
+        - minecraft:crimson_fence
+        - minecraft:dark_oak_fence
+        - minecraft:jungle_fence
+        - minecraft:mangrove_fence
+        - minecraft:oak_fence
+        - minecraft:pale_oak_fence
+        - minecraft:spruce_fence
+        - minecraft:warped_fence
+      H: minecraft:hopper
+    result:
+      id: kaleidoscope_grilling:oil_press
+      count: 1
+  kaleidoscope_grilling:pepper_honey:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_grilling:sichuan_pepper
+      - kaleidoscope_grilling:sichuan_pepper
+      - kaleidoscope_grilling:sichuan_pepper
+      - minecraft:honey_bottle
+    result:
+      id: kaleidoscope_grilling:pepper_honey
+      count: 1
+  kaleidoscope_grilling:premium_chili_oil:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_grilling:secret_chili_oil_bucket
+      - minecraft:lava_bucket
+      - minecraft:redstone
+      - kaleidoscope_grilling:houttuynia_powder
+    result:
+      id: kaleidoscope_grilling:premium_chili_oil_bucket
+      count: 1
+  kaleidoscope_grilling:roasted_chicken_wing:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_grilling:chicken_wing
+    result:
+      id: kaleidoscope_grilling:roasted_chicken_wing
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_grilling:roasted_chicken_wing_campfire:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_grilling:chicken_wing
+    result:
+      id: kaleidoscope_grilling:roasted_chicken_wing
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_grilling:roasted_chicken_wing_smoking:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_grilling:chicken_wing
+    result:
+      id: kaleidoscope_grilling:roasted_chicken_wing
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_grilling:roasted_sweet_potato:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_grilling:sweet_potato
+    result:
+      id: kaleidoscope_grilling:roasted_sweet_potato
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_grilling:roasted_sweet_potato_campfire:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_grilling:sweet_potato
+    result:
+      id: kaleidoscope_grilling:roasted_sweet_potato
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_grilling:roasted_sweet_potato_smoking:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_grilling:sweet_potato
+    result:
+      id: kaleidoscope_grilling:roasted_sweet_potato
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_grilling:secret_chili_oil:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_grilling:canola_oil_bucket
+      - kaleidoscope_grilling:red_chili_powder
+      - kaleidoscope_grilling:red_chili_powder
+      - kaleidoscope_grilling:red_chili_powder
+    result:
+      id: kaleidoscope_grilling:secret_chili_oil_bucket
+      count: 1
+  kaleidoscope_grilling:sugared_tomato:
+    type: shapeless
+    ingredients:
+      - kaleidoscopecookery:tomato
+      - minecraft:sugar
+      - minecraft:bowl
+    result:
+      id: kaleidoscope_grilling:sugared_tomato
+      count: 1

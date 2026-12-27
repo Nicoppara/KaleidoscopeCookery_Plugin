@@ -1,0 +1,13 @@
+templates:
+  kaleidoscopecookery:item/skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/${__ID__}
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.${__ID__}>
+      components:
+        minecraft:food:
+          nutrition: ${nutrition}
+          saturation: ${saturation}
+          can_always_eat: true
+        $$>=1.21.2:
+          minecraft:consumable: {}

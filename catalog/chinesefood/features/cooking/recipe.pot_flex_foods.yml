@@ -1,0 +1,114 @@
+pot_flex_foods:
+  kaleidoscope_chinesefood:pot_beef_with_scrambled_eggs:
+    result: kaleidoscope_chinesefood:beef_with_scrambled_eggs
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:egg: 3
+      minecraft:beef: 2
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_big_plate_chicken:
+    result: kaleidoscope_chinesefood:big_plate_chicken
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:potato: 2
+      kaleidoscopecookery:green_chili: 2
+      minecraft:chicken: 2
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_big_plate_chicken_noodles:
+    result: kaleidoscope_chinesefood:big_plate_chicken_noodles
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:potato: 2
+      kaleidoscopecookery:green_chili: 2
+      minecraft:chicken: 2
+      kaleidoscopecookery:raw_noodles: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_dry_pot_chicken:
+    result: kaleidoscope_chinesefood:dry_pot_chicken
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:chicken: 3
+      kaleidoscopecookery:green_chili: 1
+      kaleidoscopecookery:red_chili: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_dry_pot_potatoes:
+    result: kaleidoscope_chinesefood:dry_pot_potatoes
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:potato: 3
+      kaleidoscopecookery:green_chili: 1
+      kaleidoscopecookery:red_chili: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_dry_pot_spare_ribs:
+    result: kaleidoscope_chinesefood:dry_pot_spare_ribs
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:porkchop: 2
+      minecraft:bone: 2
+      kaleidoscopecookery:green_chili: 1
+      kaleidoscopecookery:red_chili: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_pork_chili_noodles:
+    result: kaleidoscope_chinesefood:pork_chili_noodles
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:green_chili: 3
+      minecraft:porkchop: 3
+      kaleidoscopecookery:raw_noodles: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_red_rice_roll:
+    result: kaleidoscope_chinesefood:red_rice_roll
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscopecookery:rice_panicle: 1
+      minecraft:carrot: 1
+      kaleidoscopecookery:raw_cut_small_meats: 1
+      minecraft:egg: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_stir_fried_three_fresh_vegetables:
+    result: kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:potato: 2
+      kaleidoscopecookery:green_chili: 2
+      kaleidoscope_chinesefood:eggplant: 2
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_stir_fried_yellow_beef:
+    result: kaleidoscope_chinesefood:stir_fried_yellow_beef
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:beef: 3
+      kaleidoscopecookery:green_chili: 1
+      kaleidoscopecookery:red_chili: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_stuffed_eggplant:
+    result: kaleidoscope_chinesefood:stuffed_eggplant
+    carrier: minecraft:bowl
+    perfect:
+      kaleidoscope_chinesefood:eggplant: 4
+      kaleidoscopecookery:raw_cut_small_meats: 4
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_tomato_egg_noodles:
+    result: kaleidoscope_chinesefood:tomato_egg_noodles
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:egg: 3
+      kaleidoscopecookery:tomato: 3
+      kaleidoscopecookery:raw_noodles: 1
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_twice_cooked_pork:
+    result: kaleidoscope_chinesefood:twice_cooked_pork
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:cooked_porkchop: 3
+      kaleidoscopecookery:red_chili: 2
+    stir_fry_count: 3
+  kaleidoscope_chinesefood:pot_yangzhou_fried_rice:
+    result: kaleidoscope_chinesefood:yangzhou_fried_rice
+    carrier: minecraft:bowl
+    perfect:
+      minecraft:carrot: 1
+      minecraft:egg: 2
+      minecraft:porkchop: 1
+      kaleidoscopecookery:cooked_rice: 1
+    stir_fry_count: 3

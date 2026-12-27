@@ -1,0 +1,19 @@
+items:
+  show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/bottom:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/bell_pendant_lamp/bottom
+  show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/top:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/bell_pendant_lamp/top
+  show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/bottom:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/bottom
+  show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+  show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/bottom:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/blue_pendant_lamp/bottom
+  show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/top:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/blue_pendant_lamp/top

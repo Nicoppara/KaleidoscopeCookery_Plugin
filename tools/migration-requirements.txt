@@ -1,0 +1,4 @@
+nbtlib==2.0.4
+lz4==4.4.5
+xxhash==4.1.0
+PyYAML>=6.0

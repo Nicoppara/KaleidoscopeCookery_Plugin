@@ -1,0 +1,212 @@
+configured_features:
+  kaleidoscope_end:ender_mint:
+    $$>=26.3:
+      type: minecraft:sequence
+      features:
+        - feature:
+            type: minecraft:simple_block
+            to_place:
+              id: kaleidoscope_end:ender_mint
+              properties:
+                age: '7'
+          placement:
+            - {type: minecraft:count, count: 96}
+            - type: minecraft:offset
+              x: {type: minecraft:trapezoid, min: -7, max: 7, plateau: 0}
+              y: {type: minecraft:trapezoid, min: -3, max: 3, plateau: 0}
+              z: {type: minecraft:trapezoid, min: -7, max: 7, plateau: 0}
+            - type: minecraft:block_predicate_filter
+              predicate:
+                type: minecraft:all_of
+                predicates:
+                  - {type: minecraft:matching_blocks, blocks: minecraft:air}
+                  - type: minecraft:matching_blocks
+                    offset: [0, -1, 0]
+                    blocks: [minecraft:end_stone]
+    $$<26.3:
+      type: minecraft:simple_random_selector
+      config:
+        features:
+          - feature:
+              type: minecraft:simple_block
+              config:
+                to_place:
+                  type: minecraft:simple_state_provider
+                  state:
+                    Name: kaleidoscope_end:ender_mint
+                    Properties:
+                      age: '7'
+            placement:
+              - {type: minecraft:count, count: 96}
+              - type: minecraft:random_offset
+                xz_spread: {type: minecraft:clamped_normal, mean: 0.0, deviation: 3.0, min_inclusive: -7, max_inclusive: 7}
+                y_spread: {type: minecraft:clamped_normal, mean: 0.0, deviation: 1.5, min_inclusive: -3, max_inclusive: 3}
+              - type: minecraft:block_predicate_filter
+                predicate:
+                  type: minecraft:all_of
+                  predicates:
+                    - {type: minecraft:matching_blocks, blocks: minecraft:air}
+                    - type: minecraft:matching_blocks
+                      offset: [0, -1, 0]
+                      blocks: [minecraft:end_stone]
+  kaleidoscope_end:dream_berry:
+    $$>=26.3:
+      type: minecraft:block_column
+      allowed_placement: {type: minecraft:matching_blocks, blocks: minecraft:air}
+      direction: down
+      layers:
+        - height:
+            type: minecraft:weighted_list
+            distribution:
+              - data: {type: minecraft:uniform, max_inclusive: 19, min_inclusive: 0}
+                weight: 1
+              - data: {type: minecraft:uniform, max_inclusive: 2, min_inclusive: 0}
+                weight: 3
+              - data: {type: minecraft:uniform, max_inclusive: 6, min_inclusive: 0}
+                weight: 10
+          provider:
+            type: minecraft:weighted
+            entries:
+              - data:
+                  id: kaleidoscope_end:dream_berry_plant
+                  properties:
+                    berries: 'false'
+                weight: 1
+              - data:
+                  id: kaleidoscope_end:dream_berry_plant
+                  properties:
+                    berries: 'true'
+                weight: 1
+        - height: 1
+          provider:
+            type: minecraft:weighted
+            entries:
+              - data:
+                  id: kaleidoscope_end:dream_berry_head
+                  properties: {age: "23", berries: "false"}
+                weight: 4
+              - data:
+                  id: kaleidoscope_end:dream_berry_head
+                  properties: {age: "24", berries: "false"}
+                weight: 4
+              - data:
+                  id: kaleidoscope_end:dream_berry_head
+                  properties: {age: "25", berries: "false"}
+                weight: 4
+              - data:
+                  id: kaleidoscope_end:dream_berry_head
+                  properties: {age: "23", berries: "true"}
+                weight: 1
+              - data:
+                  id: kaleidoscope_end:dream_berry_head
+                  properties: {age: "24", berries: "true"}
+                weight: 1
+              - data:
+                  id: kaleidoscope_end:dream_berry_head
+                  properties: {age: "25", berries: "true"}
+                weight: 1
+      prioritize_tip: true
+    $$<26.3:
+      type: minecraft:block_column
+      config:
+        allowed_placement: {type: minecraft:matching_blocks, blocks: minecraft:air}
+        direction: down
+        layers:
+          - height:
+              type: minecraft:weighted_list
+              distribution:
+                - data: {type: minecraft:uniform, max_inclusive: 19, min_inclusive: 0}
+                  weight: 1
+                - data: {type: minecraft:uniform, max_inclusive: 2, min_inclusive: 0}
+                  weight: 3
+                - data: {type: minecraft:uniform, max_inclusive: 6, min_inclusive: 0}
+                  weight: 10
+            provider:
+              type: minecraft:weighted_state_provider
+              entries:
+                - data:
+                    Name: kaleidoscope_end:dream_berry_plant
+                    Properties:
+                      berries: 'false'
+                  weight: 1
+                - data:
+                    Name: kaleidoscope_end:dream_berry_plant
+                    Properties:
+                      berries: 'true'
+                  weight: 1
+          - height: 1
+            provider:
+              type: minecraft:weighted_state_provider
+              entries:
+                - data:
+                    Name: kaleidoscope_end:dream_berry_head
+                    Properties: {age: "23", berries: "false"}
+                  weight: 4
+                - data:
+                    Name: kaleidoscope_end:dream_berry_head
+                    Properties: {age: "24", berries: "false"}
+                  weight: 4
+                - data:
+                    Name: kaleidoscope_end:dream_berry_head
+                    Properties: {age: "25", berries: "false"}
+                  weight: 4
+                - data:
+                    Name: kaleidoscope_end:dream_berry_head
+                    Properties: {age: "23", berries: "true"}
+                  weight: 1
+                - data:
+                    Name: kaleidoscope_end:dream_berry_head
+                    Properties: {age: "24", berries: "true"}
+                  weight: 1
+                - data:
+                    Name: kaleidoscope_end:dream_berry_head
+                    Properties: {age: "25", berries: "true"}
+                  weight: 1
+        prioritize_tip: true
+placed_features:
+  kaleidoscope_end:ender_mint:
+    dimension_type: [minecraft:the_end]
+    biomes:
+      - minecraft:end_barrens
+      - minecraft:end_highlands
+      - minecraft:end_midlands
+      - minecraft:small_end_islands
+      - minecraft:the_end
+    feature: kaleidoscope_end:ender_mint
+    placement:
+      - type: minecraft:biome
+      - {type: minecraft:heightmap, heightmap: MOTION_BLOCKING}
+      - {type: minecraft:rarity_filter, chance: 100}
+  kaleidoscope_end:dream_berry:
+    dimension_type: [minecraft:the_end]
+    biomes:
+      - minecraft:end_barrens
+      - minecraft:end_highlands
+      - minecraft:end_midlands
+      - minecraft:small_end_islands
+      - minecraft:the_end
+    feature: kaleidoscope_end:dream_berry
+    placement:
+      - type: minecraft:biome
+      - {type: minecraft:rarity_filter, chance: 50}
+      - type: minecraft:height_range
+        height:
+          type: minecraft:uniform
+          max_inclusive:
+            below_top: 0
+          min_inclusive:
+            above_bottom: 0
+      - {type: minecraft:count, count: 50}
+      - type: minecraft:in_square
+      - type: minecraft:environment_scan
+        allowed_search_condition: {type: minecraft:matching_blocks, blocks: minecraft:air}
+        direction_of_search: up
+        max_steps: 12
+        target_condition:
+          type: minecraft:all_of
+          predicates:
+            - {type: minecraft:has_sturdy_face, direction: down}
+            - type: minecraft:matching_blocks
+              blocks: [minecraft:end_stone]
+      - $$>=26.3: {type: minecraft:offset, x: 0, y: -1, z: 0}
+        $$<26.3: {type: minecraft:random_offset, xz_spread: 0, y_spread: -1}

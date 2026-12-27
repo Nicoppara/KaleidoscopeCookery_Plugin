@@ -1,0 +1,271 @@
+recipes:
+  kaleidoscope_end:imported/kaleidoscope_end/campfire/cooked_ender_dragon_meat:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_end:raw_ender_dragon_meat
+    result:
+      id: kaleidoscope_end:cooked_ender_dragon_meat
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_end:imported/kaleidoscope_end/campfire/roasted_endermite_meat:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_end:raw_endermite_meat
+    result:
+      id: kaleidoscope_end:roasted_endermite_meat
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_end:imported/kaleidoscope_end/chorus_flower_cake:
+    type: shaped
+    result:
+      id: kaleidoscope_end:chorus_flower_cake
+      count: 1
+    pattern:
+      - ABA
+      - CCC
+      - DDD
+    ingredients:
+      A: minecraft:milk_bucket
+      B: kaleidoscope_end:chorus_petal
+      C: minecraft:chorus_fruit
+      D: kaleidoscopecookery:flour
+  kaleidoscope_end:imported/kaleidoscope_end/chorus_flower_tea_bag:
+    type: shaped
+    result:
+      id: kaleidoscope_end:chorus_flower_tea_bag
+      count: 1
+    pattern:
+      - LLL
+      - LCL
+      - LLL
+    ingredients:
+      C: kaleidoscope_end:chorus_petal
+      L: kaleidoscopecookery:dried_tea_leaves
+  kaleidoscope_end:imported/kaleidoscope_end/chorus_seed_cookie:
+    type: shapeless
+    result:
+      id: kaleidoscope_end:chorus_seed_cookie
+      count: 8
+    ingredients:
+      - kaleidoscope_end:chorus_seed
+      - minecraft:wheat
+      - minecraft:wheat
+  kaleidoscope_end:imported/kaleidoscope_end/dragon_breath_popping_candy:
+    type: shaped
+    result:
+      id: kaleidoscope_end:dragon_breath_popping_candy
+      count: 8
+    pattern:
+      - SSS
+      - SBS
+      - SSS
+    ingredients:
+      S: minecraft:sugar
+      B: minecraft:dragon_breath
+  kaleidoscope_end:imported/kaleidoscope_end/dragon_egg_ice_cream:
+    type: shaped
+    result:
+      id: kaleidoscope_end:dragon_egg_ice_cream
+      count: 1
+    pattern:
+      - ABA
+      - CEC
+      - ' D '
+    ingredients:
+      A: minecraft:milk_bucket
+      B: kaleidoscope_end:dream_berry
+      C: minecraft:ice
+      D: kaleidoscope_end:dragon_egg_shell
+      E: minecraft:chorus_fruit
+  kaleidoscope_end:imported/kaleidoscope_end/dragon_egg_shell:
+    type: shaped
+    result:
+      id: kaleidoscope_end:dragon_egg_shell
+      count: 1
+    pattern:
+      - '#C#'
+      - ' # '
+    ingredients:
+      '#':
+        - minecraft:crying_obsidian
+        - minecraft:obsidian
+      C: kaleidoscope_end:dragon_dust
+  kaleidoscope_end:imported/kaleidoscope_end/dragon_tooth_knife_smithing:
+    type: smithing_transform
+    template_type: kaleidoscope_end:ender_dragon_smithing_template
+    base: kaleidoscopecookery:netherite_kitchen_knife
+    addition: kaleidoscope_end:dragon_dust
+    result:
+      id: kaleidoscope_end:dragon_tooth_knife
+      count: 1
+  kaleidoscope_end:imported/kaleidoscope_end/dragon_tooth_sickle:
+    type: smithing_transform
+    template_type: kaleidoscope_end:ender_dragon_smithing_template
+    base: kaleidoscopecookery:sickle
+    addition: kaleidoscope_end:dragon_tooth
+    merge_components: true
+    result:
+      id: kaleidoscope_end:dragon_tooth_sickle
+      count: 1
+  kaleidoscope_end:imported/kaleidoscope_end/end_stove:
+    type: shaped
+    result:
+      id: kaleidoscope_end:end_stove
+      count: 1
+    pattern:
+      - '###'
+      - '#F#'
+      - '###'
+    ingredients:
+      '#': minecraft:end_stone_bricks
+      F: minecraft:campfire
+  kaleidoscope_end:imported/kaleidoscope_end/ender_dragon_smithing_template:
+    type: shaped
+    result:
+      id: kaleidoscope_end:ender_dragon_smithing_template
+      count: 1
+    pattern:
+      - '#S#'
+      - '#C#'
+      - '###'
+    ingredients:
+      '#':
+        - minecraft:crying_obsidian
+        - minecraft:obsidian
+      C: kaleidoscope_end:dragon_dust
+      S: minecraft:netherite_upgrade_smithing_template
+  kaleidoscope_end:imported/kaleidoscope_end/ender_dragon_tea_bag:
+    type: shaped
+    result:
+      id: kaleidoscope_end:ender_dragon_tea_bag
+      count: 1
+    pattern:
+      - LLL
+      - LCL
+      - LLL
+    ingredients:
+      C: kaleidoscope_end:dragon_dust
+      L: kaleidoscopecookery:dried_tea_leaves
+  kaleidoscope_end:imported/kaleidoscope_end/ender_mint_candy:
+    type: shapeless
+    result:
+      id: kaleidoscope_end:ender_mint_candy
+      count: 2
+    ingredients:
+      - kaleidoscope_end:ender_mint
+      - minecraft:sugar
+      - minecraft:sugar
+  kaleidoscope_end:imported/kaleidoscope_end/ender_mint_tea_bag:
+    type: shaped
+    result:
+      id: kaleidoscope_end:ender_mint_tea_bag
+      count: 1
+    pattern:
+      - LLL
+      - LCL
+      - LLL
+    ingredients:
+      C: kaleidoscope_end:ender_mint
+      L: kaleidoscopecookery:dried_tea_leaves
+  kaleidoscope_end:imported/kaleidoscope_end/mint_chorus_mousse:
+    type: shaped
+    result:
+      id: kaleidoscope_end:mint_chorus_mousse
+      count: 1
+    pattern:
+      - AB
+      - CC
+      - DD
+    ingredients:
+      A: kaleidoscope_end:ender_mint
+      B: minecraft:milk_bucket
+      C:
+        - kaleidoscope_end:chorus_seed
+        - minecraft:chorus_fruit
+      D: kaleidoscopecookery:flour
+  kaleidoscope_end:imported/kaleidoscope_end/shulker_ice_cream:
+    type: shaped
+    result:
+      id: kaleidoscope_end:shulker_ice_cream
+      count: 1
+    pattern:
+      - ABA
+      - CCC
+      - ' D '
+    ingredients:
+      A: minecraft:milk_bucket
+      B:
+        - kaleidoscope_end:dream_berry
+        - minecraft:glow_berries
+        - minecraft:sweet_berries
+      C: minecraft:ice
+      D: minecraft:shulker_shell
+  kaleidoscope_end:imported/kaleidoscope_end/smelting/cooked_ender_dragon_meat:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_end:raw_ender_dragon_meat
+    result:
+      id: kaleidoscope_end:cooked_ender_dragon_meat
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_end:imported/kaleidoscope_end/smelting/roasted_endermite_meat:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_end:raw_endermite_meat
+    result:
+      id: kaleidoscope_end:roasted_endermite_meat
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_end:imported/kaleidoscope_end/smoking/cooked_ender_dragon_meat:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_end:raw_ender_dragon_meat
+    result:
+      id: kaleidoscope_end:cooked_ender_dragon_meat
+      count: 1
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
+    experience: 0.35
+  kaleidoscope_end:imported/kaleidoscope_end/smoking/roasted_endermite_meat:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_end:raw_endermite_meat
+    result:
+      id: kaleidoscope_end:roasted_endermite_meat
+      count: 1
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
+    experience: 0.35
+  kaleidoscope_end:imported/kaleidoscope_end/void_lunch_bag:
+    type: smithing_transform
+    template_type: kaleidoscope_end:ender_dragon_smithing_template
+    base: kaleidoscopecookery:transmutation_lunch_bag
+    addition: kaleidoscope_end:void_conch
+    merge_components: true
+    result:
+      id: kaleidoscope_end:void_lunch_bag
+      count: 1
+  kaleidoscope_end:imported/kaleidoscope_end/void_tea_bag:
+    type: shaped
+    result:
+      id: kaleidoscope_end:void_tea_bag
+      count: 1
+    pattern:
+      - LLL
+      - LCL
+      - LLL
+    ingredients:
+      C: kaleidoscope_end:void_conch
+      L: kaleidoscopecookery:dried_tea_leaves

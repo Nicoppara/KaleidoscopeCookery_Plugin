@@ -1,0 +1,1 @@
+Original names, assets and gameplay data belong to the upstream authors listed in upstream-neoforge.mods.toml.txt. Decompiled source is reference material; it is not bundled as executable mod code. Model-loader conversion changes are recorded in coverage/binary/.

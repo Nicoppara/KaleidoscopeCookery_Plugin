@@ -1,0 +1,121 @@
+kaleidoscope_tavern:recipes:
+  kaleidoscope_tavern:shake_allium_garden:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_light_purple",
+      "#kaleidoscope_tavern:cocktail_ingredient_light_purple",
+      "#kaleidoscope_tavern:cocktail_ingredient_light_purple"
+    ]
+    result: kaleidoscope_tavern:allium_garden
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_bloody_mary:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_red",
+      "#kaleidoscope_tavern:cocktail_ingredient_red",
+      "#kaleidoscope_tavern:cocktail_ingredient_red"
+    ]
+    result: kaleidoscope_tavern:bloody_mary
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_brass_heart:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_gold",
+      "#kaleidoscope_tavern:cocktail_ingredient_gold",
+      "#kaleidoscope_tavern:cocktail_ingredient_gold"
+    ]
+    result: kaleidoscope_tavern:brass_heart
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_depth_charge:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_blue",
+      "#kaleidoscope_tavern:cocktail_ingredient_light_purple",
+      "#kaleidoscope_tavern:cocktail_ingredient_white"
+    ]
+    result: kaleidoscope_tavern:depth_charge
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_emerald:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_green",
+      "#kaleidoscope_tavern:cocktail_ingredient_green",
+      "#kaleidoscope_tavern:cocktail_ingredient_green"
+    ]
+    result: kaleidoscope_tavern:emerald
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_godfather:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_red",
+      "#kaleidoscope_tavern:cocktail_ingredient_red",
+      "#kaleidoscope_tavern:cocktail_ingredient_gold"
+    ]
+    result: kaleidoscope_tavern:godfather
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_grasshopper:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_green",
+      "#kaleidoscope_tavern:cocktail_ingredient_green",
+      "#kaleidoscope_tavern:cocktail_ingredient_white"
+    ]
+    result: kaleidoscope_tavern:grasshopper
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_mojito:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_white",
+      "#kaleidoscope_tavern:cocktail_ingredient_white",
+      "#kaleidoscope_tavern:cocktail_ingredient_green"
+    ]
+    result: kaleidoscope_tavern:mojito
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_nether_special:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_red",
+      "#kaleidoscope_tavern:cocktail_ingredient_green",
+      "#kaleidoscope_tavern:cocktail_ingredient_blue"
+    ]
+    result: kaleidoscope_tavern:nether_special
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_screwdriver:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_yellow",
+      "#kaleidoscope_tavern:cocktail_ingredient_yellow",
+      "#kaleidoscope_tavern:cocktail_ingredient_gold"
+    ]
+    result: kaleidoscope_tavern:screwdriver
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_sculk_special:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_blue",
+      "#kaleidoscope_tavern:cocktail_ingredient_blue",
+      "#kaleidoscope_tavern:cocktail_ingredient_light_purple"
+    ]
+    result: kaleidoscope_tavern:sculk_special
+    count: 1
+    ticks: 100
+  kaleidoscope_tavern:shake_white_lady:
+    station: shaker
+    ingredients: [
+      "#kaleidoscope_tavern:cocktail_ingredient_white",
+      "#kaleidoscope_tavern:cocktail_ingredient_green",
+      "#kaleidoscope_tavern:cocktail_ingredient_yellow"
+    ]
+    result: kaleidoscope_tavern:white_lady
+    count: 1
+    ticks: 100

@@ -1,0 +1,337 @@
+recipes:
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_black:
+    type: shapeless
+    ingredients:
+      - minecraft:black_dye
+      - [kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_black
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_blue:
+    type: shapeless
+    ingredients:
+      - minecraft:blue_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_blue
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_brown:
+    type: shapeless
+    ingredients:
+      - minecraft:brown_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_brown
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_cyan:
+    type: shapeless
+    ingredients:
+      - minecraft:cyan_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_cyan
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_gray:
+    type: shapeless
+    ingredients:
+      - minecraft:gray_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_gray
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_green:
+    type: shapeless
+    ingredients:
+      - minecraft:green_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_green
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_light_blue:
+    type: shapeless
+    ingredients:
+      - minecraft:light_blue_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_light_blue
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_light_gray:
+    type: shapeless
+    ingredients:
+      - minecraft:light_gray_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_light_gray
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_lime:
+    type: shapeless
+    ingredients:
+      - minecraft:lime_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_lime
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_magenta:
+    type: shapeless
+    ingredients:
+      - minecraft:magenta_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_magenta
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_orange:
+    type: shapeless
+    ingredients:
+      - minecraft:orange_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_orange
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_pink:
+    type: shapeless
+    ingredients:
+      - minecraft:pink_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_pink
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_purple:
+    type: shapeless
+    ingredients:
+      - minecraft:purple_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_purple
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_red:
+    type: shapeless
+    ingredients:
+      - minecraft:red_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_yellow, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_red
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_white:
+    type: shapeless
+    ingredients:
+      - minecraft:white_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_yellow]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_white
+  kaleidoscope_world_liquor:bar_stool/dye_bar_stool_yellow:
+    type: shapeless
+    ingredients:
+      - minecraft:yellow_dye
+      - [kaleidoscope_world_liquor:bar_stool_black, kaleidoscope_world_liquor:bar_stool_blue, kaleidoscope_world_liquor:bar_stool_brown, kaleidoscope_world_liquor:bar_stool_cyan, kaleidoscope_world_liquor:bar_stool_gray, kaleidoscope_world_liquor:bar_stool_green, kaleidoscope_world_liquor:bar_stool_light_blue, kaleidoscope_world_liquor:bar_stool_light_gray, kaleidoscope_world_liquor:bar_stool_lime, kaleidoscope_world_liquor:bar_stool_magenta, kaleidoscope_world_liquor:bar_stool_orange, kaleidoscope_world_liquor:bar_stool_pink, kaleidoscope_world_liquor:bar_stool_purple, kaleidoscope_world_liquor:bar_stool_red, kaleidoscope_world_liquor:bar_stool_white]
+    result:
+      id: kaleidoscope_world_liquor:bar_stool_yellow
+  kaleidoscope_world_liquor:dye/black_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:black_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool]
+    result:
+      id: kaleidoscope_tavern:black_bar_stool
+  kaleidoscope_world_liquor:dye/black_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:black_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa]
+    result:
+      id: kaleidoscope_tavern:black_sofa
+  kaleidoscope_world_liquor:dye/blue_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:blue_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:blue_bar_stool
+  kaleidoscope_world_liquor:dye/blue_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:blue_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:blue_sofa
+  kaleidoscope_world_liquor:dye/brown_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:brown_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:brown_bar_stool
+  kaleidoscope_world_liquor:dye/brown_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:brown_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:brown_sofa
+  kaleidoscope_world_liquor:dye/cyan_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:cyan_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:cyan_bar_stool
+  kaleidoscope_world_liquor:dye/cyan_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:cyan_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:cyan_sofa
+  kaleidoscope_world_liquor:dye/gray_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:gray_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:gray_bar_stool
+  kaleidoscope_world_liquor:dye/gray_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:gray_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:gray_sofa
+  kaleidoscope_world_liquor:dye/green_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:green_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:green_bar_stool
+  kaleidoscope_world_liquor:dye/green_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:green_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:green_sofa
+  kaleidoscope_world_liquor:dye/light_blue_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:light_blue_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:light_blue_bar_stool
+  kaleidoscope_world_liquor:dye/light_blue_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:light_blue_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:light_blue_sofa
+  kaleidoscope_world_liquor:dye/light_gray_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:light_gray_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:light_gray_bar_stool
+  kaleidoscope_world_liquor:dye/light_gray_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:light_gray_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:light_gray_sofa
+  kaleidoscope_world_liquor:dye/lime_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:lime_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:lime_bar_stool
+  kaleidoscope_world_liquor:dye/lime_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:lime_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:lime_sofa
+  kaleidoscope_world_liquor:dye/magenta_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:magenta_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:magenta_bar_stool
+  kaleidoscope_world_liquor:dye/magenta_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:magenta_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:magenta_sofa
+  kaleidoscope_world_liquor:dye/orange_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:orange_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:orange_bar_stool
+  kaleidoscope_world_liquor:dye/orange_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:orange_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:orange_sofa
+  kaleidoscope_world_liquor:dye/pink_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:pink_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:pink_bar_stool
+  kaleidoscope_world_liquor:dye/pink_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:pink_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:pink_sofa
+  kaleidoscope_world_liquor:dye/purple_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:purple_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:purple_bar_stool
+  kaleidoscope_world_liquor:dye/purple_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:purple_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:purple_sofa
+  kaleidoscope_world_liquor:dye/red_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:red_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:red_bar_stool
+  kaleidoscope_world_liquor:dye/red_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:red_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:red_sofa
+  kaleidoscope_world_liquor:dye/white_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:white_dye
+      - [kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:yellow_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:white_bar_stool
+  kaleidoscope_world_liquor:dye/white_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:white_dye
+      - [kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:yellow_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:white_sofa
+  kaleidoscope_world_liquor:dye/yellow_bar_stool:
+    type: shapeless
+    ingredients:
+      - minecraft:yellow_dye
+      - [kaleidoscope_tavern:white_bar_stool, kaleidoscope_tavern:orange_bar_stool, kaleidoscope_tavern:magenta_bar_stool, kaleidoscope_tavern:light_blue_bar_stool, kaleidoscope_tavern:lime_bar_stool, kaleidoscope_tavern:pink_bar_stool, kaleidoscope_tavern:gray_bar_stool, kaleidoscope_tavern:light_gray_bar_stool, kaleidoscope_tavern:cyan_bar_stool, kaleidoscope_tavern:purple_bar_stool, kaleidoscope_tavern:blue_bar_stool, kaleidoscope_tavern:brown_bar_stool, kaleidoscope_tavern:green_bar_stool, kaleidoscope_tavern:red_bar_stool, kaleidoscope_tavern:black_bar_stool]
+    result:
+      id: kaleidoscope_tavern:yellow_bar_stool
+  kaleidoscope_world_liquor:dye/yellow_sofa:
+    type: shapeless
+    ingredients:
+      - minecraft:yellow_dye
+      - [kaleidoscope_tavern:white_sofa, kaleidoscope_tavern:orange_sofa, kaleidoscope_tavern:magenta_sofa, kaleidoscope_tavern:light_blue_sofa, kaleidoscope_tavern:lime_sofa, kaleidoscope_tavern:pink_sofa, kaleidoscope_tavern:gray_sofa, kaleidoscope_tavern:light_gray_sofa, kaleidoscope_tavern:cyan_sofa, kaleidoscope_tavern:purple_sofa, kaleidoscope_tavern:blue_sofa, kaleidoscope_tavern:brown_sofa, kaleidoscope_tavern:green_sofa, kaleidoscope_tavern:red_sofa, kaleidoscope_tavern:black_sofa]
+    result:
+      id: kaleidoscope_tavern:yellow_sofa

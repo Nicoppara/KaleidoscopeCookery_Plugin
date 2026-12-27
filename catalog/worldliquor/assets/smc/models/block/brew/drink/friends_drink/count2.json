@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count2",
+  "textures": {
+    "2": "smc:block/friends_drink",
+    "particle": "smc:block/friends_drink"
+  }
+}

@@ -1,0 +1,81 @@
+kaleidoscope_grilling:skewers:
+  kaleidoscope_grilling:raw_beef_skewer:
+    ingredients:
+      - '#kaleidoscope_grilling:ingredients/beef_chunks'
+      - kaleidoscopecookery:red_chili
+      - '#kaleidoscope_grilling:ingredients/beef_chunks'
+    cooked_result: kaleidoscope_grilling:grilled_beef_skewer
+  kaleidoscope_grilling:raw_pork_belly_skewer:
+    ingredients: [kaleidoscopecookery:raw_pork_belly, kaleidoscopecookery:green_chili, kaleidoscopecookery:raw_pork_belly]
+    cooked_result: kaleidoscope_grilling:grilled_pork_belly_skewer
+  kaleidoscope_grilling:raw_chicken_skin_skewer:
+    ingredients: ["#kaleidoscope_grilling:ingredients/chicken_skin", "#kaleidoscope_grilling:ingredients/chicken_skin"]
+    cooked_result: kaleidoscope_grilling:grilled_chicken_skin_skewer
+  kaleidoscope_grilling:raw_mid_wing_skewer:
+    ingredients:
+      - '#kaleidoscope_grilling:ingredients/chicken_wings'
+      - kaleidoscopecookery:red_chili
+      - '#kaleidoscope_grilling:ingredients/chicken_wings'
+    cooked_result: kaleidoscope_grilling:grilled_mid_wing_skewer
+  kaleidoscope_grilling:raw_squid_tentacle_skewer:
+    ingredients:
+      - '#kaleidoscope_grilling:ingredients/squid_tentacles'
+      - '#kaleidoscope_grilling:ingredients/squid_tentacles'
+      - '#kaleidoscope_grilling:ingredients/squid_tentacles'
+    cooked_result: kaleidoscope_grilling:grilled_squid_tentacle_skewer
+  kaleidoscope_grilling:raw_fish_skewer:
+    ingredients: ["minecraft:cod|minecraft:salmon|minecraft:tropical_fish|minecraft:pufferfish"]
+    cooked_result: kaleidoscope_grilling:grilled_fish_skewer
+  kaleidoscope_grilling:raw_sweet_potato_sheet_skewer:
+    ingredients:
+      - '#kaleidoscope_grilling:ingredients/raw_sweet_potato_sheets'
+      - '#kaleidoscope_grilling:ingredients/minced_houttuynia'
+      - '#kaleidoscope_grilling:ingredients/minced_houttuynia'
+    cooked_result: kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer
+  kaleidoscope_grilling:raw_potato_slice_skewer:
+    ingredients:
+      - '#kaleidoscope_grilling:ingredients/potato_slices'
+      - '#kaleidoscope_grilling:ingredients/potato_slices'
+      - '#kaleidoscope_grilling:ingredients/potato_slices'
+    cooked_result: kaleidoscope_grilling:grilled_potato_slice_skewer
+  kaleidoscope_grilling:raw_caterpillar_skewer:
+    ingredients: [kaleidoscopecookery:caterpillar]
+    cooked_result: kaleidoscope_grilling:grilled_caterpillar_skewer
+  kaleidoscope_grilling:raw_mushroom_skewer:
+    ingredients:
+      - minecraft:brown_mushroom|minecraft:red_mushroom
+      - '#kaleidoscope_grilling:ingredients/carrot_dice'
+      - minecraft:brown_mushroom|minecraft:red_mushroom
+    cooked_result: kaleidoscope_grilling:grilled_mushroom_skewer
+  kaleidoscope_grilling:raw_bun_slice_skewer:
+    ingredients:
+      - '#kaleidoscope_grilling:ingredients/raw_mantou_slices'
+      - '#kaleidoscope_grilling:ingredients/raw_mantou_slices'
+      - '#kaleidoscope_grilling:ingredients/raw_mantou_slices'
+    cooked_result: kaleidoscope_grilling:grilled_bun_slice_skewer
+  kaleidoscope_grilling:raw_ender_pearl_skewer:
+    ingredients: [minecraft:ender_pearl, minecraft:beetroot, minecraft:ender_pearl]
+    cooked_result: kaleidoscope_grilling:grilled_ender_pearl_skewer
+  kaleidoscope_grilling:raw_meatball_skewer:
+    ingredients: [kaleidoscopecookery:raw_meatball, kaleidoscopecookery:raw_meatball, kaleidoscopecookery:raw_meatball]
+    cooked_result: kaleidoscope_grilling:grilled_meatball_skewer
+  kaleidoscope_grilling:raw_slime_skewer:
+    ingredients: [minecraft:slime_ball, "#kaleidoscope_grilling:ingredients/houttuynia", minecraft:slime_ball]
+    cooked_result: kaleidoscope_grilling:grilled_slime_skewer
+  kaleidoscope_grilling:raw_meat_and_bone_skewer:
+    ingredients: [kaleidoscopecookery:raw_cut_small_meats, minecraft:bone, kaleidoscopecookery:raw_cut_small_meats]
+    cooked_result: kaleidoscope_grilling:grilled_meat_and_bone_skewer
+  kaleidoscope_grilling:raw_fried_egg_skewer:
+    ingredients: [kaleidoscopecookery:fried_egg, kaleidoscopecookery:fried_egg]
+    cooked_result: kaleidoscope_grilling:grilled_fried_egg_skewer
+  kaleidoscope_grilling:raw_gluten_skewer:
+    ingredients: [kaleidoscopecookery:raw_dough, kaleidoscopecookery:raw_dough]
+    cooked_result: kaleidoscope_grilling:grilled_gluten_skewer
+  kaleidoscope_grilling:raw_lamb_skewer:
+    ingredients: [kaleidoscopecookery:raw_lamb_chops, kaleidoscopecookery:oil, kaleidoscopecookery:raw_lamb_chops]
+    cooked_result: kaleidoscope_grilling:grilled_lamb_skewer
+  kaleidoscope_grilling:raw_golden_skewer:
+    ingredients: [minecraft:golden_apple, minecraft:totem_of_undying, minecraft:golden_carrot]
+    cooked_result: kaleidoscope_grilling:grilled_golden_skewer
+  kaleidoscope_grilling:ordinary_skewer:
+    ingredients: [minecraft:poisonous_potato, minecraft:spider_eye, minecraft:pufferfish]

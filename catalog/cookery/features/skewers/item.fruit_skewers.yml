@@ -1,0 +1,332 @@
+items:
+  kaleidoscopecookery:sugar_syrup:
+    material: minecraft:sugar
+    data:
+      item_name: <!i><lang:item.kaleidoscopecookery.sugar_syrup>
+      lore:
+      - <!i><gray><lang:kaleidoscopecookery.message.stockpot.use_skewer>
+  kaleidoscopecookery:glow_berry_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/glow_berry_skewer
+    data:
+      item_name: <!i><white>发光浆果串
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 0.8
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+  kaleidoscopecookery:candied_glow_berry_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/candied_glow_berry_skewer
+    data:
+      item_name: <!i><white>裹糖发光浆果串
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 1.6
+          can_always_eat: true
+        minecraft:consumable:
+          on_consume_effects:
+          - type: minecraft:apply_effects
+            effects:
+            - id: minecraft:night_vision
+              duration: 400
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+    behavior:
+      type: kaleidoscopecookery:skewer_item
+      rules:
+        ground:
+          alignment: center
+          rotation: four
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscopecookery:candied_glow_berry_skewer
+          hit_times: 1
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+        behaviors:
+          - type: kaleidoscopecookery:skewer_group
+        variants:
+          ground:
+            hitboxes:
+              - type: interaction
+                width: 0.8125
+                height: 1.125
+                interactive: true
+                blocks_building: true
+          wall:
+            hitboxes:
+              - type: interaction
+                position: [0, -0.375, 0.4375]
+                width: 0.8125
+                height: 1.25
+                interactive: true
+                blocks_building: true
+        loot:
+          pools: []
+  kaleidoscopecookery:sweet_berry_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/sweet_berry_skewer
+    data:
+      item_name: <!i><white>甜浆果串
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 0.8
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+  kaleidoscopecookery:candied_sweet_berry_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/candied_sweet_berry_skewer
+    data:
+      item_name: <!i><white>裹糖甜浆果串
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 1.6
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+    behavior:
+      type: kaleidoscopecookery:skewer_item
+      rules:
+        ground:
+          alignment: center
+          rotation: four
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscopecookery:candied_sweet_berry_skewer
+          hit_times: 1
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+        behaviors:
+          - type: kaleidoscopecookery:skewer_group
+        variants:
+          ground:
+            hitboxes:
+              - type: interaction
+                width: 0.8125
+                height: 1.125
+                interactive: true
+                blocks_building: true
+          wall:
+            hitboxes:
+              - type: interaction
+                position: [0, -0.375, 0.4375]
+                width: 0.8125
+                height: 1.25
+                interactive: true
+                blocks_building: true
+        loot:
+          pools: []
+  kaleidoscopecookery:chorus_fruit_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/chorus_fruit_skewer
+    data:
+      item_name: <!i><white>紫颂果串
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 4.8
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+  kaleidoscopecookery:candied_chorus_fruit_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/candied_chorus_fruit_skewer
+    data:
+      item_name: <!i><white>裹糖紫颂果串
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 9.6
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+    behavior:
+      type: kaleidoscopecookery:skewer_item
+      rules:
+        ground:
+          alignment: center
+          rotation: four
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscopecookery:candied_chorus_fruit_skewer
+          hit_times: 1
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+        behaviors:
+          - type: kaleidoscopecookery:skewer_group
+        variants:
+          ground:
+            hitboxes:
+              - type: interaction
+                width: 0.8125
+                height: 1.125
+                interactive: true
+                blocks_building: true
+          wall:
+            hitboxes:
+              - type: interaction
+                position: [0, -0.375, 0.4375]
+                width: 0.8125
+                height: 1.25
+                interactive: true
+                blocks_building: true
+        loot:
+          pools: []
+  kaleidoscopecookery:apple_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/apple_skewer
+    data:
+      item_name: <!i><white>苹果串
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 4.8
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+  kaleidoscopecookery:candied_apple_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/candied_apple_skewer
+    data:
+      item_name: <!i><white>裹糖苹果串
+      components:
+        minecraft:food:
+          nutrition: 16
+          saturation: 9.6
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+    behavior:
+      type: kaleidoscopecookery:skewer_item
+      rules:
+        ground:
+          alignment: center
+          rotation: four
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscopecookery:candied_apple_skewer
+          hit_times: 1
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+        behaviors:
+          - type: kaleidoscopecookery:skewer_group
+        variants:
+          ground:
+            hitboxes:
+              - type: interaction
+                width: 0.8125
+                height: 1.125
+                interactive: true
+                blocks_building: true
+          wall:
+            hitboxes:
+              - type: interaction
+                position: [0, -0.375, 0.4375]
+                width: 0.8125
+                height: 1.25
+                interactive: true
+                blocks_building: true
+        loot:
+          pools: []
+  kaleidoscopecookery:caterpillar_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/caterpillar_skewer
+    data:
+      item_name: <!i><white>猪儿虫串
+      components:
+        minecraft:food:
+          nutrition: 18
+          saturation: 7
+          can_always_eat: true
+        minecraft:consumable:
+          on_consume_effects:
+          - type: minecraft:apply_effects
+            effects:
+            - id: minecraft:nausea
+              duration: 300
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+  kaleidoscopecookery:candied_caterpillar_skewer:
+    material: minecraft:paper
+    texture: kaleidoscopecookery:item/skewers/candied_caterpillar_skewer
+    data:
+      item_name: <!i><white>裹糖猪儿虫串
+      components:
+        minecraft:food:
+          nutrition: 36
+          saturation: 14
+          can_always_eat: true
+        minecraft:consumable:
+          animation: eat
+          consume_seconds: 1.6
+          sound: minecraft:entity.generic.eat
+    behavior:
+      type: kaleidoscopecookery:skewer_item
+      rules:
+        ground:
+          alignment: center
+          rotation: four
+        wall:
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscopecookery:candied_caterpillar_skewer
+          hit_times: 1
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+        behaviors:
+          - type: kaleidoscopecookery:skewer_group
+        variants:
+          ground:
+            hitboxes:
+              - type: interaction
+                width: 0.8125
+                height: 1.125
+                interactive: true
+                blocks_building: true
+          wall:
+            hitboxes:
+              - type: interaction
+                position: [0, -0.375, 0.4375]
+                width: 0.8125
+                height: 1.25
+                interactive: true
+                blocks_building: true
+        loot:
+          pools: []

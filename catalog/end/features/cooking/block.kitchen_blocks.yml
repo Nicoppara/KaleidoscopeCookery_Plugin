@@ -1,0 +1,112 @@
+blocks:
+  kaleidoscope_end:end_stove:
+    settings:
+      item: kaleidoscope_end:end_stove
+      hardness: 1.5
+      resistance: 6
+      is_randomly_ticking: true
+      require_correct_tools: true
+      correct_tools:
+      - '#minecraft:pickaxes'
+      tags:
+      - minecraft:mineable/pickaxe
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+    behavior:
+      type: kaleidoscopecookery:stove
+      particle_interval: 20
+      particle_count: 1
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        lit:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove
+            yaw: 270
+        '1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove_lit
+            yaw: 270
+        '2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove_lit
+            yaw: 180
+        '4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove
+            yaw: 0
+        '5':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove_lit
+            yaw: 0
+        '6':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove
+            yaw: 90
+        '7':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_end/end_stove_lit
+            yaw: 90
+      variants:
+        facing=east,lit=false:
+          appearance: '0'
+          settings:
+            luminance: 0
+        facing=east,lit=true:
+          appearance: '1'
+          settings:
+            luminance: 13
+        facing=north,lit=false:
+          appearance: '2'
+          settings:
+            luminance: 0
+        facing=north,lit=true:
+          appearance: '3'
+          settings:
+            luminance: 13
+        facing=south,lit=false:
+          appearance: '4'
+          settings:
+            luminance: 0
+        facing=south,lit=true:
+          appearance: '5'
+          settings:
+            luminance: 13
+        facing=west,lit=false:
+          appearance: '6'
+          settings:
+            luminance: 0
+        facing=west,lit=true:
+          appearance: '7'
+          settings:
+            luminance: 13
+    loot:
+      pools:
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        entries:
+        - type: item
+          item: kaleidoscope_end:end_stove

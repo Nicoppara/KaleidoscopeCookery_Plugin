@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "kaleidoscope_nether:block/weeping_cave_vines_plant_berries"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "skin": "kaleidoscope_tavern:entity/deco/large_chalkboard",
+    "particle": "kaleidoscope_tavern:entity/deco/large_chalkboard"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        3.333333333333333,
+        7.833333333333333
+      ],
+      "to": [
+        16.0,
+        12.666666666666668,
+        8.166666666666666
+      ],
+      "faces": {
+        "west": {
+          "texture": "#skin",
+          "uv": [
+            0.125,
+            0.25,
+            0.0,
+            7.25
+          ]
+        },
+        "north": {
+          "texture": "#skin",
+          "uv": [
+            6.125,
+            0.25,
+            0.125,
+            7.25
+          ]
+        },
+        "east": {
+          "texture": "#skin",
+          "uv": [
+            6.25,
+            0.25,
+            6.125,
+            7.25
+          ]
+        },
+        "south": {
+          "texture": "#skin",
+          "uv": [
+            12.25,
+            0.25,
+            6.25,
+            7.25
+          ]
+        },
+        "down": {
+          "texture": "#skin",
+          "uv": [
+            0.125,
+            0.0,
+            6.125,
+            0.25
+          ]
+        },
+        "up": {
+          "texture": "#skin",
+          "uv": [
+            6.125,
+            0.25,
+            12.125,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}

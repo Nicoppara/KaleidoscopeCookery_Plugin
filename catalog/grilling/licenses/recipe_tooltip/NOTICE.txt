@@ -1,0 +1,6 @@
+Recipe tooltip font atlas: static item PNGs arranged into a bitmap font.
+Kaleidoscope Cookery assets copyright (c) 2025 Kaleidoscope Official Production Team; CC BY-NC-SA 4.0.
+https://github.com/KaleidoscopeMods/KaleidoscopeCookery
+Kaleidoscope Grilling skewer art retains the pack original LICENSE-ASSETS and NOTICE.
+Tavern and World Liquor default flat icons retain their accompanying asset license and notice.
+Vanilla Minecraft item textures are from the local Minecraft 26.3 client and retain Mojang Studios copyright.

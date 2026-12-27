@@ -1,0 +1,871 @@
+# 上游 ModFoods 和 TeacupRegistry。placed/ 对应每次摆盘取食，普通 ID 对应直接食用。20 ticks = 1 秒。
+# 猪儿虫串和裹糖发光浆果串由原版 consumable 组件处理。
+kaleidoscopecookery:effects:
+  kaleidoscopecookery:baozi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:absorption
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:barley_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vitality
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:beef_meatball_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:beef_noodle:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vitality
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:biluochun:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:projectile_dodge
+        duration: 7200
+        amplifier: 0
+  kaleidoscopecookery:blaze_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:borscht:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:braised_beef:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscopecookery:braised_beef_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:braised_beef_with_potatoes:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:braised_pork_ribs:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:brown_mushroom_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:buddha_jumps_over_the_wall:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:butter_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:projectile_dodge
+        duration: 900
+        amplifier: 0
+  kaleidoscopecookery:candied_potato:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:caterpillar:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:nausea
+        duration: 200
+        amplifier: 0
+  kaleidoscopecookery:chicken_and_mushroom_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:chorus_fried_egg:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:cold_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:crimson_fungus_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 2400
+        amplifier: 0
+  kaleidoscopecookery:crystal_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:haste
+        duration: 6000
+        amplifier: 1
+  kaleidoscopecookery:dark_cuisine:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:blindness
+        duration: 300
+        amplifier: 0
+        probability: 0.33
+      - effect: minecraft:poison
+        duration: 100
+        amplifier: 0
+        probability: 0.33
+  kaleidoscopecookery:desert_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:dongpo_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:donkey_burger:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 900
+        amplifier: 0
+  kaleidoscopecookery:dough_drop_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:dumpling:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:end_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:fearsome_thick_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:sulfur
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:fish_flavored_shredded_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscopecookery:fish_flavored_shredded_pork_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:flower_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:regeneration
+        duration: 400
+        amplifier: 0
+  kaleidoscopecookery:fondant_pie:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:fondant_spider_eye:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:four_joy_meatball_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:fried_caterpillar:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 200
+        amplifier: 0
+  kaleidoscopecookery:fried_spring_roll:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:frost_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:tundra_strider
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:golden_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:resistance
+        duration: 2000
+        amplifier: 0
+      - effect: minecraft:regeneration
+        duration: 200
+        amplifier: 0
+  kaleidoscopecookery:hot_dry_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vitality
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:hui_noodle:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vitality
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:laba_congee:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:lamb_and_radish_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:tundra_strider
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:meat_pie:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:nether_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:numbing_spicy_chicken:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 2400
+        amplifier: 0
+  kaleidoscopecookery:oil_splashed_fish:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:oolong:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:slow_falling
+        duration: 7200
+        amplifier: 0
+      - effect: minecraft:jump_boost
+        duration: 7200
+        amplifier: 0
+  kaleidoscopecookery:pan_seared_knight_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+  kaleidoscopecookery:placed/blaze_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/braised_pork_ribs:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/brown_mushroom_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/buddha_jumps_over_the_wall:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:placed/candied_potato:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/chorus_fried_egg:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:placed/cold_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/crimson_fungus_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 2400
+        amplifier: 0
+  kaleidoscopecookery:placed/crystal_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:haste
+        duration: 6000
+        amplifier: 1
+  kaleidoscopecookery:placed/dark_cuisine:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:blindness
+        duration: 300
+        amplifier: 0
+        probability: 0.33
+      - effect: minecraft:poison
+        duration: 100
+        amplifier: 0
+        probability: 0.33
+  kaleidoscopecookery:placed/desert_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/dongpo_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/dough_drop_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/end_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/fondant_pie:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/fondant_spider_eye:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:placed/four_joy_meatball_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/fried_caterpillar:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 200
+        amplifier: 0
+  kaleidoscopecookery:placed/fried_spring_roll:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/frost_lamb_chop:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:tundra_strider
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/golden_salad:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:resistance
+        duration: 2000
+        amplifier: 0
+      - effect: minecraft:regeneration
+        duration: 200
+        amplifier: 0
+  kaleidoscopecookery:placed/nether_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/numbing_spicy_chicken:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 2400
+        amplifier: 0
+  kaleidoscopecookery:placed/oil_splashed_fish:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/pan_seared_knight_steak:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+      - effect: kaleidoscopecookery:warmth
+        duration: 800
+        amplifier: 0
+  kaleidoscopecookery:placed/red_mushroom_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/slime_ball_meal:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:placed/spicy_blood_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/spicy_chicken:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/spicy_rabbit_head:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/stargazy_pie:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 600
+        amplifier: 0
+      - effect: minecraft:unluck
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:placed/stuffed_tiger_skin_pepper:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:placed/suspicious_stir_fry:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:speed
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:jump_boost
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:haste
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:luck
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:mining_fatigue
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:nausea
+        duration: 400
+        amplifier: 0
+        probability: 0.15
+  kaleidoscopecookery:placed/sweet_and_sour_ender_pearls:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:placed/tundra_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:placed/warped_fungus_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 2400
+        amplifier: 0
+  kaleidoscopecookery:pork_bone_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:pufferfish_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 12000
+        amplifier: 0
+  kaleidoscopecookery:red_mushroom_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:sakura_fubuki:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:hinder
+        duration: 7200
+        amplifier: 0
+  kaleidoscopecookery:samsa:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:haste
+        duration: 2000
+        amplifier: 1
+  kaleidoscopecookery:scramble_egg_with_tomatoes:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscopecookery:scramble_egg_with_tomatoes_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:seafood_miso_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:water_breathing
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:shengjian_mantou:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:slime_ball_meal:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:spicy_blood_stew:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:spicy_chicken:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:spicy_rabbit_head:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:stargazy_pie:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 600
+        amplifier: 0
+      - effect: minecraft:unluck
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:stir_fried_pork_with_peppers:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscopecookery:stir_fried_pork_with_peppers_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:stuffed_tiger_skin_pepper:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+  kaleidoscopecookery:suspicious_stir_fry:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:speed
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:jump_boost
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:haste
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:luck
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:mining_fatigue
+        duration: 1200
+        amplifier: 0
+        probability: 0.15
+      - effect: minecraft:nausea
+        duration: 400
+        amplifier: 0
+        probability: 0.15
+  kaleidoscopecookery:sweet_and_sour_ender_pearls:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+  kaleidoscopecookery:sweet_and_sour_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscopecookery:sweet_and_sour_pork_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:spicy_chicken_rice_bowl:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscopecookery:tea_egg:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:sulfur
+        duration: 1200
+        amplifier: 0
+  kaleidoscopecookery:tieguanyin:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:instant_smelting
+        duration: 7200
+        amplifier: 0
+  kaleidoscopecookery:tundra_style_sashimi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+  kaleidoscopecookery:udon_noodle:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vitality
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:warped_fungus_pot_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:fire_resistance
+        duration: 2400
+        amplifier: 0
+  kaleidoscopecookery:wild_mushroom_rabbit_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:speed
+        duration: 9600
+        amplifier: 0
+  kaleidoscopecookery:zongzi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:regeneration
+        duration: 400
+        amplifier: 0

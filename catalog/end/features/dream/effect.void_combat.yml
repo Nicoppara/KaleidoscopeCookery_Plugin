@@ -1,0 +1,23 @@
+kaleidoscope_end:void_combat:
+  kaleidoscope_end:source:
+    extra_end_mobs:
+      - minecraft:enderman
+      - minecraft:endermite
+      - minecraft:shulker
+      - minecraft:ender_dragon
+    void_assault_chance: 0.15
+    void_assault_base_multiplier: 1.0
+    void_shot_chance: 0.15
+    void_shot_base_multiplier: 1.0
+    void_echo_chance: 0.25
+    void_echo_percent_damage: 0.4
+    void_echo_percent_damage_per_level: 0.15
+    void_echo_flat_damage: 0.0
+    void_echo_flat_damage_per_level: 0.0
+    void_echo_radius: 4.0
+    # 原版模组普通伤害保命与穿透概率均为 1.0，成功不消耗（false）。
+    void_erosion_survival_chance: 0.25
+    void_erosion_consume_on_save: true
+    void_erosion_bypass_chance: 0.25
+    # 薄荷原版模组承伤倍率 0.2（减伤 80%）。
+    mint_damage_multiplier: 0.6

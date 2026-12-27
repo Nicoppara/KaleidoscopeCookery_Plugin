@@ -1,0 +1,65 @@
+config_factory#end_dish_stages:
+  instances:
+    - {dish: "end_salad", stage: "0"}
+    - {dish: "end_salad", stage: "1"}
+    - {dish: "end_salad", stage: "2"}
+    - {dish: "end_salad", stage: "3"}
+    - {dish: "dark_dragon_steak", stage: "0"}
+    - {dish: "dark_dragon_steak", stage: "1"}
+    - {dish: "dark_dragon_steak", stage: "2"}
+    - {dish: "dark_dragon_steak", stage: "3"}
+    - {dish: "dark_dragon_steak", stage: "4"}
+    - {dish: "optic_nerve_sweet_and_sour_pork", stage: "0"}
+    - {dish: "optic_nerve_sweet_and_sour_pork", stage: "1"}
+    - {dish: "optic_nerve_sweet_and_sour_pork", stage: "2"}
+    - {dish: "optic_nerve_sweet_and_sour_pork", stage: "3"}
+    - {dish: "void_mutton_steak", stage: "0"}
+    - {dish: "void_mutton_steak", stage: "1"}
+    - {dish: "void_mutton_steak", stage: "2"}
+    - {dish: "void_mutton_steak", stage: "3"}
+    - {dish: "end_caterpillar_sashimi", stage: "0"}
+    - {dish: "end_caterpillar_sashimi", stage: "1"}
+    - {dish: "end_caterpillar_sashimi", stage: "2"}
+    - {dish: "end_caterpillar_sashimi", stage: "3"}
+    - {dish: "dark_dragon_egg_stew", stage: "0"}
+    - {dish: "dark_dragon_egg_stew", stage: "1"}
+    - {dish: "dark_dragon_egg_stew", stage: "2"}
+    - {dish: "dark_dragon_egg_stew", stage: "3"}
+    - {dish: "dark_dragon_egg_stew", stage: "4"}
+    - {dish: "dragon_egg_custard", stage: "0"}
+    - {dish: "dragon_egg_custard", stage: "1"}
+    - {dish: "dragon_egg_custard", stage: "2"}
+    - {dish: "dragon_egg_custard", stage: "3"}
+    - {dish: "dragon_egg_ice_cream", stage: "0"}
+    - {dish: "dragon_egg_ice_cream", stage: "1"}
+    - {dish: "dragon_egg_ice_cream", stage: "2"}
+    - {dish: "dragon_egg_ice_cream", stage: "3"}
+  blueprint:
+    items:
+      show:kaleidoscope_end/dish/${dish}/${stage}:
+        material: minecraft:paper
+        model: kaleidoscope_end:block/food/${dish}/${dish}_${stage}
+
+config_factory#end_dragon_head:
+  instances:
+    - {stage: "0", side: "0", part: "left"}
+    - {stage: "0", side: "1", part: "right"}
+    - {stage: "1", side: "0", part: "left"}
+    - {stage: "1", side: "1", part: "right"}
+    - {stage: "2", side: "0", part: "left"}
+    - {stage: "2", side: "1", part: "right"}
+    - {stage: "3", side: "0", part: "left"}
+    - {stage: "3", side: "1", part: "right"}
+    - {stage: "4", side: "0", part: "left"}
+    - {stage: "4", side: "1", part: "right"}
+    - {stage: "5", side: "0", part: "left"}
+    - {stage: "5", side: "1", part: "right"}
+    - {stage: "6", side: "0", part: "left"}
+    - {stage: "6", side: "1", part: "right"}
+    - {stage: "7", side: "0", part: "left"}
+    - {stage: "7", side: "1", part: "right"}
+  blueprint:
+    items:
+      show:kaleidoscope_end/dish/dragon_head_with_sauce/${stage}_${side}:
+        material: minecraft:paper
+        model: kaleidoscope_end:block/food/dragon_head_with_sauce/dragon_head_with_sauce_${part}_${stage}

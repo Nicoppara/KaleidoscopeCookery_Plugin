@@ -1,0 +1,20 @@
+recipes:
+  kaleidoscopecookery:recipe_binder:
+    type: shaped
+    category: misc
+    pattern: ['SB', 'IB', 'SB']
+    ingredients:
+      S: minecraft:string
+      I: minecraft:iron_nugget
+      B: minecraft:book
+    result:
+      id: kaleidoscopecookery:recipe_binder
+      count: 1
+pot_flex_foods:
+  kaleidoscopecookery:pan_seared_monster_meat:
+    result: kaleidoscopecookery:pan_seared_monster_meat
+    carrier: minecraft:bowl
+    stir_fry_count: 3
+    perfect:
+      minecraft:chorus_fruit: 1
+      minecraft:rotten_flesh: 6

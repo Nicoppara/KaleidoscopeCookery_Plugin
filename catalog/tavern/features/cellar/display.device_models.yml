@@ -1,0 +1,49 @@
+items:
+  show:kaleidoscope_tavern/incense/sakura_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/sakura_incense
+  show:kaleidoscope_tavern/incense/sakura_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/sakura_incense
+  show:kaleidoscope_tavern/incense/pine_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/pine_incense
+  show:kaleidoscope_tavern/incense/pine_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/pine_incense
+  show:kaleidoscope_tavern/incense/ginkgo_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/ginkgo_incense
+  show:kaleidoscope_tavern/incense/ginkgo_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/ginkgo_incense
+  show:kaleidoscope_tavern/incense/spore_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/spore_incense
+  show:kaleidoscope_tavern/incense/spore_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/spore_incense
+  show:kaleidoscope_tavern/incense/catnip_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/catnip_incense
+  show:kaleidoscope_tavern/incense/catnip_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/catnip_incense
+  show:kaleidoscope_tavern/incense/snow_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/snow_incense
+  show:kaleidoscope_tavern/incense/snow_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/snow_incense
+  show:kaleidoscope_tavern/incense/butterfly_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/butterfly_incense
+  show:kaleidoscope_tavern/incense/butterfly_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/butterfly_incense
+  show:kaleidoscope_tavern/incense/firefly_incense/closed:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense/firefly_incense
+  show:kaleidoscope_tavern/incense/firefly_incense/open:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/incense_open/firefly_incense

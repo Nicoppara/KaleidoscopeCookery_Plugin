@@ -1,0 +1,179 @@
+recipes:
+  kaleidoscope_chinesefood:rice_bowl_beef_with_scrambled_eggs_rice:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscope_chinesefood:beef_with_scrambled_eggs
+    - kaleidoscopecookery:cooked_rice
+    result:
+      id: kaleidoscope_chinesefood:beef_with_scrambled_eggs_rice
+  kaleidoscope_chinesefood:campfire_cooking_mooncake:
+    type: campfire_cooking
+    category: food
+    ingredients:
+    - kaleidoscope_chinesefood:raw_mooncake
+    time: 600
+    experience: 0.35
+    result:
+      id: kaleidoscope_chinesefood:mooncake
+      count: 1
+  kaleidoscope_chinesefood:crafting_shaped_dianhong_tea_bag:
+    type: shaped
+    category: misc
+    ingredients:
+      C: minecraft:redstone
+      L: kaleidoscopecookery:dried_tea_leaves
+    pattern:
+    - LLL
+    - LCL
+    - LLL
+    result:
+      id: kaleidoscope_chinesefood:dianhong_tea_bag
+  kaleidoscope_chinesefood:crafting_shapeless_eggplant_seed:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscope_chinesefood:eggplant
+    result:
+      id: kaleidoscope_chinesefood:eggplant_seed
+      count: 1
+  kaleidoscope_chinesefood:crafting_shapeless_enchanted_golden_apple_platter:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:enchanted_golden_apple
+    - minecraft:enchanted_golden_apple
+    - minecraft:enchanted_golden_apple
+    - minecraft:enchanted_golden_apple
+    - minecraft:bowl
+    result:
+      id: kaleidoscope_chinesefood:enchanted_golden_apple_platter
+  kaleidoscope_chinesefood:crafting_shapeless_golden_apple_platter:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:golden_apple
+    - minecraft:golden_apple
+    - minecraft:golden_apple
+    - minecraft:golden_apple
+    - minecraft:bowl
+    result:
+      id: kaleidoscope_chinesefood:golden_apple_platter
+  kaleidoscope_chinesefood:crafting_shaped_golden_apple_skewer:
+    type: shaped
+    category: misc
+    ingredients:
+      G: minecraft:golden_apple
+      S: minecraft:stick
+    pattern:
+    - G
+    - G
+    - S
+    result:
+      count: 1
+      id: kaleidoscope_chinesefood:golden_apple_skewer
+  kaleidoscope_chinesefood:crafting_shapeless_mooncake_mold:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:stick
+    - minecraft:oak_planks
+    result:
+      id: kaleidoscope_chinesefood:mooncake_mold
+  kaleidoscope_chinesefood:crafting_shaped_pickle_jar:
+    type: shaped
+    category: misc
+    ingredients:
+      '#': minecraft:brick
+    pattern:
+    - '# #'
+    - '# #'
+    - '###'
+    result:
+      id: kaleidoscope_chinesefood:pickle_jar
+      count: 1
+  kaleidoscope_chinesefood:crafting_shapeless_raw_bamboo_steamed_egg:
+    type: shapeless
+    category: misc
+    ingredients:
+    - minecraft:bamboo
+    - minecraft:egg
+    - minecraft:egg
+    result:
+      id: kaleidoscope_chinesefood:raw_bamboo_steamed_egg
+      count: 1
+  kaleidoscope_chinesefood:crafting_shapeless_raw_steamed_rice_rolls:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscopecookery:rice_panicle
+    - minecraft:egg
+    - kaleidoscopecookery:raw_cut_small_meats
+    - kaleidoscopecookery:lettuce
+    - minecraft:water_bucket
+    - minecraft:bowl
+    result:
+      id: kaleidoscope_chinesefood:raw_steamed_rice_rolls
+      count: 1
+  kaleidoscope_chinesefood:crafting_shapeless_salt:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscope_chinesefood:salt_bucket
+    result:
+      id: kaleidoscope_chinesefood:salt
+      count: 3
+  kaleidoscope_chinesefood:smelting_mooncake:
+    type: smelting
+    category: food
+    ingredients:
+    - kaleidoscope_chinesefood:raw_mooncake
+    time: 200
+    experience: 0.35
+    result:
+      id: kaleidoscope_chinesefood:mooncake
+      count: 1
+  kaleidoscope_chinesefood:smelting_salt:
+    type: smelting
+    category: food
+    ingredients:
+    - minecraft:water_bucket
+    time: 200
+    experience: 0.35
+    result:
+      id: kaleidoscope_chinesefood:salt_bucket
+      count: 1
+  kaleidoscope_chinesefood:smoking_mooncake:
+    type: smoking
+    category: food
+    ingredients:
+    - kaleidoscope_chinesefood:raw_mooncake
+    time: 100
+    experience: 0.35
+    result:
+      id: kaleidoscope_chinesefood:mooncake
+      count: 1
+  kaleidoscope_chinesefood:rice_bowl_stir_fried_three_fresh_vegetables_rice:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables
+    - kaleidoscopecookery:cooked_rice
+    result:
+      id: kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables_rice
+  kaleidoscope_chinesefood:rice_bowl_stir_fried_yellow_beef_rice:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscope_chinesefood:stir_fried_yellow_beef
+    - kaleidoscopecookery:cooked_rice
+    result:
+      id: kaleidoscope_chinesefood:stir_fried_yellow_beef_rice
+  kaleidoscope_chinesefood:rice_bowl_twice_cooked_pork_rice:
+    type: shapeless
+    category: misc
+    ingredients:
+    - kaleidoscope_chinesefood:twice_cooked_pork
+    - kaleidoscopecookery:cooked_rice
+    result:
+      id: kaleidoscope_chinesefood:twice_cooked_pork_rice

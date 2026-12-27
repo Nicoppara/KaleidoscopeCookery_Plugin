@@ -1,0 +1,133 @@
+categories:
+  kaleidoscope_world_liquor:world_liquor:
+    name: <!i><white>森罗物语：世界名酒
+    icon: kaleidoscope_world_liquor:maotai
+    lore:
+      - <!i><gray>世界名酒扩展（依赖森罗酒馆）
+    list:
+      - '#kaleidoscope_world_liquor:drinks'
+      - '#kaleidoscope_world_liquor:furniture'
+      - '#kaleidoscope_world_liquor:bar_stools'
+      - '#kaleidoscope_world_liquor:paintings'
+  kaleidoscope_world_liquor:drinks:
+    hidden: true
+    name: <!i><white>世界名酒与饮品
+    icon: kaleidoscope_world_liquor:maotai
+    list:
+      - kaleidoscope_world_liquor:maotai
+      - kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+      - kaleidoscope_world_liquor:dassai
+      - kaleidoscope_world_liquor:lafite_1982
+      - kaleidoscope_world_liquor:jack_daniel
+      - kaleidoscope_world_liquor:johnnie_walker
+      - kaleidoscope_world_liquor:absolut_vodka
+      - kaleidoscope_world_liquor:skyy_vodka
+      - kaleidoscope_world_liquor:smirnoff_red_vodka
+      - kaleidoscope_world_liquor:spiryt_vodka
+      - kaleidoscope_world_liquor:bacardi_carta_blanca
+      - kaleidoscope_world_liquor:bombay_sapphire_gin
+      - kaleidoscope_world_liquor:strongbow
+      - kaleidoscope_world_liquor:gin_tonic
+      - kaleidoscope_world_liquor:highball
+      - kaleidoscope_world_liquor:long_island_iced_tea
+      - kaleidoscope_world_liquor:around_the_world
+      - kaleidoscope_world_liquor:pina_colada
+      - kaleidoscope_world_liquor:pine_colada
+      - kaleidoscope_world_liquor:shrimp_cocktail
+      - kaleidoscope_world_liquor:cola
+      - kaleidoscope_world_liquor:tonic_water
+      - kaleidoscope_world_liquor:cool_tea
+      - kaleidoscope_world_liquor:sour_plum
+      - kaleidoscope_world_liquor:kwas_chlebowy
+      - kaleidoscope_world_liquor:jerk
+      - smc:ice_tea
+      - smc:friends_drink
+      - kaleidoscope_twilight:kita_stuffed_crisp
+      - kaleidoscope_twilight:liangshan_ice_cone
+      - kaleidoscope_twilight:magic_crispy_corner
+      - kaleidoscope_twilight:pochi_pudding
+      - kaleidoscope_world_liquor:custom_record
+  kaleidoscope_world_liquor:furniture:
+    hidden: true
+    name: <!i><white>酒馆家具扩展
+    icon: kaleidoscope_world_liquor:freezer
+    list:
+      - kaleidoscope_world_liquor:freezer
+      - kaleidoscope_world_liquor:doll_0
+      - kaleidoscope_world_liquor:doll_1
+      - kaleidoscope_world_liquor:doll_2
+      - kaleidoscope_world_liquor:doll_3
+      - kaleidoscope_world_liquor:doll_4
+      - kaleidoscope_world_liquor:doll_5
+      - kaleidoscope_world_liquor:oak_bar_cabinet
+      - kaleidoscope_world_liquor:oak_glass_bar_cabinet
+      - kaleidoscope_world_liquor:birch_glass_bar_cabinet
+      - kaleidoscope_world_liquor:spruce_glass_bar_cabinet
+      - kaleidoscope_world_liquor:dark_oak_glass_bar_cabinet
+      - kaleidoscope_world_liquor:cherry_glass_bar_cabinet
+      - kaleidoscope_world_liquor:green_pendant_lamp
+      - kaleidoscope_world_liquor:pink_pendant_lamp
+      - kaleidoscope_world_liquor:oak_cellar_cabinet
+      - kaleidoscope_world_liquor:spruce_bar_cabinet
+      - kaleidoscope_world_liquor:spruce_cellar_cabinet
+      - kaleidoscope_world_liquor:birch_bar_cabinet
+      - kaleidoscope_world_liquor:birch_cellar_cabinet
+      - kaleidoscope_world_liquor:dark_oak_bar_cabinet
+      - kaleidoscope_world_liquor:dark_oak_cellar_cabinet
+      - kaleidoscope_world_liquor:cherry_bar_cabinet
+      - kaleidoscope_world_liquor:cherry_cellar_cabinet
+      - kaleidoscope_world_liquor:acacia_bar_cabinet
+      - kaleidoscope_world_liquor:acacia_cellar_cabinet
+      - kaleidoscope_world_liquor:acacia_glass_bar_cabinet
+      - kaleidoscope_world_liquor:bamboo_bar_cabinet
+      - kaleidoscope_world_liquor:bamboo_cellar_cabinet
+      - kaleidoscope_world_liquor:bamboo_glass_bar_cabinet
+      - kaleidoscope_world_liquor:crimson_bar_cabinet
+      - kaleidoscope_world_liquor:crimson_cellar_cabinet
+      - kaleidoscope_world_liquor:crimson_glass_bar_cabinet
+      - kaleidoscope_world_liquor:jungle_bar_cabinet
+      - kaleidoscope_world_liquor:jungle_cellar_cabinet
+      - kaleidoscope_world_liquor:jungle_glass_bar_cabinet
+      - kaleidoscope_world_liquor:mangrove_bar_cabinet
+      - kaleidoscope_world_liquor:mangrove_cellar_cabinet
+      - kaleidoscope_world_liquor:mangrove_glass_bar_cabinet
+      - kaleidoscope_world_liquor:pale_oak_bar_cabinet
+      - kaleidoscope_world_liquor:pale_oak_cellar_cabinet
+      - kaleidoscope_world_liquor:pale_oak_glass_bar_cabinet
+      - kaleidoscope_world_liquor:warped_bar_cabinet
+      - kaleidoscope_world_liquor:warped_cellar_cabinet
+      - kaleidoscope_world_liquor:warped_glass_bar_cabinet
+  kaleidoscope_world_liquor:bar_stools:
+    hidden: true
+    name: <!i><white>高脚方凳
+    icon: kaleidoscope_world_liquor:bar_stool_white
+    list:
+      - kaleidoscope_world_liquor:bar_stool_white
+      - kaleidoscope_world_liquor:bar_stool_light_gray
+      - kaleidoscope_world_liquor:bar_stool_gray
+      - kaleidoscope_world_liquor:bar_stool_black
+      - kaleidoscope_world_liquor:bar_stool_brown
+      - kaleidoscope_world_liquor:bar_stool_red
+      - kaleidoscope_world_liquor:bar_stool_orange
+      - kaleidoscope_world_liquor:bar_stool_yellow
+      - kaleidoscope_world_liquor:bar_stool_lime
+      - kaleidoscope_world_liquor:bar_stool_green
+      - kaleidoscope_world_liquor:bar_stool_cyan
+      - kaleidoscope_world_liquor:bar_stool_light_blue
+      - kaleidoscope_world_liquor:bar_stool_blue
+      - kaleidoscope_world_liquor:bar_stool_purple
+      - kaleidoscope_world_liquor:bar_stool_magenta
+      - kaleidoscope_world_liquor:bar_stool_pink
+  kaleidoscope_world_liquor:paintings:
+    hidden: true
+    name: <!i><white>扩展挂画
+    icon: kaleidoscope_tavern:dream_painting
+    list:
+      - kaleidoscope_tavern:dream_painting
+      - kaleidoscope_tavern:rabbit_painting
+      - kaleidoscope_tavern:bfxm_painting
+      - kaleidoscope_tavern:bmt_painting
+      - kaleidoscope_tavern:ch_painting
+      - kaleidoscope_tavern:cha_painting
+      - kaleidoscope_tavern:chen_painting
+      - kaleidoscope_tavern:qxxy_painting

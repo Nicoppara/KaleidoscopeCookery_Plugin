@@ -1,0 +1,9 @@
+config_factory#nether_stoves:
+  instances:
+    - {stove: "nether_stove"}
+    - {stove: "nether_stove_lit"}
+  blueprint:
+    items:
+      show:kaleidoscope_nether/${stove}:
+        material: minecraft:paper
+        model: kaleidoscope_nether:block/${stove}

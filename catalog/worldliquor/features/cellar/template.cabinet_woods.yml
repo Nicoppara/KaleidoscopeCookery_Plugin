@@ -1,0 +1,807 @@
+# Reuse the bundled cabinet geometry with the vanilla wood selected by each instance.
+config_factory#world_liquor_woods:
+  instances:
+    - wood: acacia
+      label: 金合欢木
+    - wood: bamboo
+      label: 竹
+    - wood: crimson
+      label: 绯红木
+    - wood: jungle
+      label: 丛林木
+    - wood: mangrove
+      label: 红树木
+    - wood: pale_oak
+      label: 苍白橡木
+    - wood: warped
+      label: 诡异木
+  blueprint:
+    items:
+      kaleidoscope_world_liquor:${wood}_bar_cabinet:
+        material: minecraft:paper
+        model: kaleidoscope_world_liquor:block/brew/${wood}_bar_cabinet/single
+        data:
+          item_name: <!i><white>${label}酒柜
+          lore:
+            - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+          components:
+            $$>=26.3:
+              minecraft:cooking_fuel:
+                burn_time: 300
+                speed_multiplier: 1.0
+        behavior:
+          type: block_item
+          block: kaleidoscope_world_liquor:${wood}_bar_cabinet
+        settings:
+          $$<26.3:
+            fuel_time: 300
+      kaleidoscope_world_liquor:${wood}_cellar_cabinet:
+        material: minecraft:paper
+        model: kaleidoscope_world_liquor:block/brew/${wood}_cellar_cabinet/single
+        data:
+          item_name: <!i><white>${label}窖藏酒柜
+          lore:
+            - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+          components:
+            $$>=26.3:
+              minecraft:cooking_fuel:
+                burn_time: 300
+                speed_multiplier: 1.0
+        behavior:
+          type: block_item
+          block: kaleidoscope_world_liquor:${wood}_cellar_cabinet
+        settings:
+          $$<26.3:
+            fuel_time: 300
+      kaleidoscope_world_liquor:${wood}_glass_bar_cabinet:
+        material: minecraft:paper
+        model: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/single
+        data:
+          item_name: <!i><white>${label}玻璃酒柜
+          lore:
+          - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+          components:
+            $$>=26.3:
+              minecraft:cooking_fuel:
+                burn_time: 300
+                speed_multiplier: 1.0
+        behavior:
+          type: block_item
+          block: kaleidoscope_world_liquor:${wood}_glass_bar_cabinet
+        settings:
+          $$<26.3:
+            fuel_time: 300
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/left:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_bar_cabinet/left
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_bar_cabinet/left
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/middle:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_bar_cabinet/middle
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_bar_cabinet/middle
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/right:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_bar_cabinet/right
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_bar_cabinet/right
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/single:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_bar_cabinet/single
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_bar_cabinet/single
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/left:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_cellar_cabinet/left
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_cellar_cabinet/left
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/middle:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_cellar_cabinet/middle
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_cellar_cabinet/middle
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/right:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_cellar_cabinet/right
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_cellar_cabinet/right
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/single:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_cellar_cabinet/single
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_cellar_cabinet/single
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/left:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/left
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/left
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/left_1:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/left_1
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/left_1
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/middle
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/middle
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle_1:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/middle_1
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/middle_1
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle_left:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/middle_left
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/middle_left
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle_right:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/middle_right
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/middle_right
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/right:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/right
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/right
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/right_1:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/right_1
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/right_1
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+      show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/single:
+        material: minecraft:paper
+        model:
+          type: minecraft:model
+          path: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/single
+          generation:
+            parent: kaleidoscope_world_liquor:block/brew/base_glass_bar_cabinet/single
+            textures:
+              texture: minecraft:block/${wood}_planks
+              particle: minecraft:block/${wood}_planks
+        data:
+          item_name: <!i><gray>展示模型
+    blocks:
+      kaleidoscope_world_liquor:${wood}_bar_cabinet:
+        settings:
+          can_occlude: false
+          light_block: 0
+          item: kaleidoscope_world_liquor:${wood}_bar_cabinet
+          hardness: 2
+          resistance: 3
+          push_reaction: immoveable
+          burnable: true
+          burn_chance: 5
+          fire_spread_chance: 20
+          is_suffocating: false
+          is_view_blocking: false
+          block_light: 0
+          tags:
+            - minecraft:mineable/axe
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+            step: minecraft:block.wood.step
+            fall: minecraft:block.wood.fall
+        behavior:
+          type: kaleidoscope_tavern:bar_cabinet
+          item_profile: kaleidoscope_world_liquor:bar_cabinet
+          wood_type: ${wood}
+        states:
+          properties:
+            facing:
+              type: 4-direction
+              default: north
+            position:
+              type: string
+              values:
+                - single
+                - left
+                - middle
+                - right
+              default: single
+          appearances:
+            facing=east,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/left
+                yaw: 270
+            facing=east,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/middle
+                yaw: 270
+            facing=east,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/right
+                yaw: 270
+            facing=east,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/single
+                yaw: 270
+            facing=north,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/left
+                yaw: 180
+            facing=north,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/middle
+                yaw: 180
+            facing=north,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/right
+                yaw: 180
+            facing=north,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/single
+                yaw: 180
+            facing=south,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/left
+                yaw: 0
+            facing=south,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/middle
+                yaw: 0
+            facing=south,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/right
+                yaw: 0
+            facing=south,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/single
+                yaw: 0
+            facing=west,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/left
+                yaw: 90
+            facing=west,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/middle
+                yaw: 90
+            facing=west,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/right
+                yaw: 90
+            facing=west,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_bar_cabinet/single
+                yaw: 90
+          variants:
+            facing=east,position=left:
+              appearance: facing=east,position=left
+            facing=east,position=middle:
+              appearance: facing=east,position=middle
+            facing=east,position=right:
+              appearance: facing=east,position=right
+            facing=east,position=single:
+              appearance: facing=east,position=single
+            facing=north,position=left:
+              appearance: facing=north,position=left
+            facing=north,position=middle:
+              appearance: facing=north,position=middle
+            facing=north,position=right:
+              appearance: facing=north,position=right
+            facing=north,position=single:
+              appearance: facing=north,position=single
+            facing=south,position=left:
+              appearance: facing=south,position=left
+            facing=south,position=middle:
+              appearance: facing=south,position=middle
+            facing=south,position=right:
+              appearance: facing=south,position=right
+            facing=south,position=single:
+              appearance: facing=south,position=single
+            facing=west,position=left:
+              appearance: facing=west,position=left
+            facing=west,position=middle:
+              appearance: facing=west,position=middle
+            facing=west,position=right:
+              appearance: facing=west,position=right
+            facing=west,position=single:
+              appearance: facing=west,position=single
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:${wood}_bar_cabinet
+      kaleidoscope_world_liquor:${wood}_cellar_cabinet:
+        settings:
+          can_occlude: false
+          light_block: 0
+          item: kaleidoscope_world_liquor:${wood}_cellar_cabinet
+          hardness: 2
+          resistance: 3
+          push_reaction: immoveable
+          burnable: true
+          burn_chance: 5
+          fire_spread_chance: 20
+          is_suffocating: false
+          is_view_blocking: false
+          block_light: 0
+          tags:
+            - minecraft:mineable/axe
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+            step: minecraft:block.wood.step
+            fall: minecraft:block.wood.fall
+        behavior:
+          type: kaleidoscope_tavern:cellar_cabinet
+          item_profile: kaleidoscope_world_liquor:cellar_cabinet
+        states:
+          properties:
+            facing:
+              type: 4-direction
+              default: north
+            position:
+              type: string
+              values:
+                - single
+                - left
+                - middle
+                - right
+              default: single
+          appearances:
+            facing=east,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/left
+                yaw: 270
+            facing=east,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/middle
+                yaw: 270
+            facing=east,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/right
+                yaw: 270
+            facing=east,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/single
+                yaw: 270
+            facing=north,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/left
+                yaw: 180
+            facing=north,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/middle
+                yaw: 180
+            facing=north,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/right
+                yaw: 180
+            facing=north,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/single
+                yaw: 180
+            facing=south,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/left
+                yaw: 0
+            facing=south,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/middle
+                yaw: 0
+            facing=south,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/right
+                yaw: 0
+            facing=south,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/single
+                yaw: 0
+            facing=west,position=left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/left
+                yaw: 90
+            facing=west,position=middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/middle
+                yaw: 90
+            facing=west,position=right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/right
+                yaw: 90
+            facing=west,position=single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_cellar_cabinet/single
+                yaw: 90
+          variants:
+            facing=east,position=left:
+              appearance: facing=east,position=left
+            facing=east,position=middle:
+              appearance: facing=east,position=middle
+            facing=east,position=right:
+              appearance: facing=east,position=right
+            facing=east,position=single:
+              appearance: facing=east,position=single
+            facing=north,position=left:
+              appearance: facing=north,position=left
+            facing=north,position=middle:
+              appearance: facing=north,position=middle
+            facing=north,position=right:
+              appearance: facing=north,position=right
+            facing=north,position=single:
+              appearance: facing=north,position=single
+            facing=south,position=left:
+              appearance: facing=south,position=left
+            facing=south,position=middle:
+              appearance: facing=south,position=middle
+            facing=south,position=right:
+              appearance: facing=south,position=right
+            facing=south,position=single:
+              appearance: facing=south,position=single
+            facing=west,position=left:
+              appearance: facing=west,position=left
+            facing=west,position=middle:
+              appearance: facing=west,position=middle
+            facing=west,position=right:
+              appearance: facing=west,position=right
+            facing=west,position=single:
+              appearance: facing=west,position=single
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:${wood}_cellar_cabinet
+      kaleidoscope_world_liquor:${wood}_glass_bar_cabinet:
+        settings:
+          can_occlude: false
+          light_block: 0
+          item: kaleidoscope_world_liquor:${wood}_glass_bar_cabinet
+          hardness: 2
+          resistance: 3
+          push_reaction: immoveable
+          burnable: true
+          burn_chance: 5
+          fire_spread_chance: 20
+          is_suffocating: false
+          is_view_blocking: false
+          block_light: 0
+          tags:
+          - minecraft:mineable/axe
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+            step: minecraft:block.wood.step
+            fall: minecraft:block.wood.fall
+        behavior:
+          type: kaleidoscope_tavern:bar_cabinet
+          item_profile: kaleidoscope_world_liquor:bar_cabinet
+          wood_type: ${wood}
+          glass: true
+        states:
+          properties:
+            facing:
+              type: 4-direction
+              default: north
+            position:
+              type: string
+              values:
+              - single
+              - left
+              - middle
+              - right
+              default: single
+          appearances:
+            east_single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/single
+                yaw: 270
+            east_left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/left
+                yaw: 270
+            east_right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/right
+                yaw: 270
+            east_middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle
+                yaw: 270
+            north_single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/single
+                yaw: 180
+            north_left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/left
+                yaw: 180
+            north_right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/right
+                yaw: 180
+            north_middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle
+                yaw: 180
+            south_single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/single
+                yaw: 0
+            south_left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/left
+                yaw: 0
+            south_right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/right
+                yaw: 0
+            south_middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle
+                yaw: 0
+            west_single:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/single
+                yaw: 90
+            west_left:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/left
+                yaw: 90
+            west_right:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/right
+                yaw: 90
+            west_middle:
+              state: minecraft:barrier
+              entity_renderer:
+                item: show:kaleidoscope_world_liquor/visual/brew/${wood}_glass_bar_cabinet/middle
+                yaw: 90
+          variants:
+            facing=east,position=single:
+              appearance: east_single
+            facing=east,position=left:
+              appearance: east_left
+            facing=east,position=right:
+              appearance: east_right
+            facing=east,position=middle:
+              appearance: east_middle
+            facing=north,position=single:
+              appearance: north_single
+            facing=north,position=left:
+              appearance: north_left
+            facing=north,position=right:
+              appearance: north_right
+            facing=north,position=middle:
+              appearance: north_middle
+            facing=south,position=single:
+              appearance: south_single
+            facing=south,position=left:
+              appearance: south_left
+            facing=south,position=right:
+              appearance: south_right
+            facing=south,position=middle:
+              appearance: south_middle
+            facing=west,position=single:
+              appearance: west_single
+            facing=west,position=left:
+              appearance: west_left
+            facing=west,position=right:
+              appearance: west_right
+            facing=west,position=middle:
+              appearance: west_middle
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: item
+              item: kaleidoscope_world_liquor:${wood}_glass_bar_cabinet
+    recipes:
+      kaleidoscope_world_liquor:bar_cabinet/${wood}_bar_cabinet:
+        type: shaped
+        pattern:
+          - XXX
+          - X X
+          - XXX
+        ingredients:
+          X: minecraft:${wood}_slab
+        result:
+          id: kaleidoscope_world_liquor:${wood}_bar_cabinet
+          count: 1
+      kaleidoscope_world_liquor:bar_cabinet/${wood}_cellar_cabinet:
+        type: shaped
+        pattern:
+          - XXX
+          - XXX
+          - XXX
+        ingredients:
+          X: minecraft:${wood}_slab
+        result:
+          id: kaleidoscope_world_liquor:${wood}_cellar_cabinet
+          count: 1
+      kaleidoscope_world_liquor:bar_cabinet/${wood}_glass_bar_cabinet:
+        type: shaped
+        pattern:
+        - XXX
+        - XGX
+        - XXX
+        ingredients:
+          X: minecraft:${wood}_slab
+          G:
+          - minecraft:glass_pane
+          - minecraft:white_stained_glass_pane
+          - minecraft:orange_stained_glass_pane
+          - minecraft:magenta_stained_glass_pane
+          - minecraft:light_blue_stained_glass_pane
+          - minecraft:yellow_stained_glass_pane
+          - minecraft:lime_stained_glass_pane
+          - minecraft:pink_stained_glass_pane
+          - minecraft:gray_stained_glass_pane
+          - minecraft:light_gray_stained_glass_pane
+          - minecraft:cyan_stained_glass_pane
+          - minecraft:purple_stained_glass_pane
+          - minecraft:blue_stained_glass_pane
+          - minecraft:brown_stained_glass_pane
+          - minecraft:green_stained_glass_pane
+          - minecraft:red_stained_glass_pane
+          - minecraft:black_stained_glass_pane
+        result:
+          id: kaleidoscope_world_liquor:${wood}_glass_bar_cabinet
+          count: 1

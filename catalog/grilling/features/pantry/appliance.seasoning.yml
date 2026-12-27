@@ -1,0 +1,20 @@
+furniture:
+  kaleidoscope_grilling:seasoning_bottle:
+    settings:
+      item: kaleidoscope_grilling:empty_seasoning_bottle
+      hit_times: 1
+      sounds:
+        place: kaleidoscope_grilling:seasoning_bottle_place
+        break: kaleidoscope_grilling:seasoning_bottle_place
+    behaviors:
+      - type: kaleidoscope_grilling:seasoning_bottle
+    variants:
+      ground:
+        hitboxes:
+          - type: interaction
+            width: 0.625
+            height: 0.5
+            interactive: true
+            blocks_building: true
+    loot:
+      pools: []

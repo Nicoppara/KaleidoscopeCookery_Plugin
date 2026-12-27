@@ -1,0 +1,10 @@
+# Gameplay data is loaded from this plugin's CraftEngine content pack.
+
+# bStats 匿名统计 (https://bstats.org/plugin/bukkit/KaleidoscopeEndPlugin/36053)
+metrics:
+  enabled: true
+
+# 自动检查 GitHub 最新正式版更新提示（受厨房框架总开关控制）
+update-checker:
+  enabled: true
+  notify-op: true

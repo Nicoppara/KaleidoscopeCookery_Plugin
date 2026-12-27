@@ -1,0 +1,17 @@
+kaleidoscope_end/advancement/dragon_dust.json
+kaleidoscope_end/advancement/dragon_egg_diet.json
+kaleidoscope_end/advancement/dragon_egg_shell.json
+kaleidoscope_end/advancement/dragon_tooth_knife.json
+kaleidoscope_end/advancement/dream.json
+kaleidoscope_end/advancement/dream_berry.json
+kaleidoscope_end/advancement/end_caterpillar.json
+kaleidoscope_end/advancement/root.json
+kaleidoscope_end/advancement/void_conch.json
+kaleidoscope_end/advancement/void_erosion.json
+kaleidoscope_end/enchantment/void_assault.json
+kaleidoscope_end/enchantment/void_echo.json
+kaleidoscope_end/enchantment/void_shot.json
+kaleidoscope_end/enchantment/void_walker.json
+kaleidoscope_end/tags/enchantment/ke_enchantments.json
+kaleidoscope_end/tags/item/enchantable/ranged_weapon.json
+kaleidoscope_end/tags/item/enchantable/sword.json

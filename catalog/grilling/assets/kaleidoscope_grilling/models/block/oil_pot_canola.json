@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_grilling:block/ported_oil_pot",
+  "textures": {
+    "3": "kaleidoscope_grilling:block/oil_pot_canola",
+    "particle": "kaleidoscope_grilling:block/oil_pot_canola"
+  }
+}

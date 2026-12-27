@@ -1,0 +1,51 @@
+kaleidoscope_tavern:cocktail_ingredients:
+  kaleidoscope_tavern:cocktail_tag/black:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_black"]
+    color: 0
+  kaleidoscope_tavern:cocktail_tag/dark_blue:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_dark_blue"]
+    color: 170
+  kaleidoscope_tavern:cocktail_tag/dark_green:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_dark_green"]
+    color: 43520
+  kaleidoscope_tavern:cocktail_tag/dark_aqua:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_dark_aqua"]
+    color: 43690
+  kaleidoscope_tavern:cocktail_tag/dark_red:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_dark_red"]
+    color: 11141120
+  kaleidoscope_tavern:cocktail_tag/dark_purple:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_dark_purple"]
+    color: 11141290
+  kaleidoscope_tavern:cocktail_tag/gold:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_gold"]
+    color: 16755200
+  kaleidoscope_tavern:cocktail_tag/gray:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_gray"]
+    color: 11184810
+  kaleidoscope_tavern:cocktail_tag/dark_gray:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_dark_gray"]
+    color: 5592405
+  kaleidoscope_tavern:cocktail_tag/blue:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_blue"]
+    color: 5592575
+  kaleidoscope_tavern:cocktail_tag/green:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_green"]
+    color: 5635925
+  kaleidoscope_tavern:cocktail_tag/aqua:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_aqua"]
+    color: 5636095
+  kaleidoscope_tavern:cocktail_tag/red:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_red"]
+    color: 16733525
+  kaleidoscope_tavern:cocktail_tag/light_purple:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_light_purple"]
+    color: 16733695
+  kaleidoscope_tavern:cocktail_tag/yellow:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_yellow"]
+    color: 16777045
+  kaleidoscope_tavern:cocktail_tag/white:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient_white"]
+    color: 16777215
+  kaleidoscope_tavern:cocktail_tag/admission:
+    ingredients: ["#kaleidoscope_tavern:cocktail_ingredient"]

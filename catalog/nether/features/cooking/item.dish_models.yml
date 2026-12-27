@@ -1,0 +1,30 @@
+config_factory#nether_dish_stages:
+  instances:
+    - {dish: "soul_lamb_chop", stage: "0"}
+    - {dish: "soul_lamb_chop", stage: "1"}
+    - {dish: "soul_lamb_chop", stage: "2"}
+    - {dish: "soul_lamb_chop", stage: "3"}
+    - {dish: "braised_pork_rice", stage: "0"}
+    - {dish: "braised_pork_rice", stage: "1"}
+    - {dish: "braised_pork_rice", stage: "2"}
+    - {dish: "braised_pork_rice", stage: "3"}
+    - {dish: "braised_pork_rice", stage: "4"}
+    - {dish: "braised_lion_head", stage: "0"}
+    - {dish: "braised_lion_head", stage: "1"}
+    - {dish: "braised_lion_head", stage: "2"}
+    - {dish: "braised_lion_head", stage: "3"}
+    - {dish: "braised_lion_head", stage: "4"}
+    - {dish: "braised_lion_head", stage: "5"}
+    - {dish: "corn_carrot_pork_rib_soup", stage: "0"}
+    - {dish: "corn_carrot_pork_rib_soup", stage: "1"}
+    - {dish: "corn_carrot_pork_rib_soup", stage: "2"}
+    - {dish: "corn_carrot_pork_rib_soup", stage: "3"}
+    - {dish: "nether_caterpillar_sashimi", stage: "0"}
+    - {dish: "nether_caterpillar_sashimi", stage: "1"}
+    - {dish: "nether_caterpillar_sashimi", stage: "2"}
+    - {dish: "nether_caterpillar_sashimi", stage: "3"}
+  blueprint:
+    items:
+      show:kaleidoscope_nether/dish/${dish}/${stage}:
+        material: minecraft:paper
+        model: kaleidoscope_nether:block/food/${dish}/${dish}_${stage}

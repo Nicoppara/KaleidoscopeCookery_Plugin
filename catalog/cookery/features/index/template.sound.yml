@@ -1,0 +1,8 @@
+templates:
+  #循环音音效
+  kaleidoscopecookery:sound/loop:
+    attenuation_distance: ${distance:-5}
+    subtitle: "subtitles.kaleidoscopecookery.${subtitle}"
+    sounds:
+      - name: "${name}"
+        volume: ${volume:-1}

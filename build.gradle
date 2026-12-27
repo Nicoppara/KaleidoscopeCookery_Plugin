@@ -1,153 +1,211 @@
-plugins {
-    id 'java'
-    id("com.gradleup.shadow") version "9.2.2"
-}
+plugins { id 'com.gradleup.shadow' version '9.4.1' apply false }
 
-def nmsVersions = [
-        nmsV121R1: [path: 'v1_21_R1', dependency: '1.21.1-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R2: [path: 'v1_21_R2', dependency: '1.21.3-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R3: [path: 'v1_21_R3', dependency: '1.21.4-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R4: [path: 'v1_21_R4', dependency: '1.21.5-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R5: [path: 'v1_21_R5', dependency: '1.21.8-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R6: [path: 'v1_21_R6', dependency: '1.21.10-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV121R7: [path: 'v1_21_R7', dependency: '1.21.11-R0.1-SNAPSHOT', classifier: 'remapped-mojang'],
-        nmsV261R1: [path: 'v26_1_R1', dependency: '26.1.2-R0.1-SNAPSHOT', javaVersion: 25],
-        nmsV262R1: [path: 'v26_2_R1', dependency: '26.2-R0.1-SNAPSHOT', javaVersion: 25],
-]
-
-def craftEngineVersion = providers.gradleProperty('craftEngineVersion').get()
-
-repositories {
-    // Spigot BuildTools installs the version-specific NMS dependencies here.
-    mavenLocal()
-    mavenCentral()
-    maven {
-        name = "papermc-repo"
-        url = "https://repo.papermc.io/repository/maven-public/"
-    }
-    maven {
-        name = "codemc-nms"
-        url = "https://repo.codemc.io/repository/nms/"
-    }
-    maven {
-        name = "xenondevsReleases"
-        url = "https://repo.xenondevs.xyz/releases"
-    }
-    maven {
-        url = "https://repo.momirealms.net/releases/"
-    }
-    maven {
-        url = "https://repo.momirealms.net/snapshots/"
-    }
-    maven {
-        name = "placeholderapi"
-        url = "https://repo.extendedclip.com/releases/"
-    }
-    maven {
-        name = "ultimateAdvancementAPI"
-        url = "https://nexus.frengor.com/repository/public/"
-        content { includeGroup('com.frengor') }
+allprojects {
+    group = (path.startsWith(':modules:') || path == ':content-runtime') ? 'com.dirges' : 'net.kaleidoscope'
+    version = '0.1.0-SNAPSHOT'
+    repositories {
+        mavenCentral()
+        maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+        maven { url = 'https://libraries.minecraft.net/' }
+        maven { url = 'https://repo.momirealms.net/releases/' }
+        maven { url = 'https://repo.extendedclip.com/releases/' }
+        maven { url = 'https://nexus.frengor.com/repository/public/' ; content { includeGroup 'com.frengor' } }
     }
 }
-
-nmsVersions.each { sourceSetName, version ->
-    sourceSets.create(sourceSetName) {
-        java.srcDir("src/nms/${version.path}/java")
-        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
-        runtimeClasspath += output + compileClasspath
+subprojects {
+    if (path in [':client', ':client:effect-hud', ':examples', ':modules', ':integrations', ':compat', ':compat:craftengine', ':compat:player', ':compat:gameplay', ':KaleidoscopeLib-Bukkit:nms']) return
+    apply plugin: 'java-library'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
     }
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        // Mockito's inline mock maker must not rely on self-attachment on newer JDKs.
+        def agents = classpath.filter { it.name.startsWith('mockito-core-') && it.name.endsWith('.jar') }
+        jvmArgumentProviders.add({ agents.files.collect { "-javaagent:${it.absolutePath}" } } as CommandLineArgumentProvider)
+    }
+    tasks.withType(Jar).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
 }
-
-dependencies {
-    // Optional runtime plugin: never bundle its API or implementation.
-    def ultimateApiJar = providers.gradleProperty('ultimateAdvancementApiJar').orNull
-    if (ultimateApiJar != null) {
-        compileOnly(files(ultimateApiJar))
+def ceVersions = [v26_5:'26.5.3', v26_6:'26.6.4', v26_7:'26.7.4', v26_8:'26.8.2', v26_9:'26.9.1', v26_10:'26.10', v26_11:'26.11', v26_12:'26.12.1']
+configure(subprojects.findAll { it.path.startsWith(':compat:craftengine:v') }) {
+    def ceVersion = ceVersions[name]
+    if (name in ['v26_10', 'v26_11', 'v26_12']) {
+        sourceSets.main.java.srcDir(rootProject.file('compat/craftengine/modern/src/main/java'))
+        sourceSets.test.java.srcDir(rootProject.file('compat/craftengine/modern/src/test/java'))
+        configurations.testImplementation.extendsFrom(configurations.compileOnly)
     } else {
-        compileOnly('com.frengor:ultimateadvancementapi:2.8.1') { transitive = false }
+        sourceSets.main.java.srcDir(rootProject.file('compat/craftengine/legacy/src/main/java'))
     }
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    compileOnly("net.momirealms:craft-engine-bukkit:${craftEngineVersion}")
-    compileOnly("net.momirealms:craft-engine-core:${craftEngineVersion}")
-    // The published Core API includes CraftEngine's relocated Adventure classes.
-    compileOnly("net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}")
-    compileOnly("net.momirealms:craft-engine-nms-helper-mojmap:1.0.234")
-    compileOnly("net.momirealms:craft-engine-nms-helper:1.0.234")
-    compileOnly("io.netty:netty-all:4.1.100.Final")
-    compileOnly("com.mojang:datafixerupper:8.0.16")
-    compileOnly("net.momirealms:sparrow-util:0.112")
-    compileOnly("net.momirealms:sparrow-nbt:0.18.8")
-    compileOnly("net.momirealms:sparrow-nbt-legacy-codec:0.18.8")
-    compileOnly("net.momirealms:sparrow-nbt-codec:0.18.4")
-    compileOnly("net.momirealms:sparrow-nbt-adventure:0.18.4")
-    compileOnly("net.momirealms:sparrow-heart:0.69")
-    compileOnly("net.momirealms:sparrow-metadata:1.13")
-    compileOnly("net.momirealms:sparrow-reflection:0.31")
-    compileOnly("me.clip:placeholderapi:2.11.6")
-    implementation("net.momirealms:antigrieflib:1.0.11")
-    implementation("org.bstats:bstats-bukkit:3.2.1")
-
-    nmsVersions.each { sourceSetName, version ->
-        def notation = "org.spigotmc:spigot:${version.dependency}"
-        if (version.classifier != null) {
-            notation += ":${version.classifier}"
-        }
-        add("${sourceSetName}CompileOnly", notation) {
-            transitive = false
+    java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    sourceSets.main.java.srcDir(rootProject.file('compat/craftengine/common/src/main/java'))
+    sourceSets.main.resources.srcDir(rootProject.file('compat/craftengine/common/src/main/resources'))
+    dependencies {
+        compileOnly project(':KaleidoscopeLib-Bukkit:api')
+        compileOnly 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+        compileOnly fileTree(rootProject.file('.tmp/addon-deps')) { include 'byte-buddy-*-remapped.jar' }
+        if (providers.gradleProperty('ceApiDirectory').isPresent()) {
+            def base = rootProject.file(providers.gradleProperty('ceApiDirectory').get())
+            compileOnly fileTree(new File(base, ceVersion)) { include '*.jar'; exclude '*-sources.jar', '*-javadoc.jar' }
+        } else {
+            compileOnly "net.momirealms:craft-engine-core:${ceVersion}"
+            compileOnly "net.momirealms:craft-engine-bukkit:${ceVersion}"
+            compileOnly "net.momirealms:craft-engine-bukkit-proxy:${ceVersion}"
         }
     }
+    jar { archiveBaseName = "kaleidoscope-ce-${project.name}" }
 }
 
-shadowJar {
-    archiveClassifier.set('')
-    from(nmsVersions.keySet().collect { sourceSets.named(it).get().output })
-    relocate 'net.momirealms.antigrieflib', 'net.kaleidoscope.cookery.libs.antigrieflib'
-    relocate 'org.bstats', 'net.kaleidoscope.cookery.libs.bstats'
-}
-
-jar {
-    enabled = false
-}
-
-tasks.named('assemble') {
-    dependsOn(tasks.named('shadowJar'))
-    dependsOn('javadocJar')
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+configure(subprojects.findAll { it.path.startsWith(':compat:player:v') }) {
+    apply plugin: 'com.gradleup.shadow'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    tasks.withType(JavaCompile).configureEach { options.release = project.name.startsWith('v26') ? 25 : 21 }
+    def modern = name == 'v26_3'
+    def nativeJar = '.tmp/nms-codemc/' + name + '.jar'
+    dependencies {
+        compileOnly project(':KaleidoscopeLib-Bukkit:api')
+        if (project.name != 'v26_4') compileOnly(modern ? 'io.papermc.paper:paper-api:26.3.build.273-stable' : 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT')
+        if (project.name != 'v26_4') compileOnly files(rootProject.file(nativeJar))
+        compileOnly 'io.netty:netty-transport:4.2.7.Final'
     }
-    withJavadocJar()
+    shadowJar {
+        archiveBaseName = "kaleidoscope-player-${project.name}"
+        archiveClassifier = ''
+        configurations = []
+        if (project.name.startsWith('v1_21')) relocate "org.bukkit.craftbukkit.${project.name}", 'org.bukkit.craftbukkit'
+    }
+    jar { enabled = false; dependsOn shadowJar }
+    tasks.named('assemble') { dependsOn shadowJar }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.release.set(21)
+ext.products = gradle.ext.products
+products.keySet().each { id ->
+    project(":modules:$id") {
+        sourceSets {
+            main.java.srcDirs = ['logic']
+            main.resources.srcDirs = ['resources']
+            test.java.srcDirs = ['tests']
+        }
+        if (id != 'cookery') apply from: rootProject.file('gradle/gameplay.gradle')
+        processResources { from('native-content') { into 'native-content' } }
+    }
+}
+apply from: 'gradle/catalog.gradle'
+
+def moduleJars = products.keySet().collect { id -> ":modules:$id" + (id == 'cookery' ? ':shadowJar' : ':jar') }
+tasks.register('moduleDistribution', Zip) {
+    dependsOn moduleJars, 'stageCatalog', ':KaleidoscopeLib-Bukkit:shadowJar', ':client:effect-hud:jar'
+    archiveFileName = "KaleidoscopeLib-modules-${project.version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from({ project(':KaleidoscopeLib-Bukkit').tasks.named('shadowJar').get().archiveFile }) {
+        into 'plugins'
+        rename { 'KaleidoscopeLib.jar' }
+    }
+    into('plugins/KaleidoscopeLib/modules') {
+        moduleJars.each { path -> from({ rootProject.tasks.getByPath(path).archiveFile }) }
+    }
+    into('client-mods') {
+        from({ project(':client:effect-hud').tasks.named('jar').get().archiveFile })
+    }
+    from('docs/TEST_PACKAGE.md') { rename { 'INSTALL.md' } }
+    from('docs/SHARED_SERVICES_AUDIT.md') { rename { 'SHARED_SERVICES.md' } }
+    from('docs/VALIDATION.md')
+    from('docs/COMPATIBILITY_PROGRESS.md')
+    from('docs/ARCHITECTURE.md')
+    from('docs/OPTIMIZATION_AUDIT.md')
+    from('docs/STATE_BUDGET.md')
+    from('docs/TAVERN_SYNC_FIX.md')
+    from('docs/GRILLING_SYNC_FIX.md')
+    from('docs/BREWING_GRILLING_LOGIC_AUDIT.md')
+    from('docs/TAP_LOGIC_SYNC.md')
+    from(layout.buildDirectory.dir('catalog')) {
+        into 'content-packs'
+        exclude 'kaleidoscopecookery/**'
+    }
+    from(layout.buildDirectory.dir('catalog/kaleidoscopecookery')) {
+        into 'content-pack-patches/kaleidoscopecookery'
+        include rootProject.file('catalog/cookery/patch.list').readLines('UTF-8')
+    }
+    from('tools/install_directional_pack_update.py') { into 'tools' }
+    from('tools/install_furniture_update.py') { into 'tools' }
+    from('tools/migrate_cookery_pack.py') { into 'tools' }
+    from('tools/migrate_grape_states.py') { into 'tools' }
+    from('tools/migrate_barrel_facing.py') { into 'tools' }
+    from('tools/ce_yaml.py') { into 'tools' }
+    from('tools/migration-requirements.txt') { into 'tools' }
 }
 
-nmsVersions.each { sourceSetName, version ->
-    if (version.javaVersion != null) {
-        tasks.named(sourceSets[sourceSetName].compileJavaTaskName, JavaCompile) {
-            options.release.set(21)
-            javaCompiler.set(javaToolchains.compilerFor {
-                languageVersion = JavaLanguageVersion.of(version.javaVersion)
-            })
+def paperFluidApi = tasks.register('paperFluidCompileApi', Jar) {
+    def server = providers.gradleProperty('nms263ServerJar').getOrElse('.tmp/addon-deps/paper-server-26.3.jar')
+    archiveFileName = 'paper-fluid-compile-api.jar'
+    destinationDirectory = layout.buildDirectory.dir('compile-api')
+    from({ zipTree(file(server)) }) { include 'ca/spottedleaf/moonrise/patches/fluid/FluidFluidState.class' }
+}
+configure([project(':content-runtime'),project(':modules:end'),project(':modules:nether'),project(':modules:worldliquor'),project(':modules:grilling'),project(':modules:tavern')]) {
+    if (name == 'content-runtime') {
+        // Paper's world configuration is not available in the CodeMC Spigot jars.
+        def paperServer = providers.gradleProperty('nmsServerJar').orElse(providers.environmentVariable('KALEIDOSCOPE_NMS_26_2'))
+        dependencies { compileOnly files(rootProject.file(paperServer.getOrElse('local-server/mapped-server-26.2.jar'))) }
+    } else if (name in ['end','nether','worldliquor']) {
+        dependencies { compileOnly files(System.getenv('KALEIDOSCOPE_NMS_26_2') ?: rootProject.file('.tmp/nms-codemc/v26_2_R1.jar')) }
+    }
+    sourceSets.test.java.srcDir(rootProject.file('tests/native-advice'))
+    tasks.named('test') { systemProperty 'kaleidoscope.mainClasses', layout.buildDirectory.dir('classes/java/main').get().asFile.absolutePath }
+}
+configure(subprojects.findAll { it.path.startsWith(':compat:gameplay:v') }) {
+    apply plugin: 'com.gradleup.shadow'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    tasks.withType(JavaCompile).configureEach { options.release = project.name.startsWith('v26') ? 25 : 21 }
+    dependencies {
+        compileOnly project(':KaleidoscopeLib-Bukkit:api')
+        if (project.name != 'v26_4') compileOnly 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+        // Paper 26.3 changed CraftItemStack's copy and mirror descriptors from upstream Spigot.
+        def nativeServer = project.name == 'v26_3'
+                ? providers.gradleProperty('nms263ServerJar').getOrElse('.tmp/addon-deps/paper-server-26.3.jar')
+                : ".tmp/nms-codemc/${project.name}.jar"
+        if (project.name != 'v26_4') compileOnly files(rootProject.file(nativeServer))
+        compileOnly fileTree(rootProject.file('.tmp/addon-deps')) { include 'byte-buddy-*-remapped.jar' }
+        compileOnly 'io.netty:netty-codec-base:4.2.7.Final'
+        if (project.name != 'v26_4') compileOnly files(paperFluidApi)
+        compileOnly 'com.mojang:datafixerupper:8.0.16'
+        compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    }
+    if (!(project.name in ['v26_3', 'v26_4'])) {
+        sourceSets.test.java.srcDir(rootProject.file('compat/gameplay/tests'))
+        configurations.testImplementation.extendsFrom(configurations.compileOnly)
+        dependencies { testImplementation 'com.mojang:authlib:7.0.61' }
+        tasks.named('test') {
+            javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+            systemProperty 'kaleidoscope.revision', project.name
+            systemProperty 'kaleidoscope.projectRoot', rootProject.projectDir.absolutePath
         }
     }
+    shadowJar {
+        archiveBaseName = "kaleidoscope-gameplay-${project.name}"
+        archiveClassifier = ''
+        configurations = []
+        if(project.name.startsWith('v1_21')) relocate "org.bukkit.craftbukkit.${project.name}", 'org.bukkit.craftbukkit'
+        relocate 'net.momirealms.craftengine.libraries.bytebuddy', 'net.kaleidoscope.lib.internal.bytebuddy'
+        manifest { attributes('paperweight-mappings-namespace': 'mojang') }
+    }
+    jar { enabled = false; dependsOn shadowJar }
+    tasks.named('assemble') { dependsOn shadowJar }
 }
 
-tasks.withType(Javadoc).configureEach {
-    options.encoding = 'UTF-8'
-    options.charSet = 'UTF-8'
-    options.addBooleanOption('Xdoclint:none', true)
-}
+apply from: 'gradle/minecraft264.gradle'
 
-processResources {
-    def props = [version: version]
-    inputs.properties props
-    filteringCharset 'UTF-8'
-    filesMatching('plugin.yml') {
-        expand props
+project(':compat:craftengine:v26_9') {
+    configurations.testImplementation.extendsFrom(configurations.compileOnly)
+    dependencies {
+        testImplementation 'org.mockito:mockito-core:5.17.0'
+        testRuntimeOnly files(rootProject.file('.tmp/nms-codemc/v1_21_R2.jar'))
+    }
+    tasks.named('test') {
+        systemProperty 'net.bytebuddy.experimental', 'true'
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     }
 }

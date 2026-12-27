@@ -1,0 +1,132 @@
+items:
+  show:kaleidoscope_tavern/glassware_holder/cup:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/mixology/empty_glassware
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+
+config_factory#tavern_fluid_4159204:
+  instances:
+    - {fluid: "minecraft/water"}
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/fluid/${fluid}
+          tints:
+            - {type: constant, value: 4159204}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      show:kaleidoscope_tavern/pressing_fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/pressing_fluid/${fluid}
+          tints:
+            - {type: constant, value: 4159204}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+
+config_factory#tavern_fluid_16777215:
+  instances:
+    - {fluid: "minecraft/lava"}
+    - {fluid: "kaleidoscope_tavern/grape_juice"}
+    - {fluid: "kaleidoscope_tavern/ice_grape_juice"}
+    - {fluid: "kaleidoscope_tavern/gold_grape_juice"}
+    - {fluid: "kaleidoscope_tavern/green_grape_juice"}
+    - {fluid: "kaleidoscope_tavern/sweet_berries_juice"}
+    - {fluid: "kaleidoscope_tavern/glow_berries_juice"}
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/fluid/${fluid}
+          tints:
+            - {type: constant, value: 16777215}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      show:kaleidoscope_tavern/pressing_fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/pressing_fluid/${fluid}
+          tints:
+            - {type: constant, value: 16777215}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+
+config_factory#tavern_fluid_12618276:
+  instances:
+    - {fluid: "kaleidoscope_grilling/canola_oil"}
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/fluid/${fluid}
+          tints:
+            - {type: constant, value: 12618276}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      show:kaleidoscope_tavern/pressing_fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/pressing_fluid/${fluid}
+          tints:
+            - {type: constant, value: 12618276}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+
+config_factory#tavern_fluid_14699306:
+  instances:
+    - {fluid: "kaleidoscope_grilling/secret_chili_oil"}
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/fluid/${fluid}
+          tints:
+            - {type: constant, value: 14699306}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      show:kaleidoscope_tavern/pressing_fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/pressing_fluid/${fluid}
+          tints:
+            - {type: constant, value: 14699306}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+
+config_factory#tavern_fluid_10361622:
+  instances:
+    - {fluid: "kaleidoscope_grilling/premium_chili_oil"}
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/fluid/${fluid}
+          tints:
+            - {type: constant, value: 10361622}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      show:kaleidoscope_tavern/pressing_fluid/${fluid}:
+        material: minecraft:paper
+        model:
+          type: model
+          model: kaleidoscope_tavern:item/ported/pressing_fluid/${fluid}
+          tints:
+            - {type: constant, value: 10361622}
+        data:
+          item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）

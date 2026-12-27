@@ -1,0 +1,25 @@
+kaleidoscope_tavern:pressing_recipes:
+  kaleidoscope_tavern:pressing_tub/glow_berries_bucket:
+    ingredients: [minecraft:glow_berries]
+    fluid: kaleidoscope_tavern:glow_berries_juice
+    amount: 125
+  kaleidoscope_tavern:pressing_tub/gold_grape_bucket:
+    ingredients: [kaleidoscope_tavern:gold_grape]
+    fluid: kaleidoscope_tavern:gold_grape_juice
+    amount: 125
+  kaleidoscope_tavern:pressing_tub/grape_bucket:
+    ingredients: ["#c:fruits/grapes", "#forge:fruits/grapes"]
+    fluid: kaleidoscope_tavern:grape_juice
+    amount: 125
+  kaleidoscope_tavern:pressing_tub/green_grape_bucket:
+    ingredients: [kaleidoscope_tavern:green_grape]
+    fluid: kaleidoscope_tavern:green_grape_juice
+    amount: 125
+  kaleidoscope_tavern:pressing_tub/ice_grape_bucket:
+    ingredients: [kaleidoscope_tavern:ice_grape]
+    fluid: kaleidoscope_tavern:ice_grape_juice
+    amount: 125
+  kaleidoscope_tavern:pressing_tub/sweet_berries_bucket:
+    ingredients: [minecraft:sweet_berries]
+    fluid: kaleidoscope_tavern:sweet_berries_juice
+    amount: 125

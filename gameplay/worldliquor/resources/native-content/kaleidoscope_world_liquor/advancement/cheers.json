@@ -1,0 +1,33 @@
+{
+  "parent": "kaleidoscope_world_liquor:root",
+  "criteria": {
+    "highball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "kaleidoscope_world_liquor:highball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "title": {
+      "text": "干杯~"
+    },
+    "description": {
+      "text": "获得一杯嗨棒"
+    },
+    "icon": {
+      "id": "kaleidoscope_world_liquor:highball",
+      "count": 1
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "highball"
+    ]
+  ]
+}

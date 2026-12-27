@@ -1,0 +1,15 @@
+dependencies {
+    compileOnly project(':KaleidoscopeLib-Bukkit:api')
+    testImplementation project(':KaleidoscopeLib-Bukkit:api')
+    testImplementation 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+    testImplementation 'org.mockito:mockito-core:5.17.0'
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    if (providers.gradleProperty('ultimateAdvancementApiJar').isPresent()) {
+        compileOnly files(rootProject.file(providers.gradleProperty('ultimateAdvancementApiJar').get()))
+    } else {
+        compileOnly('com.frengor:ultimateadvancementapi:2.8.1') { transitive = false }
+    }
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+jar { archiveBaseName = 'kaleidoscope-advancements' }
+tasks.named('test') { systemProperty 'kaleidoscope.projectRoot',rootProject.projectDir.absolutePath; systemProperty 'net.bytebuddy.experimental','true' }

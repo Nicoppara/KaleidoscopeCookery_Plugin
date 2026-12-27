@@ -1,0 +1,539 @@
+kaleidoscope_tavern:effects:
+  kaleidoscope_tavern:allium_garden:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:xp_drain, duration: 1800, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:bloody_mary:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 1800, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:brandy:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:brass_heart:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:ardent_heat, duration: 300, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:carignan:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:instant_health, duration: 0, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:instant_health, duration: 0, amplifier: 1, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:instant_health, duration: 0, amplifier: 2, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:instant_health, duration: 0, amplifier: 3, probability: 1.0}
+  kaleidoscope_tavern:champagne:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:high_heels, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:depth_charge:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:ardent_heat, duration: 300, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:emerald:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:long_reach, duration: 2700, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:glowflower_brew:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:vision, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:vision, duration: 180, amplifier: 1, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:vision, duration: 360, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:vision, duration: 720, amplifier: 2, probability: 1.0}
+  kaleidoscope_tavern:godfather:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:zenith, duration: 0, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:grasshopper:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 900, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:honey_wine:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 540, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:ice_wine:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:luminous_bride:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:night_vision, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:night_vision, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:night_vision, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:night_vision, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:madame_shexiang:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 540, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:miners_star:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:haste, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:haste, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:haste, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:haste, duration: 720, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:mojito:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:vision, duration: 1800, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:mother_snow:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:mystery_cocktail:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 180, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:nether_special:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:tomb_raider, duration: 90, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:plum_wine:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:water_breathing, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:water_breathing, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:water_breathing, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:water_breathing, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:polaris_sweet_white:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:red_queen:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 40, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 120, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 240, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 480, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:riesling_dry_white:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 160, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 240, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 480, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:rum:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:bad_omen, duration: 1200, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:bad_omen, duration: 1200, amplifier: 1, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:bad_omen, duration: 1200, amplifier: 2, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:bad_omen, duration: 1200, amplifier: 3, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:bad_omen, duration: 1200, amplifier: 4, probability: 1.0}
+  kaleidoscope_tavern:sakura_wine:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 540, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:sauvignon_blanc_dry_white:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 160, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 240, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:grass_stealth, duration: 480, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:screwdriver:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:upside_down, duration: 0, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:sculk_special:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:shriek_attack, duration: 0, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:sherry:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 720, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:fire_resistance, duration: 2160, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:sunset_glow:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:resistance, duration: 540, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:sweet_berry_wine:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 40, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 120, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 240, amplifier: 0, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: kaleidoscope_tavern:bloody_mary, duration: 480, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:vinegar:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:blindness, duration: 10, amplifier: 0, probability: 0.15}
+        - {effect: minecraft:mining_fatigue, duration: 10, amplifier: 0, probability: 0.15}
+        - {effect: minecraft:speed, duration: 10, amplifier: 0, probability: 0.15}
+        - {effect: minecraft:jump_boost, duration: 10, amplifier: 0, probability: 0.15}
+        - {effect: minecraft:haste, duration: 10, amplifier: 0, probability: 0.15}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:blindness, duration: 30, amplifier: 1, probability: 0.15}
+        - {effect: minecraft:mining_fatigue, duration: 30, amplifier: 1, probability: 0.15}
+        - {effect: minecraft:speed, duration: 30, amplifier: 1, probability: 0.15}
+        - {effect: minecraft:jump_boost, duration: 30, amplifier: 1, probability: 0.15}
+        - {effect: minecraft:haste, duration: 30, amplifier: 1, probability: 0.15}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:blindness, duration: 60, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:mining_fatigue, duration: 60, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:speed, duration: 60, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:jump_boost, duration: 60, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:haste, duration: 60, amplifier: 2, probability: 0.15}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:blindness, duration: 100, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:mining_fatigue, duration: 100, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:speed, duration: 100, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:jump_boost, duration: 100, amplifier: 2, probability: 0.15}
+        - {effect: minecraft:haste, duration: 100, amplifier: 2, probability: 0.15}
+  kaleidoscope_tavern:vodka:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 540, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:whiskey:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:strength, duration: 540, amplifier: 1, probability: 1.0}
+  kaleidoscope_tavern:white_lady:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: kaleidoscope_tavern:high_heels, duration: 3600, amplifier: 0, probability: 1.0}
+  kaleidoscope_tavern:wine:
+    duration-unit: seconds
+    levels:
+      '1':
+        - {effect: minecraft:nausea, duration: 30, amplifier: 0, probability: 1.0}
+      '2':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 45, amplifier: 0, probability: 1.0}
+      '3':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 80, amplifier: 0, probability: 1.0}
+      '4':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 30, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 240, amplifier: 0, probability: 1.0}
+      '5':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 20, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 240, amplifier: 1, probability: 1.0}
+      '6':
+        - {effect: kaleidoscope_tavern:slightly_tipsy, duration: 10, amplifier: 0, probability: 1.0}
+        - {effect: minecraft:regeneration, duration: 540, amplifier: 1, probability: 1.0}

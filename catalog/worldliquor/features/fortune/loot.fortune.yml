@@ -1,0 +1,17 @@
+kaleidoscope_tavern:beheading:
+  kaleidoscope_world_liquor:beheading:
+    bosses:
+      - minecraft:ender_dragon
+      - minecraft:wither
+      - minecraft:warden
+
+kaleidoscope_tavern:world_liquor_loot:
+  kaleidoscope_world_liquor:luck:
+    chance: 0.25
+
+items:
+  show:kaleidoscope_tavern/world_liquor/treasure_outline:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/world_liquor/treasure_outline
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）

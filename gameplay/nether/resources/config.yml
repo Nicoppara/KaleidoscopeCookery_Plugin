@@ -1,0 +1,28 @@
+warped_buff:
+  affectedMobs:
+    - minecraft:piglin
+    - minecraft:piglin_brute
+    - minecraft:zombified_piglin
+    - minecraft:hoglin
+    - minecraft:zoglin
+    - minecraft:ghast
+    - minecraft:magma_cube
+    - minecraft:blaze
+    - minecraft:wither_skeleton
+    - minecraft:wither
+star-dust:
+  repair-enabled: true
+  repair-percentage: 25
+  repair-flat: 150
+everlasting-flame-steak:
+  enabled: true
+  cooldown: 300
+
+# bStats 匿名统计 (https://bstats.org/plugin/bukkit/KaleidoscopeNetherPlugin/36052)
+metrics:
+  enabled: true
+
+# 自动检查 GitHub 最新正式版更新提示（受厨房框架总开关控制）
+update-checker:
+  enabled: true
+  notify-op: true

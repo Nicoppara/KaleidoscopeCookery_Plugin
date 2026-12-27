@@ -1,0 +1,68 @@
+# 本模块自定义效果管理，修改后重启服务器。enabled 为模块效果总开关。
+# 每项 enabled 单独开关。chance 为获得概率 (0~1)，与食物自身概率相乘。
+# 模组原行为不作额外概率判定。恢复时使用 enabled: true、chance: 1.0、level: 0，再按各项注释恢复强度。
+# level 为指定等级 (0 沿用原等级，1~256 强制等级)，只影响使用等级计算的能力。
+enabled: true
+effects:
+  # 醇热
+  kaleidoscope_tavern:ardent_heat:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 血腥玛丽
+  kaleidoscope_tavern:bloody_mary:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 穿草隐身
+  kaleidoscope_tavern:grass_stealth:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 高跟鞋
+  kaleidoscope_tavern:high_heels:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 长臂
+  kaleidoscope_tavern:long_reach:
+    # 最多增加的交互距离（格）。上游酒馆插件每级 +3、无上限，设为 -1 取消本项限制，config.yml 仍生效。
+    max-extra-reach: 1.5
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 尖啸攻击
+  kaleidoscope_tavern:shriek_attack:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 微醺
+  kaleidoscope_tavern:slightly_tipsy:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 摸金校尉
+  kaleidoscope_tavern:tomb_raider:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 倒立
+  kaleidoscope_tavern:upside_down:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 灵视
+  kaleidoscope_tavern:vision:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 经验汲取
+  kaleidoscope_tavern:xp_drain:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 至高点
+  kaleidoscope_tavern:zenith:
+    enabled: true
+    chance: 1.0
+    level: 0

@@ -1,0 +1,19 @@
+accurate_foods:
+  kaleidoscope_chinesefood:millstone_salt:
+    require: minecraft:calcite
+    result: kaleidoscope_chinesefood:salt
+    result_count: 2
+    cook: millstone
+    rotations: 1
+  kaleidoscope_chinesefood:steamer_bamboo_steamed_egg:
+    require: kaleidoscope_chinesefood:raw_bamboo_steamed_egg
+    result: kaleidoscope_chinesefood:bamboo_steamed_egg
+    result_count: 1
+    cook: steamer
+    cooking_time: 1200
+  kaleidoscope_chinesefood:steamer_steamed_rice_rolls:
+    require: kaleidoscope_chinesefood:raw_steamed_rice_rolls
+    result: kaleidoscope_chinesefood:steamed_rice_rolls
+    result_count: 1
+    cook: steamer
+    cooking_time: 1200

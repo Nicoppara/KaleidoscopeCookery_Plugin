@@ -1,0 +1,1 @@
+The unchanged vinegar.png texture used by the internal vinegar ingredient is from KaleidoscopeTavern. Copyright (c) 2025, Kaleidoscope Official Production Team. Asset terms: CC BY-NC-SA 4.0; see LICENSE-ASSETS in this directory. The vanilla generated item model references this texture.

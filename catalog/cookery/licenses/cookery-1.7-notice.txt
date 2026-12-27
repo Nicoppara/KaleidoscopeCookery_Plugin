@@ -1,0 +1,4 @@
+Kaleidoscope Official Production Team, https://github.com/KaleidoscopeMods/KaleidoscopeCookery/tree/b3ecad2
+Recipe binder and pan-seared monster meat textures and models, namespace adapted. CC BY-NC-SA 4.0.
+Red lantern, tea, tray, shelf and ham bat textures and models adapted from the same revision. Shelf, cup and tray geometry adapted for item displays. CC BY-NC-SA 4.0.
+Candied skewer models and atlas from the same revision. Adapted namespace and display transforms for CE. CC BY-NC-SA 4.0.

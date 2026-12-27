@@ -1,0 +1,79 @@
+categories:
+  kaleidoscope_end:catalog:
+    priority: 100
+    name: <!i><gold><lang:itemGroup.kaleidoscope_end_foods>
+    icon: kaleidoscope_end:ender_mint
+    list: ["#kaleidoscope_end:foods", "#kaleidoscope_end:others"]
+  kaleidoscope_end:foods:
+    hidden: true
+    name: <!i><white><lang:category.kaleidoscope_end.foods>
+    icon: kaleidoscope_end:chorus_flower_cake
+    list:
+      - kaleidoscope_end:chorus_flower_cake
+      - kaleidoscope_end:chorus_flower_soup
+      - kaleidoscope_end:chorus_flower_tea
+      - kaleidoscope_end:chorus_pasta
+      - kaleidoscope_end:chorus_seed_cookie
+      - kaleidoscope_end:cooked_ender_dragon_meat
+      - kaleidoscope_end:dark_dragon_egg_stew
+      - kaleidoscope_end:dark_dragon_steak
+      - kaleidoscope_end:dragon_breath_chorus_soup
+      - kaleidoscope_end:dragon_breath_mixed_stew
+      - kaleidoscope_end:dragon_breath_popping_candy
+      - kaleidoscope_end:dragon_egg_custard
+      - kaleidoscope_end:dragon_egg_ice_cream
+      - kaleidoscope_end:dragon_egg_liquid
+      - kaleidoscope_end:dragon_head_with_sauce
+      - kaleidoscope_end:dragon_souffle
+      - kaleidoscope_end:dream_berry
+      - kaleidoscope_end:end_caterpillar
+      - kaleidoscope_end:end_caterpillar_sashimi
+      - kaleidoscope_end:end_salad
+      - kaleidoscope_end:ender_dragon_tea
+      - kaleidoscope_end:ender_mint_candy
+      - kaleidoscope_end:ender_mint_tea
+      - kaleidoscope_end:fried_dragon_egg
+      - kaleidoscope_end:mint_chorus_mousse
+      - kaleidoscope_end:mint_noodle_soup
+      - kaleidoscope_end:mint_sauce_shulker_meat
+      - kaleidoscope_end:mint_sauce_shulker_meat_rice_bowl
+      - kaleidoscope_end:optic_nerve
+      - kaleidoscope_end:optic_nerve_sweet_and_sour_pork
+      - kaleidoscope_end:raw_ender_dragon_meat
+      - kaleidoscope_end:raw_endermite_meat
+      - kaleidoscope_end:roasted_endermite_meat
+      - kaleidoscope_end:shulker_ice_cream
+      - kaleidoscope_end:shulker_shell_meat
+      - kaleidoscope_end:shulker_shell_stew
+      - kaleidoscope_end:stir_fried_endermite_meat
+      - kaleidoscope_end:stir_fried_endermite_meat_rice_bowl
+      - kaleidoscope_end:stuffed_shulker
+      - kaleidoscope_end:stuffed_void_conch
+      - kaleidoscope_end:void_conch_noodle_soup
+      - kaleidoscope_end:void_mutton_steak
+      - kaleidoscope_end:void_tea
+  kaleidoscope_end:others:
+    hidden: true
+    name: <!i><white><lang:category.kaleidoscope_end.others>
+    icon: kaleidoscope_end:chorus_flower_tea_bag
+    list:
+      - kaleidoscope_end:chorus_flower_tea_bag
+      - kaleidoscope_end:chorus_petal
+      - kaleidoscope_end:chorus_seed
+      - kaleidoscope_end:dragon_breath_bucket
+      - kaleidoscope_end:dragon_dust
+      - kaleidoscope_end:dragon_egg_shell
+      - kaleidoscope_end:dragon_tooth
+      - kaleidoscope_end:dragon_tooth_knife
+      - kaleidoscope_end:dragon_tooth_sickle
+      - kaleidoscope_end:end_stove
+      - kaleidoscope_end:ender_dragon_smithing_template
+      - kaleidoscope_end:ender_dragon_tea_bag
+      - kaleidoscope_end:ender_mint
+      - kaleidoscope_end:ender_mint_tea_bag
+      - kaleidoscope_end:suspicious_dragon_egg
+      - kaleidoscope_end:suspicious_end_stone
+      - kaleidoscope_end:suspicious_purpur_block
+      - kaleidoscope_end:void_conch
+      - kaleidoscope_end:void_lunch_bag
+      - kaleidoscope_end:void_tea_bag

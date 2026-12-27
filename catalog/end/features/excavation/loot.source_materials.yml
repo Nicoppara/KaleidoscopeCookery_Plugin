@@ -1,0 +1,153 @@
+loot-sources:
+  kaleidoscope_end:source_materials/blocks/chorus_plant:
+    type: block_break
+    overwrite: none
+    conditions:
+      - {type: kaleidoscope_end:source_loot, kind: block_drops}
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:end_caterpillar
+              conditions:
+                - {type: random, value: 0.01}
+    targets: [minecraft:chorus_plant]
+  kaleidoscope_end:source_materials/ender_dragon:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - {type: kaleidoscope_end:source_loot, kind: mob_drops}
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:raw_ender_dragon_meat
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 2.0, max: 4.0}
+                  add: false
+          conditions:
+            - type: kaleidoscope_end:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:raw_ender_dragon_meat
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 3.0, max: 5.0}
+                  add: false
+                - {type: kaleidoscope_end:source_loot, operation: looting, min: 0.0, max: 1.0}
+        - rolls: 1.0
+          entries:
+            - {type: item, item: kaleidoscope_end:dragon_tooth}
+    targets: [minecraft:ender_dragon]
+  kaleidoscope_end:source_materials/enderman:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - {type: kaleidoscope_end:source_loot, kind: mob_drops}
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:optic_nerve
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 1.0, max: 3.0}
+                  add: false
+          conditions:
+            - type: kaleidoscope_end:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets: [minecraft:enderman]
+  kaleidoscope_end:source_materials/endermite:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - {type: kaleidoscope_end:source_loot, kind: mob_drops}
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:raw_endermite_meat
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 1.0, max: 2.0}
+                  add: false
+          conditions:
+            - type: kaleidoscope_end:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:raw_endermite_meat
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 1.0, max: 2.0}
+                  add: false
+                - {type: kaleidoscope_end:source_loot, operation: looting, min: 0.0, max: 1.0}
+    targets: [minecraft:endermite]
+  kaleidoscope_end:source_materials/shulker:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - {type: kaleidoscope_end:source_loot, kind: mob_drops}
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:shulker_shell_meat
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 1.0, max: 2.0}
+                  add: false
+          conditions:
+            - type: kaleidoscope_end:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_end:dragon_tooth_knife
+                - kaleidoscope_nether:primitive_machete
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_end:shulker_shell_meat
+              functions:
+                - type: set_count
+                  count: {type: uniform, min: 1.0, max: 3.0}
+                  add: false
+                - {type: kaleidoscope_end:source_loot, operation: looting, min: 0.0, max: 1.0}
+    targets: [minecraft:shulker]

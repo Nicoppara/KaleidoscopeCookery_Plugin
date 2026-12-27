@@ -1,0 +1,21 @@
+config_factory#tavern_icons_kaleidoscope_tavern:
+  instances:
+    - {effect: "ardent_heat"}
+    - {effect: "bloody_mary"}
+    - {effect: "grass_stealth"}
+    - {effect: "high_heels"}
+    - {effect: "long_reach"}
+    - {effect: "shriek_attack"}
+    - {effect: "slightly_tipsy"}
+    - {effect: "tomb_raider"}
+    - {effect: "upside_down"}
+    - {effect: "vision"}
+    - {effect: "xp_drain"}
+    - {effect: "zenith"}
+  blueprint:
+    images:
+      kaleidoscope_tavern:status/kaleidoscope_tavern/${effect}:
+        font: kaleidoscope_tavern:effects
+        file: kaleidoscope_tavern:mob_effect/${effect}.png
+        height: 12
+        ascent: 10

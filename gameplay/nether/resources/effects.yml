@@ -1,0 +1,40 @@
+# 本模块自定义效果管理，修改后重启服务器。enabled 为模块效果总开关。
+# 每项 enabled 单独开关。chance 为获得概率 (0~1)，与食物自身概率相乘。
+# 模组原行为不作额外概率判定。恢复时使用 enabled: true、chance: 1.0、level: 0，再按各项注释恢复强度。
+# level 为指定等级 (0 沿用原等级，1~256 强制等级)，只影响使用等级计算的能力。
+enabled: true
+effects:
+  # 绯红
+  kaleidoscope_nether:crimson:
+    # 伤害倍率上限。原版模组 I 级 1.5 倍，每升一级加 0.5 倍。设 129 可覆盖原版全部等级。
+    max-damage-multiplier: 1.35
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 怨魂
+  kaleidoscope_nether:ghost:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 迷之中毒
+  kaleidoscope_nether:mysterious_poison:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 星之祝福
+  kaleidoscope_nether:star_blessing:
+    # 受到的伤害减免比例。原版模组 0.8（减伤 80%）。
+    damage-reduction: 0.35
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 热带疾行
+  kaleidoscope_nether:tropical_strider:
+    enabled: true
+    chance: 1.0
+    level: 0
+  # 诡异
+  kaleidoscope_nether:warped:
+    enabled: true
+    chance: 1.0
+    level: 0

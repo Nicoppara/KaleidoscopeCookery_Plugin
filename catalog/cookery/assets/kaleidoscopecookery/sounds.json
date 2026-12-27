@@ -1,0 +1,15 @@
+{
+  "base_fart": {
+    "sounds": [
+      "kaleidoscopecookery:base/fart_0",
+      "kaleidoscopecookery:base/fart_1",
+      "kaleidoscopecookery:base/fart_2"
+    ]
+  },
+  "block.kitchen_shelf": {
+    "sounds": [
+      "kaleidoscopecookery:block/kitchen_shelf"
+    ],
+    "subtitle": "subtitles.kaleidoscope_cookery.block.kitchen_shelf"
+  }
+}

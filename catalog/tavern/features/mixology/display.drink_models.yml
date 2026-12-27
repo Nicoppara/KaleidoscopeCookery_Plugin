@@ -1,0 +1,1429 @@
+items:
+  show:kaleidoscope_tavern/drink/allium_garden/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/allium_garden
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>绒球葱花园 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/bloody_mary/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/bloody_mary
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>血腥玛丽 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/brandy/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/brandy/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>白兰地 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/brandy/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/brandy/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>白兰地 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/brandy/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/brandy/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>白兰地 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/brass_heart/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/brass_heart
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>黄铜心脏 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/carignan/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/carignan/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>佳丽私酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/carignan/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/carignan/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>佳丽私酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/carignan/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/carignan/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>佳丽私酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/champagne/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/champagne/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>香槟 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/champagne/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/champagne/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>香槟 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/champagne/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/champagne/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>香槟 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/champagne/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/champagne/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>香槟 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/depth_charge/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/depth_charge
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>深水炸弹 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/emerald/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/emerald
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>翡翠 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/empty_bottle/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/empty_bottle
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>空瓶子 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/empty_glassware/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/empty_glassware
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>空酒杯 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/glowflower_brew/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/glowflower_brew/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>萤花酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/glowflower_brew/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/glowflower_brew/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>萤花酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/glowflower_brew/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/glowflower_brew/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>萤花酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/glowflower_brew/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/glowflower_brew/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>萤花酿 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/godfather/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/godfather
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>教父 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/grasshopper/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/grasshopper
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>绿色蚱蜢 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/honey_wine/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/honey_wine/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>蜂蜜葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/honey_wine/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/honey_wine/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>蜂蜜葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/honey_wine/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/honey_wine/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>蜂蜜葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/honey_wine/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/honey_wine/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>蜂蜜葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/ice_wine/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/ice_wine/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>冰葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/ice_wine/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/ice_wine/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>冰葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/ice_wine/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/ice_wine/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>冰葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/ice_wine/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/ice_wine/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>冰葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/luminous_bride/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/luminous_bride/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>夜光新娘 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/luminous_bride/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/luminous_bride/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>夜光新娘 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/luminous_bride/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/luminous_bride/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>夜光新娘 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/luminous_bride/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/luminous_bride/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>夜光新娘 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/madame_shexiang/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/madame_shexiang/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>奢香夫人 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/madame_shexiang/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/madame_shexiang/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>奢香夫人 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/madame_shexiang/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/madame_shexiang/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>奢香夫人 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/madame_shexiang/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/madame_shexiang/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>奢香夫人 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/miners_star/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/miners_star/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>矿工之星 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/miners_star/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/miners_star/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>矿工之星 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/miners_star/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/miners_star/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>矿工之星 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/miners_star/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/miners_star/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>矿工之星 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/mojito/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/mojito
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>莫吉托 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/molotov/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/molotov
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>莫洛托夫鸡尾酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/mother_snow/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/mother_snow/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪婆婆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/mother_snow/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/mother_snow/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪婆婆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/mother_snow/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/mother_snow/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪婆婆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/mother_snow/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/mother_snow/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪婆婆 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/mystery_cocktail/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/mystery_cocktail
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>谜之鸡尾酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/nether_special/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/nether_special
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>下界特调 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/plum_wine/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/plum_wine/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>梅酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/plum_wine/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/plum_wine/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>梅酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/plum_wine/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/plum_wine/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>梅酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/plum_wine/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/plum_wine/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>梅酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/polaris_sweet_white/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/polaris_sweet_white/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>北极星甜白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/polaris_sweet_white/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/polaris_sweet_white/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>北极星甜白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/polaris_sweet_white/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/polaris_sweet_white/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>北极星甜白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/polaris_sweet_white/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/polaris_sweet_white/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>北极星甜白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/red_queen/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/red_queen/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>红皇后 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/red_queen/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/red_queen/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>红皇后 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/red_queen/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/red_queen/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>红皇后 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/red_queen/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/red_queen/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>红皇后 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/riesling_dry_white/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/riesling_dry_white/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雷司令干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/riesling_dry_white/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/riesling_dry_white/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雷司令干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/riesling_dry_white/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/riesling_dry_white/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雷司令干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/riesling_dry_white/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/riesling_dry_white/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雷司令干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/rum/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/rum/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/rum/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/rum/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/rum/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/rum/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/rum/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/rum/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>朗姆酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sakura_wine/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sakura_wine/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>樱花葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sakura_wine/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sakura_wine/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>樱花葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sakura_wine/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sakura_wine/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>樱花葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sakura_wine/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sakura_wine/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>樱花葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sauvignon_blanc_dry_white/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sauvignon_blanc_dry_white/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>长相思干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sauvignon_blanc_dry_white/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sauvignon_blanc_dry_white/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>长相思干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sauvignon_blanc_dry_white/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sauvignon_blanc_dry_white/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>长相思干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sauvignon_blanc_dry_white/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sauvignon_blanc_dry_white/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>长相思干白 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/screwdriver/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/screwdriver
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>螺丝起子 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sculk_special/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/sculk_special
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>幽匿特调 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sherry/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sherry/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪莉 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sherry/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sherry/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪莉 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sherry/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sherry/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪莉 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sherry/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sherry/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>雪莉 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/signature_cocktail/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/signature_cocktail
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 5592575
+    data:
+      item_name: <!i><white>特调鸡尾酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sunset_glow/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sunset_glow/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>落日余晖 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sunset_glow/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sunset_glow/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>落日余晖 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sunset_glow/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sunset_glow/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>落日余晖 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sweet_berry_wine/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sweet_berry_wine/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>甜浆果酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sweet_berry_wine/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sweet_berry_wine/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>甜浆果酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sweet_berry_wine/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sweet_berry_wine/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>甜浆果酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/sweet_berry_wine/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/sweet_berry_wine/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>甜浆果酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vinegar/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vinegar/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>醋 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vinegar/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vinegar/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>醋 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vinegar/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vinegar/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>醋 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vinegar/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vinegar/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>醋 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vodka/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vodka/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vodka/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vodka/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vodka/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vodka/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/vodka/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/vodka/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>伏特加 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/watermelon_juice/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/watermelon_juice/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>西瓜汁 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/watermelon_juice/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/watermelon_juice/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>西瓜汁 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/watermelon_juice/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/watermelon_juice/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>西瓜汁 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/watermelon_juice/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/watermelon_juice/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>西瓜汁 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/whiskey/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/whiskey/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>威士忌 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/whiskey/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/whiskey/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>威士忌 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/whiskey/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/whiskey/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>威士忌 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/whiskey/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/whiskey/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>威士忌 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/white_lady/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/mixology/white_lady
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>白色佳人 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/wine/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/wine/count1
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/wine/2:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/wine/count2
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/wine/3:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/wine/count3
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/wine/4:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/drink/wine/count4
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><white>葡萄酒 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/water_bottle/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/water_bottle
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/potion_bottle/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/potion_bottle
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/honey_bottle/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/honey_bottle
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/dragon_breath_bottle/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/dragon_breath_bottle
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  show:kaleidoscope_tavern/drink/xp_bottle/1:
+    client-bound-model: false
+    material: minecraft:paper
+    model:
+      type: model
+      model: kaleidoscope_tavern:block/brew/xp_bottle
+      tints:
+        - type: custom_model_data
+          index: 0
+          default: 16777215
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）

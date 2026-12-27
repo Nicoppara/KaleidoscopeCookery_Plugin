@@ -1,0 +1,7 @@
+Kaleidoscope Tavern mod
+https://github.com/KaleidoscopeMods/KaleidoscopeTavern/tree/c4ec1880bd44cf3139d3ba744ab30bb379cf1416
+Copyright (c) 2025, Kaleidoscope Official Production Team
+Code: BSD-3-Clause (LICENSE-CODE)
+Assets: CC BY-NC-SA 4.0 (LICENSE-ASSETS)
+
+The CraftEngine adaptation changes recipe formats and removes client mod loaders and predicates.

@@ -1,94 +1,78 @@
 <p align="center">
-  <img src=".github/assets/kaleidoscope-cookery-banner.svg" width="480" alt="Kaleidoscope Cookery Plugin, supporting Paper and Folia">
+  <img src=".github/assets/kaleidoscope-lib.png" width="480" alt="KaleidoscopeLib">
 </p>
 
-<h1 align="center">Kaleidoscope Cookery Plugin</h1>
+<h1 align="center">KaleidoscopeLib</h1>
 
-<p align="center">Chop, stir-fry, steam and serve Chinese dishes in your own Paper or Folia kitchen.</p>
+<p align="center">Build a kitchen, open a tavern and explore Kaleidoscope on Paper and Folia.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/CraftEngine-26.9--26.11-4C8BF5" alt="CraftEngine 26.9–26.11">
-  <img src="https://img.shields.io/badge/Paper-1.21--26.3-5865F2" alt="Paper Minecraft 1.21–26.3">
-  <img src="https://img.shields.io/badge/Folia-supported-8b5cf6" alt="Folia supported">
-  <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
+  <img src="https://img.shields.io/badge/Paper-1.21.2%E2%80%9326.4.1-5865F2" alt="Paper 1.21.2–26.4.1">
+  <img src="https://img.shields.io/badge/Folia-supported-8B5CF6" alt="Folia">
+  <img src="https://img.shields.io/badge/CraftEngine-26.9%E2%80%9326.12.1-3279B5" alt="CraftEngine 26.9–26.12.1">
+  <img src="https://img.shields.io/badge/Java-21%20%2F%2025-E78336" alt="Java 21 / 25">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/releases">Downloads &amp; updates</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#documentation">Documentation</a> ·
-  <a href="https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/issues">Issues</a><br>
+  <a href="../../releases">Releases</a> · <a href="#installation">Installation</a> · <a href="#commands">Commands</a> · <a href="#documentation">Documentation</a> · <a href="../../issues">Issues</a><br>
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 ## 🍳 About
 
-**KaleidoscopeCookeryPlugin** brings [Kaleidoscope Cookery](https://github.com/KaleidoscopeMods/KaleidoscopeCookery) to CraftEngine servers. Players can chop ingredients, stir-fry, simmer soups, steam, grind and plate dishes using a vanilla client and the server resource pack. No client mods are required.
+**KaleidoscopeLib** runs the Kaleidoscope gameplay modules on Paper and Folia. Start with Cookery and add the modules your server needs. Players can grind grain, stir-fry dishes, grill skewers and mix cocktails using a vanilla client with the server resource pack.
 
-CraftEngine supplies the custom items, blocks and resource pack; this plugin handles cookware interactions, processing, recipe menus and advancement integration. Kaleidoscope Cookery Plugin and [Farmer's Delight](https://github.com/Nodemc-developing/Farmersdelight-Plugin-Pro) are installed separately and can be used with your server's content packs.
+CraftEngine supplies custom items, blocks, furniture and resource packs. Lib loads the modules, schedules work on the correct server region and provides shared recipe menus, inventory handling and protection checks. The optional [client mod](client/effect-hud/ports/README.md) adds effect indicators and rendering improvements.
 
-## 📊 Usage statistics
+## 🧩 Modules
 
-<p align="center">
-  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeCookeryPlugin/32444">
-    <img src="https://bstats.org/signatures/bukkit/KaleidoscopeCookeryPlugin.svg" width="800" alt="bStats server and player statistics for Kaleidoscope Cookery Plugin">
-  </a>
-</p>
+| Module | Gameplay | Requires |
+| --- | --- | --- |
+| [Cookery](gameplay/cookery/README.md) · `cookery` | Chopping boards, woks, stockpots, steamers and millstones | — |
+| [Tavern](gameplay/tavern/README.md) · `tavern` | Grapevines, pressing tubs, barrel aging and cocktail shakers | `cookery` |
+| [Grilling](gameplay/grilling/README.md) · `grilling` | Skewers, grills, cooking oil and seasonings | `cookery` |
+| [Chinese Food](gameplay/chinesefood/README.md) · `chinesefood` | Regional dishes, ingredients and recipes | `cookery` |
+| [World Liquor](gameplay/worldliquor/README.md) · `worldliquor` | Specialty spirits, freezers and drink effects | `cookery` + `tavern` |
+| [Nether](gameplay/nether/README.md) · `nether` | Nether crops, ingredients and food effects | `cookery` |
+| [End](gameplay/end/README.md) · `end` | End ingredients, archaeology and endermite breeding | `cookery` |
 
-Reports from servers with bStats enabled. Data updates every 30 minutes; image caches may delay changes. Click the chart for the full dashboard.
+## 📦 Requirements
 
-## ✨ Features
-
-| Feature | Included |
+| Component | Gameplay modules |
 | --- | --- |
-| 🍳 Chinese cooking | Woks, stockpots, steamers, shawarma spits, millstones, chopping boards and teapots |
-| 🥕 Flexible recipes | Exact recipes, ingredient groups, equivalent ingredients, seasonings, ingredient ratios and dish quality |
-| ⏱️ Per-recipe processing | Cooking time, stir-fry count, chopping stages and grinding rotations; edits apply to the next batch |
-| 📖 Recipe browser | Cookware categories and pagination; results keep their original CE item Lore, with quality advice on a separate hover icon |
-| 🛠️ In-game editor | Edit recipes and processing settings, restore inherited values and save changes to the original recipe files |
-| 🌾 Farming & dining | Rice and other crops, scarecrows, placeable dishes, tables, chairs, cookware racks and trash cans, provided by the installed content pack |
-| 🏆 Kitchen advancements | Optional UltimateAdvancementAPI integration, including cooking, noodle stretching, throwing buns to wolves and fish–rice farming |
-| 🛡️ Land protection | Bundled AntiGriefLib integration with compatible land and protection plugins |
-| 🌐 Localization & extensions | Multilingual console messages, PlaceholderAPI variables, gameplay events and recipe-menu APIs |
+| Paper or Folia | Minecraft 1.21.2–26.4.1 |
+| Java | 21 for 1.21.x, 25 for 26.x |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | 26.9–26.12.1 with matching content packs |
+| Optional integrations | WorldGuard, PlaceholderAPI and UltimateAdvancementAPI |
 
-### Cookware
-
-| Cookware | Processing | Recipe setting |
-| --- | --- | --- |
-| Wok | Add oil and ingredients, stir-fry, then serve | `stir_fry_count` — stir-fry count |
-| Stockpot | Add a soup base and ingredients, close the lid and simmer | `cooking_time` — simmering time |
-| Steamer | Steam ingredients in separate slots; baskets can stack | `cooking_time` — timed per ingredient |
-| Shawarma spit | Redstone-controlled rotation with multiple cooking layers | `cooking_time` — timed per slot |
-| Teapot | Add liquid and tea ingredients, brew, then pour into cups | `time`, with `cooking_time` as an alias |
-| Chopping board | Cut ingredients with a kitchen knife | `stage` — required cuts |
-| Millstone | Grind by hand or with an animal | `rotations` — required rotations |
-
-Stoves control heat, enamel basins store oil and cookware racks hold kitchen tools. YAML durations use integer ticks; the editor displays and accepts seconds. See [processing time and work counts (Chinese)](docs/CONFIGURATION.zh-CN.md#processing).
-
-## 🧩 Requirements
-
-| Component | Version or requirement | Purpose |
-| --- | --- | --- |
-| Paper or Folia | A corresponding build for Minecraft **1.21–26.3** | Server runtime; Folia requires an available build for your Minecraft version |
-| Java | **Java 21 for 1.21.x; Java 25 for 26.x** | Server runtime |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **26.9–26.11**, using a build that supports your Minecraft version | Required for items, blocks, recipes and resource packs |
-| Complete Kaleidoscope content pack | Matching the plugin version | Required for gameplay configuration, models, textures and sounds |
-| [UltimateAdvancementAPI](https://github.com/Nodemc-developing/UltimateAdvancementAPI) | Optional, compatible **2.8.1 Pro** build | Kitchen advancements |
-| [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) | Optional | Plugin status and recipe statistics; the expansion registers automatically |
-
-These versions describe the server adaptation range. Not every Minecraft patch or third-party plugin combination has received a full compatibility check. See the [development guide (Chinese)](docs/DEVELOPMENT.zh-CN.md#build) for the CE compilation baseline and version adapters.
+Choose a CraftEngine release that supports your Minecraft version. The ranges above are compatibility targets. Test your exact server build and plugin combination before upgrading a live world.
 
 <a id="installation"></a>
 
 ## 🚀 Installation
 
-1. Prepare a supported Paper or Folia server, the matching Java version and CraftEngine. Put the plugin JAR in `plugins/`.
-2. Manually install a **matching, complete Kaleidoscope content pack** in `plugins/CraftEngine/resources/`. Its root `pack.yml` must declare `namespace: kaleidoscopecookery`.
-3. For advancements and the newer menu hints, merge the supplementary files from [`Kaleidoscope/kaleidoscopecookery/`](Kaleidoscope/kaleidoscopecookery/) into that complete pack. This repository directory contains only pack metadata, advancement text and the quality-hint icon; it does not replace a complete pack.
-4. Install any optional dependencies you need, start the server and check that CraftEngine loads the content.
-5. Generate and distribute the client resource pack through CraftEngine. Players can accept it and browse recipes with `/kcrecipe`.
+1. Stop the server. Back up worlds, player data, plugins and content packs. When migrating, remove the standalone Cookery plugin JAR and keep its data folder.
+2. Install CraftEngine and put **KaleidoscopeLib.jar** in `plugins/`. Place Cookery and the other module JARs in `plugins/KaleidoscopeLib/modules/`.
+3. From the matching CE distribution, copy the required folders under `plugins/CraftEngine/resources/` into that same path on the server. Move previous versions of those packs outside the resources directory first. Merge local edits from your backup.
+4. Start the server. Check `/kaleidoscope status` and `/kaleidoscope modules`, then generate and distribute the resource pack through CraftEngine.
+5. Join the server, accept the resource pack and run `/kcrecipe`. Grant the browse permission below to players who need it.
 
-Plugin settings are in `plugins/KaleidoscopeCookeryPlugin/config.yml`; cookware, ingredients and recipes belong to CraftEngine content packs. The plugin does not automatically extract complete Kaleidoscope or Farmer's Delight packs. Back up your configuration, worlds and player data before updating. Restart after replacing the JAR. Reload content configuration with `/ce reload all`; model, texture and font changes also require an updated client resource pack.
+For a kitchen and tavern, the installed layout looks like this:
+
+```text
+plugins/
+├── KaleidoscopeLib.jar
+├── KaleidoscopeLib/
+│   └── modules/
+│       ├── KaleidoscopeCookeryModule-<version>.jar
+│       ├── KaleidoscopeTavernModule-<version>.jar
+│       ├── cookery/
+│       └── tavern/
+└── CraftEngine/
+    └── resources/
+        ├── kaleidoscopecookery/
+        └── kaleidoscope_tavern/
+```
 
 <a id="commands"></a>
 
@@ -96,34 +80,58 @@ Plugin settings are in `plugins/KaleidoscopeCookeryPlugin/config.yml`; cookware,
 
 | Command | Action | Permission |
 | --- | --- | --- |
-| `/kcrecipe` | Browse recipes | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit` | Edit recipes and processing settings | `kaleidoscopecookery.recipe.edit` |
-| `/kcfood`, `/kcfood edit` | Aliases for the commands above | Same as the corresponding command |
-| `/ce reload all` | Reload CraftEngine content and Kaleidoscope settings | Corresponding CraftEngine administration permission |
+| `/kaleidoscope modules` | List active modules and versions | `kaleidoscope.admin` |
+| `/kaleidoscope status` | Check server and CraftEngine adapters | `kaleidoscope.admin` |
+| `/kaleidoscope reload [ID\|all]` | Reload one module or all module settings | `kaleidoscope.admin` |
+| `/kaleidoscope load <file.jar>` | Load a new module after its dependencies | `kaleidoscope.admin` |
+| `/kcrecipe` | Browse kitchen recipes | `kaleidoscopecookery.recipe.browse` |
+| `/kcrecipe edit` | Edit kitchen recipes | `kaleidoscopecookery.recipe.edit` |
+| `/kt reload` | Reload Tavern settings and effects | `kaleidoscope_tavern.admin` |
 
-Recipe browsing and editing both default to OP. To let regular players browse, grant only the browse permission. The land-protection bypass permission is `kaleidoscopecookery.antigrief.bypass`.
+Use `/kg recipes` for grilling and `/kt recipes` for cocktails. Kitchen browsing and editing default to operators. Grant players just the browse permission to keep editing restricted.
+
+### What to reload
+
+- **Settings** — Edit `plugins/KaleidoscopeLib/modules/<id>/config.yml` or `effects.yml` where provided. Run `/kaleidoscope reload <id>`. Tavern's [default configuration](gameplay/tavern/resources/config.yml) includes potion mixing limits and armor visibility during grass stealth.
+- **Recipes and assets** — Run `/ce reload all` after editing CE data. Rebuild and redistribute the resource pack after model, texture or font changes.
+- **JAR updates** — Restart the server. The host keeps a loaded copy for the current session.
+
+## 📊 Usage statistics
+
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeCookeryPlugin/32444">
+    <img src="https://bstats.org/signatures/bukkit/KaleidoscopeCookeryPlugin.svg" width="800" alt="bStats server and player counts for project 32444">
+  </a>
+</p>
+
+Lib reports anonymous usage through [bStats project 32444](https://bstats.org/plugin/bukkit/KaleidoscopeCookeryPlugin/32444). The dashboard retains the original Cookery plugin name. To opt out, set `enabled: false` in `plugins/bStats/config.yml` and restart.
 
 <a id="documentation"></a>
 
 ## 📚 Documentation
 
-The detailed guides below are currently in Chinese.
+Detailed guides are available in Chinese.
 
-| Guide | Contents |
-| --- | --- |
-| [Configuration & recipes](docs/CONFIGURATION.zh-CN.md) | Content layout, templates, factories, tags, cookware behaviors and recipe formats |
-| [Processing time & work counts](docs/CONFIGURATION.zh-CN.md#processing) | Cookware fields, defaults, inheritance and when edits take effect |
-| [Ingredient groups & seasonings](docs/CONFIGURATION.zh-CN.md#food-groups) | Equivalent ingredients, seasonings and their switches |
-| [Kitchen advancements](docs/ADVANCEMENTS.zh-CN.md) | Available advancements, conditions, setup and settings |
-| [Development & API](docs/DEVELOPMENT.zh-CN.md) | Building, events, registries and recipe-menu extensions |
-| [Menu appearance](docs/DEVELOPMENT.zh-CN.md#recipe-menu) · [PlaceholderAPI](docs/CONFIGURATION.zh-CN.md#placeholders) | Menu settings, custom interfaces and available variables |
+- [Installation and upgrades](docs/INSTALL_BUNDLE.md)
+- [Migrating standalone plugins](docs/MODULE_MIGRATION.md)
+- [Build, content packs and WorldGuard](docs/DEVELOPMENT.zh-CN.md)
+- [Module API and examples](docs/MODULES.md)
+- [CraftEngine compatibility](docs/CRAFTENGINE.md)
+- [Server verification checklist](docs/VALIDATION.md)
+- [Source layout](docs/ARCHITECTURE.md)
 
 ## 🙏 Credits & licenses
 
-The standalone source file explicitly listed in [LICENSE-OWN-CODE.txt](LICENSE-OWN-CODE.txt) is marked `LicenseRef-ARR` (All Rights Reserved). This limited notice does not relicense the plugin as a whole; all other content retains its existing terms.
+Thanks to the **Kaleidoscope Official Production Team** for creating [Cookery](https://github.com/KaleidoscopeMods/KaleidoscopeCookery) and [Tavern](https://github.com/KaleidoscopeMods/KaleidoscopeTavern). We also thank the creators and Fabric port maintainers of the following expansions.
 
-Thanks to the **Kaleidoscope Official Production Team** for the [original mod](https://github.com/KaleidoscopeMods/KaleidoscopeCookery), its gameplay, artwork and game text, and to projects including [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) and [AntiGriefLib](https://github.com/Xiao-MoMi/AntiGriefLib).
+| Expansion | Credits |
+| --- | --- |
+| [Grilling](https://github.com/breezeth-CN/KaleidoscopeGrilling) | [breezeth](https://github.com/breezeth-CN) |
+| [Chinese Food](https://github.com/Dobelring/KaleidoscopeChineseFood-Refabricated) | Original mod by ChenjdyUltra, BmtUltra, bf_meow and witzig梦行粥. Fabric port by Dobelring |
+| [World Liquor](https://github.com/Dobelring/KaleidoscopeWorldLiquor-Refabricated) | Original mod by BmtUltra, ChenjdyUltra and bf_meow. Fabric port by Dobelring |
+| [Nether](https://github.com/NightEpiphany/KaleidoscopeNether-Refabricated) | Fabric edition credits BmtUltra and NightEpiphany |
+| [End](https://github.com/NightEpiphany/KaleidoscopeEnd-Refabricated) | Fabric edition credits BmtUltra and NightEpiphany |
 
-Upstream code uses [BSD-3-Clause](src/main/resources/licenses/KaleidoscopeCookery-LICENSE-CODE.txt). Upstream artwork and game text use [CC BY-NC-SA 4.0](src/main/resources/licenses/KaleidoscopeCookery-LICENSE-ASSETS.txt), retaining their attribution and license terms. See the [source notice](src/main/resources/licenses/KaleidoscopeCookery-NOTICE.txt) for the ported material.
+See [NOTICE](NOTICE.md) and the license files shipped with each [module](gameplay) and [content pack](catalog).
 
-The kitchen logo comes from the [original mod's MC百科 page](https://www.mcmod.cn/class/20850.html). The Paper and Folia icons come from the [PaperMC website](https://github.com/PaperMC/website/tree/ff5fe868b2ceec6456eaa42368e46afa72a28381/src/assets/brand) and identify compatible server platforms.
+The original Cookery [code](gameplay/cookery/resources/licenses/KaleidoscopeCookery-LICENSE-CODE.txt) uses BSD-3-Clause. Its [artwork and game text](gameplay/cookery/resources/licenses/KaleidoscopeCookery-LICENSE-ASSETS.txt) use CC BY-NC-SA 4.0. See the [Cookery source notice](gameplay/cookery/resources/licenses/KaleidoscopeCookery-NOTICE.txt) for details.

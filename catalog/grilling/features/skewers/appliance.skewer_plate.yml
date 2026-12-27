@@ -1,0 +1,56 @@
+blocks:
+  kaleidoscope_grilling:skewer_plate:
+    settings:
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
+      hardness: 0.5
+      resistance: 0.5
+      push_reaction: immoveable
+      item: kaleidoscope_grilling:skewer_plate
+    behavior:
+      type: kaleidoscope_grilling:skewer_plate
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+      appearances:
+        south:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: kaleidoscope_grilling:skewer_plate_base
+            yaw: 0
+        west:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: kaleidoscope_grilling:skewer_plate_base
+            yaw: 90
+        north:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: kaleidoscope_grilling:skewer_plate_base
+            yaw: 180
+        east:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: kaleidoscope_grilling:skewer_plate_base
+            yaw: 270
+      variants:
+        facing=south:
+          appearance: south
+        facing=west:
+          appearance: west
+        facing=north:
+          appearance: north
+        facing=east:
+          appearance: east
+    loot:
+      pools: []

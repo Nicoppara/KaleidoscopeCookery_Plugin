@@ -1,0 +1,2 @@
+dependencies { compileOnly project(':KaleidoscopeLib-Bukkit:api') }
+jar { archiveBaseName = 'kaleidoscope-example-damage' }

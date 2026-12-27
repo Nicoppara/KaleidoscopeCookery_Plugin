@@ -1,0 +1,1057 @@
+{
+  "rules": [
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/allium_sandwich_board_from_allium",
+      "recipe": "kaleidoscope_tavern:allium_sandwich_board_from_allium",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/azure_bluet_sandwich_board_from_azure_bluet",
+      "recipe": "kaleidoscope_tavern:azure_bluet_sandwich_board_from_azure_bluet",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/azure_bluet_sandwich_board_from_lily_of_the_valley",
+      "recipe": "kaleidoscope_tavern:azure_bluet_sandwich_board_from_lily_of_the_valley",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/azure_bluet_sandwich_board_from_oxeye_daisy",
+      "recipe": "kaleidoscope_tavern:azure_bluet_sandwich_board_from_oxeye_daisy",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/bar_cabinet",
+      "recipe": "kaleidoscope_tavern:bar_cabinet",
+      "criterion": "has_grapevine",
+      "source_selector": "kaleidoscope_tavern:grapevine",
+      "inputs": [
+        "kaleidoscope_tavern:grapevine"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/bar_counter",
+      "recipe": "kaleidoscope_tavern:bar_counter",
+      "criterion": "has_nugget",
+      "source_selector": "#c:nuggets/gold",
+      "inputs": [
+        "minecraft:gold_nugget"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/barrel",
+      "recipe": "kaleidoscope_tavern:barrel",
+      "criterion": "has_barrel",
+      "source_selector": "minecraft:barrel",
+      "inputs": [
+        "minecraft:barrel"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/base_sandwich_board",
+      "recipe": "kaleidoscope_tavern:base_sandwich_board",
+      "criterion": "has_ink_sac",
+      "source_selector": "minecraft:ink_sac",
+      "inputs": [
+        "minecraft:ink_sac"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/bell_pendant_lamp",
+      "recipe": "kaleidoscope_tavern:bell_pendant_lamp",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/black_bar_stool",
+      "recipe": "kaleidoscope_tavern:black_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:black_wool",
+      "inputs": [
+        "minecraft:black_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/black_sofa",
+      "recipe": "kaleidoscope_tavern:black_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:black_wool",
+      "inputs": [
+        "minecraft:black_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/blue_bar_stool",
+      "recipe": "kaleidoscope_tavern:blue_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:blue_wool",
+      "inputs": [
+        "minecraft:blue_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/blue_pendant_lamp",
+      "recipe": "kaleidoscope_tavern:blue_pendant_lamp",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/blue_sofa",
+      "recipe": "kaleidoscope_tavern:blue_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:blue_wool",
+      "inputs": [
+        "minecraft:blue_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/brown_bar_stool",
+      "recipe": "kaleidoscope_tavern:brown_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:brown_wool",
+      "inputs": [
+        "minecraft:brown_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/brown_sofa",
+      "recipe": "kaleidoscope_tavern:brown_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:brown_wool",
+      "inputs": [
+        "minecraft:brown_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/butterfly_incense",
+      "recipe": "kaleidoscope_tavern:butterfly_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/catnip_incense",
+      "recipe": "kaleidoscope_tavern:catnip_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/cellar_cabinet",
+      "recipe": "kaleidoscope_tavern:cellar_cabinet",
+      "criterion": "has_grapevine",
+      "source_selector": "kaleidoscope_tavern:grapevine",
+      "inputs": [
+        "kaleidoscope_tavern:grapevine"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/chalkboard",
+      "recipe": "kaleidoscope_tavern:chalkboard",
+      "criterion": "has_ink_sac",
+      "source_selector": "minecraft:ink_sac",
+      "inputs": [
+        "minecraft:ink_sac"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/circular_rack",
+      "recipe": "kaleidoscope_tavern:circular_rack",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:end_rod",
+      "inputs": [
+        "minecraft:end_rod"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/cornflower_sandwich_board_from_cornflower",
+      "recipe": "kaleidoscope_tavern:cornflower_sandwich_board_from_cornflower",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/cr019_painting",
+      "recipe": "kaleidoscope_tavern:cr019_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/cyan_bar_stool",
+      "recipe": "kaleidoscope_tavern:cyan_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:cyan_wool",
+      "inputs": [
+        "minecraft:cyan_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/cyan_sofa",
+      "recipe": "kaleidoscope_tavern:cyan_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:cyan_wool",
+      "inputs": [
+        "minecraft:cyan_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/david_painting",
+      "recipe": "kaleidoscope_tavern:david_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/empty_bottle",
+      "recipe": "kaleidoscope_tavern:empty_bottle",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/empty_glassware",
+      "recipe": "kaleidoscope_tavern:empty_glassware",
+      "criterion": "has_glass_pane",
+      "source_selector": "#c:glass_panes",
+      "inputs": [
+        "minecraft:black_stained_glass_pane",
+        "minecraft:blue_stained_glass_pane",
+        "minecraft:brown_stained_glass_pane",
+        "minecraft:cyan_stained_glass_pane",
+        "minecraft:glass_pane",
+        "minecraft:gray_stained_glass_pane",
+        "minecraft:green_stained_glass_pane",
+        "minecraft:light_blue_stained_glass_pane",
+        "minecraft:light_gray_stained_glass_pane",
+        "minecraft:lime_stained_glass_pane",
+        "minecraft:magenta_stained_glass_pane",
+        "minecraft:orange_stained_glass_pane",
+        "minecraft:pink_stained_glass_pane",
+        "minecraft:purple_stained_glass_pane",
+        "minecraft:red_stained_glass_pane",
+        "minecraft:white_stained_glass_pane",
+        "minecraft:yellow_stained_glass_pane"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/father_painting",
+      "recipe": "kaleidoscope_tavern:father_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/firefly_incense",
+      "recipe": "kaleidoscope_tavern:firefly_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/ginkgo_incense",
+      "recipe": "kaleidoscope_tavern:ginkgo_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/girl_with_pearl_earring_painting",
+      "recipe": "kaleidoscope_tavern:girl_with_pearl_earring_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/glass_bar_cabinet",
+      "recipe": "kaleidoscope_tavern:glass_bar_cabinet",
+      "criterion": "has_grapevine",
+      "source_selector": "kaleidoscope_tavern:grapevine",
+      "inputs": [
+        "kaleidoscope_tavern:grapevine"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/glassware_holder",
+      "recipe": "kaleidoscope_tavern:glassware_holder",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/grass_sandwich_board_from_short_grass",
+      "recipe": "kaleidoscope_tavern:grass_sandwich_board_from_grass",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/gray_bar_stool",
+      "recipe": "kaleidoscope_tavern:gray_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:gray_wool",
+      "inputs": [
+        "minecraft:gray_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/gray_sofa",
+      "recipe": "kaleidoscope_tavern:gray_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:gray_wool",
+      "inputs": [
+        "minecraft:gray_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/great_wave_painting",
+      "recipe": "kaleidoscope_tavern:great_wave_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/green_bar_stool",
+      "recipe": "kaleidoscope_tavern:green_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:green_wool",
+      "inputs": [
+        "minecraft:green_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/green_sofa",
+      "recipe": "kaleidoscope_tavern:green_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:green_wool",
+      "inputs": [
+        "minecraft:green_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/holder",
+      "recipe": "kaleidoscope_tavern:holder",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/light_blue_bar_stool",
+      "recipe": "kaleidoscope_tavern:light_blue_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:light_blue_wool",
+      "inputs": [
+        "minecraft:light_blue_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/light_blue_sofa",
+      "recipe": "kaleidoscope_tavern:light_blue_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:light_blue_wool",
+      "inputs": [
+        "minecraft:light_blue_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/light_gray_bar_stool",
+      "recipe": "kaleidoscope_tavern:light_gray_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:light_gray_wool",
+      "inputs": [
+        "minecraft:light_gray_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/light_gray_sofa",
+      "recipe": "kaleidoscope_tavern:light_gray_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:light_gray_wool",
+      "inputs": [
+        "minecraft:light_gray_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/lime_bar_stool",
+      "recipe": "kaleidoscope_tavern:lime_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:lime_wool",
+      "inputs": [
+        "minecraft:lime_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/lime_sofa",
+      "recipe": "kaleidoscope_tavern:lime_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:lime_wool",
+      "inputs": [
+        "minecraft:lime_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/magenta_bar_stool",
+      "recipe": "kaleidoscope_tavern:magenta_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:magenta_wool",
+      "inputs": [
+        "minecraft:magenta_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/magenta_sofa",
+      "recipe": "kaleidoscope_tavern:magenta_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:magenta_wool",
+      "inputs": [
+        "minecraft:magenta_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/master_marisa_painting",
+      "recipe": "kaleidoscope_tavern:master_marisa_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/mona_lisa_painting",
+      "recipe": "kaleidoscope_tavern:mona_lisa_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/mondrian_painting",
+      "recipe": "kaleidoscope_tavern:mondrian_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/orange_bar_stool",
+      "recipe": "kaleidoscope_tavern:orange_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:orange_wool",
+      "inputs": [
+        "minecraft:orange_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/orange_sofa",
+      "recipe": "kaleidoscope_tavern:orange_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:orange_wool",
+      "inputs": [
+        "minecraft:orange_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/orchid_sandwich_board_from_blue_orchid",
+      "recipe": "kaleidoscope_tavern:orchid_sandwich_board_from_blue_orchid",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/peony_sandwich_board_from_lilac",
+      "recipe": "kaleidoscope_tavern:peony_sandwich_board_from_lilac",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/peony_sandwich_board_from_peony",
+      "recipe": "kaleidoscope_tavern:peony_sandwich_board_from_peony",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/pine_incense",
+      "recipe": "kaleidoscope_tavern:pine_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/pink_bar_stool",
+      "recipe": "kaleidoscope_tavern:pink_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:pink_wool",
+      "inputs": [
+        "minecraft:pink_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/pink_petals_sandwich_board_from_pink_petals",
+      "recipe": "kaleidoscope_tavern:pink_petals_sandwich_board_from_pink_petals",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/pink_sofa",
+      "recipe": "kaleidoscope_tavern:pink_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:pink_wool",
+      "inputs": [
+        "minecraft:pink_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/pitcher_plant_sandwich_board_from_pitcher_plant",
+      "recipe": "kaleidoscope_tavern:pitcher_plant_sandwich_board_from_pitcher_plant",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/poppy_sandwich_board_from_poppy",
+      "recipe": "kaleidoscope_tavern:poppy_sandwich_board_from_poppy",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/poppy_sandwich_board_from_rose_bush",
+      "recipe": "kaleidoscope_tavern:poppy_sandwich_board_from_rose_bush",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/pressing_tub",
+      "recipe": "kaleidoscope_tavern:pressing_tub",
+      "criterion": "has_barrel",
+      "source_selector": "minecraft:barrel",
+      "inputs": [
+        "minecraft:barrel"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/purple_bar_stool",
+      "recipe": "kaleidoscope_tavern:purple_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:purple_wool",
+      "inputs": [
+        "minecraft:purple_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/purple_sofa",
+      "recipe": "kaleidoscope_tavern:purple_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:purple_wool",
+      "inputs": [
+        "minecraft:purple_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/red_bar_stool",
+      "recipe": "kaleidoscope_tavern:red_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:red_wool",
+      "inputs": [
+        "minecraft:red_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/red_sofa",
+      "recipe": "kaleidoscope_tavern:red_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:red_wool",
+      "inputs": [
+        "minecraft:red_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/sakura_incense",
+      "recipe": "kaleidoscope_tavern:sakura_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/shaker",
+      "recipe": "kaleidoscope_tavern:shaker",
+      "criterion": "has_bucket",
+      "source_selector": "minecraft:bucket",
+      "inputs": [
+        "minecraft:bucket"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/snow_incense",
+      "recipe": "kaleidoscope_tavern:snow_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/son_of_man_painting",
+      "recipe": "kaleidoscope_tavern:son_of_man_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/spore_incense",
+      "recipe": "kaleidoscope_tavern:spore_incense",
+      "criterion": "has_glass_bottle",
+      "source_selector": "minecraft:glass_bottle",
+      "inputs": [
+        "minecraft:glass_bottle"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/starry_night_painting",
+      "recipe": "kaleidoscope_tavern:starry_night_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/stepladder",
+      "recipe": "kaleidoscope_tavern:stepladder",
+      "criterion": "has_ladder",
+      "source_selector": "minecraft:ladder",
+      "inputs": [
+        "minecraft:ladder"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_black",
+      "recipe": "kaleidoscope_tavern:string_lights_black",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:black_dye",
+      "inputs": [
+        "minecraft:black_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_blue",
+      "recipe": "kaleidoscope_tavern:string_lights_blue",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:blue_dye",
+      "inputs": [
+        "minecraft:blue_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_brown",
+      "recipe": "kaleidoscope_tavern:string_lights_brown",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:brown_dye",
+      "inputs": [
+        "minecraft:brown_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_colorless",
+      "recipe": "kaleidoscope_tavern:string_lights_colorless",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_cyan",
+      "recipe": "kaleidoscope_tavern:string_lights_cyan",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:cyan_dye",
+      "inputs": [
+        "minecraft:cyan_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_gray",
+      "recipe": "kaleidoscope_tavern:string_lights_gray",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:gray_dye",
+      "inputs": [
+        "minecraft:gray_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_green",
+      "recipe": "kaleidoscope_tavern:string_lights_green",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:green_dye",
+      "inputs": [
+        "minecraft:green_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_light_blue",
+      "recipe": "kaleidoscope_tavern:string_lights_light_blue",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:light_blue_dye",
+      "inputs": [
+        "minecraft:light_blue_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_light_gray",
+      "recipe": "kaleidoscope_tavern:string_lights_light_gray",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:light_gray_dye",
+      "inputs": [
+        "minecraft:light_gray_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_lime",
+      "recipe": "kaleidoscope_tavern:string_lights_lime",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:lime_dye",
+      "inputs": [
+        "minecraft:lime_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_magenta",
+      "recipe": "kaleidoscope_tavern:string_lights_magenta",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:magenta_dye",
+      "inputs": [
+        "minecraft:magenta_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_orange",
+      "recipe": "kaleidoscope_tavern:string_lights_orange",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:orange_dye",
+      "inputs": [
+        "minecraft:orange_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_pink",
+      "recipe": "kaleidoscope_tavern:string_lights_pink",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:pink_dye",
+      "inputs": [
+        "minecraft:pink_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_purple",
+      "recipe": "kaleidoscope_tavern:string_lights_purple",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:purple_dye",
+      "inputs": [
+        "minecraft:purple_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_red",
+      "recipe": "kaleidoscope_tavern:string_lights_red",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:red_dye",
+      "inputs": [
+        "minecraft:red_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_white",
+      "recipe": "kaleidoscope_tavern:string_lights_white",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:white_dye",
+      "inputs": [
+        "minecraft:white_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/string_lights_yellow",
+      "recipe": "kaleidoscope_tavern:string_lights_yellow",
+      "criterion": "has_dye",
+      "source_selector": "minecraft:yellow_dye",
+      "inputs": [
+        "minecraft:yellow_dye"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/sunflower_sandwich_board_from_dandelion",
+      "recipe": "kaleidoscope_tavern:sunflower_sandwich_board_from_dandelion",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/sunflower_sandwich_board_from_sunflower",
+      "recipe": "kaleidoscope_tavern:sunflower_sandwich_board_from_sunflower",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/table",
+      "recipe": "kaleidoscope_tavern:table",
+      "criterion": "has_fence",
+      "source_selector": "#minecraft:fences",
+      "inputs": [
+        "minecraft:acacia_fence",
+        "minecraft:bamboo_fence",
+        "minecraft:birch_fence",
+        "minecraft:cherry_fence",
+        "minecraft:crimson_fence",
+        "minecraft:dark_oak_fence",
+        "minecraft:jungle_fence",
+        "minecraft:mangrove_fence",
+        "minecraft:nether_brick_fence",
+        "minecraft:oak_fence",
+        "minecraft:spruce_fence",
+        "minecraft:warped_fence"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tap",
+      "recipe": "kaleidoscope_tavern:tap",
+      "criterion": "has_lever",
+      "source_selector": "minecraft:lever",
+      "inputs": [
+        "minecraft:lever"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tartaric_acid_painting",
+      "recipe": "kaleidoscope_tavern:tartaric_acid_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tilted_rack",
+      "recipe": "kaleidoscope_tavern:tilted_rack",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/torchflower_sandwich_board_from_torchflower",
+      "recipe": "kaleidoscope_tavern:torchflower_sandwich_board_from_torchflower",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/trellis",
+      "recipe": "kaleidoscope_tavern:trellis",
+      "criterion": "has_grapevine",
+      "source_selector": "kaleidoscope_tavern:grapevine",
+      "inputs": [
+        "kaleidoscope_tavern:grapevine"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tulip_sandwich_board_from_orange_tulip",
+      "recipe": "kaleidoscope_tavern:tulip_sandwich_board_from_orange_tulip",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tulip_sandwich_board_from_pink_tulip",
+      "recipe": "kaleidoscope_tavern:tulip_sandwich_board_from_pink_tulip",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tulip_sandwich_board_from_red_tulip",
+      "recipe": "kaleidoscope_tavern:tulip_sandwich_board_from_red_tulip",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/tulip_sandwich_board_from_white_tulip",
+      "recipe": "kaleidoscope_tavern:tulip_sandwich_board_from_white_tulip",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/unknown_painting",
+      "recipe": "kaleidoscope_tavern:unknown_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/van_gogh_self_portrait_painting",
+      "recipe": "kaleidoscope_tavern:van_gogh_self_portrait_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/white_bar_stool",
+      "recipe": "kaleidoscope_tavern:white_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:white_wool",
+      "inputs": [
+        "minecraft:white_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/white_sofa",
+      "recipe": "kaleidoscope_tavern:white_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:white_wool",
+      "inputs": [
+        "minecraft:white_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/wither_rose_sandwich_board_from_wither_rose",
+      "recipe": "kaleidoscope_tavern:wither_rose_sandwich_board_from_wither_rose",
+      "criterion": "has_base_sandwich_board",
+      "source_selector": "kaleidoscope_tavern:base_sandwich_board",
+      "inputs": [
+        "kaleidoscope_tavern:base_sandwich_board"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/yellow_bar_stool",
+      "recipe": "kaleidoscope_tavern:yellow_bar_stool",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:yellow_wool",
+      "inputs": [
+        "minecraft:yellow_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/yellow_pendant_lamp",
+      "recipe": "kaleidoscope_tavern:yellow_pendant_lamp",
+      "criterion": "has_chain",
+      "source_selector": "minecraft:chain",
+      "inputs": [
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/yellow_sofa",
+      "recipe": "kaleidoscope_tavern:yellow_sofa",
+      "criterion": "has_wool",
+      "source_selector": "minecraft:yellow_wool",
+      "inputs": [
+        "minecraft:yellow_wool"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_tavern:recipes/decorations/ysbb_painting",
+      "recipe": "kaleidoscope_tavern:ysbb_painting",
+      "criterion": "has_item_frame",
+      "source_selector": "minecraft:item_frame",
+      "inputs": [
+        "minecraft:item_frame"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+# 按不同食材种类匹配，品质比例由原始配方 ID 和世界种子决定。
+source_proportional_foods:
+  kaleidoscopecookery:flex_pot/blaze_lamb_chop:
+    cook: pot
+    result: kaleidoscopecookery:blaze_lamb_chop
+    count: 1
+    ingredients:
+    - minecraft:blaze_powder
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/braised_beef:
+    cook: pot
+    result: kaleidoscopecookery:braised_beef
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/braised_pork_ribs:
+    cook: pot
+    result: kaleidoscopecookery:braised_pork_ribs
+    count: 1
+    ingredients:
+    - minecraft:bone
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/candied_potato:
+    cook: pot
+    result: kaleidoscopecookery:candied_potato
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:potato
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/chorus_fried_egg:
+    cook: pot
+    result: kaleidoscopecookery:chorus_fried_egg
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - minecraft:chorus_fruit
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/crystal_lamb_chop:
+    cook: pot
+    result: kaleidoscopecookery:crystal_lamb_chop
+    count: 1
+    ingredients:
+    - minecraft:amethyst_shard
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/dongpo_pork:
+    cook: pot
+    result: kaleidoscopecookery:dongpo_pork
+    count: 1
+    ingredients:
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - minecraft:bamboo
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/donkey_burger:
+    cook: pot
+    result: kaleidoscopecookery:donkey_burger
+    count: 1
+    ingredients:
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:dough|kaleidoscopecookery:raw_dough'
+    - kaleidoscopecookery:raw_cut_small_meats
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/egg_fried_rice:
+    cook: pot
+    result: kaleidoscopecookery:egg_fried_rice
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:cooked_rice|farmersdelight:cooked_rice|kaleidoscopecookery:cooked_rice'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/fish_flavored_shredded_pork:
+    cook: pot
+    result: kaleidoscopecookery:fish_flavored_shredded_pork
+    count: 1
+    ingredients:
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/fondant_pie:
+    cook: pot
+    result: kaleidoscopecookery:fondant_pie
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:pumpkin_pie
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/fondant_spider_eye:
+    cook: pot
+    result: kaleidoscopecookery:fondant_spider_eye
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:spider_eye
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/fried_caterpillar:
+    cook: pot
+    result: kaleidoscopecookery:fried_caterpillar
+    count: 1
+    ingredients:
+    - '#kaleidoscopecookery:caterpillars|kaleidoscope_end:end_caterpillar|kaleidoscope_nether:nether_caterpillar|kaleidoscopecookery:caterpillar'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/fried_spring_roll:
+    cook: pot
+    result: kaleidoscopecookery:fried_spring_roll
+    count: 1
+    ingredients:
+    - minecraft:phantom_membrane
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/frost_lamb_chop:
+    cook: pot
+    result: kaleidoscopecookery:frost_lamb_chop
+    count: 1
+    ingredients:
+    - minecraft:blue_ice
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/oil_splashed_fish:
+    cook: pot
+    result: kaleidoscopecookery:oil_splashed_fish
+    count: 1
+    ingredients:
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/pan_seared_knight_steak:
+    cook: pot
+    result: kaleidoscopecookery:pan_seared_knight_steak
+    count: 1
+    ingredients:
+    - minecraft:sweet_berries
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - minecraft:bone
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/pan_seared_monster_meat:
+    cook: pot
+    result: kaleidoscopecookery:pan_seared_monster_meat
+    count: 1
+    ingredients:
+    - minecraft:chorus_fruit
+    - minecraft:rotten_flesh
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/scramble_egg_with_tomatoes:
+    cook: pot
+    result: kaleidoscopecookery:scramble_egg_with_tomatoes
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/slime_ball_meal:
+    cook: pot
+    result: kaleidoscopecookery:slime_ball_meal
+    count: 1
+    ingredients:
+    - minecraft:slime_ball
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/spicy_chicken:
+    cook: pot
+    result: kaleidoscopecookery:spicy_chicken
+    count: 1
+    ingredients:
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/spicy_rabbit_head:
+    cook: pot
+    result: kaleidoscopecookery:spicy_rabbit_head
+    count: 1
+    ingredients:
+    - minecraft:rabbit
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/stargazy_pie:
+    cook: pot
+    result: kaleidoscopecookery:stargazy_pie
+    count: 1
+    ingredients:
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - minecraft:pumpkin_pie
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/sticky_candy:
+    cook: pot
+    result: kaleidoscopecookery:sticky_candy
+    count: 1
+    ingredients:
+    - minecraft:leather
+    - minecraft:sugar
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/stir_fried_pork_with_peppers:
+    cook: pot
+    result: kaleidoscopecookery:stir_fried_pork_with_peppers
+    count: 1
+    ingredients:
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/stuffed_tiger_skin_pepper:
+    cook: pot
+    result: kaleidoscopecookery:stuffed_tiger_skin_pepper
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:raw_cut_small_meats
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/sweet_and_sour_ender_pearls:
+    cook: pot
+    result: kaleidoscopecookery:sweet_and_sour_ender_pearls
+    count: 1
+    ingredients:
+    - minecraft:ender_pearl
+    - minecraft:ender_eye
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_pot/sweet_and_sour_pork:
+    cook: pot
+    result: kaleidoscopecookery:sweet_and_sour_pork
+    count: 1
+    ingredients:
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:flex_stockpot/beef_meatball_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:beef_meatball_soup
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/beef_noodle:
+    cook: stockpot
+    result: kaleidoscopecookery:beef_noodle
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/borscht:
+    cook: stockpot
+    result: kaleidoscopecookery:borscht
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - '#forge:crops/tomato|kaleidoscopecookery:tomato'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/braised_beef_with_potatoes:
+    cook: stockpot
+    result: kaleidoscopecookery:braised_beef_with_potatoes
+    count: 1
+    ingredients:
+    - '#forge:raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    - minecraft:potato
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/brown_mushroom_pot_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:brown_mushroom_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:brown_mushroom
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/buddha_jumps_over_the_wall:
+    cook: stockpot
+    result: kaleidoscopecookery:buddha_jumps_over_the_wall
+    count: 1
+    ingredients:
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - minecraft:phantom_membrane
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/chicken_and_mushroom_stew:
+    cook: stockpot
+    result: kaleidoscopecookery:chicken_and_mushroom_stew
+    count: 1
+    ingredients:
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/crimson_fungus_pot_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:crimson_fungus_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:crimson_fungus
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/dough_drop_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:dough_drop_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:flour/wheat|kaleidoscopecookery:flour'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/fearsome_thick_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:fearsome_thick_soup
+    count: 1
+    ingredients:
+    - minecraft:rotten_flesh
+    - minecraft:sculk
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:flex_stockpot/four_joy_meatball_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:four_joy_meatball_soup
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_meatball
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/hot_dry_noodles:
+    cook: stockpot
+    result: kaleidoscopecookery:hot_dry_noodles
+    count: 1
+    ingredients:
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:flex_stockpot/hui_noodle:
+    cook: stockpot
+    result: kaleidoscopecookery:hui_noodle
+    count: 1
+    ingredients:
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/laba_congee:
+    cook: stockpot
+    result: kaleidoscopecookery:laba_congee
+    count: 1
+    ingredients:
+    - '#forge:seeds|kaleidoscopecookery:chili_seed|kaleidoscopecookery:lettuce_seed|kaleidoscopecookery:rice|kaleidoscopecookery:tea_seed|kaleidoscopecookery:tomato_seed|kaleidoscopecookery:wild_rice|minecraft:beetroot_seeds|minecraft:melon_seeds|minecraft:pitcher_pod|minecraft:pumpkin_seeds|minecraft:torchflower_seeds|minecraft:wheat_seeds'
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/lamb_and_radish_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:lamb_and_radish_soup
+    count: 1
+    ingredients:
+    - '#forge:raw_mutton|kaleidoscopecookery:raw_lamb_chops|minecraft:mutton'
+    - minecraft:carrot
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/numbing_spicy_chicken:
+    cook: stockpot
+    result: kaleidoscopecookery:numbing_spicy_chicken
+    count: 1
+    ingredients:
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - '#forge:raw_chicken|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|minecraft:chicken'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:flex_stockpot/pork_bone_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:pork_bone_soup
+    count: 1
+    ingredients:
+    - minecraft:bone
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/pufferfish_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:pufferfish_soup
+    count: 1
+    ingredients:
+    - minecraft:pufferfish
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/pufferfish_soup_entity:
+    cook: stockpot
+    result: kaleidoscopecookery:pufferfish_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:pufferfish_bucket
+  kaleidoscopecookery:flex_stockpot/red_mushroom_pot_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:red_mushroom_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:red_mushroom
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/seafood_miso_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:raw_fishes|kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon'
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/seafood_miso_soup_cod_entity:
+    cook: stockpot
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:cod_bucket
+  kaleidoscopecookery:flex_stockpot/seafood_miso_soup_salmon_entity:
+    cook: stockpot
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:salmon_bucket
+  kaleidoscopecookery:flex_stockpot/seafood_miso_soup_tropical_entity:
+    cook: stockpot
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:tropical_fish_bucket
+  kaleidoscopecookery:flex_stockpot/spicy_blood_stew:
+    cook: stockpot
+    result: kaleidoscopecookery:spicy_blood_stew
+    count: 1
+    ingredients:
+    - '#forge:raw_pork|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop'
+    - '#forge:crops/chilipepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili'
+    - minecraft:blaze_powder
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:lava_bucket
+  kaleidoscopecookery:flex_stockpot/udon_noodle:
+    cook: stockpot
+    result: kaleidoscopecookery:udon_noodle
+    count: 1
+    ingredients:
+    - '#forge:crops/lettuce|kaleidoscopecookery:lettuce'
+    - '#forge:eggs|kaleidoscopecookery:fried_egg|minecraft:blue_egg|minecraft:brown_egg|minecraft:egg|minecraft:turtle_egg'
+    - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/warped_fungus_pot_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:warped_fungus_pot_soup
+    count: 1
+    ingredients:
+    - minecraft:warped_fungus
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:flex_stockpot/wild_mushroom_rabbit_soup:
+    cook: stockpot
+    result: kaleidoscopecookery:wild_mushroom_rabbit_soup
+    count: 1
+    ingredients:
+    - minecraft:rabbit
+    - '#forge:mushrooms|minecraft:brown_mushroom|minecraft:red_mushroom'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket

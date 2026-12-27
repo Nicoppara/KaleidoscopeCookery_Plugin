@@ -1,0 +1,45 @@
+plugins { id 'com.gradleup.shadow' version '9.4.1' }
+
+dependencies {
+    compileOnly project(':KaleidoscopeLib-Bukkit:api')
+    compileOnly project(':content-runtime')
+    testImplementation project(':content-runtime')
+    compileOnly 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+    testImplementation project(':KaleidoscopeLib-Bukkit:api')
+    testImplementation 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+    testImplementation 'org.mockito:mockito-core:5.17.0'
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    if (providers.gradleProperty('ceApiDirectory').isPresent()) {
+        compileOnly fileTree(new File(rootProject.file(providers.gradleProperty('ceApiDirectory').get()), '26.9.1')) { include '*.jar'; exclude '*sources*' }
+    } else {
+        compileOnly 'net.momirealms:craft-engine-core:26.9.1'
+        compileOnly 'net.momirealms:craft-engine-bukkit:26.9.1'
+        compileOnly 'net.momirealms:craft-engine-bukkit-proxy:26.9.1'
+    }
+    if (providers.gradleProperty('cookeryDependencies').isPresent()) {
+        compileOnly fileTree(rootProject.file(providers.gradleProperty('cookeryDependencies').get())) { include '*.jar'; exclude '*Advancement*' }
+    } else {
+        ['craft-engine-nms-helper-mojmap:1.0.234','craft-engine-nms-helper:1.0.234','sparrow-util:0.112',
+         'sparrow-nbt:0.18.8','sparrow-nbt-legacy-codec:0.18.8','sparrow-nbt-codec:0.18.4','sparrow-nbt-adventure:0.18.4',
+         'sparrow-heart:0.69','sparrow-metadata:1.13','sparrow-reflection:0.31'].each { compileOnly "net.momirealms:${it}" }
+        compileOnly 'me.clip:placeholderapi:2.11.6'
+    }
+    compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    compileOnly 'io.netty:netty-codec-base:4.2.7.Final'
+    compileOnly 'com.mojang:datafixerupper:8.0.16'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+shadowJar {
+    archiveBaseName = 'KaleidoscopeCookeryModule'
+    archiveClassifier = ''
+    configurations = []
+    manifest { attributes('paperweight-mappings-namespace':'mojang') }
+}
+jar { archiveBaseName = 'KaleidoscopeCookeryModule'; enabled = false; dependsOn shadowJar }
+tasks.named('assemble') { dependsOn shadowJar }
+
+// Exercise source-recipe matching without loading a server or CraftEngine singleton.
+tasks.named('test') { systemProperty 'net.bytebuddy.experimental', 'true' }
+dependencies {
+    testImplementation fileTree(new File(rootProject.file(providers.gradleProperty('ceApiDirectory').getOrElse('.tmp/ce-api')), '26.9.1')) { include '*.jar'; exclude '*sources*' }
+}

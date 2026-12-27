@@ -1,0 +1,286 @@
+kaleidoscopecookery:effects:
+  kaleidoscope_chinesefood:sichuan_wonton:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_chinesefood:lava_swim
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:wonton_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:yangrou_paomo:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:maocai:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_chinesefood:lava_swim
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:seaweed_egg_drop_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:tomato_egg_drop_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:douzhi:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+      - effect: minecraft:nausea
+        duration: 100
+        amplifier: 0
+      - effect: minecraft:weakness
+        duration: 100
+        amplifier: 0
+  kaleidoscope_chinesefood:century_egg_congee:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:pumpkin_porridge:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:sichuan_boiled_pork_slices:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_chinesefood:lava_swim
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:sichuan_boiled_fish:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscope_chinesefood:lava_swim
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:twice_cooked_pork:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:twice_cooked_pork_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:stir_fried_yellow_beef:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:stir_fried_yellow_beef_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:beef_with_scrambled_eggs:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:beef_with_scrambled_eggs_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:stir_fried_three_fresh_vegetables_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:big_plate_chicken:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:big_plate_chicken_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:tomato_egg_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:pork_chili_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+  kaleidoscope_chinesefood:four_joy_meatballs:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:stuffed_eggplant:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:dry_pot_potatoes:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:haste
+        duration: 6000
+        amplifier: 1
+  kaleidoscope_chinesefood:dry_pot_chicken:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:resistance
+        duration: 6000
+        amplifier: 1
+  kaleidoscope_chinesefood:dry_pot_spare_ribs:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:strength
+        duration: 6000
+        amplifier: 1
+  kaleidoscope_chinesefood:yangzhou_fried_rice:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscope_chinesefood:lamb_pilaf:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+  kaleidoscope_chinesefood:steamed_rice_rolls:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:red_rice_roll:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+  kaleidoscope_chinesefood:sauerkraut_beef_noodles:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:yellow_croaker_tofu_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:water_breathing
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:yellow_croaker_soup:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:water_breathing
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:golden_apple_skewer:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:regeneration
+        duration: 100
+        amplifier: 1
+      - effect: minecraft:absorption
+        duration: 2400
+        amplifier: 0
+  kaleidoscope_chinesefood:candied_golden_apple_skewer:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:regeneration
+        duration: 100
+        amplifier: 1
+      - effect: minecraft:absorption
+        duration: 2400
+        amplifier: 0
+  kaleidoscope_chinesefood:dianhong_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:tundra_strider
+        duration: 9600
+        amplifier: 0
+  kaleidoscope_chinesefood:hk_milk_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: kaleidoscopecookery:hinder
+        duration: 9600
+        amplifier: 0

@@ -1,0 +1,145 @@
+kaleidoscope_tavern:barrel_recipes:
+  kaleidoscope_tavern:barrel/brandy:
+    fluid: kaleidoscope_tavern:grape_juice
+    ingredients: [minecraft:apple]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:brandy
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/carignan:
+    fluid: kaleidoscope_tavern:grape_juice
+    ingredients: [minecraft:sweet_berries]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:carignan
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/champagne:
+    fluid: kaleidoscope_tavern:grape_juice
+    ingredients: [minecraft:sugar]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:champagne
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/glowflower_brew:
+    fluid: kaleidoscope_tavern:glow_berries_juice
+    ingredients: [minecraft:glowstone_dust]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:glowflower_brew
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/honey_wine:
+    fluid: kaleidoscope_tavern:gold_grape_juice
+    ingredients: [minecraft:honeycomb]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:honey_wine
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/ice_wine:
+    fluid: kaleidoscope_tavern:ice_grape_juice
+    ingredients: []
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:ice_wine
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/luminous_bride:
+    fluid: kaleidoscope_tavern:glow_berries_juice
+    ingredients: [minecraft:glow_ink_sac]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:luminous_bride
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/madame_shexiang:
+    fluid: kaleidoscope_tavern:gold_grape_juice
+    ingredients: [minecraft:gold_nugget]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:madame_shexiang
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/miners_star:
+    fluid: kaleidoscope_tavern:gold_grape_juice
+    ingredients: [minecraft:iron_nugget]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:miners_star
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/molotov:
+    fluid: minecraft:lava
+    ingredients: []
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:molotov
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/mother_snow:
+    fluid: kaleidoscope_tavern:ice_grape_juice
+    ingredients: [minecraft:ice]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:mother_snow
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/plum_wine:
+    fluid: kaleidoscope_tavern:sweet_berries_juice
+    ingredients: [minecraft:sugar]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:plum_wine
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/polaris_sweet_white:
+    fluid: kaleidoscope_tavern:ice_grape_juice
+    ingredients: [minecraft:packed_ice]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:polaris_sweet_white
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/red_queen:
+    fluid: kaleidoscope_tavern:sweet_berries_juice
+    ingredients: [minecraft:redstone]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:red_queen
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/riesling_dry_white:
+    fluid: kaleidoscope_tavern:green_grape_juice
+    ingredients: [minecraft:gunpowder, minecraft:sugar]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:riesling_dry_white
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/rum:
+    fluid: minecraft:water
+    ingredients: [minecraft:sugar_cane]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:rum
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/sakura_wine:
+    fluid: kaleidoscope_tavern:grape_juice
+    ingredients: [minecraft:pink_petals]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:sakura_wine
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/sauvignon_blanc_dry_white:
+    fluid: kaleidoscope_tavern:green_grape_juice
+    ingredients: [minecraft:sugar_cane, minecraft:sugar]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:sauvignon_blanc_dry_white
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/sherry:
+    fluid: kaleidoscope_tavern:ice_grape_juice
+    ingredients: [minecraft:blue_ice]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:sherry
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/sunset_glow:
+    fluid: kaleidoscope_tavern:gold_grape_juice
+    ingredients: [minecraft:blaze_powder]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:sunset_glow
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/sweet_berry_wine:
+    fluid: kaleidoscope_tavern:sweet_berries_juice
+    ingredients: [minecraft:sweet_berries]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:sweet_berry_wine
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/vodka:
+    fluid: minecraft:water
+    ingredients: [minecraft:potato]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:vodka
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/whiskey:
+    fluid: minecraft:water
+    ingredients: [minecraft:wheat]
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:whiskey
+    unit_time: 2400
+  kaleidoscope_tavern:barrel/wine:
+    fluid: kaleidoscope_tavern:grape_juice
+    ingredients: []
+    carriers: [kaleidoscope_tavern:empty_bottle]
+    result: kaleidoscope_tavern:wine
+    unit_time: 2400

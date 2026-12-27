@@ -1,0 +1,5 @@
+World Liquor: kaleidoscope_world_liquor-1.1.8-neoforge+1.21.1.jar
+Archive SHA-256: d29a7507b3cfc90f9ff620d75e69102c0d25b3de8dbd0d89c73331e4c9e12205
+Original 1.21.1 archive metadata: authors=111; license=MIT + CC BY-NC-SA 4.0.
+Unmodified model/texture bytes for the six 1.21.1 cocktails; source names and effect labels.
+Original mod blockstates serve as source evidence; the CE port supplies its own bindings.

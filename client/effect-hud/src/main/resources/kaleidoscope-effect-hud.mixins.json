@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "net.kaleidoscope.client.mixin",
+  "client": ["HudMixin", "EffectsInInventoryMixin", "CameraMixin", "HandMixin", "ArmMixin", "PressToolMixin", "PaintingMixin",
+    "FriendsDrinkPoseMixin", "DreamEntityMixin", "DreamTravelMixin", "DreamPlayerMixin", "DreamSprintMixin",
+    "OilDisplayMixin", "OilBlockUpdateMixin", "OilLightUpdateMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
