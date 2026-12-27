@@ -31,6 +31,53 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
         if (categories.putIfAbsent(category.id(), value) != null) throw new IllegalArgumentException("Recipe category already exists: " + category.id());
         return () -> {categories.remove(category.id(),value);for(var view:List.copyOf(views))if(view.registration==value)retire(view);};
     }
+    private final Registration browseHome = root("森罗配方 · 选择模块");
+    private final Registration editHome = root("配方管理 · 选择模块");
+
+    private Registration root(String title) {
+        return new Registration(new RecipeMenuService.Category("lib:home", title, "", "", p -> List.of()), () -> !closed);
+    }
+
+    private boolean available(Player player, Registration value, boolean editing) {
+        if (closed || !value.active().getAsBoolean()) return false;
+        if (value == browseHome || value == editHome) return true;
+        return categories.get(value.category().id()) == value && permitted(player, value.category(), editing);
+    }
+
+    boolean canEdit(Player player) {
+        return categories.values().stream().anyMatch(v -> available(player, v, true));
+    }
+
+    boolean canEdit(Player player, String id) {
+        var value = categories.get(id);
+        return value != null && available(player, value, true);
+    }
+
+    static List<RecipeMenuService.Entry> editable(List<RecipeMenuService.Entry> entries) {
+        return entries.stream().filter(e -> e.edit() != null).toList();
+    }
+
+    void home(Player player, boolean editing) {
+        var choices = new ArrayList<RecipeMenuService.Entry>();
+        for (var id : new TreeSet<>(categories.keySet())) {
+            var value = categories.get(id);
+            if (value == null || !available(player, value, editing)) continue;
+            var category = value.category();
+            if (editing && category.direct() == null && category.entries().apply(player).stream().noneMatch(e -> e.edit() != null)) continue;
+            Consumer<Player> action = p -> {
+                if (!available(p, value, editing)) { home(p, editing); return; }
+                open(p, id, editing, next -> home(next, editing));
+            };
+            choices.add(new RecipeMenuService.Entry(id,
+                    p -> button(category.icon(), category.title(), editing ? "点击管理可编辑配方" : "点击查看配方"), action, action));
+        }
+        if (choices.isEmpty()) {
+            player.sendMessage(editing ? "没有可编辑的配方，请检查模块和编辑权限。" : "没有可浏览的配方，请检查模块和浏览权限。");
+            return;
+        }
+        show(player, editing ? editHome : browseHome, choices, editing, 0, null);
+    }
+
     void open(Player player, String id, boolean editing) {
         open(player, id, editing, null);
     }
@@ -43,12 +90,33 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
         Registration value = categories.get(id);
         if (value == null || !value.active().getAsBoolean()) throw new IllegalArgumentException("Recipe category unavailable: " + id);
         if (!permitted(player, value.category(), editing)) { player.sendMessage("你没有查看或编辑这些配方的权限。"); return; }
+        if (value.category().direct() != null) {
+            value.category().direct().accept(player, editing);
+            return;
+        }
         List<RecipeMenuService.Entry> entries = List.copyOf(value.category().entries().apply(player));
-        show(player, value, entries, editing, 0, back);
+        show(player, value, editing ? editable(entries) : entries, editing, 0, back);
     }
     private void show(Player player, Registration value, List<RecipeMenuService.Entry> entries, boolean editing,
                       int requestedPage, Consumer<Player> back) {
-        if (categories.get(value.category().id()) != value || !value.active().getAsBoolean() || !permitted(player, value.category(), editing)) return;
+        if (!available(player, value, editing)) return;
+        if ((value == browseHome || value == editHome) && entries.size() <= 7) {
+            View home = new View(player, value, entries, editing, 0, null, false);
+            home.inventory = Bukkit.createInventory(home, 27, Component.text(value.category().title(), TextColor.color(0x3D3025)));
+            var frame = button(editing ? Material.ORANGE_STAINED_GLASS_PANE : Material.CYAN_STAINED_GLASS_PANE, " ");
+            for (int i = 0; i < 9; i++) {
+                home.inventory.setItem(i, frame);
+                home.inventory.setItem(18 + i, frame);
+            }
+            for (int i = 0; i < entries.size(); i++)
+                home.inventory.setItem(homeStart(entries.size()) + i, entries.get(i).icon().apply(player));
+            home.inventory.setItem(18, button(Material.BARRIER, "关闭"));
+            if (editing) home.inventory.setItem(26, button(Material.BOOK, "返回配方浏览"));
+            else if (canEdit(player)) home.inventory.setItem(26, button(Material.WRITABLE_BOOK, "进入配方管理"));
+            var opened = player.openInventory(home.inventory);
+            if (opened != null && opened.getTopInventory() == home.inventory) views.add(home);
+            return;
+        }
         boolean split = !editing && entries.stream().anyMatch(entry -> entry.preview() != null);
         int pageSize = split ? 20 : 28;
         int pages = Math.max(1, (entries.size() + pageSize - 1) / pageSize);
@@ -80,7 +148,8 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
         view.inventory.setItem(split ? 36 : 47, page > 0 ? button(Material.ARROW, "← 上一页") : filler);
         view.inventory.setItem(split ? 40 : 51, page + 1 < pages ? button(Material.ARROW, "下一页 →") : filler);
         if (split && start < entries.size()) select(view, entries.get(start),0);
-        if (!split) view.inventory.setItem(53, button(Material.BOOK, editing ? "编辑配方" : "浏览配方"));
+        if (value == browseHome && canEdit(player)) view.inventory.setItem(53, button(Material.WRITABLE_BOOK, "进入配方管理"));
+        if (value == editHome) view.inventory.setItem(53, button(Material.BOOK, "返回配方浏览"));
         var opened=player.openInventory(view.inventory);if(opened!=null&&opened.getTopInventory()==view.inventory)views.add(view);
     }
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
@@ -94,8 +163,21 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
             if (player.getOpenInventory().getTopInventory() != view.inventory) return;
             Registration value = view.registration;
             if(value==null)return;
-            if (categories.get(value.category().id()) != value || !value.active().getAsBoolean() || !permitted(player, value.category(), view.editing)) {
+            if (!available(player, value, view.editing)) {
                 player.closeInventory(); return;
+            }
+            if (view.inventory.getSize() == 27) {
+                if (slot == 18) player.closeInventory();
+                else if (slot == 26 && (view.editing || canEdit(player))) home(player, !view.editing);
+                else {
+                    int index = slot - homeStart(view.entries.size());
+                    if (index >= 0 && index < view.entries.size()) view.entries.get(index).browse().accept(player);
+                }
+                return;
+            }
+            if (slot == 53 && (value == editHome || (value == browseHome && canEdit(player)))) {
+                home(player, value == browseHome);
+                return;
             }
             if (slot == (view.split ? 38 : 45)) {
                 player.closeInventory();
@@ -202,6 +284,7 @@ final class SharedRecipeMenus implements Listener, AutoCloseable {
         String permission = editing ? category.editPermission() : category.browsePermission();
         return !permission.isBlank() && player.hasPermission(permission);
     }
+    private static int homeStart(int size) { return 9 + (9 - size) / 2; }
     private static int contentSlot(int index) { return (index / 7 + 1) * 9 + index % 7 + 1; }
     private static ItemStack button(Material material,String name,String... lines){
         var item=new ItemStack(material);

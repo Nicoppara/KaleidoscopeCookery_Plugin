@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class ModuleArtifactsTest {
+    private static final String VERSION = System.getProperty("kaleidoscope.version");
     @TempDir Path temp;
     @Test void gameplayArtifactsDeclareDependenciesAndKeepTheirOwnResources() throws Exception {
         Host host = new Host(true);
@@ -27,8 +28,9 @@ class ModuleArtifactsTest {
             assertTrue(host.contexts.isEmpty());
             copy("Cookery"); copy("Tavern");
             for (String name : List.of("Cookery", "Grilling", "Tavern")) {
-                Path jar = temp.resolve("Kaleidoscope" + name + "Module-0.1.0-SNAPSHOT.jar");
+                Path jar = temp.resolve("Kaleidoscope" + name + "Module-" + VERSION + ".jar");
                 var descriptor = ModuleDescriptor.read(jar);
+                assertEquals(VERSION, descriptor.version());
                 assertEquals(name.equals("Cookery") ? Set.of() : Set.of("cookery"), descriptor.dependencies());
                 assertEquals("1.21.2", descriptor.minMinecraft());
                 try (var zip = new java.util.jar.JarFile(jar.toFile())) {
@@ -73,7 +75,7 @@ class ModuleArtifactsTest {
         }
     }
     private void copy(String name) throws Exception {
-        String file = "Kaleidoscope" + name + "Module-0.1.0-SNAPSHOT.jar";
+        String file = "Kaleidoscope" + name + "Module-" + VERSION + ".jar";
         try (var stream = Objects.requireNonNull(getClass().getResourceAsStream("/module-fixtures/" + file))) {
             Files.copy(stream, temp.resolve(file));
         }

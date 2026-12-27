@@ -34,7 +34,7 @@ class CraftEngineBridgesTest {
         when(host.getServer()).thenReturn(server); when(server.getPluginManager()).thenReturn(plugins);
         when(plugins.getPlugin("CraftEngine")).thenReturn(ce); when(ce.isEnabled()).thenReturn(true);
         when(ce.getDescription()).thenReturn(new PluginDescriptionFile("CraftEngine", version, "example.Main"));
-        when(host.getDescription()).thenReturn(new PluginDescriptionFile("KaleidoscopeLib", "0.1.0-SNAPSHOT", "example.Main"));
+        when(host.getDescription()).thenReturn(new PluginDescriptionFile("KaleidoscopeLib", System.getProperty("kaleidoscope.version"), "example.Main"));
         when(host.getLogger()).thenReturn(Logger.getLogger("test"));
         when(host.getDataFolder()).thenReturn(temp.resolve(version).toFile());
         when(host.getResource(anyString())).thenAnswer(call -> getClass().getClassLoader().getResourceAsStream(call.getArgument(0)));

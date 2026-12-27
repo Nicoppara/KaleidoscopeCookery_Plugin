@@ -6,7 +6,9 @@ Chop ingredients, grind grain, stir-fry dishes and serve a meal. Cookery supplie
 
 ## Getting started
 
-Open `/kcrecipe` (alias `/kcfood`) and choose a station. For a wok dish, check the ingredients and stir count before heating the pan. Use `/kcstatus` with `kaleidoscope.admin` to inspect the module.
+Open `/ksrecipes` and choose Cookery, then a station. For a wok dish, check the ingredients and stir count before heating the pan. Use `/ksc status` with `kaleidoscope.admin` to inspect the module.
+
+Open this module’s recipes directly with `/ksc recipes`.
 
 ## Installation
 
@@ -22,7 +24,7 @@ When migrating from the standalone plugin, back up its data and remove its JAR b
 
 `plugins/KaleidoscopeLib/modules/cookery/` · [config.yml](resources/config.yml) · [effects.yml](resources/effects.yml)
 
-Grant `kaleidoscopecookery.recipe.browse` for browsing. Reserve `kaleidoscopecookery.recipe.edit` for editors using `/kcrecipe edit`. Both default to operators. Back up recipes before editing.
+Grant `kaleidoscopecookery.recipe.browse` for browsing. Reserve `kaleidoscopecookery.recipe.edit` for editors using `/ksrecipes edit`. Both default to operators. Back up recipes before editing.
 
 Run `/kaleidoscope reload cookery` with `kaleidoscope.admin` to reload module settings. Use `/ce reload all` after editing CraftEngine rules.
 

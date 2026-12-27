@@ -8,7 +8,9 @@
 
 先安装厨房和酒馆。对照特调配方准备原料，使用酒馆雪克杯，在特调时间段松手。配方缺失时，先确认酒馆和世界名酒都已加载。
 
-输入 `/kwl recipes` 浏览配方，使用 `/kwl status` 查看模块状态。
+输入 `/kswl recipes` 浏览配方，使用 `/kswl status` 查看模块状态。
+
+使用 `/kswl barrel add` 或 `/kswl barrel max` 提升准星指向的酒桶品质，需要 `kaleidoscope_world_liquor.admin`。
 
 ## 安装
 

@@ -35,12 +35,27 @@ public final class CookeryModule implements KaleidoscopeModule {
         context.craftEngine().onReload(() -> { catalog.invalidate(); context.scheduler().global(refresh); });
         // Also observes initial CE readiness; the reload event may precede final content publication.
         context.scheduler().globalRepeating(1, 20, refresh);
-        context.registerCommand("kcstatus", List.of(), "kaleidoscope.admin", (sender, command, label, args) -> {
+        context.registerCommand("ksc", List.of(), null, (sender, command, label, args) -> {
+            if (args.length == 1 && args[0].equalsIgnoreCase("recipes")) {
+                if (sender instanceof org.bukkit.entity.Player player) context.recipeMenus().open(player, "cookery:recipes", false);
+                else sender.sendMessage("请在游戏内打开配方菜单。");
+                return true;
+            }
+            if (args.length != 1 || !args[0].equalsIgnoreCase("status")) {
+                sender.sendMessage("/ksc recipes | status");
+                return true;
+            }
+            if (!sender.hasPermission("kaleidoscope.admin")) {
+                sender.sendMessage("你没有查看厨房状态的权限。");
+                return true;
+            }
             var content = catalog.content();
             sender.sendMessage("厨房基础服务：就绪=" + content.ready() + "，物品=" + content.itemIds().size()
                     + "，CE=" + content.craftEngineVersion() + "。厨房玩法模块。");
             return true;
-        }, null);
+        }, (sender, command, label, args) -> args.length == 1
+                ? List.of("recipes", "status").stream().filter(s -> s.startsWith(args[0].toLowerCase(java.util.Locale.ROOT)))
+                    .filter(s -> !s.equals("status") || sender.hasPermission("kaleidoscope.admin")).toList() : List.of());
     }
     @Override public java.util.concurrent.CompletionStage<Void> onPrepare() {
         com.dirges.kaleidoscope.runtime.plugin.NativeDefinitions.register(context);

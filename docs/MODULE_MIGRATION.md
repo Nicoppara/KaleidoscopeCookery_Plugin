@@ -4,9 +4,9 @@
 
 | 模块 | 必需模块 | 已具备 |
 | --- | --- | --- |
-| cookery | 无 | 厨房玩法、九套 NMS、配方浏览编辑、`CookeryService`、`/kcrecipe`、`/kcfood`、`/kcstatus` |
-| grilling | cookery | 烧烤架、串签、调味、原生油、花椒生成、厨房联动、`/kg`、`/kgrack` |
-| tavern | cookery | 压汁、酿造、调酒、容器、家具、灯串、葡萄生成、配方解锁、`/kt` |
+| cookery | 无 | 厨房玩法、九套 NMS、配方浏览编辑、`CookeryService`、`/ksrecipes`、`/ksc status` |
+| grilling | cookery | 烧烤架、串签、调味、原生油、花椒生成、厨房联动、`/ksg`、`/ksg rack` |
+| tavern | cookery | 压汁、酿造、调酒、容器、家具、灯串、葡萄生成、配方解锁、`/kst` |
 
 三个 JAR 输出在各自 `gameplay/<模块>/build/libs/`。放入 Lib 的模块目录即可按依赖顺序加载。单独加载烧烤或酒馆会因缺少厨房而拒绝。描述文件同时声明所需 CE 能力，未安装或不支持 CE 时在候选模块实例化前拒绝。
 
@@ -48,7 +48,7 @@ UltimateAdvancementAPI 仅在 Lib 的可选集成 JAR 中引用。厨房提供�
 
 Folia 全局、实体、区域、异步任务统一归属模块；初始化失败和关闭会取消。已有的 NMS/ByteBuddy 拦截仍保留，未整体重写成无反射实现；CE 版本桥继续使用各版本真实依赖独立编译。
 
-烧烤和酒馆使用 Minecraft 1.21–26.3 / CE 26.9–26.11；1.21.x 使用 Java 21，26.x 使用 Java 25。`/kg recipes` 与 `/kt recipes` 接入公共分页菜单。烧烤定量配方按食材多重集匹配，同时保留模糊配方。Lib 只追加原生类型，不支持卸载或替换这些类型；注册后失败需要重启。
+烧烤和酒馆使用 Minecraft 1.21–26.3 / CE 26.9–26.11；1.21.x 使用 Java 21，26.x 使用 Java 25。`/ksg recipes` 与 `/kst recipes` 接入公共分页菜单。烧烤定量配方按食材多重集匹配，同时保留模糊配方。Lib 只追加原生类型，不支持卸载或替换这些类型；注册后失败需要重启。
 
 烧烤和酒馆构建前运行 `python tools/prepare_addon_dependencies.py --ce-libraries <CraftEngine/libs> --java <JDK25/bin/java>`。脚本只生成并校验编译依赖，不启动服务端。完整构建增加 `-Pnms263ServerJar=.tmp/addon-deps/paper-server-26.3.jar`。CE 26.10 的三个 API JAR 仍由 `tools/check_ce_api.py --directory .tmp/ce-api --download --versions 26.10` 准备。
 

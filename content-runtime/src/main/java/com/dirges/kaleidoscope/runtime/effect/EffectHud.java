@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.runtime.effect;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import com.dirges.kaleidoscope.runtime.plugin.EffectModule;
 import net.kaleidoscope.lib.api.client.ClientPayload;
 import net.kaleidoscope.lib.api.client.ClientPayloads;
@@ -19,16 +21,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class EffectHud implements AutoCloseable {
     private record Row(Player player, BossBar bar, Map<EffectHud, Collection<Entry>> sources) {}
     private record Entry(String id,int ticks,int level) { }
-    private record Client(Player player, String channel, int lastSent) {
-        boolean timed() { return !channel.equals(EffectHudPacket.CHANNEL); }
-    }
-    private static final List<String> CHANNELS = List.of(EffectHudPacket.CAMERA_CHANNEL,
-            EffectHudPacket.TIMED_CHANNEL, EffectHudPacket.CHANNEL);
+    private record Client(Player player, String channel, int lastSent) {}
 
     private static String preferredChannel(Player player) {
-        var channels = player.getListeningPluginChannels();
-        for (String channel : CHANNELS) if (channels.contains(channel)) return channel;
-        return null;
+        return ClientProtocol.supports(player.getListeningPluginChannels(), EffectHudPacket.CAMERA_CHANNEL)
+                ? EffectHudPacket.CAMERA_CHANNEL : null;
     }
     private static final int HEARTBEAT_TICKS = 100;
     private final EffectModule plugin;
@@ -60,11 +57,11 @@ public final class EffectHud implements AutoCloseable {
     }
     public boolean clientCamera(Player player) {
         Client client = clients.get(player.getUniqueId());
-        return client != null && client.player == player && client.timed();
+        return client != null && client.player == player;
     }
 
     public void channelChanged(Player player, String channel) {
-        if (closed || !CHANNELS.contains(channel)) return;
+        if (closed || !ClientProtocol.multiplexed(channel)) return;
         var id = player.getUniqueId();
         if (!clients.containsKey(id) && !hasBar(player)) return;
         // Fabric can announce multiple channels in the same registration packet.
@@ -85,7 +82,7 @@ public final class EffectHud implements AutoCloseable {
 
     public void heartbeat(Player player, LivingEffects primary, LivingEffects shared) {
         var client = clients.get(player.getUniqueId());
-        if (client != null && client.player == player && client.timed()) {
+        if (client != null && client.player == player) {
             int elapsed = player.getTicksLived() - client.lastSent;
             if (elapsed >= 0 && elapsed < HEARTBEAT_TICKS
                     && client.channel.equals(preferredChannel(player))) return;
@@ -171,8 +168,8 @@ public final class EffectHud implements AutoCloseable {
     private void report(Throwable error){if(reported.compareAndSet(false,true))plugin.getLogger().log(java.util.logging.Level.WARNING,"Effect HUD update failed; gameplay effects remain active",error);}
     private boolean send(Player player, String channel, List<EffectHudPacket.Effect> effects) {
         try {
-            Integer tick = channel.equals(EffectHudPacket.CHANNEL) ? null : player.getTicksLived();
-            Float strength = channel.equals(EffectHudPacket.CAMERA_CHANNEL) ? plugin.tipsyStrength() : null;
+            Integer tick = player.getTicksLived();
+            Float strength = plugin.tipsyStrength();
             var packet = new EffectHudPacket(plugin.namespace(), effects, tick, strength);
             ClientPayloads.send(plugin, player, new ClientPayload(channel, packet.encode()));
             return true;
@@ -205,7 +202,7 @@ public final class EffectHud implements AutoCloseable {
         removeBar(player);
         Client client = forgetClient(player);
         if (client != null && plugin.owner().isEnabled() && Bukkit.isOwnedByCurrentRegion(player) && player.isOnline()
-                && player.getListeningPluginChannels().contains(client.channel)) send(player, client.channel, List.of());
+                && ClientProtocol.supports(player.getListeningPluginChannels(), client.channel)) send(player, client.channel, List.of());
     }
     @Override public void close(){
         closed = true;

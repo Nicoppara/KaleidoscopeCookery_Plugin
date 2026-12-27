@@ -6,6 +6,9 @@ folia-supported: true
 softdepend: [CraftEngine, PlaceholderAPI, UltimateAdvancementAPI, Dominion, WorldGuard, GriefPrevention, Residence, Towny, Lands]
 description: Kaleidoscope module host
 commands:
+  ksrecipes:
+    description: 浏览和管理森罗配方
+    usage: /ksrecipes [edit]
   kaleidoscope:
     description: 查看与加载森罗模块
     permission: kaleidoscope.admin

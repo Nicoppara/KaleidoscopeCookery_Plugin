@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.end.consumption;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import com.destroystokyo.paper.event.entity.EndermanAttackPlayerEvent;
 import com.dirges.kaleidoscope.end.platform.EndPlatform;
 import com.dirges.kaleidoscope.end.bootstrap.KaleidoscopeEndPlugin;
@@ -108,7 +110,7 @@ public final class EndEffects extends LivingEffects implements AutoCloseable {
         if (has(actor, DREAM)) {
             actor.setFallDistance(1);
             if (actor instanceof Player player && canAirSwim(player)) {
-                boolean clientPrediction = player.getListeningPluginChannels().contains("kaleidoscope:dream_motion_v1");
+                boolean clientPrediction = ClientProtocol.supports(player.getListeningPluginChannels(), "kaleidoscope:dream_motion_v1");
                 boolean flight = player.isSprinting() || InputCompat.currentInput(player).sprint();
                 // Clients without the mod need a client-visible Elytra so vanilla keeps
                 // FALL_FLYING instead of clearing it on the next tick.

@@ -2,8 +2,6 @@ package com.dirges.kaleidoscope.worldliquor.brewing;
 
 import com.dirges.kaleidoscope.tavern.cellar.BarrelBehavior;
 import com.dirges.kaleidoscope.worldliquor.bootstrap.KaleidoscopeWorldLiquorPlugin;
-import io.papermc.paper.command.brigadier.BasicCommand;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.Component;
 import com.dirges.kaleidoscope.runtime.block.RegionBlockAccess;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
@@ -17,24 +15,22 @@ import org.bukkit.entity.Player;
 import java.util.*;
 
 /** Source operator commands use the same controller transition as the book, without consuming it or its cooldown. */
-public final class BrewCommand implements BasicCommand {
+public final class BarrelCommand {
     private final KaleidoscopeWorldLiquorPlugin plugin;
-    public BrewCommand(KaleidoscopeWorldLiquorPlugin plugin){this.plugin=plugin;}
-    @Override public String permission(){return "kaleidoscope_world_liquor.admin";}
-    @Override public void execute(CommandSourceStack source,String[] args){run(source.getSender(),args);}
-    @Override public Collection<String> suggest(CommandSourceStack source,String[] args){return suggestions(source.getSender(),args);}
-    public Collection<String> suggestions(CommandSender sender,String[] args){
-        if(!sender.hasPermission(permission())||args.length!=1)return List.of();
+    public BarrelCommand(KaleidoscopeWorldLiquorPlugin plugin){this.plugin=plugin;}
+    public static final String PERMISSION = "kaleidoscope_world_liquor.admin";
+    public List<String> suggestions(CommandSender sender,String[] args){
+        if(!sender.hasPermission(PERMISSION)||args.length!=1)return List.of();
         return List.of("add","max").stream().filter(value->value.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
     }
     public void run(CommandSender sender,String[] args){
-        if(!sender.hasPermission(permission())){sender.sendMessage("没有管理员权限");return;}
-        if(args.length!=1||!args[0].equalsIgnoreCase("add")&&!args[0].equalsIgnoreCase("max")){sender.sendMessage("/kwl brew <add|max>（或 /ktbrew <add|max>）");return;}
+        if(!sender.hasPermission(PERMISSION)){sender.sendMessage("没有管理员权限");return;}
+        if(args.length!=1||!args[0].equalsIgnoreCase("add")&&!args[0].equalsIgnoreCase("max")){sender.sendMessage("/kswl barrel <add|max>");return;}
         if(!(sender instanceof Player player)){sender.sendMessage("该命令需要玩家看向五格内的酒桶执行");return;}
         if(!plugin.isEnabled())return;
         boolean maximum=args[0].equalsIgnoreCase("max");
         net.kaleidoscope.lib.api.runtime.ModuleTasks.entity(player).run(plugin,task->{
-            if(!plugin.isEnabled()||!player.hasPermission(permission())||!Bukkit.isOwnedByCurrentRegion(player)||CraftEngine.instance().isReloading()||CraftEngine.instance().isEnabling())return;
+            if(!plugin.isEnabled()||!player.hasPermission(PERMISSION)||!Bukkit.isOwnedByCurrentRegion(player)||CraftEngine.instance().isReloading()||CraftEngine.instance().isEnabling())return;
             try{apply(player,maximum);}catch(RuntimeException error){plugin.getLogger().log(java.util.logging.Level.WARNING,"Barrel operator command failed",error);message(player,"command.error");}
         },null);
     }

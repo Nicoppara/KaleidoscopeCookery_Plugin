@@ -6,9 +6,9 @@ Prepare skewers, press cooking oil and time each turn of the grill.
 
 ## Getting started
 
-Choose a skewer recipe, assemble its ingredients and place the raw skewer on a lit grill. Turn and season it as cooking progresses. Use `/kgrack` near an advanced utensil rack to borrow or return tools.
+Choose a skewer recipe, assemble its ingredients and place the raw skewer on a lit grill. Turn and season it as cooking progresses. Use `/ksg rack` near an advanced utensil rack to borrow or return tools.
 
-Browse recipes with `/kg recipes`. Use `/kg status` to check the module.
+Browse recipes with `/ksg recipes`. Use `/ksg status` to check the module.
 
 ## Installation
 

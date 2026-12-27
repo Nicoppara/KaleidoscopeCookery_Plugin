@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 public interface RecipeMenuProvider {
 
     /**
-     * The appliance picker, opened by {@code /kcrecipe}.
+     * The appliance picker, opened by {@code /ksrecipes}.
      *
      * @param player the viewer
      * @param editable true when opened in edit mode

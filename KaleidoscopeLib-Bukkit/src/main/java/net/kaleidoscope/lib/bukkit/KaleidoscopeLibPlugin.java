@@ -142,6 +142,13 @@ public final class KaleidoscopeLibPlugin extends JavaPlugin implements ModuleHos
         return new BukkitModuleContext(this, descriptor, path, candidates);
     }
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (command.getName().equalsIgnoreCase("ksrecipes")) {
+            if (!(sender instanceof org.bukkit.entity.Player player)) sender.sendMessage("请在游戏内打开配方菜单。");
+            else if (args.length == 0) recipeMenus.home(player, false);
+            else if (args.length == 1 && args[0].equalsIgnoreCase("edit")) recipeMenus.home(player, true);
+            else sender.sendMessage("/ksrecipes [edit]");
+            return true;
+        }
         if (!sender.hasPermission("kaleidoscope.admin")) { sender.sendMessage("你没有管理森罗模块的权限。"); return true; }
         if (args.length == 1 && args[0].equalsIgnoreCase("modules")) {
             if (modules.modules().isEmpty()) sender.sendMessage("当前没有已加载模块。");
@@ -183,6 +190,11 @@ public final class KaleidoscopeLibPlugin extends JavaPlugin implements ModuleHos
         } else if (isEnabled()) global(() -> sender.sendMessage(message));
     }
     @Override public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (command.getName().equalsIgnoreCase("ksrecipes")) {
+            return args.length == 1 && "edit".startsWith(args[0].toLowerCase(Locale.ROOT))
+                    && sender instanceof org.bukkit.entity.Player player && recipeMenus.canEdit(player)
+                    ? List.of("edit") : List.of();
+        }
         if (!sender.hasPermission("kaleidoscope.admin")) return List.of();
         if (args.length == 2 && args[0].equalsIgnoreCase("reload")) {
             var options = new ArrayList<String>();

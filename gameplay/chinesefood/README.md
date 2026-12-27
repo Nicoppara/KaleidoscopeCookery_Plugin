@@ -8,7 +8,9 @@ Expand the kitchen with regional dishes, tea, cold storage and festival decorati
 
 Start with a chopping-board recipe and follow the prepared ingredient into a wok or stockpot dish. Tea and cold storage have separate recipe files. For festival items, check the New Year recipes.
 
-Use Cookery’s `/kcrecipe` for kitchen recipes. Check the module list with `/kaleidoscope modules`.
+Use `/ksrecipes` for kitchen recipes. Check the module list with `/kaleidoscope modules`.
+
+Open this module’s recipes directly with `/kscf recipes`.
 
 ## Installation
 

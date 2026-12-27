@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.grilling.skewers;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import com.dirges.kaleidoscope.grilling.consumption.GrillingListener;
 import com.dirges.kaleidoscope.runtime.plugin.RetainingSectionParser;
 import io.papermc.paper.event.player.PlayerStopUsingItemEvent;
@@ -181,7 +183,7 @@ public final class SkewerEating extends RetainingSectionParser implements Listen
         for(var viewer:state.actor.getTrackedBy())if(viewer!=state.actor)cue(viewer,packet);
     }
     private void cue(Player viewer,net.kaleidoscope.lib.api.client.ClientPayload packet){
-        if(viewer.getListeningPluginChannels().contains(BITE_CHANNEL))
+        if(ClientProtocol.supports(viewer.getListeningPluginChannels(), BITE_CHANNEL))
             net.kaleidoscope.lib.api.client.ClientPayloads.send(plugin,viewer,packet);
     }
     public int started(LivingEntity actor,int baseTicks){

@@ -1,5 +1,6 @@
 """Isolated native-break, grape, sound, gallery and advancement regression checks."""
 from pathlib import Path
+from release_version import VERSION
 import subprocess,zipfile,time,shutil,socket,sys,json,argparse,os
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description="Run Tavern integration checks in an isolated Folia 26.2 server under build/.")
@@ -21,7 +22,7 @@ subprocess.run([str(args.java_home/'bin/javac.exe'),'-encoding','UTF-8','-cp',';
 with zipfile.ZipFile(TARGET/'plugins/TavernSyncProbe.jar','w') as jar:
  for p in classes.rglob('*.class'):jar.write(p,p.relative_to(classes).as_posix())
  jar.writestr('plugin.yml','name: TavernSyncProbe\nversion: 1\nmain: TavernSyncProbe\napi-version: "1.21"\nfolia-supported: true\ndepend: [KaleidoscopeLib, UltimateAdvancementAPI]\ncommands:\n  tavernsyncprobe: {}\n')
-with zipfile.ZipFile(ROOT/'build/distributions/KaleidoscopeLib-modules-0.1.0-SNAPSHOT.zip') as bundle:
+with zipfile.ZipFile(ROOT/f'build/distributions/KaleidoscopeLib-modules-{VERSION}.zip') as bundle:
  for name in bundle.namelist():
   if name.startswith('plugins/') and not name.endswith('/'):
    p=TARGET/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(bundle.read(name))

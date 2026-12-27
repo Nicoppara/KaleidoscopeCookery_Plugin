@@ -5,18 +5,11 @@ import java.util.UUID;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.*;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionHand;
 
 public final class Visuals {
     private enum Kind { NUMB, PRESS, EAT, PAINT }
-    private record Cue(Type<Cue> type,byte[] data) implements CustomPacketPayload {}
     private record State(UUID uuid,long start,int ticks,boolean off,Kind kind,net.minecraft.world.item.ItemStack tool) {}
     private static final Int2ObjectOpenHashMap<State> actions=new Int2ObjectOpenHashMap<>();
     private static long clock,numbUntil;
@@ -24,10 +17,6 @@ public final class Visuals {
     private static int paintings;
     public static int paintings(){return paintings;}
     static void register(){
-        bind("numb_crosshair/self_v1",Kind.NUMB);
-        bind("oil_press_strike/v2",Kind.PRESS);
-        bind("skewer_eating/v1",Kind.EAT);
-        bind("painting_shapes/v1",Kind.PAINT);
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{reset(null);paintings=0;});
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             if(world!=client.level) reset(client.level);
@@ -41,16 +30,13 @@ public final class Visuals {
         actions.clear();
         numbUntil=0;
     }
-    private static void bind(String path,Kind kind){
-        var type=new CustomPacketPayload.Type<Cue>(Identifier.parse("dirges_kaleidoscope:"+path));
-        StreamCodec<RegistryFriendlyByteBuf,Cue> codec=StreamCodec.of((b,c)->b.writeBytes(c.data),b->{
-            if(b.readableBytes()>28){b.skipBytes(b.readableBytes());return new Cue(type,new byte[]{-1});}
-            byte[] data=new byte[b.readableBytes()];
-            b.readBytes(data);
-            return new Cue(type,data);
-        });
-        PayloadTypeRegistry.clientboundPlay().register(type,codec);
-        ClientPlayNetworking.registerGlobalReceiver(type,(cue,ctx)->receive(kind,cue.data));
+    static void message(String path,byte[] data){
+        switch(path){
+            case "painting_shapes/v1" -> receive(Kind.PAINT,data);
+            case "skewer_eating/v1" -> receive(Kind.EAT,data);
+            case "oil_press_strike/v2" -> receive(Kind.PRESS,data);
+            case "numb_crosshair/self_v1" -> receive(Kind.NUMB,data);
+        }
     }
     private static void receive(Kind kind,byte[] data){
         if(kind==Kind.PAINT){if(data.length==1 && (data[0]&~63)==0) paintings=data[0];return;}

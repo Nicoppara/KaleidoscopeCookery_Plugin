@@ -2,7 +2,7 @@
   <img src=".github/assets/kaleidoscope-lib.png" width="480" alt="KaleidoscopeLib">
 </p>
 
-<h1 align="center">KaleidoscopeLib</h1>
+<h1 align="center">KaleidoscopePlugin(Lib)</h1>
 
 <p align="center">从厨房开火到酒馆调酒，在 Paper 和 Folia 上体验森罗物语。</p>
 
@@ -15,7 +15,8 @@
 
 <p align="center">
   <a href="../../releases">版本下载</a> · <a href="#installation">安装</a> · <a href="#commands">命令</a> · <a href="#documentation">文档</a> · <a href="../../issues">问题反馈</a><br>
-  <a href="README.md">English</a> · <strong>简体中文</strong>
+  <a href="README.md">English</a> · <strong>简体中文</strong><br>
+  QQ 交流群 <strong>2161068984</strong>
 </p>
 
 ## 🍳 简介
@@ -51,17 +52,19 @@ CraftEngine 提供自定义物品、方块、家具和资源包。Lib 负责加�
 
 ## 🚀 安装
 
+Lib 和七个官方模块使用同一版本号。升级时先停服，移出旧版 Lib 与已安装模块的 JAR，保留数据目录和配置，再放入同版本的新文件。构建时只需在 [gradle.properties](gradle.properties) 修改 `releaseVersion`。
+
 1. 停服并备份世界、玩家数据、插件和内容包。从独立厨房迁移时，先移走旧厨房插件 JAR，保留原数据目录。
-2. 安装 CraftEngine，将 **KaleidoscopeLib.jar** 放到 `plugins/`，将厨房和其他所需模块的 JAR 放到 `plugins/KaleidoscopeLib/modules/`。
+2. 安装 CraftEngine，将 `KaleidoscopeLib-<version>.jar` 放到 `plugins/`，将厨房和其他所需模块的 JAR 放到 `plugins/KaleidoscopeLib/modules/`。
 3. 从配套 CE 压缩包的 `plugins/CraftEngine/resources/` 取出所需内容包，复制到服务器同名路径。升级前先将对应旧包移出资源目录，避免残留 YAML 重复注册，再从备份合并自定义配置。
 4. 启动服务器，执行 `/kaleidoscope status` 和 `/kaleidoscope modules` 检查加载情况。通过 CraftEngine 生成并分发资源包。
-5. 进入服务器接受资源包，执行 `/kcrecipe` 检查配方菜单。普通玩家需要下方的浏览权限。
+5. 进入服务器接受资源包，执行 `/ksrecipes` 检查配方菜单。需要查看厨房和国味的玩家还需取得厨房浏览权限。
 
 以厨房和酒馆为例，安装后目录如下。
 
 ```text
 plugins/
-├── KaleidoscopeLib.jar
+├── KaleidoscopeLib-<version>.jar
 ├── KaleidoscopeLib/
 │   └── modules/
 │       ├── KaleidoscopeCookeryModule-<version>.jar
@@ -78,17 +81,54 @@ plugins/
 
 ## 🎮 命令与权限
 
+### 配方菜单
+
+在游戏内输入 `/ksrecipes`，选择已启用的模块。输入 `/ksrecipes edit` 或点击菜单右下角的书进入管理界面。菜单只显示你有权限使用的入口。
+
+| 模块 | 直接查配方 | 浏览权限 | 编辑权限 | 管理权限 |
+| --- | --- | --- | --- | --- |
+| 厨房 | `/ksc recipes` | `kaleidoscopecookery.recipe.browse` | `kaleidoscopecookery.recipe.edit` | `kaleidoscope.admin` |
+| 国味 | `/kscf recipes` | `kaleidoscopecookery.recipe.browse` | 仅浏览 | — |
+| 酒馆 | `/kst recipes` | `kaleidoscope_tavern.recipe.browse` | `kaleidoscope_tavern.admin` | `kaleidoscope_tavern.admin` |
+| 烟火 | `/ksg recipes` | `kaleidoscope_grilling.recipe.browse` | `kaleidoscope_grilling.admin` | `kaleidoscope_grilling.admin` |
+| 下界 | `/ksn recipes` | `kaleidoscope_nether.recipe.browse` | 仅浏览 | `kaleidoscope_nether.admin` |
+| 末地 | `/kse recipes` | `kaleidoscope_end.recipe.browse` | 仅浏览 | `kaleidoscope_end.admin` |
+| 世界名酒 | `/kswl recipes` | `kaleidoscope_world_liquor.recipe.browse` | 仅浏览 | `kaleidoscope_world_liquor.admin` |
+
+厨房和国味的浏览权限默认仅 OP 拥有，其他模块默认允许浏览。编辑与管理权限默认仅 OP 拥有。酒馆和烟火的编辑权限同时允许发放物品、重载配置，请谨慎授予。Lib 的管理权限不会自动授予各模块的独立权限。
+
+- **厨房**　按厨具新增或修改配方，管理汤底和食材分组。编辑前请备份 CE 配置。
+- **酒馆与烟火**　选择雪克杯或烧烤架配方，用箭头选择兼容成品。保存后对新制作生效，覆盖记录位于模块目录的 `recipe-results.properties`。点击“恢复默认成品”撤销单条修改。
+- **模块开发**　参阅[配方 API 和示例模块](docs/RECIPE_API.zh-CN.md)。
+
+### 模块命令
+
+酒馆、烟火、下界、末地、世界名酒共用前四行子命令。将示例中的 `/kst` 换成对应模块的命令前缀即可。
+
 | 命令 | 用途 | 权限 |
 | --- | --- | --- |
-| `/kaleidoscope modules` | 查看已加载模块和版本 | `kaleidoscope.admin` |
-| `/kaleidoscope status` | 检查服务端与 CE 适配状态 | `kaleidoscope.admin` |
-| `/kaleidoscope reload [ID\|all]` | 重载指定模块或全部模块的配置 | `kaleidoscope.admin` |
-| `/kaleidoscope load <file.jar>` | 加载新增模块，前置模块须已启用 | `kaleidoscope.admin` |
-| `/kcrecipe` | 浏览厨房配方 | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit` | 编辑厨房配方 | `kaleidoscopecookery.recipe.edit` |
-| `/kt reload` | 重载酒馆配置与效果 | `kaleidoscope_tavern.admin` |
+| `/kst recipes shaker 1` | 按设备与页码查询配方 | 对应模块浏览权限 |
+| `/kst status` | 检查模块物品、配方和效果 | 无额外权限 |
+| `/kst reload` | 重载模块配置与效果 | 对应模块管理权限 |
+| `/kst give <玩家> <物品ID> [数量]` | 向在线玩家发放 1–64 件物品 | 对应模块管理权限 |
+| `/ksc status` | 检查厨房就绪状态、物品数和 CE 版本 | `kaleidoscope.admin` |
+| `/ksg hud on`、`/ksg hud off` | 开关个人设备提示 | 玩家可用 |
+| `/ksg rack` | 打开附近的高级厨具架 | 玩家可用，受厨具架访问限制 |
+| `/ksg grill unlock` | 解除准星指向的烧烤架的自动化占用 | 当地交互权限 |
+| `/ksg grill unlockall` | 解除全部烧烤架的自动化占用 | `kaleidoscope_grilling.admin` |
+| `/kswl barrel add`、`/kswl barrel max` | 提升或拉满五格内目标酒桶的品质 | `kaleidoscope_world_liquor.admin` |
 
-烟火和酒馆配方分别使用 `/kg recipes` 和 `/kt recipes`。厨房配方浏览与编辑默认仅 OP 可用，给普通玩家开放时只授予浏览权限即可。
+### Lib 管理与效果
+
+| 命令 | 用途 | 权限 |
+| --- | --- | --- |
+| `/kaleidoscope modules` | 列出模块 ID、版本和 JAR 文件名 | `kaleidoscope.admin` |
+| `/kaleidoscope status` | 检查加载状态、Minecraft、NMS 和 CE 适配 | `kaleidoscope.admin` |
+| `/kaleidoscope reload [模块ID]` | 重载指定模块，省略 ID 或填 `all` 时重载全部 | `kaleidoscope.admin` |
+| `/kaleidoscope load <文件名.jar>` | 加载新模块，需先启用依赖，替换已加载的模块须重启 | `kaleidoscope.admin` |
+| `/keffect list` | 列出效果 ID | `minecraft.command.effect` 或 `kaleidoscope.admin` |
+| `/keffect give <目标> <效果ID> [秒数] [放大器]` | 添加效果，默认 30 秒、放大器 0 | `minecraft.command.effect` 或 `kaleidoscope.admin` |
+| `/keffect clear <目标> [效果ID]` | 清除指定效果，省略 ID 时清除全部森罗效果 | `minecraft.command.effect` 或 `kaleidoscope.admin` |
 
 ### 修改后如何生效
 

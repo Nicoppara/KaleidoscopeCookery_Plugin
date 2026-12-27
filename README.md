@@ -2,7 +2,7 @@
   <img src=".github/assets/kaleidoscope-lib.png" width="480" alt="KaleidoscopeLib">
 </p>
 
-<h1 align="center">KaleidoscopeLib</h1>
+<h1 align="center">KaleidoscopePlugin(Lib)</h1>
 
 <p align="center">Build a kitchen, open a tavern and explore Kaleidoscope on Paper and Folia.</p>
 
@@ -15,7 +15,8 @@
 
 <p align="center">
   <a href="../../releases">Releases</a> · <a href="#installation">Installation</a> · <a href="#commands">Commands</a> · <a href="#documentation">Documentation</a> · <a href="../../issues">Issues</a><br>
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br>
+  QQ Group <strong>2161068984</strong>
 </p>
 
 ## 🍳 About
@@ -51,17 +52,19 @@ Choose a CraftEngine release that supports your Minecraft version. The ranges ab
 
 ## 🚀 Installation
 
+Lib and all seven official modules share a version. Stop the server, remove the previous Lib and module JARs, keep the data and configuration directories, then install matching versions. Set `releaseVersion` in [gradle.properties](gradle.properties) when building a release.
+
 1. Stop the server. Back up worlds, player data, plugins and content packs. When migrating, remove the standalone Cookery plugin JAR and keep its data folder.
-2. Install CraftEngine and put **KaleidoscopeLib.jar** in `plugins/`. Place Cookery and the other module JARs in `plugins/KaleidoscopeLib/modules/`.
+2. Install CraftEngine and put `KaleidoscopeLib-<version>.jar` in `plugins/`. Place Cookery and the other module JARs in `plugins/KaleidoscopeLib/modules/`.
 3. From the matching CE distribution, copy the required folders under `plugins/CraftEngine/resources/` into that same path on the server. Move previous versions of those packs outside the resources directory first. Merge local edits from your backup.
 4. Start the server. Check `/kaleidoscope status` and `/kaleidoscope modules`, then generate and distribute the resource pack through CraftEngine.
-5. Join the server, accept the resource pack and run `/kcrecipe`. Grant the browse permission below to players who need it.
+5. Join the server, accept the resource pack and run `/ksrecipes`. Grant Cookery browse access to players who need Cookery or Chinese Food.
 
 For a kitchen and tavern, the installed layout looks like this:
 
 ```text
 plugins/
-├── KaleidoscopeLib.jar
+├── KaleidoscopeLib-<version>.jar
 ├── KaleidoscopeLib/
 │   └── modules/
 │       ├── KaleidoscopeCookeryModule-<version>.jar
@@ -78,17 +81,54 @@ plugins/
 
 ## 🎮 Commands & permissions
 
+### Recipe menus
+
+Run `/ksrecipes` in game and choose a loaded module. Use `/ksrecipes edit` or the book in the bottom right to manage recipes. The menu shows only the options you can access.
+
+| Module | Recipes | Browse permission | Edit permission | Admin permission |
+| --- | --- | --- | --- | --- |
+| Cookery | `/ksc recipes` | `kaleidoscopecookery.recipe.browse` | `kaleidoscopecookery.recipe.edit` | `kaleidoscope.admin` |
+| Chinese Food | `/kscf recipes` | `kaleidoscopecookery.recipe.browse` | View only | — |
+| Tavern | `/kst recipes` | `kaleidoscope_tavern.recipe.browse` | `kaleidoscope_tavern.admin` | `kaleidoscope_tavern.admin` |
+| Grilling | `/ksg recipes` | `kaleidoscope_grilling.recipe.browse` | `kaleidoscope_grilling.admin` | `kaleidoscope_grilling.admin` |
+| Nether | `/ksn recipes` | `kaleidoscope_nether.recipe.browse` | View only | `kaleidoscope_nether.admin` |
+| End | `/kse recipes` | `kaleidoscope_end.recipe.browse` | View only | `kaleidoscope_end.admin` |
+| World Liquor | `/kswl recipes` | `kaleidoscope_world_liquor.recipe.browse` | View only | `kaleidoscope_world_liquor.admin` |
+
+Only operators can browse Cookery and Chinese Food by default. The other modules allow browsing by default. Edit and admin permissions default to operators. Tavern and Grilling editors can also give items and reload settings. Grant individual module permissions separately from Lib administration.
+
+- **Cookery** — Choose a station to create or change recipes, soup bases and ingredient groups. Back up the CE configuration first.
+- **Tavern and Grilling** — Choose a shaker or grill recipe and cycle through compatible outputs. Changes apply to new crafts and persist in the module's `recipe-results.properties`. The reset button restores the default output.
+- **Module authors** — See the [recipe API and example module](docs/RECIPE_API.zh-CN.md).
+
+### Module commands
+
+Tavern, Grilling, Nether, End and World Liquor share the first four subcommands. Replace `/kst` with the corresponding prefix above.
+
 | Command | Action | Permission |
 | --- | --- | --- |
-| `/kaleidoscope modules` | List active modules and versions | `kaleidoscope.admin` |
-| `/kaleidoscope status` | Check server and CraftEngine adapters | `kaleidoscope.admin` |
-| `/kaleidoscope reload [ID\|all]` | Reload one module or all module settings | `kaleidoscope.admin` |
-| `/kaleidoscope load <file.jar>` | Load a new module after its dependencies | `kaleidoscope.admin` |
-| `/kcrecipe` | Browse kitchen recipes | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit` | Edit kitchen recipes | `kaleidoscopecookery.recipe.edit` |
-| `/kt reload` | Reload Tavern settings and effects | `kaleidoscope_tavern.admin` |
+| `/kst recipes shaker 1` | List recipes by station and page | Module browse permission |
+| `/kst status` | Check items, recipes and effects | No extra permission |
+| `/kst reload` | Reload settings and effects | Module admin permission |
+| `/kst give <player> <item-id> [count]` | Give 1–64 items to an online player | Module admin permission |
+| `/ksc status` | Check kitchen readiness, item count and CE version | `kaleidoscope.admin` |
+| `/ksg hud on`, `/ksg hud off` | Toggle your machine HUD | Players |
+| `/ksg rack` | Open a nearby advanced utensil rack | Players with rack access |
+| `/ksg grill unlock` | Release automation on the targeted grill | Local interaction access |
+| `/ksg grill unlockall` | Release automation on all grills | `kaleidoscope_grilling.admin` |
+| `/kswl barrel add`, `/kswl barrel max` | Raise or maximize the quality of a barrel within five blocks | `kaleidoscope_world_liquor.admin` |
 
-Use `/kg recipes` for grilling and `/kt recipes` for cocktails. Kitchen browsing and editing default to operators. Grant players just the browse permission to keep editing restricted.
+### Lib administration and effects
+
+| Command | Action | Permission |
+| --- | --- | --- |
+| `/kaleidoscope modules` | List module IDs, versions and JAR filenames | `kaleidoscope.admin` |
+| `/kaleidoscope status` | Check loading state, Minecraft, NMS and CE adapters | `kaleidoscope.admin` |
+| `/kaleidoscope reload [module-id]` | Reload one module. Omit the ID or use `all` for all modules | `kaleidoscope.admin` |
+| `/kaleidoscope load <file.jar>` | Load a new module after its dependencies. Restart to replace loaded modules | `kaleidoscope.admin` |
+| `/keffect list` | List effect IDs | `minecraft.command.effect` or `kaleidoscope.admin` |
+| `/keffect give <targets> <effect-id> [seconds] [amplifier]` | Apply an effect for 30 seconds at amplifier 0 by default | `minecraft.command.effect` or `kaleidoscope.admin` |
+| `/keffect clear <targets> [effect-id]` | Clear one effect or all Kaleidoscope effects when omitted | `minecraft.command.effect` or `kaleidoscope.admin` |
 
 ### What to reload
 

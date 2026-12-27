@@ -4,15 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.kaleidoscope.lib.api.client.FriendsDrinkPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -23,11 +18,6 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 
 /** Client-thread only. The self effect already travels on the normal timed HUD channel. */
 public final class FriendsDrinkClient {
-    private record Update(FriendsDrinkPacket snapshot) implements CustomPacketPayload {
-        static final Type<Update> TYPE = new Type<>(Identifier.parse(FriendsDrinkPacket.CHANNEL));
-        @Override public Type<Update> type() { return TYPE; }
-    }
-
     private static final IntOpenHashSet affected = new IntOpenHashSet();
     private static final Int2ObjectOpenHashMap<Song> playing = new Int2ObjectOpenHashMap<>();
     private static final EntityTypeTest<Entity, LivingEntity> LIVING = EntityTypeTest.forClass(LivingEntity.class);
@@ -39,20 +29,10 @@ public final class FriendsDrinkClient {
 
     private FriendsDrinkClient() {}
 
-    static void register() {
-        StreamCodec<RegistryFriendlyByteBuf, Update> codec = StreamCodec.of(
-                (buf, packet) -> buf.writeBytes(packet.snapshot.encode()), buf -> {
-                    if (buf.readableBytes() > FriendsDrinkPacket.LIMIT) throw new IllegalArgumentException("Drink payload too large");
-                    var data = new byte[buf.readableBytes()];
-                    buf.readBytes(data);
-                    return new Update(FriendsDrinkPacket.decode(data));
-                });
-        PayloadTypeRegistry.clientboundPlay().register(Update.TYPE, codec);
-        ClientPlayNetworking.registerGlobalReceiver(Update.TYPE, (update, context) -> {
-            useLevel(context.client());
-            sources = update.snapshot.targets();
-            received = tick;
-        });
+    static void receive(FriendsDrinkPacket snapshot) {
+        useLevel(Minecraft.getInstance());
+        sources = snapshot.targets();
+        received = tick;
     }
 
     private static void useLevel(Minecraft client) {

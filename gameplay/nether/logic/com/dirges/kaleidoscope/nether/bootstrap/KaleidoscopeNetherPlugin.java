@@ -59,7 +59,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     public String commandName() {
-        return "kn";
+        return "ksn";
     }
 
     @Override
@@ -246,4 +246,6 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(this, this.foods);
         ItemBehaviors.register(Key.of("kaleidoscope_nether:everlasting_food"), (pack, path, item, section) -> this.foods);
     }
+    @Override protected String recipeCategoryTitle() { return "下界配方"; }
+    @Override protected org.bukkit.Material recipeIconMaterial() { return org.bukkit.Material.NETHERRACK; }
 }

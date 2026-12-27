@@ -51,7 +51,7 @@ public final class KaleidoscopeEndPlugin extends AddonPlugin {
 
     @Override
     public String commandName() {
-        return "ke";
+        return "kse";
     }
 
     @Override
@@ -170,4 +170,6 @@ public final class KaleidoscopeEndPlugin extends AddonPlugin {
         this.effects.start();
         context().registerCustomEffects(effects.supportedIds(),effects);
     }
+    @Override protected String recipeCategoryTitle() { return "末地配方"; }
+    @Override protected org.bukkit.Material recipeIconMaterial() { return org.bukkit.Material.END_STONE; }
 }

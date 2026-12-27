@@ -1,6 +1,5 @@
 package net.kaleidoscope.client;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -8,17 +7,12 @@ import java.util.List;
 import java.util.Map;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.kaleidoscope.lib.api.client.EffectHudPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -28,31 +22,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 
 public final class EffectHudClient implements ClientModInitializer {
-    private record Update(Type<Update> type, EffectHudPacket packet) implements CustomPacketPayload {
-        static void register(String channel) {
-            register(channel, channel);
-        }
-
-        static void register(String channel, String format) {
-            Type<Update> type = new Type<>(Identifier.parse(channel));
-            StreamCodec<RegistryFriendlyByteBuf, Update> codec = StreamCodec.of(
-                (buffer, update) -> {
-                    try { buffer.writeBytes(update.packet.encode()); }
-                    catch (IOException failure) { throw new IllegalArgumentException(failure); }
-                },
-                buffer -> {
-                    int size = buffer.readableBytes();
-                    if (size > EffectHudPacket.MAX_BYTES) throw new IllegalArgumentException("Oversized Kaleidoscope HUD payload");
-                    byte[] bytes = new byte[size];
-                    buffer.readBytes(bytes);
-                    try { return new Update(type, EffectHudPacket.decode(bytes, format)); }
-                    catch (IOException failure) { throw new IllegalArgumentException(failure); }
-                });
-            PayloadTypeRegistry.clientboundPlay().register(type, codec);
-            ClientPlayNetworking.registerGlobalReceiver(type, (update, context) -> receive(update.packet()));
-        }
-    }
-
     private static final EffectTimeline TIMELINE = new EffectTimeline();
     private static final Map<String, Holder<MobEffect>> HOLDERS = new HashMap<>();
     private static List<MobEffectInstance> effects = List.of();
@@ -60,9 +29,8 @@ public final class EffectHudClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         FastBlockRenderClient.register();
-        BinderScreen.register();
+        FabricPlay.register();
         KitchenPreviewHud.register();
-        FriendsDrinkClient.register();
         Visuals.register();
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
                 Identifier.parse("kaleidoscope:hud"),
@@ -73,10 +41,6 @@ public final class EffectHudClient implements ClientModInitializer {
                     KitchenPreviewHud.invalidateResources();
                 });
         // Advertise local prediction separately so older HUD clients still get server assistance.
-        Update.register("kaleidoscope:dream_motion_v1", EffectHudPacket.CAMERA_CHANNEL);
-        Update.register(EffectHudPacket.CAMERA_CHANNEL);
-        Update.register(EffectHudPacket.TIMED_CHANNEL);
-        Update.register(EffectHudPacket.CHANNEL);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.level != null && !client.isPaused() && client.level.tickRateManager().runsNormally()) {
                 FriendsDrinkClient.tick(client, TIMELINE.friendsDrink());
@@ -92,7 +56,7 @@ public final class EffectHudClient implements ClientModInitializer {
         });
     }
 
-    private static void receive(EffectHudPacket packet) {
+    static void receive(EffectHudPacket packet) {
         TIMELINE.update(packet);
         dirty = true;
     }

@@ -28,7 +28,6 @@ import com.dirges.kaleidoscope.cookery.lunchbag.LunchBagListener;
 import com.dirges.kaleidoscope.cookery.kitchen.BlockTags;
 import com.dirges.kaleidoscope.cookery.kitchen.ItemTags;
 import com.dirges.kaleidoscope.cookery.kitchen.MillstoneAnimals;
-import com.dirges.kaleidoscope.cookery.menus.RecipeCommand;
 import com.dirges.kaleidoscope.cookery.cooking.DishCarriers;
 import com.dirges.kaleidoscope.cookery.cooking.FoodGroups;
 import com.dirges.kaleidoscope.cookery.cooking.FoodRecipeManager;
@@ -118,7 +117,6 @@ public final class KaleidoscopeCookeryPlugin extends com.dirges.kaleidoscope.run
         context.registerListener(new CraftEngineRegistryCheckListener(this));
         TrashCanRespawnListener.register(this);
         context.registerListener(new AnvilTextPrompt());
-        registerRecipeCommand();
         LootFormulas.register();
         Conditions.register();
         BlockBehaviors.register();
@@ -167,10 +165,6 @@ public final class KaleidoscopeCookeryPlugin extends com.dirges.kaleidoscope.run
         BlockEntityNbt.itemTag(Item.empty());
     }
 
-    private void registerRecipeCommand() {
-        RecipeCommand executor = new RecipeCommand();
-        context.registerCommand("kcrecipe", java.util.List.of("kcfood"), null, executor, executor);
-    }
 
     // Isolate the optional PlaceholderAPI superclass until the dependency is enabled.
     private static final class Placeholders {
@@ -270,11 +264,11 @@ public final class KaleidoscopeCookeryPlugin extends com.dirges.kaleidoscope.run
     public java.util.function.BiConsumer<org.bukkit.entity.LivingEntity,java.util.Map<String,Integer>> boostNewEffects(){
         return kitchenEffects==null?null:kitchenEffects::boostNew;
     }
-    public KaleidoscopeCookeryPlugin(net.kaleidoscope.lib.api.ModuleContext context) { super(context,"KaleidoscopeCookeryPlugin","1.4.0"); this.context = context; }
+    public KaleidoscopeCookeryPlugin(net.kaleidoscope.lib.api.ModuleContext context) { super(context,"KaleidoscopeCookeryPlugin",context.moduleVersion()); this.context = context; }
     public net.kaleidoscope.lib.api.ModuleContext context() { return context; }
     public org.bukkit.plugin.Plugin owner() { return context.owner(); }
     public org.bukkit.Server getServer() { return owner().getServer(); }
-    public String version() { return "1.4.0"; }
+    public String version() { return context.moduleVersion(); }
     public java.util.logging.Logger getLogger() { return context.logger(); }
     public java.io.File getDataFolder() { return context.dataDirectory().toFile(); }
     public java.io.InputStream getResource(String path) { return context.resource(path); }

@@ -6,7 +6,9 @@
 
 ## 玩法入门
 
-输入 `/kcrecipe` 或 `/kcfood`，按厨具浏览配方。做炒菜时先确认原料和翻炒次数，再开火下锅。管理员可用 `/kcstatus` 查看状态，需要 `kaleidoscope.admin`。
+输入 `/ksrecipes`，选择厨房后按厨具浏览配方。做炒菜时先确认原料和翻炒次数，再开火下锅。管理员可用 `/ksc status` 查看状态，需要 `kaleidoscope.admin`。
+
+输入 `/ksc recipes` 可直接打开本模块的配方。
 
 ## 安装
 
@@ -22,7 +24,7 @@
 
 `plugins/KaleidoscopeLib/modules/cookery/` · [config.yml](resources/config.yml) · [effects.yml](resources/effects.yml)
 
-浏览权限为 `kaleidoscopecookery.recipe.browse`，编辑命令 `/kcrecipe edit` 需要 `kaleidoscopecookery.recipe.edit`。两项默认仅 OP 可用，编辑前请备份配方。
+浏览权限为 `kaleidoscopecookery.recipe.browse`，编辑命令 `/ksrecipes edit` 需要 `kaleidoscopecookery.recipe.edit`。两项默认仅 OP 可用，编辑前请备份配方。
 
 管理权限 `kaleidoscope.admin` 可执行 `/kaleidoscope reload cookery` 重载模块设置。修改 CraftEngine 规则后执行 `/ce reload all`。
 

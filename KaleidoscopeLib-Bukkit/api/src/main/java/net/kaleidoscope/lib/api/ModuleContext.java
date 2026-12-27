@@ -17,6 +17,7 @@ public interface ModuleContext {
     default net.kaleidoscope.lib.api.datapack.DataPackService dataPacks() { throw new UnsupportedOperationException("Datapacks unavailable"); }
     default net.kaleidoscope.lib.api.nativebridge.NativeContentService nativeContent() { throw new UnsupportedOperationException("Native content unavailable"); }
     String id();
+    default String moduleVersion() { return owner().getDescription().getVersion(); }
     Path dataDirectory();
     Logger logger();
     boolean active();

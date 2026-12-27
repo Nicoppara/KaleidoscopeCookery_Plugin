@@ -183,16 +183,10 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
     public BarrelFluids barrelFluids() { return barrelFluids; }
     public TavernEffects effects() { return effects; }
     public String namespace() { return "kaleidoscope_tavern"; }
-    public String commandName() { return "kt"; }
+    public String commandName() { return "kst"; }
     @Override public void onLoad() {
         super.onLoad();
         com.dirges.kaleidoscope.runtime.util.ConsumptionGuards.register(namespace(),getName());
-    }
-    @Override protected void registerCommands() {
-        registerCommand(commandName(),"酒馆配方与管理",java.util.List.of("ktavern"),new io.papermc.paper.command.brigadier.BasicCommand() {
-            @Override public void execute(io.papermc.paper.command.brigadier.CommandSourceStack source,String[] args) {executeCommand(source.getSender(),commandName(),args);}
-            @Override public java.util.Collection<String> suggest(io.papermc.paper.command.brigadier.CommandSourceStack source,String[] args) {return completeCommand(source.getSender(),args);}
-        });
     }
     @Override protected java.util.Set<String> additionalStations() { return java.util.Set.of("barrel", "pressing_tub"); }
     @Override protected void additionalStatus(org.bukkit.command.CommandSender sender) {
@@ -387,4 +381,7 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         var handler=barrelUse;
         return handler!=null && handler.use(player,barrel,at);
     }
+    @Override protected String recipeCategoryTitle() { return "酒馆配方"; }
+    @Override protected org.bukkit.Material recipeIconMaterial() { return org.bukkit.Material.POTION; }
+    @Override protected java.util.Set<String> editableStations() { return java.util.Set.of("shaker"); }
 }

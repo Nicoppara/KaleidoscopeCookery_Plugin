@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.grilling.oil;
 
+import net.kaleidoscope.lib.api.client.ClientProtocol;
+
 import net.kaleidoscope.lib.api.client.OilSection;
 
 import com.dirges.kaleidoscope.grilling.bootstrap.KaleidoscopeGrillingPlugin;
@@ -208,7 +210,7 @@ public final class OilViewSync implements Listener, AutoCloseable {
         var viewer = viewers.get(id);
         if (viewer == null || viewer.field != field) {
             if (field.columns.isEmpty() || !plugin.worldOilsReady()
-                    || !player.getListeningPluginChannels().contains(OilSection.CHANNEL)) return;
+                    || !ClientProtocol.supports(player.getListeningPluginChannels(), OilSection.CHANNEL)) return;
             viewer = new Viewer(field);
             viewers.put(id, viewer);
         }
@@ -221,7 +223,7 @@ public final class OilViewSync implements Listener, AutoCloseable {
     @EventHandler public void world(PlayerChangedWorldEvent e) { viewers.remove(e.getPlayer().getUniqueId()); }
     @EventHandler public void respawn(PlayerRespawnEvent e) { viewers.remove(e.getPlayer().getUniqueId()); }
     @EventHandler public void unregister(PlayerUnregisterChannelEvent e) {
-        if (OilSection.CHANNEL.equals(e.getChannel())) viewers.remove(e.getPlayer().getUniqueId());
+        if (ClientProtocol.FULL.equals(e.getChannel())) viewers.remove(e.getPlayer().getUniqueId());
     }
     @Override public void close() {
         closed = true;

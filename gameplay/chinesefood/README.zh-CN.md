@@ -8,7 +8,9 @@
 
 从砧板配方开始，查看切配后的原料适用于哪道炒菜或汤品。茶饮、冷藏加工各有单独配方，节庆物品可查新春配方。
 
-厨房配方使用 `/kcrecipe` 浏览，模块加载状态使用 `/kaleidoscope modules` 检查。
+厨房配方使用 `/ksrecipes` 浏览，模块加载状态使用 `/kaleidoscope modules` 检查。
+
+输入 `/kscf recipes` 可直接打开本模块的配方。
 
 ## 安装
 

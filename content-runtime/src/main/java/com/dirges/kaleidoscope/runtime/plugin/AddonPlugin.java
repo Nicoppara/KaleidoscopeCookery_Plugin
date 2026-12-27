@@ -29,31 +29,22 @@ import java.util.zip.ZipInputStream;
 
 public abstract class AddonPlugin extends EffectModule implements TabCompleter {
     protected AddonPlugin(net.kaleidoscope.lib.api.ModuleContext context, String legacyName) {
-        super(context, legacyName, "0.2.0");
+        super(context, legacyName, context.moduleVersion());
     }
     public java.nio.file.Path contentRoot() {
         var ce=net.kaleidoscope.lib.api.runtime.ModulePlugin.find("CraftEngine");
         if(ce==null)throw new IllegalStateException("CraftEngine is required");
         return ce.getDataFolder().toPath().resolve("resources").resolve(namespace());
     }
-    protected void registerCommand(String name,String description,java.util.List<String> aliases,io.papermc.paper.command.brigadier.BasicCommand command) {
-        context().registerCommand(name,aliases,command.permission(),
-                (sender, ignored, label, args) -> { try { executeNativeCommand(command,source(sender),args); } catch(com.mojang.brigadier.exceptions.CommandSyntaxException error) { sender.sendMessage(error.getMessage()); } return true; },
-                (sender, ignored, label, args) -> java.util.List.copyOf(command.suggest(source(sender),args)));
-    }
-    private io.papermc.paper.command.brigadier.CommandSourceStack source(CommandSender sender) {
-        return (io.papermc.paper.command.brigadier.CommandSourceStack)com.dirges.kaleidoscope.runtime.util.NativeGameplay.bridge().commandSource(sender);
-    }
-    private static void executeNativeCommand(io.papermc.paper.command.brigadier.BasicCommand command,io.papermc.paper.command.brigadier.CommandSourceStack source,String[] args)throws com.mojang.brigadier.exceptions.CommandSyntaxException {command.execute(source,args);}
-
-    protected void registerCommand(String name,String description,io.papermc.paper.command.brigadier.BasicCommand command) {
-        registerCommand(name,description,java.util.List.of(),command);
-    }
     private volatile long activation;
     public final long activation(){return activation;}
     private volatile long contentGeneration;
     public long contentGeneration(){return contentGeneration;}
     private RecipeBook recipes;
+    private net.kaleidoscope.lib.api.recipe.RecipeResultEditor resultEditor;
+    protected Set<String> editableStations() { return Set.of(); }
+    protected org.bukkit.Material recipeIconMaterial() { return org.bukkit.Material.BOOK; }
+    protected String recipeCategoryTitle() { return context().id(); }
     private EffectProfiles effectProfiles;
     private com.dirges.kaleidoscope.runtime.effect.EffectHud effectHud;
     public final void refreshEffectHud(Player player){if(effectHud!=null)effectHud.update(player,effects(),null);}
@@ -171,18 +162,13 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
             @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
             public void reload(net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent event){contentGeneration++;}
         });
-        recipes = new RecipeBook(this);
+        var stations = Set.copyOf(editableStations());
+        recipes = new RecipeBook(this, stations);
+        if (!stations.isEmpty()) resultEditor = new net.kaleidoscope.lib.api.recipe.RecipeResultEditor(context());
         var previews = RecipePreviews.catalog(context(), List.of());
-        context().recipeMenus().register(new net.kaleidoscope.lib.api.recipe.RecipeMenuService.Category(
-                context().id()+":recipes", switch(context().id()) {
-                    case "grilling" -> "烟火配方";
-                    case "end" -> "末地配方";
-                    case "nether" -> "下界配方";
-                    case "worldliquor" -> "世界名酒配方";
-                    default -> "酒馆配方";
-                },
-                namespace()+".recipe.browse",
-                namespace()+".admin",viewer->recipeEntries(previews.get())));
+        context().recipeMenus().register(new RecipeMenuService.Category(
+                context().id()+":recipes", recipeCategoryTitle(), namespace()+".recipe.browse",
+                stations.isEmpty() ? "" : namespace()+".admin", viewer -> recipeEntries(previews.get()), recipeIconMaterial()));
         effectProfiles = new EffectProfiles(this, legacySecondProfiles());
         CraftEngine.instance().packManager().registerConfigSectionParser(recipes);
         CraftEngine.instance().packManager().registerConfigSectionParser(effectProfiles);
@@ -219,6 +205,10 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
         try {
             switch (args[0].toLowerCase(Locale.ROOT)) {
                 case "recipes" -> {
+                    if (sender instanceof Player player && !context().recipeMenus().canBrowse(player, context().id()+":recipes")) {
+                        player.sendMessage("你没有查看这些配方的权限。");
+                        return true;
+                    }
                     String station = args.length > 1 ? args[1] : "all";
                     if(sender instanceof Player player && station.equals("all")) {
                         context().recipeMenus().open(player,context().id()+":recipes",false);
@@ -284,7 +274,8 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
 
     private List<RecipeMenuService.Entry> recipeEntries(List<RecipeMenuService.Entry> previews) {
         List<RecipeMenuService.Entry> entries = new ArrayList<>(previews);
-        for (StationRecipe recipe : recipes.all()) {
+        var snapshot = recipes.all();
+        for (StationRecipe recipe : snapshot) {
             String method = switch (recipe.station()) {
                 case "shaker" -> "摇壶调酒";
                 case "grill" -> "烧烤架烤制";
@@ -300,8 +291,19 @@ public abstract class AddonPlugin extends EffectModule implements TabCompleter {
             if (recipe.station().equals("shaker") && containers.isEmpty()) {
                 containers = Set.of("kaleidoscope_tavern:empty_glassware");
             }
-            entries.add(recipeEntry(recipe.id(), method, recipe.ingredients(), containers,
-                    recipe.result(), recipe.count(), instructions));
+            var entry = recipeEntry(recipe.id(), method, recipe.ingredients(), containers,
+                    recipe.result(), recipe.count(), instructions);
+            if (recipes.overrides().supported(recipe)) {
+                var preview = entry.preview();
+                entry = new RecipeMenuService.Entry(recipe.id(),
+                        p -> recipeIcon(recipe.result(), 1, List.of(method, recipe.id(), "原料 · "+recipe.ingredients().stream()
+                                .map(group -> group.stream().sorted().findFirst().orElse("?")).collect(java.util.stream.Collectors.joining(" + ")))), entry.browse(),
+                        p -> resultEditor.open(p, context().id()+":recipes", recipe.id(), recipe.result(),
+                                recipes.overrides().choices(recipe), id -> Items.create(id, 1),
+                                () -> recipes.all() == snapshot,
+                                selected -> recipes.overrides().save(snapshot, recipe, selected.orElse(null))), preview);
+            }
+            entries.add(entry);
         }
         entries.addAll(additionalRecipeEntries());
         return List.copyOf(entries);
