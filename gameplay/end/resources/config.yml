@@ -1,3 +1,8 @@
+# true 禁止用满桶向世界倾倒，仍允许空桶回收、配方和容器交互。
+# 修改后执行 /kaleidoscope reload end
+disable-bucket-placement:
+  dragon_breath_bucket: false  # 龙息桶
+
 # Gameplay data is loaded from this plugin's CraftEngine content pack.
 
 # bStats 匿名统计 (https://bstats.org/plugin/bukkit/KaleidoscopeEndPlugin/36053)

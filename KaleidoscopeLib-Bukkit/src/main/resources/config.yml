@@ -4,3 +4,7 @@ load-modules-on-start: true
 # 未安装客户端效果模组时，酒馆与烟火的效果 BossBar 颜色。
 # 可选值：pink（粉）、blue（蓝）、red（红）、green（绿）、yellow（黄）、purple（紫）、white（白）。
 effect-bossbar-color: yellow
+
+# 所有模块的自定义药水效果总开关。关闭后不会新施加效果，已有效果也不会继续驱动玩法。
+effects:
+  enabled: true

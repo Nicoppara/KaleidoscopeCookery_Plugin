@@ -23,6 +23,7 @@ items:
           template: kaleidoscopecookery:settings/metal_appliance
         behaviors:
           - type: kaleidoscopecookery:stove
+            lit_on_placement: false
             particle_interval: 20
             particle_count: 3
         states:

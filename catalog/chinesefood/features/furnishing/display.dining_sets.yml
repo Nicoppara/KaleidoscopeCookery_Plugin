@@ -1,0 +1,41 @@
+items:
+  show:kaleidoscopecookery/placed/stripped_bamboo_bench_0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹躺椅
+    model: kaleidoscopecookery:block/stripped_bamboo_bench_0
+  show:kaleidoscopecookery/placed/stripped_bamboo_bench_1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹躺椅
+    model: kaleidoscopecookery:block/stripped_bamboo_bench_1
+  show:kaleidoscopecookery/placed/stripped_bamboo_bench_2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹躺椅
+    model: kaleidoscopecookery:block/stripped_bamboo_bench_2
+  show:kaleidoscopecookery/placed/stripped_bamboo_bench_3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹躺椅
+    model: kaleidoscopecookery:block/stripped_bamboo_bench_3
+  show:kaleidoscopecookery/placed/stripped_bamboo_eight_immortals_table_0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹八仙桌
+    model: kaleidoscopecookery:block/stripped_bamboo_eight_immortals_table_0
+  show:kaleidoscopecookery/placed/stripped_bamboo_eight_immortals_table_1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹八仙桌
+    model: kaleidoscopecookery:block/stripped_bamboo_eight_immortals_table_1
+  show:kaleidoscopecookery/placed/stripped_bamboo_eight_immortals_table_2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹八仙桌
+    model: kaleidoscopecookery:block/stripped_bamboo_eight_immortals_table_2
+  show:kaleidoscopecookery/placed/stripped_bamboo_eight_immortals_table_3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>竹八仙桌
+    model: kaleidoscopecookery:block/stripped_bamboo_eight_immortals_table_3

@@ -43,309 +43,453 @@ blocks:
           default: false
       appearances:
         facing=north,bowl_count=0,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=0,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=0,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=0,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=0,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=0,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=0,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=0,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white0
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white0
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=1,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=1,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=1,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=1,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=1,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=1,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=1,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=1,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white1
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white1
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=2,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=2,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=2,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=2,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=2,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=2,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=2,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=2,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white2
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white2
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=3,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=3,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=3,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=3,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=3,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=3,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=3,is_wooden=false,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=3,is_wooden=false,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/white3
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/white3
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=0,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=0,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=0,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=0,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=0,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=0,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=0,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=0,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood0
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood0
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=1,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=1,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=1,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=1,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=1,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=1,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=1,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=1,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood1
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood1
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=2,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=2,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=2,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=2,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=2,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=2,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=2,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=2,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood2
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood2
+            yaw: 90
+            display_context: none
         facing=north,bowl_count=3,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 180
+            display_context: none
         facing=north,bowl_count=3,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 180
+            display_context: none
         facing=east,bowl_count=3,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 270
+            display_context: none
         facing=east,bowl_count=3,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 270
+            display_context: none
         facing=south,bowl_count=3,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 0
+            display_context: none
         facing=south,bowl_count=3,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 0
+            display_context: none
         facing=west,bowl_count=3,is_wooden=true,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 90
+            display_context: none
         facing=west,bowl_count=3,is_wooden=true,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_chinesefood:block/bowl_stack/wood3
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=bottom,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/bowl_stack/wood3
+            yaw: 90
+            display_context: none
       variants:
         facing=north,bowl_count=0,is_wooden=false,waterlogged=false:
           appearance: facing=north,bowl_count=0,is_wooden=false,waterlogged=false

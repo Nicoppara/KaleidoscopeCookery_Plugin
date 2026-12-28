@@ -1,61 +1,101 @@
 items:
   show:kaleidoscope_tavern/plant/grape_crop/stage0:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/grape_crop/stage0
   show:kaleidoscope_tavern/plant/grape_crop/stage1:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/grape_crop/stage1
   show:kaleidoscope_tavern/plant/grape_crop/stage2:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/grape_crop/stage2
   show:kaleidoscope_tavern/plant/grape_crop/stage3:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/grape_crop/stage3
   show:kaleidoscope_tavern/plant/grape_crop/stage4:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/grape_crop/stage4
   show:kaleidoscope_tavern/plant/grape_crop/stage5:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/grape_crop/stage5
   show:kaleidoscope_tavern/plant/ice_grape_crop/stage0:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage0
   show:kaleidoscope_tavern/plant/ice_grape_crop/stage1:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage1
   show:kaleidoscope_tavern/plant/ice_grape_crop/stage2:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage2
   show:kaleidoscope_tavern/plant/ice_grape_crop/stage3:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage3
   show:kaleidoscope_tavern/plant/ice_grape_crop/stage4:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage4
   show:kaleidoscope_tavern/plant/ice_grape_crop/stage5:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/ice_grape_crop/stage5
   show:kaleidoscope_tavern/plant/gold_grape_crop/stage0:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage0
   show:kaleidoscope_tavern/plant/gold_grape_crop/stage1:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage1
   show:kaleidoscope_tavern/plant/gold_grape_crop/stage2:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage2
   show:kaleidoscope_tavern/plant/gold_grape_crop/stage3:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage3
   show:kaleidoscope_tavern/plant/gold_grape_crop/stage4:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage4
   show:kaleidoscope_tavern/plant/gold_grape_crop/stage5:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/gold_grape_crop/stage5
   show:kaleidoscope_tavern/plant/wild_grapevine:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/wild_grapevine
   show:kaleidoscope_tavern/plant/wild_grapevine_plant:
+    data:
+      item_name: "<!i><white>葡萄藤"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/plant/wild_grapevine_plant

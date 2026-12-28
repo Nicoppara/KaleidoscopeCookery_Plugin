@@ -1,0 +1,61 @@
+items:
+  show:kaleidoscope_tavern/interior/table/single:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/single
+  show:kaleidoscope_tavern/interior/table/right:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/right
+  show:kaleidoscope_tavern/interior/table/middle:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/middle
+  show:kaleidoscope_tavern/interior/table/left:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/left
+  show:kaleidoscope_tavern/interior/table/right_rot:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/right_rot
+  show:kaleidoscope_tavern/interior/table/middle_rot:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/middle_rot
+  show:kaleidoscope_tavern/interior/table/left_rot:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>桌子
+    model: kaleidoscope_tavern:block/deco/table/left_rot
+  show:kaleidoscope_tavern/interior/holder:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>单体酒架
+    model: kaleidoscope_tavern:block/deco/holder
+  show:kaleidoscope_tavern/interior/tilted_rack:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>倾斜酒架
+    model: kaleidoscope_tavern:block/deco/tilted_rack
+  show:kaleidoscope_tavern/interior/circular_rack:
+    material: minecraft:paper
+    client-bound-model: false
+    data:
+      item_name: <!i><white>圆周酒架
+    model: kaleidoscope_tavern:block/deco/circular_rack

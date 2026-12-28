@@ -1,16 +1,26 @@
 items:
   show:kaleidoscope_grilling/advanced_rack/0:
+    data:
+      item_name: "<!i><white>高级厨具架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/advanced_rack_0
   show:kaleidoscope_grilling/advanced_rack/1:
+    data:
+      item_name: "<!i><white>高级厨具架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/advanced_rack_1
   show:kaleidoscope_grilling/advanced_rack/2:
+    data:
+      item_name: "<!i><white>高级厨具架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/advanced_rack_2
   show:kaleidoscope_grilling/advanced_rack/3:
+    data:
+      item_name: "<!i><white>高级厨具架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/advanced_rack_3
   show:kaleidoscope_grilling/advanced_rack/4:
+    data:
+      item_name: "<!i><white>高级厨具架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/advanced_rack_4

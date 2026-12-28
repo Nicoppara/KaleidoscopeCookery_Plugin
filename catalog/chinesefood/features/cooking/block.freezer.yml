@@ -82,43 +82,61 @@ blocks:
           default: lower
       appearances:
         facing=north,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_lower
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_lower
+            yaw: 180
+            display_context: none
         facing=east,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_lower
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_lower
+            yaw: 270
+            display_context: none
         facing=south,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_lower
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_lower
+            yaw: 0
+            display_context: none
         facing=west,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_lower
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_lower
+            yaw: 90
+            display_context: none
         facing=north,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_upper
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_upper
+            yaw: 180
+            display_context: none
         facing=east,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_upper
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_upper
+            yaw: 270
+            display_context: none
         facing=south,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_upper
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_upper
+            yaw: 0
+            display_context: none
         facing=west,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_upper
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_upper
+            yaw: 90
+            display_context: none
       variants:
         facing=north,half=lower:
           appearance: facing=north,half=lower
@@ -166,43 +184,61 @@ blocks:
           default: lower
       appearances:
         facing=north,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_lower
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_lower
+            yaw: 180
+            display_context: none
         facing=east,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_lower
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_lower
+            yaw: 270
+            display_context: none
         facing=south,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_lower
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_lower
+            yaw: 0
+            display_context: none
         facing=west,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_lower
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_lower
+            yaw: 90
+            display_context: none
         facing=north,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_upper
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_upper
+            yaw: 180
+            display_context: none
         facing=east,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_upper
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_upper
+            yaw: 270
+            display_context: none
         facing=south,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_upper
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_upper
+            yaw: 0
+            display_context: none
         facing=west,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_green_upper
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_green_upper
+            yaw: 90
+            display_context: none
       variants:
         facing=north,half=lower:
           appearance: facing=north,half=lower
@@ -250,43 +286,61 @@ blocks:
           default: lower
       appearances:
         facing=north,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_lower
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_lower
+            yaw: 180
+            display_context: none
         facing=east,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_lower
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_lower
+            yaw: 270
+            display_context: none
         facing=south,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_lower
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_lower
+            yaw: 0
+            display_context: none
         facing=west,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_lower
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_lower
+            yaw: 90
+            display_context: none
         facing=north,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_upper
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_upper
+            yaw: 180
+            display_context: none
         facing=east,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_upper
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_upper
+            yaw: 270
+            display_context: none
         facing=south,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_upper
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_upper
+            yaw: 0
+            display_context: none
         facing=west,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_orange_upper
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_orange_upper
+            yaw: 90
+            display_context: none
       variants:
         facing=north,half=lower:
           appearance: facing=north,half=lower
@@ -334,43 +388,61 @@ blocks:
           default: lower
       appearances:
         facing=north,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_lower
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_lower
+            yaw: 180
+            display_context: none
         facing=east,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_lower
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_lower
+            yaw: 270
+            display_context: none
         facing=south,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_lower
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_lower
+            yaw: 0
+            display_context: none
         facing=west,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_lower
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_lower
+            yaw: 90
+            display_context: none
         facing=north,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_upper
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_upper
+            yaw: 180
+            display_context: none
         facing=east,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_upper
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_upper
+            yaw: 270
+            display_context: none
         facing=south,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_upper
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_upper
+            yaw: 0
+            display_context: none
         facing=west,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_pink_upper
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_pink_upper
+            yaw: 90
+            display_context: none
       variants:
         facing=north,half=lower:
           appearance: facing=north,half=lower
@@ -418,43 +490,61 @@ blocks:
           default: lower
       appearances:
         facing=north,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_lower
+            yaw: 180
+            display_context: none
         facing=east,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_lower
+            yaw: 270
+            display_context: none
         facing=south,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_lower
+            yaw: 0
+            display_context: none
         facing=west,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_lower
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_lower
+            yaw: 90
+            display_context: none
         facing=north,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_upper
+            yaw: 180
+            display_context: none
         facing=east,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_upper
+            yaw: 270
+            display_context: none
         facing=south,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_upper
+            yaw: 0
+            display_context: none
         facing=west,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_light_blue_upper
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_light_blue_upper
+            yaw: 90
+            display_context: none
       variants:
         facing=north,half=lower:
           appearance: facing=north,half=lower
@@ -502,43 +592,61 @@ blocks:
           default: lower
       appearances:
         facing=north,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_lower
+            yaw: 180
+            display_context: none
         facing=east,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_lower
+            yaw: 270
+            display_context: none
         facing=south,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_lower
+            yaw: 0
+            display_context: none
         facing=west,half=lower:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_lower
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_lower
+            yaw: 90
+            display_context: none
         facing=north,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_upper
+            yaw: 180
+            display_context: none
         facing=east,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_upper
+            yaw: 270
+            display_context: none
         facing=south,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_upper
+            yaw: 0
+            display_context: none
         facing=west,half=upper:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/freezer_yellow_upper
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/freezer_yellow_upper
+            yaw: 90
+            display_context: none
       variants:
         facing=north,half=lower:
           appearance: facing=north,half=lower

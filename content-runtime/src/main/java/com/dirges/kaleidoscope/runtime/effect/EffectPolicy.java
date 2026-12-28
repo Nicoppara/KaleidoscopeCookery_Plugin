@@ -55,9 +55,9 @@ final class EffectPolicy {
         }
     }
 
-    static Map<String, Rule> rules(YamlConfiguration yaml, Set<String> ids) {
+    static Map<String, Rule> rules(YamlConfiguration yaml, Set<String> ids, boolean hostEnabled) {
         var rules = new HashMap<String, Rule>();
-        boolean global = yaml.getBoolean("enabled", true);
+        boolean global = hostEnabled && yaml.getBoolean("enabled", true);
         for (String id : ids) {
             String path = "effects." + id + ".";
             var chance = yaml.get(path + "chance", 1.0);

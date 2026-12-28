@@ -1,0 +1,106 @@
+items:
+  show:kaleidoscope_tavern/placed/brew/bar_cabinet/left:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜
+    model: kaleidoscope_tavern:block/brew/bar_cabinet/left
+  show:kaleidoscope_tavern/placed/brew/bar_cabinet/middle:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜
+    model: kaleidoscope_tavern:block/brew/bar_cabinet/middle
+  show:kaleidoscope_tavern/placed/brew/bar_cabinet/right:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜
+    model: kaleidoscope_tavern:block/brew/bar_cabinet/right
+  show:kaleidoscope_tavern/placed/brew/bar_cabinet/single:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜
+    model: kaleidoscope_tavern:block/brew/bar_cabinet/single
+  show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/left:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜（玻璃窗）
+    model: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
+  show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/middle:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜（玻璃窗）
+    model: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
+  show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/right:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜（玻璃窗）
+    model: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
+  show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/single:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒柜（玻璃窗）
+    model: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
+  show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>窖藏酒柜
+    model: kaleidoscope_tavern:block/brew/cellar_cabinet/left
+  show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>窖藏酒柜
+    model: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
+  show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>窖藏酒柜
+    model: kaleidoscope_tavern:block/brew/cellar_cabinet/right
+  show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>窖藏酒柜
+    model: kaleidoscope_tavern:block/brew/cellar_cabinet/single
+  show:kaleidoscope_tavern/placed/deco/glassware_holder:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>酒杯架
+    model: kaleidoscope_tavern:block/deco/glassware_holder
+  show:kaleidoscope_tavern/placed/deco/bar_counter/left:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>吧台
+    model: kaleidoscope_tavern:block/deco/bar_counter/left
+  show:kaleidoscope_tavern/placed/deco/bar_counter/left_corner:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>吧台
+    model: kaleidoscope_tavern:block/deco/bar_counter/left_corner
+  show:kaleidoscope_tavern/placed/deco/bar_counter/middle:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>吧台
+    model: kaleidoscope_tavern:block/deco/bar_counter/middle
+  show:kaleidoscope_tavern/placed/deco/bar_counter/right:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>吧台
+    model: kaleidoscope_tavern:block/deco/bar_counter/right
+  show:kaleidoscope_tavern/placed/deco/bar_counter/right_corner:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>吧台
+    model: kaleidoscope_tavern:block/deco/bar_counter/right_corner
+  show:kaleidoscope_tavern/placed/deco/bar_counter/single:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>吧台
+    model: kaleidoscope_tavern:block/deco/bar_counter/single
+  show:kaleidoscope_tavern/placed/deco/stepladder/bottom:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>人字梯
+    model: kaleidoscope_tavern:block/deco/stepladder/bottom
+  show:kaleidoscope_tavern/placed/deco/stepladder/top:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>人字梯
+    model: kaleidoscope_tavern:block/deco/stepladder/top

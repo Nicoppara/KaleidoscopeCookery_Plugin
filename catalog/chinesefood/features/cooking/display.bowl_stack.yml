@@ -1,0 +1,41 @@
+items:
+  show:kaleidoscope_chinesefood/placed/bowl_stack/white0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/white0
+  show:kaleidoscope_chinesefood/placed/bowl_stack/white1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/white1
+  show:kaleidoscope_chinesefood/placed/bowl_stack/white2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/white2
+  show:kaleidoscope_chinesefood/placed/bowl_stack/white3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/white3
+  show:kaleidoscope_chinesefood/placed/bowl_stack/wood0:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/wood0
+  show:kaleidoscope_chinesefood/placed/bowl_stack/wood1:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/wood1
+  show:kaleidoscope_chinesefood/placed/bowl_stack/wood2:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/wood2
+  show:kaleidoscope_chinesefood/placed/bowl_stack/wood3:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>盘架
+    model: kaleidoscope_chinesefood:block/bowl_stack/wood3

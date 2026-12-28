@@ -1,26 +1,42 @@
 items:
   show:kaleidoscope_nether/poisonous_fruit/0:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage0
   show:kaleidoscope_nether/poisonous_fruit/1:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage1
   show:kaleidoscope_nether/poisonous_fruit/2:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage2
   show:kaleidoscope_nether/poisonous_fruit/3:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage3
   show:kaleidoscope_nether/poisonous_fruit/4:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage4
   show:kaleidoscope_nether/poisonous_fruit/5:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage5
   show:kaleidoscope_nether/poisonous_fruit/6:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage6
   show:kaleidoscope_nether/poisonous_fruit/7:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_nether.poisonous_fruit>"
     material: minecraft:paper
     model: kaleidoscope_nether:block/poisonous_fruit/stage7
 blocks:

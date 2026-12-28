@@ -32,62 +32,102 @@ templates:
     - show:kaleidoscope_tavern/tap_break/open_9
 items:
   show:kaleidoscope_tavern/tap_break/close_0:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_0
   show:kaleidoscope_tavern/tap_break/close_1:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_1
   show:kaleidoscope_tavern/tap_break/close_2:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_2
   show:kaleidoscope_tavern/tap_break/close_3:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_3
   show:kaleidoscope_tavern/tap_break/close_4:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_4
   show:kaleidoscope_tavern/tap_break/close_5:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_5
   show:kaleidoscope_tavern/tap_break/close_6:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_6
   show:kaleidoscope_tavern/tap_break/close_7:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_7
   show:kaleidoscope_tavern/tap_break/close_8:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_8
   show:kaleidoscope_tavern/tap_break/close_9:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/close_9
   show:kaleidoscope_tavern/tap_break/open_0:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_0
   show:kaleidoscope_tavern/tap_break/open_1:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_1
   show:kaleidoscope_tavern/tap_break/open_2:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_2
   show:kaleidoscope_tavern/tap_break/open_3:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_3
   show:kaleidoscope_tavern/tap_break/open_4:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_4
   show:kaleidoscope_tavern/tap_break/open_5:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_5
   show:kaleidoscope_tavern/tap_break/open_6:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_6
   show:kaleidoscope_tavern/tap_break/open_7:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_7
   show:kaleidoscope_tavern/tap_break/open_8:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_8
   show:kaleidoscope_tavern/tap_break/open_9:
+    data:
+      item_name: "<!i><white>酒龙头"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/brew/tap/break/open_9

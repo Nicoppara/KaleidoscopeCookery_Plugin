@@ -1,26 +1,42 @@
 items:
   show:kaleidoscope_nether/fruit_vine/twisting_cave_vines/false:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/twisting_cave_vines
   show:kaleidoscope_nether/fruit_vine/twisting_cave_vines/true:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/twisting_cave_vines_berries
   show:kaleidoscope_nether/fruit_vine/twisting_cave_vines_plant/false:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/twisting_cave_vines_plant
   show:kaleidoscope_nether/fruit_vine/twisting_cave_vines_plant/true:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/twisting_cave_vines_plant_berries
   show:kaleidoscope_nether/fruit_vine/weeping_cave_vines/false:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/weeping_cave_vines
   show:kaleidoscope_nether/fruit_vine/weeping_cave_vines/true:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/weeping_cave_vines_berries
   show:kaleidoscope_nether/fruit_vine/weeping_cave_vines_plant/false:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/weeping_cave_vines_plant
   show:kaleidoscope_nether/fruit_vine/weeping_cave_vines_plant/true:
+    data:
+      item_name: "<!i><white>藤蔓"
     material: minecraft:paper
     model: kaleidoscope_nether:block/weeping_cave_vines_plant_berries
 blocks:

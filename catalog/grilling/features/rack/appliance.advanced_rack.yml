@@ -42,8 +42,6 @@ kaleidoscope_grilling:rack_items:
     - kaleidoscope_grilling:pending_seasoning
     - kaleidoscope_grilling:special_seasoning
     - kaleidoscopecookery:oil_pot_empty
-    - kaleidoscope_grilling:oil_pot
-    - kaleidoscope_grilling:oil_pot_empty
     tools:
     - '#kaleidoscopecookery:kitchen_knife'
     - '#kaleidoscopecookery:kitchen_shovel'

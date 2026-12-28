@@ -1,345 +1,483 @@
 items:
   show:candied_apple_skewer_side_1:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/side_1
       type: minecraft:model
   show:candied_apple_skewer_side_2:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/side_2
       type: minecraft:model
   show:candied_apple_skewer_side_3:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/side_3
       type: minecraft:model
   show:candied_apple_skewer_side_4:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/side_4
       type: minecraft:model
   show:candied_apple_skewer_upright_1:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/upright_1
       type: minecraft:model
   show:candied_apple_skewer_upright_2:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/upright_2
       type: minecraft:model
   show:candied_apple_skewer_upright_3:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/upright_3
       type: minecraft:model
   show:candied_apple_skewer_upright_4:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/upright_4
       type: minecraft:model
   show:candied_apple_skewer_upright_5:
+    data:
+      item_name: "<!i><white>裹糖苹果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_apple_skewer/upright_5
       type: minecraft:model
   show:candied_caterpillar_skewer_side_1:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/side_1
       type: minecraft:model
   show:candied_caterpillar_skewer_side_2:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/side_2
       type: minecraft:model
   show:candied_caterpillar_skewer_side_3:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/side_3
       type: minecraft:model
   show:candied_caterpillar_skewer_side_4:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/side_4
       type: minecraft:model
   show:candied_caterpillar_skewer_side_5:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/side_5
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_1:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_1
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_10:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_10
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_11:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_11
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_12:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_12
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_2:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_2
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_3:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_3
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_4:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_4
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_5:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_5
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_6:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_6
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_7:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_7
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_8:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_8
       type: minecraft:model
   show:candied_caterpillar_skewer_upright_9:
+    data:
+      item_name: "<!i><white>裹糖猪儿虫串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_caterpillar_skewer/upright_9
       type: minecraft:model
   show:candied_chorus_fruit_skewer_side_1:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/side_1
       type: minecraft:model
   show:candied_chorus_fruit_skewer_side_2:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/side_2
       type: minecraft:model
   show:candied_chorus_fruit_skewer_side_3:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/side_3
       type: minecraft:model
   show:candied_chorus_fruit_skewer_side_4:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/side_4
       type: minecraft:model
   show:candied_chorus_fruit_skewer_upright_1:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/upright_1
       type: minecraft:model
   show:candied_chorus_fruit_skewer_upright_2:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/upright_2
       type: minecraft:model
   show:candied_chorus_fruit_skewer_upright_3:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/upright_3
       type: minecraft:model
   show:candied_chorus_fruit_skewer_upright_4:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/upright_4
       type: minecraft:model
   show:candied_chorus_fruit_skewer_upright_5:
+    data:
+      item_name: "<!i><white>裹糖紫颂果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_chorus_fruit_skewer/upright_5
       type: minecraft:model
   show:candied_glow_berry_skewer_side_1:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/side_1
       type: minecraft:model
   show:candied_glow_berry_skewer_side_2:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/side_2
       type: minecraft:model
   show:candied_glow_berry_skewer_side_3:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/side_3
       type: minecraft:model
   show:candied_glow_berry_skewer_side_4:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/side_4
       type: minecraft:model
   show:candied_glow_berry_skewer_side_5:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/side_5
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_1:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_1
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_10:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_10
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_11:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_11
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_12:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_12
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_2:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_2
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_3:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_3
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_4:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_4
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_5:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_5
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_6:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_6
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_7:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_7
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_8:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_8
       type: minecraft:model
   show:candied_glow_berry_skewer_upright_9:
+    data:
+      item_name: "<!i><white>裹糖发光浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_glow_berry_skewer/upright_9
       type: minecraft:model
   show:candied_sweet_berry_skewer_side_1:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/side_1
       type: minecraft:model
   show:candied_sweet_berry_skewer_side_2:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/side_2
       type: minecraft:model
   show:candied_sweet_berry_skewer_side_3:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/side_3
       type: minecraft:model
   show:candied_sweet_berry_skewer_side_4:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/side_4
       type: minecraft:model
   show:candied_sweet_berry_skewer_side_5:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/side_5
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_1:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_1
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_10:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_10
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_11:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_11
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_12:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_12
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_2:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_2
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_3:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_3
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_4:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_4
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_5:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_5
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_6:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_6
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_7:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_7
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_8:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_8
       type: minecraft:model
   show:candied_sweet_berry_skewer_upright_9:
+    data:
+      item_name: "<!i><white>裹糖甜浆果串"
     material: minecraft:nether_brick
     model:
       path: kaleidoscopecookery:block/candied_skewers/candied_sweet_berry_skewer/upright_9

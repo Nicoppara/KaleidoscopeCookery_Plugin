@@ -1,13 +1,21 @@
 items:
   show:kaleidoscope_grilling/grill_flat:
+    data:
+      item_name: "<!i><white>烧烤架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/grill_flat
   show:kaleidoscope_grilling/grill_flat_lit:
+    data:
+      item_name: "<!i><white>烧烤架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/grill_flat_lit
   show:kaleidoscope_grilling/grill_legged:
+    data:
+      item_name: "<!i><white>烧烤架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/grill_legged
   show:kaleidoscope_grilling/grill_legged_lit:
+    data:
+      item_name: "<!i><white>烧烤架"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/grill_legged_lit

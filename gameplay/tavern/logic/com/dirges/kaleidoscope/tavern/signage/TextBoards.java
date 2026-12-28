@@ -73,6 +73,14 @@ public final class TextBoards implements AutoCloseable {
         private boolean permitted(Player player){return ready(player)&&com.dirges.kaleidoscope.runtime.util.ProtectionAccess.instance().test(player,net.kaleidoscope.lib.api.protection.ProtectionService.Action.INTERACT,location())&&ready(player);}
         private boolean large(){var variant=furniture.currentVariant();return !sandwich&&variant!=null&&(variant.name().endsWith("left")||variant.name().endsWith("middle")||variant.name().endsWith("right"));}
         private int maximum(){return sandwich?320:large()?1500:350;}
+        private Component editorTitle() {
+            Item source = furniture.sourceItem();
+            if (source != null && source.platformItem() instanceof ItemStack stack && stack.hasItemMeta()) {
+                var meta = stack.getItemMeta();
+                if (meta.hasDisplayName()) return meta.displayName();
+            }
+            return Component.text(sandwich ? "展板" : "黑板");
+        }
         private String itemId(){Item source=furniture.sourceItem();return source!=null&&source.id()!=null?source.id().asString():furniture.id().asString();}
         private void rebuild(){text.rebuild(data,sandwich,large());if(body!=null)body.rebuild(itemId());}
         @Override public void gatherElements(Consumer<FurnitureElement> consumer){rebuild();if(body!=null)consumer.accept(body);consumer.accept(text);}
@@ -165,7 +173,7 @@ public final class TextBoards implements AutoCloseable {
         private void sound(Player player,String sound){location().getWorld().playSound(location(),sound,SoundCategory.BLOCKS,1,1);}
         private void edit(Player player){
             long version=revision,generation=plugin.contentGeneration(),activation=plugin.activation();int limit=maximum();
-            com.dirges.kaleidoscope.runtime.util.BoardEditors.open(plugin,player,Component.text(itemId()),data.text(),data.alignment().name(),limit,(value,align)->{
+            com.dirges.kaleidoscope.runtime.util.BoardEditors.open(plugin,player,editorTitle(),data.text(),data.alignment().name(),limit,(value,align)->{
                 SignTextState.Alignment alignment;try{alignment=SignTextState.Alignment.valueOf(align);}catch(IllegalArgumentException bad){return;}
                 net.kaleidoscope.lib.api.runtime.ModuleTasks.entity(player).run(plugin,task->{if(!active()||plugin.contentGeneration()!=generation||plugin.activation()!=activation||revision!=version||data.waxed()||!permitted(player)||busy)return;Item item=output();if(item!=null)apply(data.edit(value,alignment,limit),item);},null);
             });

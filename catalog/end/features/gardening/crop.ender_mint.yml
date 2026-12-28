@@ -1,26 +1,42 @@
 items:
   show:kaleidoscope_end/ender_mint/0:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage0
   show:kaleidoscope_end/ender_mint/1:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage1
   show:kaleidoscope_end/ender_mint/2:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage2
   show:kaleidoscope_end/ender_mint/3:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage3
   show:kaleidoscope_end/ender_mint/4:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage4
   show:kaleidoscope_end/ender_mint/5:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage5
   show:kaleidoscope_end/ender_mint/6:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage6
   show:kaleidoscope_end/ender_mint/7:
+    data:
+      item_name: "<!i><lang:item.kaleidoscope_end.ender_mint>"
     material: minecraft:paper
     model: kaleidoscope_end:block/ender_mint/stage7
 blocks:

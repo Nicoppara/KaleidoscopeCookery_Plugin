@@ -7,5 +7,7 @@ images:
 
 items:
   show:kaleidoscope_grilling/advanced_rack/deposit:
+    data:
+      item_name: "<!i><white>高级厨具架"
     material: minecraft:paper
     texture: kaleidoscope_grilling:gui/advanced_rack_deposit

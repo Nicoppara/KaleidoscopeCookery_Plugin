@@ -19,20 +19,32 @@ config_factory#tavern_sofas:
   blueprint:
     items:
       show:kaleidoscope_tavern/sofa/${color}/single:
+        data:
+          item_name: <!i><white>沙发
         material: minecraft:paper
         model: kaleidoscope_tavern:block/deco/sofa/${color}/single
       show:kaleidoscope_tavern/sofa/${color}/left:
+        data:
+          item_name: <!i><white>沙发
         material: minecraft:paper
         model: kaleidoscope_tavern:block/deco/sofa/${color}/left
       show:kaleidoscope_tavern/sofa/${color}/right:
+        data:
+          item_name: <!i><white>沙发
         material: minecraft:paper
         model: kaleidoscope_tavern:block/deco/sofa/${color}/right
       show:kaleidoscope_tavern/sofa/${color}/middle:
+        data:
+          item_name: <!i><white>沙发
         material: minecraft:paper
         model: kaleidoscope_tavern:block/deco/sofa/${color}/middle
       show:kaleidoscope_tavern/sofa/${color}/left_corner:
+        data:
+          item_name: <!i><white>沙发
         material: minecraft:paper
         model: kaleidoscope_tavern:block/deco/sofa/${color}/left_corner
       show:kaleidoscope_tavern/sofa/${color}/right_corner:
+        data:
+          item_name: <!i><white>沙发
         material: minecraft:paper
         model: kaleidoscope_tavern:block/deco/sofa/${color}/right_corner

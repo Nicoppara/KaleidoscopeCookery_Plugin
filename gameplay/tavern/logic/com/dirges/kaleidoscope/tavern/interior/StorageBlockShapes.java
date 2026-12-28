@@ -65,7 +65,8 @@ public final class StorageBlockShapes implements Listener,AutoCloseable {
             for(var facing:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)) {
                 var box=kind.shape(facing);directions.put(facing,ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(box.x()/16,box.y()/16,box.z()/16,box.maxX()/16,box.maxY()/16,box.maxZ()/16)));
             }
-            racks.put(kind,new Shape(directions.get(Direction.NORTH),Map.copyOf(directions)));
+            racks.put(kind, new Shape(directions.get(Direction.NORTH), Map.copyOf(directions),
+                    kind == BottleStorageLayout.HOLDER ? drinkAnchor.box() : null));
         }
         try{for(var definition:CraftEngineBlocks.loadedBlocks().values()) {
             var id=definition.id().asString();
@@ -85,7 +86,7 @@ public final class StorageBlockShapes implements Listener,AutoCloseable {
                 var shape=isDrink||isShaker?drinkAnchor:light?lights:isTap?tap:isPressingTub?pressingTub:rack!=null?racks.get(rack.layout):cabinet==null?holder:new Shape(ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(inset,inset,inset,1-inset,1-inset,1-inset)),null);
                 Object nativeState=state.customBlockState().minecraftState();var owner=(DelegatingBlock)BlockStateUtils.getBlockOwner(nativeState);
                 var binding=bindings.get(owner);
-                if(binding==null){binding=new Binding(owner,new ArrayList<>(),owner.shapeDelegate().value(),shape,BlockBehaviourProxy.INSTANCE.hasCollision(owner));bindings.put(owner,binding);owner.shapeDelegate().bindValue(shape);BlockBehaviourProxy.INSTANCE.setHasCollision(owner,!light&&!isDrink&&!isShaker);}
+                if(binding==null){binding=new Binding(owner,new ArrayList<>(),owner.shapeDelegate().value(),shape,BlockBehaviourProxy.INSTANCE.hasCollision(owner));bindings.put(owner,binding);owner.shapeDelegate().bindValue(shape);BlockBehaviourProxy.INSTANCE.setHasCollision(owner,!light&&!isDrink&&!isShaker&&shape.collisionOverride()==null);}
                 binding.states.add(nativeState);ShapeStateCache.rebuildGeometry(nativeState);
                 if(isPressingTub||isTap||isDrink||isShaker){
                     // Native initCache derives water attenuation again; restore the

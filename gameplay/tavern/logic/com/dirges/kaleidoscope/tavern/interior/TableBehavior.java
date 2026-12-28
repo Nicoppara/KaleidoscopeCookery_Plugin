@@ -37,7 +37,7 @@ public final class TableBehavior extends WaterloggedBlockBehavior implements Fur
     public TableBehavior(BlockDefinition definition,AddonPlugin plugin){
         super(definition,definition.defaultState().getProperty("waterlogged"));this.plugin=plugin;
         axis=definition.defaultState().getProperty("axis");position=definition.defaultState().getProperty("position");
-        if(!new HashSet<>(axis.possibleValues()).equals(Set.of(Direction.Axis.X,Direction.Axis.Z))||!new HashSet<>(position.possibleValues()).equals(Set.of(0,1,2,3)))throw new IllegalArgumentException("Table requires two horizontal axes and four source row positions");
+        if(!axis.possibleValues().containsAll(Set.of(Direction.Axis.X, Direction.Axis.Z))||!new HashSet<>(position.possibleValues()).equals(Set.of(0,1,2,3)))throw new IllegalArgumentException("Table requires two horizontal axes and four source row positions");
     }
     private boolean active(){return plugin.isEnabled()&&!CraftEngine.instance().isReloading();}
     private static boolean readable(World world,BlockPos pos){if(!world.isChunkLoaded(pos.x()>>4,pos.z()>>4)||!Bukkit.isOwnedByCurrentRegion(world,pos.x()>>4,pos.z()>>4))return false;var chunk=BukkitAdaptor.adapt(world).storageWorld().getChunkAtIfLoaded(pos);return chunk!=null&&chunk.isActivated();}
@@ -87,8 +87,11 @@ public final class TableBehavior extends WaterloggedBlockBehavior implements Fur
     @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
         var base = super.updateStateForPlacement(context, state);
         if (!active() || base == null) return null;
-        var direction = context.getHorizontalDirection().axis() == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-        return resolve((World) context.getLevel().platformWorld(), context.getClickedPos(), base, direction);
+        var direction = context.getClickedFace().axis();
+        if (direction == Direction.Axis.Y) {
+            direction = context.getHorizontalDirection().axis() == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+        }
+        return resolve((World) context.getLevel().platformWorld(), context.getClickedPos(), base.with(axis, direction), direction);
     }
 
     @Override public Object updateShape(Object block,Object[] args){

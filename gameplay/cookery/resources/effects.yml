@@ -6,6 +6,10 @@ enabled: true
 effects:
   # 胀气
   kaleidoscopecookery:flatulence:
+    # 喷射后的最大垂直速度。原版实现上限为 3.9，调低可避免飞行过强。
+    max-speed: 1.2
+    # 每次潜行触发增加的垂直速度。原版实现为 0.75。
+    jet-acceleration: 0.18
     enabled: true
     chance: 1.0
     level: 0

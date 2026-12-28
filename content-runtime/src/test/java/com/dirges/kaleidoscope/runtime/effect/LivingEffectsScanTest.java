@@ -16,6 +16,9 @@ import org.junit.jupiter.api.Test;
 class LivingEffectsScanTest {
     @Test void validatesSettingsBeforeApplyingEitherFile(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
         var plugin = mock(EffectModule.class);
+        var host = mock(org.bukkit.plugin.Plugin.class);
+        when(plugin.owner()).thenReturn(host);
+        when(host.getConfig()).thenReturn(new org.bukkit.configuration.file.YamlConfiguration());
         when(plugin.getDataFolder()).thenReturn(dir.toFile());
         var effects = new LivingEffects(plugin, new NamespacedKey("test", "effects")) {
             double cap;
@@ -38,6 +41,15 @@ class LivingEffectsScanTest {
         assertEquals(.3, effects.cap);
         effects.reloadSettings(() -> {});
         assertEquals(.7, effects.cap);
+    }
+
+    @Test void hostSwitchOverridesModuleSettings() {
+        var config = new org.bukkit.configuration.file.YamlConfiguration();
+        var ids = Set.of("test:example");
+        assertFalse(EffectPolicy.rules(config, ids, false).get("test:example").enabled());
+        assertTrue(EffectPolicy.rules(config, ids, true).get("test:example").enabled());
+        config.set("enabled", false);
+        assertFalse(EffectPolicy.rules(config, ids, true).get("test:example").enabled());
     }
 
     @Test void ordinarySpawnsDoNotQueueRestoresAndForeignDataIsNotRead() {

@@ -29,24 +29,33 @@ blocks:
           default: north
       appearances:
         facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/kongming_lantern
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/kongming_lantern
+            yaw: 180
+            display_context: none
         facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/kongming_lantern
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/kongming_lantern
+            yaw: 270
+            display_context: none
         facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/kongming_lantern
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/kongming_lantern
+            yaw: 0
+            display_context: none
         facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_chinesefood:block/kongming_lantern
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_chinesefood/placed/kongming_lantern
+            yaw: 90
+            display_context: none
       variants:
         facing=north:
           appearance: facing=north

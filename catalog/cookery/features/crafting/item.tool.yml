@@ -1,7 +1,9 @@
 templates:
   #油壶外观
   kaleidoscopecookery:appearance/oil_pot:
-    state: oxidized_copper_lantern
+    state:
+      $$>=1.21.9: minecraft:iron_chain
+      $$<1.21.9: minecraft:chain
     transparent: true
     entity_renderer:
       item: "show:${item}"

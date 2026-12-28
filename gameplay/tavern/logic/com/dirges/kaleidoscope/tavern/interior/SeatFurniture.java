@@ -46,8 +46,10 @@ public final class SeatFurniture implements Listener,AutoCloseable {
     private volatile boolean closed;
     public SeatFurniture(KaleidoscopeTavernPlugin plugin,StoolSeats seats){this.plugin=plugin;this.seats=seats;}
     public FurnitureBehaviorTemplate template(FurnitureDefinition definition,ConfigSection config){
-        boolean sofa=config.getBoolean("sofa",false);var seat=SeatConfig.fromConfig(config.getNonNullValue("seat","map"));
-        return new FurnitureBehaviorTemplate(definition){@Override public FurnitureController createController(Furniture furniture){return new Chair(furniture,sofa,seat);}};
+        boolean sofa=config.getBoolean("sofa",false);
+        boolean swivel = !sofa && config.getBoolean("swivel", true);
+        var seat=SeatConfig.fromConfig(config.getNonNullValue("seat","map"));
+        return new FurnitureBehaviorTemplate(definition){@Override public FurnitureController createController(Furniture furniture){return new Chair(furniture,sofa,swivel,seat);}};
     }
     private boolean active(){return !closed&&seats.active()&&!CraftEngine.instance().isReloading();}
     private void changed(Cell at){
@@ -61,7 +63,7 @@ public final class SeatFurniture implements Listener,AutoCloseable {
         return null;
     }
     public final class Chair extends FurnitureController implements SeatOwner {
-        private final boolean sofa;
+        private final boolean sofa, swivel;
         private final SeatConfig config;
         private BukkitSeat<Chair> seat;
         private final AtomicBoolean connectQueued=new AtomicBoolean();
@@ -72,7 +74,7 @@ public final class SeatFurniture implements Listener,AutoCloseable {
         private float bodyYaw=Float.NaN;
         private long modelGeneration=Long.MIN_VALUE;
         private String modelId;
-        Chair(Furniture furniture,boolean sofa,SeatConfig config){super(furniture);this.sofa=sofa;this.config=config;seat=new BukkitSeat<>(this,config);}
+        Chair(Furniture furniture,boolean sofa,boolean swivel,SeatConfig config){super(furniture);this.sofa=sofa;this.swivel=swivel;this.config=config;seat=new BukkitSeat<>(this,config);}
         private Location location(){return ((BukkitFurniture)furniture).location();}
         private Entity entity(){return (Entity)furniture.metaDataEntity.platformEntity();}
         private boolean owned(){return present&&active()&&furniture.isValid()&&Bukkit.isOwnedByCurrentRegion(entity());}
@@ -125,7 +127,7 @@ public final class SeatFurniture implements Listener,AutoCloseable {
         @Override public void saveSeatEntityData(CompoundTag data){data.putString("type","kaleidoscope_tavern:furniture_seat");}
         @Override public Item getItemToPickup(Player player,FurnitureHitBox box){Item item=furniture.sourceItem();if(item==null)item=furniture.buildNewFurnitureItem();return item==null?null:item.copyWithCount(1);}
         @Override public void gatherElements(Consumer<FurnitureElement> consumer){
-            if(!sofa){
+            if(swivel){
                 if(body==null){
                     body=new Body(furniture);bodyYaw=furniture.position().yRot;modelId=SofaPalette.stoolModel(itemId());
                     modelGeneration=plugin.contentGeneration();body.rebuild(modelId,0);
@@ -133,9 +135,9 @@ public final class SeatFurniture implements Listener,AutoCloseable {
                 consumer.accept(body);
             }
         }
-        @Override public <T extends FurnitureController> FurnitureTicker<T> createFurnitureTicker(){return sofa ? null : (CompatibleFurnitureTicker<T>) () -> updateBody(true);}
+        @Override public <T extends FurnitureController> FurnitureTicker<T> createFurnitureTicker(){return !swivel ? null : (CompatibleFurnitureTicker<T>) () -> updateBody(true);}
         private void updateBody(boolean tick){
-            if(sofa||!owned())return;
+            if(!swivel||!owned())return;
             float yaw=location().getYaw();var passenger=seat.getSeatEntity();
             if(passenger!=null&&Bukkit.isOwnedByCurrentRegion(passenger)&&passenger.isValid()){
                 var riders=passenger.getPassengers();

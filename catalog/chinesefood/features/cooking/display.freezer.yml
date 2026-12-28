@@ -1,0 +1,61 @@
+items:
+  show:kaleidoscope_chinesefood/placed/freezer_lower:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>冰箱
+    model: kaleidoscope_chinesefood:block/freezer_lower
+  show:kaleidoscope_chinesefood/placed/freezer_upper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>冰箱
+    model: kaleidoscope_chinesefood:block/freezer_upper
+  show:kaleidoscope_chinesefood/placed/freezer_green_lower:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>绿色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_green_lower
+  show:kaleidoscope_chinesefood/placed/freezer_green_upper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>绿色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_green_upper
+  show:kaleidoscope_chinesefood/placed/freezer_orange_lower:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>橙色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_orange_lower
+  show:kaleidoscope_chinesefood/placed/freezer_orange_upper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>橙色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_orange_upper
+  show:kaleidoscope_chinesefood/placed/freezer_pink_lower:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>粉色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_pink_lower
+  show:kaleidoscope_chinesefood/placed/freezer_pink_upper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>粉色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_pink_upper
+  show:kaleidoscope_chinesefood/placed/freezer_light_blue_lower:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>淡蓝色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_light_blue_lower
+  show:kaleidoscope_chinesefood/placed/freezer_light_blue_upper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>淡蓝色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_light_blue_upper
+  show:kaleidoscope_chinesefood/placed/freezer_yellow_lower:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>黄色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_yellow_lower
+  show:kaleidoscope_chinesefood/placed/freezer_yellow_upper:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>黄色冰箱
+    model: kaleidoscope_chinesefood:block/freezer_yellow_upper

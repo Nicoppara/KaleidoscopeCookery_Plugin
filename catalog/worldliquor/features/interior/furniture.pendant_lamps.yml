@@ -4,7 +4,7 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_world_liquor.green_pendant_lamp>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_world_liquor:item/green_pendant_lamp
     behavior:
       type: block_item
@@ -14,11 +14,21 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pink_pendant_lamp>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_world_liquor:item/pink_pendant_lamp
     behavior:
       type: block_item
       block: kaleidoscope_world_liquor:pink_pendant_lamp
+  show:kaleidoscope_world_liquor/pendant_lamp/green_pendant_lamp/bottom:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.green_pendant_lamp>
+    model: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
+  show:kaleidoscope_world_liquor/pendant_lamp/pink_pendant_lamp/bottom:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pink_pendant_lamp>
+    model: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
 blocks:
   kaleidoscope_world_liquor:green_pendant_lamp:
     settings:
@@ -47,35 +57,45 @@ blocks:
         lamp_axis:
           type: string
           values:
-            - x
-            - z
+          - x
+          - z
           default: z
         half:
           type: double_block_half
           default: lower
       appearances:
         lamp_axis=x,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
-            y: 90
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/pendant_lamp/green_pendant_lamp/bottom
+            yaw: 90
+            display_context: none
         lamp_axis=x,half=upper:
-          auto_state:
-            type: higher_tripwire
-            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ew
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-            y: 90
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
+            yaw: 90
+            display_context: none
         lamp_axis=z,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/pendant_lamp/green_pendant_lamp/bottom
+            yaw: 0
+            display_context: none
         lamp_axis=z,half=upper:
-          auto_state:
-            type: higher_tripwire
-            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ns
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
+            yaw: 0
+            display_context: none
       variants:
         lamp_axis=x,half=lower:
           appearance: lamp_axis=x,half=lower
@@ -95,15 +115,15 @@ blocks:
             luminance: 0
     loot:
       pools:
-        - rolls: 1
-          conditions:
-            - type: survives_explosion
-            - type: match_block_property
-              properties:
-                half: lower
-          entries:
-            - type: item
-              item: kaleidoscope_world_liquor:green_pendant_lamp
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_world_liquor:green_pendant_lamp
   kaleidoscope_world_liquor:pink_pendant_lamp:
     settings:
       item: kaleidoscope_world_liquor:pink_pendant_lamp
@@ -131,35 +151,45 @@ blocks:
         lamp_axis:
           type: string
           values:
-            - x
-            - z
+          - x
+          - z
           default: z
         half:
           type: double_block_half
           default: lower
       appearances:
         lamp_axis=x,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
-            y: 90
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/pendant_lamp/pink_pendant_lamp/bottom
+            yaw: 90
+            display_context: none
         lamp_axis=x,half=upper:
-          auto_state:
-            type: higher_tripwire
-            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ew
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-            y: 90
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
+            yaw: 90
+            display_context: none
         lamp_axis=z,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/pendant_lamp/pink_pendant_lamp/bottom
+            yaw: 0
+            display_context: none
         lamp_axis=z,half=upper:
-          auto_state:
-            type: higher_tripwire
-            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ns
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
+            yaw: 0
+            display_context: none
       variants:
         lamp_axis=x,half=lower:
           appearance: lamp_axis=x,half=lower
@@ -179,22 +209,22 @@ blocks:
             luminance: 0
     loot:
       pools:
-        - rolls: 1
-          conditions:
-            - type: survives_explosion
-            - type: match_block_property
-              properties:
-                half: lower
-          entries:
-            - type: item
-              item: kaleidoscope_world_liquor:pink_pendant_lamp
+      - rolls: 1
+        conditions:
+        - type: survives_explosion
+        - type: match_block_property
+          properties:
+            half: lower
+        entries:
+        - type: item
+          item: kaleidoscope_world_liquor:pink_pendant_lamp
 recipes:
   kaleidoscope_world_liquor:green_pendant_lamp:
     type: shaped
     pattern:
-      - ' L '
-      - LGL
-      - ' L '
+    - ' L '
+    - LGL
+    - ' L '
     ingredients:
       G: minecraft:lime_dye
       L: kaleidoscope_tavern:yellow_pendant_lamp
@@ -204,9 +234,9 @@ recipes:
   kaleidoscope_world_liquor:pink_pendant_lamp:
     type: shaped
     pattern:
-      - ' L '
-      - LGL
-      - ' L '
+    - ' L '
+    - LGL
+    - ' L '
     ingredients:
       G: minecraft:pink_dye
       L: kaleidoscope_tavern:yellow_pendant_lamp
@@ -216,9 +246,9 @@ recipes:
   kaleidoscope_world_liquor:blue_pendant_lamp:
     type: shaped
     pattern:
-      - ' L '
-      - LGL
-      - ' L '
+    - ' L '
+    - LGL
+    - ' L '
     ingredients:
       G: minecraft:blue_dye
       L: kaleidoscope_tavern:yellow_pendant_lamp

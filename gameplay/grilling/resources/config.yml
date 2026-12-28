@@ -1,3 +1,10 @@
+# true 禁止用满桶向世界倾倒，仍允许空桶回收、配方和容器交互。
+# 修改后执行 /kaleidoscope reload grilling
+disable-bucket-placement:
+  canola_oil_bucket: false  # 菜籽油桶
+  secret_chili_oil_bucket: false  # 辣椒油桶
+  premium_chili_oil_bucket: false  # 火爆辣椒油桶（熔岩辣椒油桶）
+
 skewer-ingredients:
   - kaleidoscope_grilling:beef_chunks
   - kaleidoscope_grilling:carrot_dice

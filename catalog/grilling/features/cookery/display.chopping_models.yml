@@ -28,6 +28,8 @@ config_factory#grilling_chopping:
   blueprint:
     items:
       kaleidoscope_grilling:chopping_board/${food}/${stage}:
+        data:
+          item_name: <!i><white>砧板
         material: minecraft:paper
         model:
           type: minecraft:model

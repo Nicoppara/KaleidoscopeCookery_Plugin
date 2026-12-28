@@ -37,6 +37,8 @@ config_factory#end_dish_stages:
   blueprint:
     items:
       show:kaleidoscope_end/dish/${dish}/${stage}:
+        data:
+          item_name: <!i><white>菜肴
         material: minecraft:paper
         model: kaleidoscope_end:block/food/${dish}/${dish}_${stage}
 
@@ -61,5 +63,7 @@ config_factory#end_dragon_head:
   blueprint:
     items:
       show:kaleidoscope_end/dish/dragon_head_with_sauce/${stage}_${side}:
+        data:
+          item_name: <!i><white>酱龙头
         material: minecraft:paper
         model: kaleidoscope_end:block/food/dragon_head_with_sauce/dragon_head_with_sauce_${part}_${stage}

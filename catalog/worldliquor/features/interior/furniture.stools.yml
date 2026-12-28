@@ -7,8 +7,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_white
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_white
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_white
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_orange:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_orange
@@ -17,8 +55,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_orange
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_orange
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_orange
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_magenta:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_magenta
@@ -27,8 +103,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_magenta
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_magenta
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_magenta
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_light_blue:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_light_blue
@@ -37,8 +151,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_light_blue
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_light_blue
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_light_blue
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_yellow:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_yellow
@@ -47,8 +199,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_yellow
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_yellow
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_yellow
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_lime:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_lime
@@ -57,8 +247,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_lime
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_lime
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_lime
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_pink:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_pink
@@ -67,8 +295,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_pink
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_pink
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_pink
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_gray:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_gray
@@ -77,8 +343,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_gray
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_gray
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_gray
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_light_gray:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_light_gray
@@ -87,8 +391,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_light_gray
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_light_gray
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_light_gray
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_cyan:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_cyan
@@ -97,8 +439,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_cyan
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_cyan
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_cyan
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_purple:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_purple
@@ -107,8 +487,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_purple
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_purple
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_purple
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_blue:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_blue
@@ -117,8 +535,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_blue
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_blue
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_blue
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_brown:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_brown
@@ -127,8 +583,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_brown
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_brown
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_brown
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_green:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_green
@@ -137,8 +631,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_green
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_green
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_green
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_red:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_red
@@ -147,8 +679,46 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_red
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_red
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_red
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
   kaleidoscope_world_liquor:bar_stool_black:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_black
@@ -157,8 +727,47 @@ items:
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:bar_stool_black
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:bar_stool_black
+          hit_times: 2
+          sounds:
+            place: minecraft:block.metal.place
+            break: minecraft:block.metal.break
+            hit: minecraft:block.metal.hit
+            step: minecraft:block.metal.step
+            fall: minecraft:block.metal.fall
+        variants:
+          ground:
+            elements:
+            - item: kaleidoscope_world_liquor:bar_stool_black
+              translation: 0,0.5,0
+              display_transform: NONE
+            hitboxes:
+            - type: interaction
+              position: 0,0,0
+              width: 0.75
+              height: 1.25
+              interactive: true
+              blocks_building: true
+        behaviors:
+        - type: kaleidoscope_tavern:seat_furniture
+          swivel: false
+          seat:
+            position: 0,0.3375,0
+            yaw: 180
+            limit_player_rotation: false
+        loot:
+          pools:
+          - rolls: 1
+            entries:
+            - type: furniture_item
+# 保留旧方块供已放置的方凳拆取。新放置的方凳使用上面的家具配置。
 blocks:
   kaleidoscope_world_liquor:bar_stool_white:
     settings:

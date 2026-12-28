@@ -31,7 +31,7 @@ public abstract class LivingEffects implements Listener, AutoCloseable, net.kale
     /** Validate effect settings before publishing either configuration. */
     public final synchronized void reloadSettings(Runnable reloadConfig) {
         var config = EffectPolicy.load(plugin);
-        var next = EffectPolicy.rules(config, supported());
+        var next = EffectPolicy.rules(config, supported(), plugin.owner().getConfig().getBoolean("effects.enabled", true));
         var apply = prepareEffects(config);
         reloadConfig.run();
         apply.run();
@@ -55,6 +55,7 @@ public abstract class LivingEffects implements Listener, AutoCloseable, net.kale
         final EffectClock clock;
         final EffectFrame frame=new EffectFrame();
         volatile Map<String, Integer> active;
+        Map<String, EffectPolicy.Rule> checked;
         ScheduledTask task;
         int ticks;
         boolean reported;
@@ -145,7 +146,7 @@ public abstract class LivingEffects implements Listener, AutoCloseable, net.kale
 
     public boolean has(UUID uuid, String id) {
         Session session = sessions.get(uuid);
-        return !inactive() && session != null && session.active.containsKey(id);
+        return !inactive() && policy(id).enabled() && session != null && session.active.containsKey(id);
     }
     @Override public Map<String, Integer> durations(LivingEntity entity) {
         if (!Bukkit.isOwnedByCurrentRegion(entity)) throw new IllegalStateException("Effect snapshots require the entity region");
@@ -159,12 +160,12 @@ public abstract class LivingEffects implements Listener, AutoCloseable, net.kale
         if (session.clock.boostNew(before)) {if(!publish(session))refreshDuration(entity);save(session);}
     }
 
-    public boolean has(LivingEntity player, String id) {var session=session(player);return !inactive()&&session!=null&&session.active.containsKey(id);}
+    public boolean has(LivingEntity player, String id) {var session=session(player);return !inactive()&&policy(id).enabled()&&session!=null&&session.active.containsKey(id);}
     public int amplifier(LivingEntity player, String id) {
         Session session = session(player);
-        return inactive()||session==null ? -1 : session.active.getOrDefault(id, -1);
+        return inactive()||!policy(id).enabled()||session==null ? -1 : session.active.getOrDefault(id, -1);
     }
-    public int remaining(LivingEntity player,String id){if(!Bukkit.isOwnedByCurrentRegion(player))throw new IllegalStateException("Effect duration requires the entity owner");var session=session(player);return inactive()||session==null?0:session.clock.remaining(id);}
+    public int remaining(LivingEntity player,String id){if(!Bukkit.isOwnedByCurrentRegion(player))throw new IllegalStateException("Effect duration requires the entity owner");var session=session(player);return inactive()||!policy(id).enabled()||session==null?0:session.clock.remaining(id);}
 
     @Override public boolean clear(LivingEntity target, String id) {
         if (inactive()) return false;
@@ -224,6 +225,14 @@ public abstract class LivingEffects implements Listener, AutoCloseable, net.kale
         java.util.function.Consumer<RuntimeException> errors=error->{if(!session.reported){session.reported=true;plugin.getLogger().log(java.util.logging.Level.SEVERE,"Custom effect tick failed; durations continue to expire",error);}};
         try{session.task = net.kaleidoscope.lib.api.runtime.ModuleTasks.entity(session.player).runAtFixedRate(plugin, task -> {
             if(inactive()||sessions.get(session.player.getUniqueId())!=session){task.cancel();return;}
+            // Apply policy changes on the owning region before the next effect tick.
+            var current = policies;
+            if (session.checked != current) {
+                for (String id : session.active.keySet()) {
+                    if (!current.getOrDefault(id, EffectPolicy.Rule.DEFAULT).enabled()) remove(session.player, id);
+                }
+                session.checked = current;
+            }
             if (session.clock.isEmpty()) {
                 task.cancel();
                 sessions.remove(session.player.getUniqueId(), session);

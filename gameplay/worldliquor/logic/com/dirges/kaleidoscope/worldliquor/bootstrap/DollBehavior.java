@@ -1,8 +1,12 @@
 package com.dirges.kaleidoscope.worldliquor.bootstrap;
 
 import com.dirges.kaleidoscope.runtime.block.RegionBlockAccess;
-import com.dirges.kaleidoscope.runtime.block.ExtensionShapes;
 import com.dirges.kaleidoscope.runtime.util.Items;
+import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurniture;
+import net.momirealms.craftengine.core.entity.furniture.*;
+import net.momirealms.craftengine.core.entity.furniture.behavior.*;
+import net.momirealms.craftengine.core.entity.furniture.hitbox.FurnitureHitBox;
+import net.momirealms.craftengine.core.world.context.InteractEntityContext;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -10,30 +14,22 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.kaleidoscope.lib.api.protection.ProtectionService.Action;
 import net.kaleidoscope.lib.api.runtime.ModulePlugin;
 import net.kaleidoscope.lib.api.runtime.ModuleTasks;
-import net.momirealms.craftengine.bukkit.block.behavior.WaterloggedBlockBehavior;
-import net.momirealms.craftengine.core.block.BlockDefinition;
-import net.momirealms.craftengine.core.block.ImmutableBlockState;
-import net.momirealms.craftengine.core.block.behavior.BlockBehaviors;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
-import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.world.BlockPos;
-import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
-import net.momirealms.craftengine.core.world.context.UseOnContext;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.SoundCategory;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 /** World-scoped cooldown entries expire even when the doll is removed. */
-final class DollBehavior extends WaterloggedBlockBehavior {
+final class DollBehavior extends FurnitureController {
     private static final String NS = "kaleidoscope_world_liquor:";
     private static final int COOLDOWN = 20;
     private record Spot(UUID world, BlockPos pos) {}
@@ -41,36 +37,33 @@ final class DollBehavior extends WaterloggedBlockBehavior {
     private final Map<Spot,Long> fed;
 
     static void register(ModulePlugin plugin) {
-        var shapes = plugin.context().own(new ExtensionShapes());
-        plugin.context().registerListener(shapes);
         var active = new ConcurrentHashMap<Spot,Long>();
         plugin.context().own(active::clear);
-        BlockBehaviors.register(Key.of(NS + "doll"), (block, section) -> new DollBehavior(block, plugin, active));
-        for (int i = 0; i < 6; i++) shapes.register(NS + "doll_" + i, s -> new double[][]{{2,0,2,14,12,14}}, true);
+        FurnitureBehaviors.register(Key.of(NS + "doll"), (definition, section) -> new FurnitureBehaviorTemplate(definition) {
+            @Override public FurnitureController createController(Furniture furniture) {
+                return new DollBehavior(furniture, plugin, active);
+            }
+        });
     }
-    private DollBehavior(BlockDefinition definition, ModulePlugin plugin, Map<Spot,Long> fed) {
-        super(definition, definition.defaultState().getProperty("waterlogged"));
+
+    private DollBehavior(Furniture furniture, ModulePlugin plugin, Map<Spot,Long> fed) {
+        super(furniture);
         this.plugin = plugin;
         this.fed = fed;
     }
 
-    @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
-        var next = super.updateStateForPlacement(context, state);
-        return next == null ? null : next.with(state.<Direction>getProperty("facing"), context.getHorizontalDirection().opposite());
-    }
-    @Override public boolean canUseOnBlockIfSecondaryUseActive(UseOnContext context, ImmutableBlockState state) {
-        return context.getPlayer() != null && context.getPlayer().getItemInHand(InteractionHand.MAIN_HAND).id()
-                .asString().equals("kaleidoscope_twilight:pochi_pudding");
-    }
-    @Override public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-        if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+    @Override public InteractionResult useOnFurniture(FurnitureHitBox hitbox, InteractEntityContext context) {
+        if (!furniture.isValid() || context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND)
+            return InteractionResult.PASS;
         var player = (Player) context.getPlayer().platformPlayer();
-        var world = (World) context.getLevel().platformWorld();
-        var pos = context.getClickedPos();
+        var location = ((BukkitFurniture) furniture).location();
+        var world = location.getWorld();
+        var pos = new BlockPos(location.getBlockX(), location.getBlockY(), location.getBlockZ());
+        if (world != player.getWorld()) return InteractionResult.FAIL;
         if (!plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player) || !RegionBlockAccess.owned(world, pos)
                 || player.getGameMode() == GameMode.SPECTATOR) return InteractionResult.FAIL;
         var stack = player.getInventory().getItemInMainHand();
-        if (!stack.isEmpty() && (!blockDefinition.id().asString().equals(NS + "doll_4")
+        if (!stack.isEmpty() && (!furniture.id().asString().equals(NS + "doll_4")
                 || !"kaleidoscope_twilight:pochi_pudding".equals(Items.id(stack)))) return InteractionResult.PASS;
         var at = RegionBlockAccess.location(world, pos).add(.5, .5, .5);
         if (!plugin.context().protection().allowed(player, Action.INTERACT, at)) return InteractionResult.FAIL;

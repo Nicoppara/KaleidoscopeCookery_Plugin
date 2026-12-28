@@ -1,6 +1,6 @@
 package com.dirges.kaleidoscope.end.supplies;
 
-import com.dirges.kaleidoscope.end.platform.EndPlatform;
+import java.util.function.BooleanSupplier;
 import com.dirges.kaleidoscope.runtime.util.Items;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
@@ -51,7 +51,10 @@ public final class DragonBreathBucketBehavior extends ItemBehavior implements Li
     private final ThreadLocal<Boolean> active = new ThreadLocal<>();
     private final BreathPourGuard pourFence = new BreathPourGuard();
 
-    public DragonBreathBucketBehavior(EndPlatform platform) {
+    private final BooleanSupplier placementDisabled;
+
+    public DragonBreathBucketBehavior(BooleanSupplier placementDisabled) {
+        this.placementDisabled = placementDisabled;
     }
 
     private record Use(Player actor, EquipmentSlot slot, ItemStack held, Location before) {
@@ -176,6 +179,7 @@ public final class DragonBreathBucketBehavior extends ItemBehavior implements Li
 
     @Override
     public InteractionResult useOnBlock(UseOnContext context) {
+        if (placementDisabled.getAsBoolean()) return InteractionResult.FAIL;
         if (this.active.get() != null
                 || context.getPlayer() == null
                 || !(context.getPlayer().platformPlayer() instanceof Player actor)

@@ -1,0 +1,6 @@
+items:
+  show:kaleidoscope_tavern/placed/deco/bar_stool/black:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>黑色高脚凳
+    model: kaleidoscope_tavern:block/deco/bar_stool/black

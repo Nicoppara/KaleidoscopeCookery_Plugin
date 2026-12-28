@@ -131,7 +131,7 @@ def main():
     for version in args.versions:
         paths = []
         artifacts = ["craft-engine-core", "craft-engine-bukkit"]
-        if version in ("26.12", "26.12.1"):
+        if version in ("26.5.3", "26.6.4", "26.7.4", "26.8.2", "26.9.1", "26.10", "26.11", "26.12", "26.12.1"):
             artifacts.append("craft-engine-bukkit-proxy")
         for artifact in artifacts:
             path = args.directory / version / (artifact + ".jar")

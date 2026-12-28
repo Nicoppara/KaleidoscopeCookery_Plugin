@@ -29,6 +29,7 @@ def download(url, target, expected):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--ce-libraries", type=Path, required=True)
+    parser.add_argument("--include-26-2", action="store_true", dest="include_26_2")
     parser.add_argument("--java", default="java")
     args = parser.parse_args()
     DEST.mkdir(parents=True, exist_ok=True)
@@ -37,6 +38,8 @@ def main():
         if len(candidates) != 1:
             raise FileNotFoundError(f"Expected one actual CraftEngine dependency: {name}")
         shutil.copy2(candidates[0], DEST / name)
+    if args.include_26_2:
+        prepare_paper("26.2", 134, args.java)
     for minecraft, build in (("26.3", 273), ("26.4", 71), ("26.4.1", 91)):
         prepare_paper(minecraft, build, args.java)
 

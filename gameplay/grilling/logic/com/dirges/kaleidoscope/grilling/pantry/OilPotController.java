@@ -197,7 +197,7 @@ public final class OilPotController extends BlockEntityController {
         var preparing=PREPARING.get();if(preparing!=null&&preparing.containsKey(key(location()))){pendingDelivery=true;suppressDrops=true;pendingToken=preparing.get(key(location()));}
         // Command-created empty pots are real containers; tentative item placements must not mint rollback drops.
         if (pot == null && !pendingDelivery && !PLACING.contains(key(location()))) {
-            ItemStack empty = Items.create(OilPotData.FALLBACK_EMPTY, 1);
+            ItemStack empty = Items.create(OilPotData.EMPTY, 1);
             if (empty != null) pot = OilPotData.write(empty, new OilPotState(OilPotState.Type.FAT, 0), plugin);
         }
         if (pot != null) {if(hud==null){var state=OilPotData.read(pot);hud=new HudData(state.type(),state.points());}dirty=true;sync();}

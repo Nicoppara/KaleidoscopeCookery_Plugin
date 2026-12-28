@@ -18,6 +18,7 @@ blocks:
         fall: minecraft:block.stone.fall
     behavior:
       type: kaleidoscopecookery:stove
+      lit_on_placement: false
       particle_interval: 20
       particle_count: 1
     states:

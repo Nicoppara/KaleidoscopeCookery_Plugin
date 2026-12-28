@@ -4676,81 +4676,117 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/left
+            yaw: 270
+            display_context: none
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/middle
+            yaw: 270
+            display_context: none
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/right
+            yaw: 270
+            display_context: none
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/single
+            yaw: 270
+            display_context: none
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/left
+            yaw: 180
+            display_context: none
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/middle
+            yaw: 180
+            display_context: none
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/right
+            yaw: 180
+            display_context: none
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/single
+            yaw: 180
+            display_context: none
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/left
+            yaw: 0
+            display_context: none
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/middle
+            yaw: 0
+            display_context: none
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/right
+            yaw: 0
+            display_context: none
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/single
+            yaw: 0
+            display_context: none
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/left
+            yaw: 90
+            display_context: none
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/middle
+            yaw: 90
+            display_context: none
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/right
+            yaw: 90
+            display_context: none
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/bar_cabinet/single
+            yaw: 90
+            display_context: none
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -4826,81 +4862,117 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/left
+            yaw: 270
+            display_context: none
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/middle
+            yaw: 270
+            display_context: none
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/right
+            yaw: 270
+            display_context: none
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/single
+            yaw: 270
+            display_context: none
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/left
+            yaw: 180
+            display_context: none
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/middle
+            yaw: 180
+            display_context: none
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/right
+            yaw: 180
+            display_context: none
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/single
+            yaw: 180
+            display_context: none
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/left
+            yaw: 0
+            display_context: none
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/middle
+            yaw: 0
+            display_context: none
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/right
+            yaw: 0
+            display_context: none
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/single
+            yaw: 0
+            display_context: none
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/left
+            yaw: 90
+            display_context: none
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/middle
+            yaw: 90
+            display_context: none
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/right
+            yaw: 90
+            display_context: none
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/glass_bar_cabinet/single
+            yaw: 90
+            display_context: none
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -4979,157 +5051,229 @@ blocks:
           default: false
       appearances:
         facing=east,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 270
+            display_context: none
         facing=east,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 270
+            display_context: none
         facing=east,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 270
+            display_context: none
         facing=east,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 270
+            display_context: none
         facing=east,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 270
+            display_context: none
         facing=east,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 270
+            display_context: none
         facing=east,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 270
+            display_context: none
         facing=east,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 270
+            display_context: none
         facing=north,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 180
+            display_context: none
         facing=north,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 180
+            display_context: none
         facing=north,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 180
+            display_context: none
         facing=north,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 180
+            display_context: none
         facing=north,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 180
+            display_context: none
         facing=north,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 180
+            display_context: none
         facing=north,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 180
+            display_context: none
         facing=north,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 180
+            display_context: none
         facing=south,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 0
+            display_context: none
         facing=south,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 0
+            display_context: none
         facing=south,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 0
+            display_context: none
         facing=south,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 0
+            display_context: none
         facing=south,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 0
+            display_context: none
         facing=south,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 0
+            display_context: none
         facing=south,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 0
+            display_context: none
         facing=south,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 0
+            display_context: none
         facing=west,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 90
+            display_context: none
         facing=west,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/left
+            yaw: 90
+            display_context: none
         facing=west,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 90
+            display_context: none
         facing=west,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/middle
+            yaw: 90
+            display_context: none
         facing=west,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 90
+            display_context: none
         facing=west,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/right
+            yaw: 90
+            display_context: none
         facing=west,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 90
+            display_context: none
         facing=west,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/brew/cellar_cabinet/single
+            yaw: 90
+            display_context: none
       variants:
         facing=east,position=left,powered=false:
           appearance: facing=east,position=left,powered=false
@@ -5226,24 +5370,33 @@ blocks:
           default: north
       appearances:
         facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/glassware_holder
+            yaw: 270
+            display_context: none
         facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/glassware_holder
+            yaw: 180
+            display_context: none
         facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/glassware_holder
+            yaw: 0
+            display_context: none
         facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/glassware_holder
+            yaw: 90
+            display_context: none
       variants:
         facing=east:
           appearance: facing=east
@@ -5293,43 +5446,53 @@ blocks:
           default: false
       appearances:
         facing=east,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 90
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 270
         facing=east,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 90
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 270
         facing=north,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 180
         facing=north,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 180
         facing=south,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 180
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 0
         facing=south,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 180
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 0
         facing=west,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 270
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 90
         facing=west,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 270
+          state: minecraft:structure_void
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/holder
+            yaw: 90
       variants:
         facing=east,powered=false:
           appearance: facing=east,powered=false
@@ -5387,43 +5550,53 @@ blocks:
           default: false
       appearances:
         facing=east,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 90
+          state: minecraft:iron_trapdoor[facing=east,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 270
         facing=east,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 90
+          state: minecraft:iron_trapdoor[facing=east,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 270
         facing=north,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
+          state: minecraft:iron_trapdoor[facing=north,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 180
         facing=north,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
+          state: minecraft:iron_trapdoor[facing=north,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 180
         facing=south,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 180
+          state: minecraft:iron_trapdoor[facing=south,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 0
         facing=south,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 180
+          state: minecraft:iron_trapdoor[facing=south,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 0
         facing=west,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 270
+          state: minecraft:iron_trapdoor[facing=west,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 90
         facing=west,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 270
+          state: minecraft:iron_trapdoor[facing=west,open=true,half=top,powered=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/tilted_rack
+            yaw: 90
       variants:
         facing=east,powered=false:
           appearance: facing=east,powered=false
@@ -5481,43 +5654,53 @@ blocks:
           default: false
       appearances:
         facing=east,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 270
         facing=east,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 270
         facing=north,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 180
         facing=north,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 180
         facing=south,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 0
         facing=south,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 0
         facing=west,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 90
         facing=west,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/circular_rack
+            yaw: 90
       variants:
         facing=east,powered=false:
           appearance: facing=east,powered=false
@@ -5575,119 +5758,173 @@ blocks:
           default: single
       appearances:
         connection=left,facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left
+            yaw: 270
+            display_context: none
         connection=left,facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left
+            yaw: 180
+            display_context: none
         connection=left,facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left
+            yaw: 0
+            display_context: none
         connection=left,facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left
+            yaw: 90
+            display_context: none
         connection=left_corner,facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left_corner
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left_corner
+            yaw: 270
+            display_context: none
         connection=left_corner,facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left_corner
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left_corner
+            yaw: 180
+            display_context: none
         connection=left_corner,facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left_corner
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left_corner
+            yaw: 0
+            display_context: none
         connection=left_corner,facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/left_corner
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/left_corner
+            yaw: 90
+            display_context: none
         connection=middle,facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/middle
+            yaw: 270
+            display_context: none
         connection=middle,facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/middle
+            yaw: 180
+            display_context: none
         connection=middle,facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/middle
+            yaw: 0
+            display_context: none
         connection=middle,facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/middle
+            yaw: 90
+            display_context: none
         connection=right,facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right
+            yaw: 270
+            display_context: none
         connection=right,facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right
+            yaw: 180
+            display_context: none
         connection=right,facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right
+            yaw: 0
+            display_context: none
         connection=right,facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right
+            yaw: 90
+            display_context: none
         connection=right_corner,facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right_corner
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right_corner
+            yaw: 270
+            display_context: none
         connection=right_corner,facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right_corner
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right_corner
+            yaw: 180
+            display_context: none
         connection=right_corner,facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right_corner
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right_corner
+            yaw: 0
+            display_context: none
         connection=right_corner,facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/right_corner
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/right_corner
+            yaw: 90
+            display_context: none
         connection=single,facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/single
+            yaw: 270
+            display_context: none
         connection=single,facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/single
+            yaw: 180
+            display_context: none
         connection=single,facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/single
+            yaw: 0
+            display_context: none
         connection=single,facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_counter/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_counter/single
+            yaw: 90
+            display_context: none
       variants:
         connection=left,facing=east:
           appearance: connection=left,facing=east
@@ -5778,81 +6015,117 @@ blocks:
           default: false
       appearances:
         facing=east,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 270
+            display_context: none
         facing=east,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 90
-          state: minecraft:nether_brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 270
+            display_context: none
         facing=east,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 270
+            display_context: none
         facing=east,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 90
-          state: minecraft:quartz_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 270
+            display_context: none
         facing=north,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 180
+            display_context: none
         facing=north,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-          state: minecraft:red_sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 180
+            display_context: none
         facing=north,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 180
+            display_context: none
         facing=north,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-          state: minecraft:cut_red_sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 180
+            display_context: none
         facing=south,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 0
+            display_context: none
         facing=south,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 180
-          state: minecraft:purpur_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 0
+            display_context: none
         facing=south,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 0
+            display_context: none
         facing=south,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 180
-          state: minecraft:prismarine_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 0
+            display_context: none
         facing=west,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 90
+            display_context: none
         facing=west,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 270
-          state: minecraft:prismarine_brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            yaw: 90
+            display_context: none
         facing=west,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 90
+            display_context: none
         facing=west,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 270
-          state: minecraft:dark_prismarine_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            yaw: 90
+            display_context: none
       variants:
         facing=east,half=lower,waterlogged=false:
           appearance: facing=east,half=lower,waterlogged=false
@@ -5940,6 +6213,7 @@ blocks:
           values:
           - x
           - z
+          - y
           default: z
         position:
           type: int
@@ -5951,69 +6225,101 @@ blocks:
           default: false
       appearances:
         axis=x,position=0,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/single
+            yaw: 180
         axis=x,position=0,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
-          state: minecraft:stone_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/single
+            yaw: 180
         axis=x,position=1,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/right
+            yaw: 180
         axis=x,position=1,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right
-          state: minecraft:smooth_stone_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/right
+            yaw: 180
         axis=x,position=2,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/middle
+            yaw: 180
         axis=x,position=2,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle
-          state: minecraft:sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/middle
+            yaw: 180
         axis=x,position=3,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/left
+            yaw: 180
         axis=x,position=3,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left
-          state: minecraft:cut_sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/left
+            yaw: 180
         axis=z,position=0,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/single
+            yaw: 180
         axis=z,position=0,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
-          state: minecraft:cobblestone_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/single
+            yaw: 180
         axis=z,position=1,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right_rot
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/right_rot
+            yaw: 180
         axis=z,position=1,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right_rot
-          state: minecraft:brick_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/right_rot
+            yaw: 180
         axis=z,position=2,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle_rot
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/middle_rot
+            yaw: 180
         axis=z,position=2,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle_rot
-          state: minecraft:stone_brick_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/middle_rot
+            yaw: 180
         axis=z,position=3,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left_rot
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/left_rot
+            yaw: 180
         axis=z,position=3,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left_rot
-          state: minecraft:mud_brick_slab[type=double,waterlogged=true]
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/interior/table/left_rot
+            yaw: 180
       variants:
         axis=x,position=0,waterlogged=false:
           appearance: axis=x,position=0,waterlogged=false
@@ -6043,26 +6349,46 @@ blocks:
           appearance: axis=z,position=0,waterlogged=false
         axis=z,position=0,waterlogged=true:
           appearance: axis=z,position=0,waterlogged=true
-          settings:
+          settings: &id001
             fluid_state: water
         axis=z,position=1,waterlogged=false:
           appearance: axis=z,position=1,waterlogged=false
         axis=z,position=1,waterlogged=true:
           appearance: axis=z,position=1,waterlogged=true
-          settings:
+          settings: &id002
             fluid_state: water
         axis=z,position=2,waterlogged=false:
           appearance: axis=z,position=2,waterlogged=false
         axis=z,position=2,waterlogged=true:
           appearance: axis=z,position=2,waterlogged=true
-          settings:
+          settings: &id003
             fluid_state: water
         axis=z,position=3,waterlogged=false:
           appearance: axis=z,position=3,waterlogged=false
         axis=z,position=3,waterlogged=true:
           appearance: axis=z,position=3,waterlogged=true
-          settings:
+          settings: &id004
             fluid_state: water
+        axis=y,position=0,waterlogged=false:
+          appearance: axis=z,position=0,waterlogged=false
+        axis=y,position=0,waterlogged=true:
+          appearance: axis=z,position=0,waterlogged=true
+          settings: *id001
+        axis=y,position=1,waterlogged=false:
+          appearance: axis=z,position=1,waterlogged=false
+        axis=y,position=1,waterlogged=true:
+          appearance: axis=z,position=1,waterlogged=true
+          settings: *id002
+        axis=y,position=2,waterlogged=false:
+          appearance: axis=z,position=2,waterlogged=false
+        axis=y,position=2,waterlogged=true:
+          appearance: axis=z,position=2,waterlogged=true
+          settings: *id003
+        axis=y,position=3,waterlogged=false:
+          appearance: axis=z,position=3,waterlogged=false
+        axis=y,position=3,waterlogged=true:
+          appearance: axis=z,position=3,waterlogged=true
+          settings: *id004
     loot:
       pools:
       - rolls: 1
@@ -6098,72 +6424,64 @@ blocks:
           default: lower
       appearances:
         facing=east,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/bottom
             yaw: 90
             display_context: none
         facing=east,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/top
             yaw: 90
             display_context: none
         facing=north,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/bottom
             yaw: 0
             display_context: none
         facing=north,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/top
             yaw: 0
             display_context: none
         facing=south,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/bottom
             yaw: 180
             display_context: none
         facing=south,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/top
             yaw: 180
             display_context: none
         facing=west,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/bottom
             yaw: 270
             display_context: none
         facing=west,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/bell_pendant_lamp/top
@@ -6240,72 +6558,64 @@ blocks:
           default: lower
       appearances:
         facing=east,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/bottom
             yaw: 90
             display_context: none
         facing=east,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
             yaw: 90
             display_context: none
         facing=north,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/bottom
             yaw: 0
             display_context: none
         facing=north,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
             yaw: 0
             display_context: none
         facing=south,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/bottom
             yaw: 180
             display_context: none
         facing=south,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
             yaw: 180
             display_context: none
         facing=west,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/bottom
             yaw: 270
             display_context: none
         facing=west,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/yellow_pendant_lamp/top
@@ -6382,72 +6692,64 @@ blocks:
           default: lower
       appearances:
         facing=east,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/bottom
             yaw: 90
             display_context: none
         facing=east,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/top
             yaw: 90
             display_context: none
         facing=north,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/bottom
             yaw: 0
             display_context: none
         facing=north,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/top
             yaw: 0
             display_context: none
         facing=south,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/bottom
             yaw: 180
             display_context: none
         facing=south,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/top
             yaw: 180
             display_context: none
         facing=west,half=lower:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/bottom
             yaw: 270
             display_context: none
         facing=west,half=upper:
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:weeping_vines[age=24]
+          model: kaleidoscope_tavern:block/deco/pendant_anchor
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pendant_lamp/blue_pendant_lamp/top

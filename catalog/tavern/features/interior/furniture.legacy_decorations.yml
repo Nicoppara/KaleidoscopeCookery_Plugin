@@ -42,43 +42,61 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 270
+            display_context: none
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 90
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 270
+            display_context: none
         facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 180
+            display_context: none
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 180
+            display_context: none
         facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 0
+            display_context: none
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 180
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 0
+            display_context: none
         facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 90
+            display_context: none
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 270
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/placed/deco/bar_stool/black
+            yaw: 90
+            display_context: none
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false

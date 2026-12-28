@@ -77,7 +77,7 @@ public final class GrillActions implements NetworkItemProcessor,AutoCloseable {
     }
     public void prepareModels(java.nio.file.Path root)throws java.io.IOException{var keys=GrillAnimation.apply(root,models());if(!closed)modelKeys=keys;}
     private Map<String,Boolean> models(){
-        var result=new HashMap<String,Boolean>();for(String id:List.of("kaleidoscope_grilling:oil_pot","kaleidoscope_grilling:oil_pot_empty","kaleidoscopecookery:oil_pot","kaleidoscopecookery:oil_pot_empty","kaleidoscope_grilling:special_seasoning")){
+        var result=new HashMap<String,Boolean>();for(String id:List.of("kaleidoscopecookery:oil_pot","kaleidoscopecookery:oil_pot_empty","kaleidoscope_grilling:special_seasoning")){
             Item item=Item.byId(Key.of(id));if(item!=null&&!item.isEmpty())com.dirges.kaleidoscope.runtime.util.ClientItemModels.resolve(item).ifPresent(model->result.put(model,id.endsWith("seasoning")));
         }for(var type:com.dirges.kaleidoscope.grilling.pantry.OilPotState.Type.values()){var profile=plugin.oils().get(type);if(profile!=null)result.put(profile.heldModel(),false);}return Map.copyOf(result);
     }

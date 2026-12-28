@@ -5,5 +5,7 @@ config_factory#nether_stoves:
   blueprint:
     items:
       show:kaleidoscope_nether/${stove}:
+        data:
+          item_name: <!i><white>炉灶
         material: minecraft:paper
         model: kaleidoscope_nether:block/${stove}

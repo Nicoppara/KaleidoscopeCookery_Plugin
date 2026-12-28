@@ -1,49 +1,81 @@
 items:
   show:kaleidoscope_tavern/stool_base/white:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/white
   show:kaleidoscope_tavern/stool_base/orange:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/orange
   show:kaleidoscope_tavern/stool_base/magenta:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/magenta
   show:kaleidoscope_tavern/stool_base/light_blue:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/light_blue
   show:kaleidoscope_tavern/stool_base/yellow:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/yellow
   show:kaleidoscope_tavern/stool_base/lime:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/lime
   show:kaleidoscope_tavern/stool_base/pink:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/pink
   show:kaleidoscope_tavern/stool_base/gray:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/gray
   show:kaleidoscope_tavern/stool_base/light_gray:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/light_gray
   show:kaleidoscope_tavern/stool_base/cyan:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/cyan
   show:kaleidoscope_tavern/stool_base/purple:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/purple
   show:kaleidoscope_tavern/stool_base/blue:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/blue
   show:kaleidoscope_tavern/stool_base/brown:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/brown
   show:kaleidoscope_tavern/stool_base/green:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/green
   show:kaleidoscope_tavern/stool_base/red:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/red
   show:kaleidoscope_tavern/stool_base/black:
+    data:
+      item_name: "<!i><white>方凳"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/bar_stool/black

@@ -11,5 +11,7 @@ config_factory#nether_soul_pepper:
   blueprint:
     items:
       show:kaleidoscope_nether/soul_pepper/${stage}:
+        data:
+          item_name: <!i><white>灵魂辣椒
         material: minecraft:paper
         model: kaleidoscope_nether:block/soul_pepper/stage${stage}

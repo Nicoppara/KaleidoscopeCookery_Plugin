@@ -10,14 +10,16 @@ blocks:
       hardness: 0.5
       resistance: 0.5
       push_reaction: immoveable
-      item: kaleidoscope_grilling:oil_pot_empty
+      item: kaleidoscopecookery:oil_pot_empty
     behavior:
       type: kaleidoscope_grilling:oil_pot
     states:
       properties: {}
       appearances:
         device:
-          state: minecraft:oxidized_copper_lantern
+          state:
+            $$>=1.21.9: minecraft:iron_chain
+            $$<1.21.9: minecraft:chain
           transparent: true
       variants:
         ? ''

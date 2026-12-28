@@ -26,5 +26,7 @@ config_factory#nether_dish_stages:
   blueprint:
     items:
       show:kaleidoscope_nether/dish/${dish}/${stage}:
+        data:
+          item_name: <!i><white>菜肴
         material: minecraft:paper
         model: kaleidoscope_nether:block/food/${dish}/${dish}_${stage}

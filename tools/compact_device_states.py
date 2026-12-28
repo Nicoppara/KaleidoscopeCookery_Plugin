@@ -25,7 +25,7 @@ def compact():
     path, data = read('catalog/grilling/features/pantry/appliance.oil_pot.yml')
     state = data['blocks']['kaleidoscope_grilling:oil_pot']['states']
     state['properties'].pop('oil', None)
-    state['appearances'] = {'device': {'state': 'minecraft:oxidized_copper_lantern', 'transparent': True}}
+    state['appearances'] = {'device': {'state': {'$$>=1.21.9': 'minecraft:iron_chain', '$$<1.21.9': 'minecraft:chain'}, 'transparent': True}}
     state['variants'] = {'': {'appearance': 'device'}}
     save(path, data)
     shows = {f'show:kaleidoscope_grilling/advanced_rack/{i}': {

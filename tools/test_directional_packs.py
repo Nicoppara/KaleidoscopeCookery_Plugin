@@ -36,7 +36,7 @@ class DirectionalPacksTest(unittest.TestCase):
             for key,variant in states['variants'].items():
                 props=dict(pair.split('=') for pair in key.split(','))
                 appearance=states['appearances'][variant['appearance']]
-                self.assertEqual(WIRE,appearance['auto_state'])
+                self.assertEqual('minecraft:weeping_vines[age=24]', appearance['state'])
                 self.assertEqual(YAWS[props['facing']],appearance['entity_renderer']['yaw'])
                 self.assertTrue(appearance['entity_renderer']['item'].endswith('/top' if props['half']=='upper' else '/bottom'))
                 self.assertEqual(0 if props['half']=='upper' else 13,variant['settings']['luminance'])

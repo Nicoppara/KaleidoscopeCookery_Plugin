@@ -33,7 +33,6 @@ public final class ChineseFoodModule implements KaleidoscopeModule {
                 (block, section) -> new BowlStandBehavior(block, host));
         furniture.register("kaleidoscope_chinesefood:bowl_stack", BowlStandBehavior::shape, true);
         host.context().registerListener(host.context().own(new SkyLanterns(host, furniture)));
-        host.context().registerListener(new StrawBeds(host));
         var gifts = new MidAutumn(host);
         host.context().registerListener(gifts);
         com.dirges.kaleidoscope.runtime.plugin.NativeDefinitions.advancements(host.context(), gifts::advancement);

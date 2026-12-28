@@ -42,7 +42,13 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
         var stool=entity==null?null:entity.controller.get(StoolController.class,0);
         return !palette||stool==null?super.itemToPickup(world,pos,state,player):net.momirealms.craftengine.core.item.Item.byId(Key.of(stool.itemId()));
     }
-    @Override public InteractionResult useOnBlock(UseOnContext context,ImmutableBlockState state){return body==null?InteractionResult.PASS:useWithoutItem(context,state);}
+    @Override public InteractionResult useOnBlock(UseOnContext context,ImmutableBlockState state){
+        if (body != null) return useWithoutItem(context, state);
+        if (context.getPlayer() == null || !blockDefinition.id().asString().startsWith("kaleidoscope_world_liquor:bar_stool_"))
+            return InteractionResult.PASS;
+        var player = (org.bukkit.entity.Player) context.getPlayer().platformPlayer();
+        return player.getInventory().getItemInMainHand().isEmpty() ? useWithoutItem(context, state) : InteractionResult.PASS;
+    }
     @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context,ImmutableBlockState state) {
         var next=super.updateStateForPlacement(context,state);
         if (next == null) return null;

@@ -42,6 +42,7 @@ public final class CookeryEffects extends LivingEffects {
         catch(NoSuchMethodException unavailable){return null;}
     }
     private final Map<UUID,FlatulenceFlight.Progress> flights=new ConcurrentHashMap<>();
+    private volatile FlatulenceFlight.Boost boost = new FlatulenceFlight.Boost(1.2, .18);
 
     private CookeryEffects(EffectModule plugin, java.util.function.BiConsumer<Player,String> advancement) {
         super(plugin, new NamespacedKey("kaleidoscope_addons", "cookery_effects"));
@@ -170,7 +171,10 @@ public final class CookeryEffects extends LivingEffects {
         double shieldFraction = limit(config, PREFIX + "satiated_shield", "max-reduction", .4, 0, 1);
         double shieldPoints = limit(config, PREFIX + "satiated_shield", "max-blocked-damage", 6, 0, Integer.MAX_VALUE);
         double dodgeChance = limit(config, PREFIX + "projectile_dodge", "dodge-chance", .3, 0, 1);
+        double flatulenceMaxSpeed = limit(config, PREFIX + "flatulence", "max-speed", 1.2, 0.05, 3.9);
+        double flatulenceAcceleration = limit(config, PREFIX + "flatulence", "jet-acceleration", .18, 0.01, 3.9);
         return () -> {
+            this.boost = new FlatulenceFlight.Boost(flatulenceMaxSpeed, flatulenceAcceleration);
             this.shieldFraction = shieldFraction;
             this.shieldPoints = shieldPoints;
             this.dodgeChance = dodgeChance;
@@ -275,7 +279,7 @@ public final class CookeryEffects extends LivingEffects {
         var velocity=player.getVelocity();
         var progress=flight(player);
         double y=player.getY();
-        velocity.setY(progress.boost(velocity.getY(),player.isOnGround(),player.getTicksLived(),y));
+        velocity.setY(progress.boost(velocity.getY(),player.isOnGround(),player.getTicksLived(),y,boost));
         player.setVelocity(velocity);
         if(RESET_FLIGHT!=null)try {
             RESET_FLIGHT.invoke(player);

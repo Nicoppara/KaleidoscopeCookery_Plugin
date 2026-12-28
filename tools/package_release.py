@@ -1,5 +1,6 @@
 """Assemble a versioned release directory from verified Gradle archives."""
 import argparse
+import hashlib
 from collections import defaultdict
 from io import BytesIO
 from pathlib import Path
@@ -71,6 +72,11 @@ def package(output):
             shutil.copyfile(clients / filename, stage / filename)
         for path in stage.iterdir():
             check_zip(path)
+        if len(modules) != 7 or len(list(stage.iterdir())) != 11:
+            raise ValueError("Expected Lib, seven module packs and three loader archives")
+        checksums = "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
+                            for path in sorted(stage.iterdir()))
+        (stage / "SHA256SUMS.txt").write_bytes(checksums.encode("ascii"))
         stage.rename(output)
     print(output.resolve())
 

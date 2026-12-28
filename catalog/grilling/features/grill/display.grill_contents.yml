@@ -1,389 +1,647 @@
 items:
   show:kaleidoscope_grilling/grill/grilled_beef_skewer/0:
+    data:
+      item_name: "<!i><white>烤牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_beef_skewer
   show:kaleidoscope_grilling/grill/grilled_bun_slice_skewer/0:
+    data:
+      item_name: "<!i><white>烤馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_bun_slice_skewer
   show:kaleidoscope_grilling/grill/grilled_caterpillar_skewer/0:
+    data:
+      item_name: "<!i><white>烤猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_caterpillar_skewer
   show:kaleidoscope_grilling/grill/grilled_chicken_skin_skewer/0:
+    data:
+      item_name: "<!i><white>烤鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_chicken_skin_skewer
   show:kaleidoscope_grilling/grill/grilled_ender_pearl_skewer/0:
+    data:
+      item_name: "<!i><white>烤末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_ender_pearl_skewer
   show:kaleidoscope_grilling/grill/grilled_fish_skewer/0:
+    data:
+      item_name: "<!i><white>烤鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_fish_skewer
   show:kaleidoscope_grilling/grill/grilled_fried_egg_skewer/0:
+    data:
+      item_name: "<!i><white>烤煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_fried_egg_skewer
   show:kaleidoscope_grilling/grill/grilled_gluten_skewer/0:
+    data:
+      item_name: "<!i><white>烤面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_gluten_skewer
   show:kaleidoscope_grilling/grill/grilled_golden_skewer/0:
+    data:
+      item_name: "<!i><white>黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_golden_skewer
   show:kaleidoscope_grilling/grill/grilled_lamb_skewer/0:
+    data:
+      item_name: "<!i><white>烤羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_lamb_skewer
   show:kaleidoscope_grilling/grill/grilled_meatball_skewer/0:
+    data:
+      item_name: "<!i><white>烤丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_meatball_skewer
   show:kaleidoscope_grilling/grill/grilled_meat_and_bone_skewer/0:
+    data:
+      item_name: "<!i><white>烤骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_meat_and_bone_skewer
   show:kaleidoscope_grilling/grill/grilled_mid_wing_skewer/0:
+    data:
+      item_name: "<!i><white>烤中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_mid_wing_skewer
   show:kaleidoscope_grilling/grill/grilled_mushroom_skewer/0:
+    data:
+      item_name: "<!i><white>烤蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_mushroom_skewer
   show:kaleidoscope_grilling/grill/grilled_pork_belly_skewer/0:
+    data:
+      item_name: "<!i><white>烤五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_pork_belly_skewer
   show:kaleidoscope_grilling/grill/grilled_potato_slice_skewer/0:
+    data:
+      item_name: "<!i><white>烤土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_potato_slice_skewer
   show:kaleidoscope_grilling/grill/grilled_slime_skewer/0:
+    data:
+      item_name: "<!i><white>烤黏液串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_slime_skewer
   show:kaleidoscope_grilling/grill/grilled_squid_tentacle_skewer/0:
+    data:
+      item_name: "<!i><white>烤鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_squid_tentacle_skewer
   show:kaleidoscope_grilling/grill/grilled_sweet_potato_sheet_skewer/0:
+    data:
+      item_name: "<!i><white>烤苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/grilled_sweet_potato_sheet_skewer
   show:kaleidoscope_grilling/grill/raw_beef_skewer/0:
+    data:
+      item_name: "<!i><white>生牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_beef_skewer
   show:kaleidoscope_grilling/grill/raw_beef_skewer/1:
+    data:
+      item_name: "<!i><white>生牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/beef/beef_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_beef_skewer/2:
+    data:
+      item_name: "<!i><white>生牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/beef/beef_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_beef_skewer/3:
+    data:
+      item_name: "<!i><white>生牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/beef/beef_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_beef_skewer/4:
+    data:
+      item_name: "<!i><white>生牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/beef/beef_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_beef_skewer/5:
+    data:
+      item_name: "<!i><white>生牛肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/beef/beef_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_bun_slice_skewer/0:
+    data:
+      item_name: "<!i><white>生馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_bun_slice_skewer
   show:kaleidoscope_grilling/grill/raw_bun_slice_skewer/1:
+    data:
+      item_name: "<!i><white>生馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/bun_slice/bun_slice_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_bun_slice_skewer/2:
+    data:
+      item_name: "<!i><white>生馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/bun_slice/bun_slice_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_bun_slice_skewer/3:
+    data:
+      item_name: "<!i><white>生馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/bun_slice/bun_slice_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_bun_slice_skewer/4:
+    data:
+      item_name: "<!i><white>生馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/bun_slice/bun_slice_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_bun_slice_skewer/5:
+    data:
+      item_name: "<!i><white>生馒头片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/bun_slice/bun_slice_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_caterpillar_skewer/0:
+    data:
+      item_name: "<!i><white>生猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_caterpillar_skewer
   show:kaleidoscope_grilling/grill/raw_caterpillar_skewer/1:
+    data:
+      item_name: "<!i><white>生猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/caterpillar/caterpillar_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_caterpillar_skewer/2:
+    data:
+      item_name: "<!i><white>生猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/caterpillar/caterpillar_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_caterpillar_skewer/3:
+    data:
+      item_name: "<!i><white>生猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/caterpillar/caterpillar_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_caterpillar_skewer/4:
+    data:
+      item_name: "<!i><white>生猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/caterpillar/caterpillar_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_caterpillar_skewer/5:
+    data:
+      item_name: "<!i><white>生猪儿虫串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/caterpillar/caterpillar_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_chicken_skin_skewer/0:
+    data:
+      item_name: "<!i><white>生鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_chicken_skin_skewer
   show:kaleidoscope_grilling/grill/raw_chicken_skin_skewer/1:
+    data:
+      item_name: "<!i><white>生鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/chicken_skin/chicken_skin_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_chicken_skin_skewer/2:
+    data:
+      item_name: "<!i><white>生鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/chicken_skin/chicken_skin_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_chicken_skin_skewer/3:
+    data:
+      item_name: "<!i><white>生鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/chicken_skin/chicken_skin_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_chicken_skin_skewer/4:
+    data:
+      item_name: "<!i><white>生鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/chicken_skin/chicken_skin_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_chicken_skin_skewer/5:
+    data:
+      item_name: "<!i><white>生鸡皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/chicken_skin/chicken_skin_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_ender_pearl_skewer/0:
+    data:
+      item_name: "<!i><white>生末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_ender_pearl_skewer
   show:kaleidoscope_grilling/grill/raw_ender_pearl_skewer/1:
+    data:
+      item_name: "<!i><white>生末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/ender_pearl/ender_pearl_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_ender_pearl_skewer/2:
+    data:
+      item_name: "<!i><white>生末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/ender_pearl/ender_pearl_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_ender_pearl_skewer/3:
+    data:
+      item_name: "<!i><white>生末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/ender_pearl/ender_pearl_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_ender_pearl_skewer/4:
+    data:
+      item_name: "<!i><white>生末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/ender_pearl/ender_pearl_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_ender_pearl_skewer/5:
+    data:
+      item_name: "<!i><white>生末影珍珠串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/ender_pearl/ender_pearl_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_fish_skewer/0:
+    data:
+      item_name: "<!i><white>生鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_fish_skewer
   show:kaleidoscope_grilling/grill/raw_fish_skewer/1:
+    data:
+      item_name: "<!i><white>生鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fish/fish_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_fish_skewer/2:
+    data:
+      item_name: "<!i><white>生鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fish/fish_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_fish_skewer/3:
+    data:
+      item_name: "<!i><white>生鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fish/fish_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_fish_skewer/4:
+    data:
+      item_name: "<!i><white>生鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fish/fish_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_fish_skewer/5:
+    data:
+      item_name: "<!i><white>生鱼串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fish/fish_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_fried_egg_skewer/0:
+    data:
+      item_name: "<!i><white>生煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_fried_egg_skewer
   show:kaleidoscope_grilling/grill/raw_fried_egg_skewer/1:
+    data:
+      item_name: "<!i><white>生煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fried_egg/fried_egg_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_fried_egg_skewer/2:
+    data:
+      item_name: "<!i><white>生煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fried_egg/fried_egg_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_fried_egg_skewer/3:
+    data:
+      item_name: "<!i><white>生煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fried_egg/fried_egg_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_fried_egg_skewer/4:
+    data:
+      item_name: "<!i><white>生煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fried_egg/fried_egg_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_fried_egg_skewer/5:
+    data:
+      item_name: "<!i><white>生煎蛋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/fried_egg/fried_egg_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_gluten_skewer/0:
+    data:
+      item_name: "<!i><white>生面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_gluten_skewer
   show:kaleidoscope_grilling/grill/raw_gluten_skewer/1:
+    data:
+      item_name: "<!i><white>生面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/gluten/gluten_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_gluten_skewer/2:
+    data:
+      item_name: "<!i><white>生面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/gluten/gluten_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_gluten_skewer/3:
+    data:
+      item_name: "<!i><white>生面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/gluten/gluten_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_gluten_skewer/4:
+    data:
+      item_name: "<!i><white>生面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/gluten/gluten_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_gluten_skewer/5:
+    data:
+      item_name: "<!i><white>生面筋串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/gluten/gluten_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_golden_skewer/0:
+    data:
+      item_name: "<!i><white>生黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_golden_skewer
   show:kaleidoscope_grilling/grill/raw_golden_skewer/1:
+    data:
+      item_name: "<!i><white>生黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/golden/golden_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_golden_skewer/2:
+    data:
+      item_name: "<!i><white>生黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/golden/golden_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_golden_skewer/3:
+    data:
+      item_name: "<!i><white>生黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/golden/golden_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_golden_skewer/4:
+    data:
+      item_name: "<!i><white>生黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/golden/golden_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_golden_skewer/5:
+    data:
+      item_name: "<!i><white>生黄金烤串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/golden/golden_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_lamb_skewer/0:
+    data:
+      item_name: "<!i><white>生羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_lamb_skewer
   show:kaleidoscope_grilling/grill/raw_lamb_skewer/1:
+    data:
+      item_name: "<!i><white>生羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/lamb/lamb_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_lamb_skewer/2:
+    data:
+      item_name: "<!i><white>生羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/lamb/lamb_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_lamb_skewer/3:
+    data:
+      item_name: "<!i><white>生羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/lamb/lamb_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_lamb_skewer/4:
+    data:
+      item_name: "<!i><white>生羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/lamb/lamb_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_lamb_skewer/5:
+    data:
+      item_name: "<!i><white>生羊肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/lamb/lamb_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_meatball_skewer/0:
+    data:
+      item_name: "<!i><white>生丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_meatball_skewer
   show:kaleidoscope_grilling/grill/raw_meatball_skewer/1:
+    data:
+      item_name: "<!i><white>生丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meatball/meatball_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_meatball_skewer/2:
+    data:
+      item_name: "<!i><white>生丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meatball/meatball_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_meatball_skewer/3:
+    data:
+      item_name: "<!i><white>生丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meatball/meatball_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_meatball_skewer/4:
+    data:
+      item_name: "<!i><white>生丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meatball/meatball_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_meatball_skewer/5:
+    data:
+      item_name: "<!i><white>生丸子串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meatball/meatball_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_meat_and_bone_skewer/0:
+    data:
+      item_name: "<!i><white>生骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_meat_and_bone_skewer
   show:kaleidoscope_grilling/grill/raw_meat_and_bone_skewer/1:
+    data:
+      item_name: "<!i><white>生骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meat_and_bone/meat_and_bone_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_meat_and_bone_skewer/2:
+    data:
+      item_name: "<!i><white>生骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meat_and_bone/meat_and_bone_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_meat_and_bone_skewer/3:
+    data:
+      item_name: "<!i><white>生骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meat_and_bone/meat_and_bone_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_meat_and_bone_skewer/4:
+    data:
+      item_name: "<!i><white>生骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meat_and_bone/meat_and_bone_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_meat_and_bone_skewer/5:
+    data:
+      item_name: "<!i><white>生骨肉相连串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/meat_and_bone/meat_and_bone_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_mid_wing_skewer/0:
+    data:
+      item_name: "<!i><white>生中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_mid_wing_skewer
   show:kaleidoscope_grilling/grill/raw_mid_wing_skewer/1:
+    data:
+      item_name: "<!i><white>生中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mid_wing/mid_wing_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_mid_wing_skewer/2:
+    data:
+      item_name: "<!i><white>生中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mid_wing/mid_wing_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_mid_wing_skewer/3:
+    data:
+      item_name: "<!i><white>生中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mid_wing/mid_wing_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_mid_wing_skewer/4:
+    data:
+      item_name: "<!i><white>生中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mid_wing/mid_wing_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_mid_wing_skewer/5:
+    data:
+      item_name: "<!i><white>生中翅串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mid_wing/mid_wing_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_mushroom_skewer/0:
+    data:
+      item_name: "<!i><white>生蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_mushroom_skewer
   show:kaleidoscope_grilling/grill/raw_mushroom_skewer/1:
+    data:
+      item_name: "<!i><white>生蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mushroom/mushroom_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_mushroom_skewer/2:
+    data:
+      item_name: "<!i><white>生蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mushroom/mushroom_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_mushroom_skewer/3:
+    data:
+      item_name: "<!i><white>生蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mushroom/mushroom_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_mushroom_skewer/4:
+    data:
+      item_name: "<!i><white>生蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mushroom/mushroom_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_mushroom_skewer/5:
+    data:
+      item_name: "<!i><white>生蘑菇串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/mushroom/mushroom_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_pork_belly_skewer/0:
+    data:
+      item_name: "<!i><white>生五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_pork_belly_skewer
   show:kaleidoscope_grilling/grill/raw_pork_belly_skewer/1:
+    data:
+      item_name: "<!i><white>生五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/pork_belly/pork_belly_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_pork_belly_skewer/2:
+    data:
+      item_name: "<!i><white>生五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/pork_belly/pork_belly_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_pork_belly_skewer/3:
+    data:
+      item_name: "<!i><white>生五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/pork_belly/pork_belly_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_pork_belly_skewer/4:
+    data:
+      item_name: "<!i><white>生五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/pork_belly/pork_belly_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_pork_belly_skewer/5:
+    data:
+      item_name: "<!i><white>生五花肉串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/pork_belly/pork_belly_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_potato_slice_skewer/0:
+    data:
+      item_name: "<!i><white>生土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_potato_slice_skewer
   show:kaleidoscope_grilling/grill/raw_potato_slice_skewer/1:
+    data:
+      item_name: "<!i><white>生土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/potato_slice/potato_slice_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_potato_slice_skewer/2:
+    data:
+      item_name: "<!i><white>生土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/potato_slice/potato_slice_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_potato_slice_skewer/3:
+    data:
+      item_name: "<!i><white>生土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/potato_slice/potato_slice_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_potato_slice_skewer/4:
+    data:
+      item_name: "<!i><white>生土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/potato_slice/potato_slice_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_potato_slice_skewer/5:
+    data:
+      item_name: "<!i><white>生土豆片串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/potato_slice/potato_slice_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_slime_skewer/0:
+    data:
+      item_name: "<!i><white>生黏液串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_slime_skewer
   show:kaleidoscope_grilling/grill/raw_squid_tentacle_skewer/0:
+    data:
+      item_name: "<!i><white>生鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_squid_tentacle_skewer
   show:kaleidoscope_grilling/grill/raw_squid_tentacle_skewer/1:
+    data:
+      item_name: "<!i><white>生鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/squid_tentacle/squid_tentacle_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_squid_tentacle_skewer/2:
+    data:
+      item_name: "<!i><white>生鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/squid_tentacle/squid_tentacle_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_squid_tentacle_skewer/3:
+    data:
+      item_name: "<!i><white>生鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/squid_tentacle/squid_tentacle_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_squid_tentacle_skewer/4:
+    data:
+      item_name: "<!i><white>生鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/squid_tentacle/squid_tentacle_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_squid_tentacle_skewer/5:
+    data:
+      item_name: "<!i><white>生鱿鱼须串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/squid_tentacle/squid_tentacle_skewer_burnt
   show:kaleidoscope_grilling/grill/raw_sweet_potato_sheet_skewer/0:
+    data:
+      item_name: "<!i><white>生苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/raw_sweet_potato_sheet_skewer
   show:kaleidoscope_grilling/grill/raw_sweet_potato_sheet_skewer/1:
+    data:
+      item_name: "<!i><white>生苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/sweet_potato_sheet/sweet_potato_sheet_skewer_stage_1
   show:kaleidoscope_grilling/grill/raw_sweet_potato_sheet_skewer/2:
+    data:
+      item_name: "<!i><white>生苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/sweet_potato_sheet/sweet_potato_sheet_skewer_stage_2
   show:kaleidoscope_grilling/grill/raw_sweet_potato_sheet_skewer/3:
+    data:
+      item_name: "<!i><white>生苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/sweet_potato_sheet/sweet_potato_sheet_skewer_stage_3
   show:kaleidoscope_grilling/grill/raw_sweet_potato_sheet_skewer/4:
+    data:
+      item_name: "<!i><white>生苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/sweet_potato_sheet/sweet_potato_sheet_skewer_cooked
   show:kaleidoscope_grilling/grill/raw_sweet_potato_sheet_skewer/5:
+    data:
+      item_name: "<!i><white>生苕皮串"
     material: minecraft:paper
     model: kaleidoscope_grilling:item/fixed_skewers/sweet_potato_sheet/sweet_potato_sheet_skewer_burnt
   show:kaleidoscope_grilling/grill/generated:
+    data:
+      item_name: "<!i><white>烧烤架"
     material: minecraft:paper
     model:
       type: range_dispatch
@@ -590,6 +848,8 @@ items:
             overrides:
               model: kaleidoscope_grilling:item/skewer_states/state_63
   show:kaleidoscope_grilling/grill/unfinished_skewer:
+    data:
+      item_name: "<!i><white>未完成烤串"
     material: minecraft:paper
     model:
       type: range_dispatch
@@ -796,6 +1056,8 @@ items:
             overrides:
               model: kaleidoscope_grilling:item/skewer_states/state_63
   show:kaleidoscope_grilling/grill/mysterious_skewer:
+    data:
+      item_name: "<!i><white>迷之烤串"
     material: minecraft:paper
     model:
       type: range_dispatch
@@ -1111,6 +1373,8 @@ items:
               model: kaleidoscope_grilling:item/failure_skewers/mysterious_raw_fried_egg_skewer
             entries: []
   show:kaleidoscope_grilling/grill/dark_grilling:
+    data:
+      item_name: "<!i><white>黑暗烧烤"
     material: minecraft:paper
     model:
       type: range_dispatch

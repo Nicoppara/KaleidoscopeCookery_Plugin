@@ -9,5 +9,7 @@ config_factory#nether_chopping:
   blueprint:
     items:
       show:kaleidoscope_nether/chopping_board/${food}/${stage}:
+        data:
+          item_name: <!i><white>砧板
         material: minecraft:paper
         model: kaleidoscope_nether:chopping_board/${food}/${stage}

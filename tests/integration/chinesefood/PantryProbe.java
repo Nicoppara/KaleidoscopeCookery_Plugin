@@ -165,101 +165,6 @@ public final class PantryProbe extends JavaPlugin implements CommandExecutor {
         }
         getLogger().info("DINING_PASS tablePlacements=8 cornerDrops=8 blocked=8 benches=2 sit=true lock=true");
     }
-    private void bedPlace(int x,int z) { bedPlace(x,z,true); }
-    private void bedPlace(int x,int z,boolean straw) {
-        var actor=player.getBukkitEntity();
-        player.setYRot(0);
-        for (int dz=0;dz<=1;dz++) {
-            world.getBlockAt(x,244,z+dz).setType(Material.STONE,false);
-            world.getBlockAt(x,245,z+dz).setType(Material.AIR,false);
-            world.getBlockAt(x,246,z+dz).setType(Material.AIR,false);
-        }
-        var stack=straw ? (ItemStack)Item.byId(Key.of(NS+"straw_bed")).copyWithCount(2).platformItem()
-                : new ItemStack(Material.BROWN_BED);
-        if(straw) check(stack.getMaxStackSize()==16,"straw bed stack limit");
-        actor.getInventory().setItemInMainHand(stack);
-        var hit=new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(x+.5,245,z+.5),
-                net.minecraft.core.Direction.UP,new net.minecraft.core.BlockPos(x,244,z),false);
-        // The disconnected test player never receives CE network ticks. Simulate a fresh input frame.
-        var user=BukkitAdaptor.adapt(actor);
-        user.updateLastSuccessfulInteractionTick(user.gameTicks() - 1);
-        var result=player.gameMode.useItemOn(player,player.level(),player.getMainHandItem(),
-                net.minecraft.world.InteractionHand.MAIN_HAND,hit);
-        for(int dz=0;dz<=1;dz++) {
-            var at=world.getBlockAt(x,245,z+dz);
-            check(at.getType()==Material.BROWN_BED,"native bed not placed: "+result+" at "+at);
-        }
-        check(actor.getInventory().getItemInMainHand().getAmount()==(straw ? 1 : 0),"bed amount");
-    }
-
-    private void bed(int dropsCount) {
-        var actor=player.getBukkitEntity();
-        player.setPos(7.5,245,7.5);
-        bedPlace(7,4);
-        afterBedPlacement(() -> {
-            int drops=diningDrops(NS+"straw_bed");
-            actor.getInventory().setItemInMainHand(ItemStack.empty());
-            check(player.gameMode.destroyBlock(new net.minecraft.core.BlockPos(7,245,4)),"break straw bed");
-            check(diningDrops(NS+"straw_bed")-drops==1,"broken bed drop count "+(diningDrops(NS+"straw_bed")-drops));
-            bedPlace(7,4);
-            afterBedPlacement(() -> {
-                sleepOnBed();
-                // Replace the bed twice before deferred consumption runs. A new straw bed must survive.
-                player.setPos(7.5,245,7.5);
-                bedPlace(7,4);
-                afterBedPlacement(() -> {
-                    sleepOnBed();
-                    player.setPos(7.5,245,7.5);
-                    bedPlace(7,4,false);
-                    actor.getInventory().setItemInMainHand(ItemStack.empty());
-                    check(actor.sleep(world.getBlockAt(7,245,5).getLocation(),true),"normal brown bed sleep");
-                    actor.wakeup(true);
-                    afterBedPlacement(false, () -> {
-                        player.setPos(7.5,245,7.5);
-                        bedPlace(7,4);
-                        afterBedPlacement(() -> {
-                            sleepOnBed();
-                            player.setPos(8.5,246,10.5);
-                            lanterns(dropsCount);
-                        });
-                    });
-                });
-            });
-        });
-    }
-
-    private void sleepOnBed() {
-        var actor=player.getBukkitEntity();
-        var head=world.getBlockAt(7,245,5);
-        var old=player.getRespawnConfig();
-        actor.getInventory().setItemInMainHand(ItemStack.empty());
-        check(actor.sleep(head.getLocation(),true),"unable to sleep on straw bed");
-        check(actor.isSleeping(),"straw bed sleep status");
-        check(Objects.equals(old,player.getRespawnConfig()),"straw bed set respawn");
-        actor.wakeup(true);
-        check(!actor.isSleeping() && Objects.equals(old,player.getRespawnConfig()),"respawn changed after wake");
-    }
-
-    private void afterBedPlacement(Runnable action) { afterBedPlacement(true,action); }
-    private void afterBedPlacement(boolean straw,Runnable action) {
-        Bukkit.getRegionScheduler().runDelayed(this,world,0,0,task -> {
-            var regionData=io.papermc.paper.threadedregions.TickRegionScheduler.getCurrentRegionizedWorldData();
-            regionData.addEntity(player);
-            try {
-                Long pair=null;
-                for(int dz=0;dz<=1;dz++) {
-                    var at=world.getBlockAt(7,245,4+dz);
-                    var mark=new NamespacedKey("kaleidoscope_chinesefood","straw_bed/7/245/"+(4+dz));
-                    var id=at.getChunk().getPersistentDataContainer().get(mark,PersistentDataType.LONG);
-                    check(at.getType()==Material.BROWN_BED,"replacement bed missing "+dz);
-                    check(straw ? id!=null && (dz==0 || id.equals(pair)) : id==null,"wrong bed marker "+dz);
-                    pair=id;
-                }
-                action.run();
-            } catch(Throwable error){fail(error);}
-            finally {regionData.removeEntity(player);}
-        },4);
-    }
     private void bowls() throws Exception {
         var source=world.getBlockAt(9,244,8);
         source.setType(Material.BARREL,false);
@@ -396,8 +301,6 @@ public final class PantryProbe extends JavaPlugin implements CommandExecutor {
         var launched=displayAt(6,245,10);
         Bukkit.getRegionScheduler().runDelayed(this,world,0,0,task -> {
             try {
-                check(world.getBlockAt(7,245,4).getType().isAir() && world.getBlockAt(7,245,5).getType().isAir(),"straw bed not consumed");
-                getLogger().info("STRAW_BED_PASS nativePlace=true stack=16 breakDrops=1 wakeConsumed=true spawnUnchanged=true replacement=true ordinaryBed=true");
                 check(up.isValid() && up.getY()>246.5,"not ascending");
                 check(!blocked.isValid() && world.getBlockAt(8,246,8).getType()==Material.STONE,"ceiling collision");
                 check(!wet.isValid(),"water collision");
@@ -568,7 +471,7 @@ public final class PantryProbe extends JavaPlugin implements CommandExecutor {
             bowls();
             dolls();
             dining();
-            bed(gems);
+            lanterns(gems);
         } finally {
             regionData.removeEntity(player);
         }

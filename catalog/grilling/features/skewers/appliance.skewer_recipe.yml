@@ -87,5 +87,7 @@ items:
                 interactive: true
                 blocks_building: true
   show:kaleidoscope_grilling/skewer_recipe:
+    data:
+      item_name: "<!i><white>烤串配方"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/ported_recipe

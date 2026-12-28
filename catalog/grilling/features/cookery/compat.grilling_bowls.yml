@@ -13,7 +13,7 @@ recipes:
     type: shapeless_transform
     merge_components: false
     ingredients:
-      - items: [kaleidoscopecookery:oil_pot, kaleidoscope_grilling:oil_pot]
+      - items: [kaleidoscopecookery:oil_pot]
         source: true
         predicate:
           - type: kaleidoscope_grilling:cold_houttuynia_oil

@@ -1,14 +1,22 @@
 items:
   show:kaleidoscope_end/dream_vine/dream_berry_head/false:
+    data:
+      item_name: "<!i><white>梦境浆果"
     material: minecraft:paper
     model: kaleidoscope_end:block/dream_berry_head
   show:kaleidoscope_end/dream_vine/dream_berry_head/true:
+    data:
+      item_name: "<!i><white>梦境浆果"
     material: minecraft:paper
     model: kaleidoscope_end:block/dream_berry_head_berries
   show:kaleidoscope_end/dream_vine/dream_berry_plant/false:
+    data:
+      item_name: "<!i><white>梦境浆果"
     material: minecraft:paper
     model: kaleidoscope_end:block/dream_berry_plant
   show:kaleidoscope_end/dream_vine/dream_berry_plant/true:
+    data:
+      item_name: "<!i><white>梦境浆果"
     material: minecraft:paper
     model: kaleidoscope_end:block/dream_berry_plant_berries
 blocks:

@@ -48,81 +48,117 @@ blocks:
           default: 0
       appearances:
         facing=north,position=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_0
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_0
+            yaw: 180
+            display_context: none
         facing=north,position=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_1
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_1
+            yaw: 180
+            display_context: none
         facing=north,position=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_2
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_2
+            yaw: 180
+            display_context: none
         facing=north,position=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_3
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_3
+            yaw: 180
+            display_context: none
         facing=east,position=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_0
-            y: 90
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_0
+            yaw: 270
+            display_context: none
         facing=east,position=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_1
-            y: 90
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_1
+            yaw: 270
+            display_context: none
         facing=east,position=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_2
-            y: 90
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_2
+            yaw: 270
+            display_context: none
         facing=east,position=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_3
-            y: 90
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_3
+            yaw: 270
+            display_context: none
         facing=south,position=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_0
-            y: 180
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_0
+            yaw: 0
+            display_context: none
         facing=south,position=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_3
-            y: 180
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_3
+            yaw: 0
+            display_context: none
         facing=south,position=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_2
-            y: 180
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_2
+            yaw: 0
+            display_context: none
         facing=south,position=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_1
-            y: 180
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_1
+            yaw: 0
+            display_context: none
         facing=west,position=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_0
-            y: 270
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_0
+            yaw: 90
+            display_context: none
         facing=west,position=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_3
-            y: 270
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_3
+            yaw: 90
+            display_context: none
         facing=west,position=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_2
-            y: 270
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_2
+            yaw: 90
+            display_context: none
         facing=west,position=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/long_bench_1
-            y: 270
+          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/long_bench_1
+            yaw: 90
+            display_context: none
       variants:
         facing=north,position=0:
           appearance: facing=north,position=0
@@ -190,81 +226,117 @@ blocks:
           default: 0
       appearances:
         facing=north,corner=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_0
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_0
+            yaw: 180
+            display_context: none
         facing=north,corner=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_1
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_1
+            yaw: 180
+            display_context: none
         facing=north,corner=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_2
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_2
+            yaw: 180
+            display_context: none
         facing=north,corner=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_3
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_3
+            yaw: 180
+            display_context: none
         facing=east,corner=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_0
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_0
+            yaw: 270
+            display_context: none
         facing=east,corner=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_1
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_1
+            yaw: 270
+            display_context: none
         facing=east,corner=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_2
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_2
+            yaw: 270
+            display_context: none
         facing=east,corner=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_3
-            y: 90
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_3
+            yaw: 270
+            display_context: none
         facing=south,corner=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_0
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_0
+            yaw: 0
+            display_context: none
         facing=south,corner=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_1
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_1
+            yaw: 0
+            display_context: none
         facing=south,corner=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_2
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_2
+            yaw: 0
+            display_context: none
         facing=south,corner=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_3
-            y: 180
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_3
+            yaw: 0
+            display_context: none
         facing=west,corner=0:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_0
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_0
+            yaw: 90
+            display_context: none
         facing=west,corner=1:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_1
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_1
+            yaw: 90
+            display_context: none
         facing=west,corner=2:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_2
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_2
+            yaw: 90
+            display_context: none
         facing=west,corner=3:
-          auto_state: solid
-          model:
-            path: kaleidoscopecookery:block/eight_immortals_table_3
-            y: 270
+          state: minecraft:iron_trapdoor[open=false,half=top,powered=true,waterlogged=false]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscopecookery/placed/eight_immortals_table_3
+            yaw: 90
+            display_context: none
       variants:
         facing=north,corner=0:
           appearance: facing=north,corner=0

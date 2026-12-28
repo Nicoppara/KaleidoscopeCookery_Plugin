@@ -6659,17 +6659,17 @@ items:
   kaleidoscope_grilling:oil_pot_canola:
     material: minecraft:paper
     data:
-      item_name: <!i><white>oil_pot_canola
+      item_name: <!i><white>菜籽油壶
     model: kaleidoscope_grilling:item/oil_pot_canola
   kaleidoscope_grilling:oil_pot_premium_chili:
     material: minecraft:paper
     data:
-      item_name: <!i><white>oil_pot_premium_chili
+      item_name: <!i><white>熔岩辣椒油壶
     model: kaleidoscope_grilling:item/oil_pot_premium_chili
   kaleidoscope_grilling:oil_pot_secret_chili:
     material: minecraft:paper
     data:
-      item_name: <!i><white>oil_pot_secret_chili
+      item_name: <!i><white>辣椒油壶
     model: kaleidoscope_grilling:item/oil_pot_secret_chili
   kaleidoscope_grilling:oil_press:
     material: minecraft:paper
@@ -9017,6 +9017,8 @@ items:
             conditions:
               - type: '!kaleidoscope_grilling:enabled'
   show:kaleidoscope_grilling/oil_press/0/0:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9026,6 +9028,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_0
   show:kaleidoscope_grilling/oil_press/0/1:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9035,6 +9039,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/0/2:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9044,6 +9050,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/0/3:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9053,6 +9061,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/0/4:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9062,6 +9072,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/1/0:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9073,6 +9085,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil1_1
   show:kaleidoscope_grilling/oil_press/1/1:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9082,6 +9096,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/1/2:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9091,6 +9107,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/1/3:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9100,6 +9118,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/1/4:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9109,6 +9129,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/2/0:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9120,6 +9142,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil1_2
   show:kaleidoscope_grilling/oil_press/2/1:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9129,6 +9153,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/2/2:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9138,6 +9164,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/2/3:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9147,6 +9175,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/2/4:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9156,6 +9186,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/3/0:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9167,6 +9199,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil1_3
   show:kaleidoscope_grilling/oil_press/3/1:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9176,6 +9210,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/3/2:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9185,6 +9221,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/3/3:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9194,6 +9232,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/3/4:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9203,6 +9243,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/4/0:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9214,6 +9256,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil1_4
   show:kaleidoscope_grilling/oil_press/4/1:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9225,6 +9269,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil2
   show:kaleidoscope_grilling/oil_press/4/2:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9236,6 +9282,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil3
   show:kaleidoscope_grilling/oil_press/4/3:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9247,6 +9295,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil4
   show:kaleidoscope_grilling/oil_press/4/4:
+    data:
+      item_name: "<!i><white>榨油器"
     material: minecraft:paper
     model:
       type: composite
@@ -9258,6 +9308,8 @@ items:
         - type: model
           model: kaleidoscope_grilling:block/oil_press_oil5
   show:kaleidoscope_grilling/vat/water:
+    data:
+      item_name: "<!i><white>大缸"
     material: minecraft:paper
     model:
       type: model
@@ -9266,6 +9318,8 @@ items:
         - type: constant
           value: 4159204
   show:kaleidoscope_grilling/vat/lava:
+    data:
+      item_name: "<!i><white>大缸"
     material: minecraft:paper
     model:
       type: model
@@ -9274,6 +9328,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_grilling/vat/canola_oil:
+    data:
+      item_name: "<!i><white>大缸"
     material: minecraft:paper
     model:
       type: model
@@ -9282,6 +9338,8 @@ items:
         - type: constant
           value: 12618276
   show:kaleidoscope_grilling/vat/secret_chili_oil:
+    data:
+      item_name: "<!i><white>大缸"
     material: minecraft:paper
     model:
       type: model
@@ -9290,6 +9348,8 @@ items:
         - type: constant
           value: 14699306
   show:kaleidoscope_grilling/vat/premium_chili_oil:
+    data:
+      item_name: "<!i><white>大缸"
     material: minecraft:paper
     model:
       type: model
@@ -9397,41 +9457,29 @@ items:
     data:
       item_name: <!i><white>生苕皮串
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_sweet_potato_sheet_skewer
-  kaleidoscope_grilling:oil_pot:
-    material: minecraft:brick
-    data:
-      item_name: <!i><white>油壶
-      components:
-        minecraft:max_stack_size: 1
-        minecraft:max_damage: 256
-        minecraft:damage: 0
-    model: kaleidoscope_grilling:block/ported_oil_pot_held
-    behavior:
-      type: kaleidoscope_grilling:placed_device
-      block: kaleidoscope_grilling:oil_pot
-  kaleidoscope_grilling:oil_pot_empty:
-    material: minecraft:brick
-    data:
-      item_name: <!i><white>空油壶
-      components:
-        minecraft:max_stack_size: 1
-    model: kaleidoscope_grilling:block/ported_oil_pot_empty_held
-    behavior:
-      type: kaleidoscope_grilling:placed_device
-      block: kaleidoscope_grilling:oil_pot
   show:kaleidoscope_grilling/oil_pot/empty:
+    data:
+      item_name: "<!i><white>油壶"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/ported_oil_pot_empty
   show:kaleidoscope_grilling/oil_pot/fat:
+    data:
+      item_name: "<!i><white>油壶"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/ported_oil_pot
   show:kaleidoscope_grilling/oil_pot/canola:
+    data:
+      item_name: "<!i><white>油壶"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/oil_pot_canola
   show:kaleidoscope_grilling/oil_pot/secret_chili:
+    data:
+      item_name: "<!i><white>油壶"
     material: minecraft:paper
     model: kaleidoscope_grilling:block/oil_pot_secret_chili
   show:kaleidoscope_grilling/oil_pot/premium_chili:
+    data:
+      item_name: "<!i><white>油壶"
     material: minecraft:paper
     model:
       type: composite

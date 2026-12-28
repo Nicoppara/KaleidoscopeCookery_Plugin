@@ -48,6 +48,8 @@ templates:
 
 items:
   show:kaleidoscope_grilling/recipe_icon/custom:
+    data:
+      item_name: "<!i><white>烤串配方"
     material: minecraft:paper
     model:
       type: range_dispatch

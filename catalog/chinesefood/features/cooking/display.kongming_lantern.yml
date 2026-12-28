@@ -1,0 +1,6 @@
+items:
+  show:kaleidoscope_chinesefood/placed/kongming_lantern:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white>孔明灯
+    model: kaleidoscope_chinesefood:block/kongming_lantern

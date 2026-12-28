@@ -216,7 +216,12 @@ public final class KaleidoscopeGrillingPlugin extends AddonPlugin implements jav
         BlockBehaviors.register(Key.of("kaleidoscope_grilling:world_oil"),(block,section)->{
             Key bucket=section.getNonNullIdentifier("bucket");return new com.dirges.kaleidoscope.grilling.oil.NativeOilBlockBehavior(block,bucket,this,worldOils.pair(block.id().value()));
         });
-        ItemBehaviors.register(Key.of("kaleidoscope_grilling:world_oil_bucket"),(pack,path,id,section)->new com.dirges.kaleidoscope.grilling.oil.NativeOilBucketBehavior(section.getNonNullIdentifier("block"),this::worldOilsReady,worldOils));
+        ItemBehaviors.register(Key.of("kaleidoscope_grilling:world_oil_bucket"),(pack, path, id, section) -> {
+            var block = section.getNonNullIdentifier("block");
+            String option = "disable-bucket-placement." + block.value() + "_bucket";
+            return new com.dirges.kaleidoscope.grilling.oil.NativeOilBucketBehavior(block,
+                    () -> worldOilsReady() && !getConfig().getBoolean(option, false), worldOils);
+        });
         ItemBehaviors.register(Key.of("kaleidoscope_grilling:oil_residue"),(pack,path,id,section)->new com.dirges.kaleidoscope.grilling.pantry.OilResidueBehavior(()->isEnabled()&&!CraftEngine.instance().isReloading()));
         effects = new GrillingEffects(this);
         effects.start();

@@ -31,11 +31,17 @@ final class CabinetDisplayModels {
     }
     List<Part> parts(ItemStack stack){return model(stack).parts;}
     private Model model(ItemStack stack){return models.computeIfAbsent(ItemStackUtils.wrap(stack).id(),this::resolve);}
+    private static Model bottle(Key id, Item item) {
+        if (item == null || !id.asString().equals("kaleidoscope_world_liquor:maotai")) return single(item);
+        var pose = CabinetDisplayPose.identity();
+        pose.rotation().rotationY((float) Math.PI);
+        return new Model(item, List.of(new Part(item, pose)));
+    }
     private static Model single(Item item){return new Model(item,item==null?List.of():List.of(new Part(item,CabinetDisplayPose.identity())));}
     private Model resolve(Key id) {
-        Key override=plugin.cabinetItems().display(profile,id);if(override!=null)return single(Item.byId(override));
+        Key override=plugin.cabinetItems().display(profile,id);if(override!=null)return bottle(id, Item.byId(override));
         String model=id.namespace().equals("kaleidoscope_tavern")?id.value():id.namespace()+"/"+id.value();
-        Item helper=Item.byId(Key.of("show:kaleidoscope_tavern/drink/"+model+"/1"));if(helper!=null)return single(helper);
+        Item helper=Item.byId(Key.of("show:kaleidoscope_tavern/drink/"+model+"/1"));if(helper!=null)return bottle(id, helper);
         Item item=Item.byId(id);if(item==null)return single(null);
         try {
             List<Part> placed=placed(item);

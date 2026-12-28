@@ -15,15 +15,15 @@ enum FlatulenceFlight {
 
     int bit(){return 1<<ordinal();}
 
+    record Boost(double maxSpeed, double acceleration) {}
+
     static final class Progress {
         private final int start;
         private int awarded;
         private double lastY, impulse;
         private int lastTick;
 
-        Progress(int start) {
-            this.start=start;
-        }
+        Progress(int start) { this.start = start; }
 
         <T> void check(double y, java.util.function.BiConsumer<T,String> award, T player) {
             int fresh=reached(start,y) & ~awarded;
@@ -34,17 +34,17 @@ enum FlatulenceFlight {
             }
         }
 
-        double boost(double velocity, boolean grounded, int tick, double y) {
+        double boost(double velocity, boolean grounded, int tick, double y, Boost boost) {
             // Reconstruct residual upward velocity only when another boost is requested.
             int elapsed=tick-lastTick;
             double rise=y-lastY;
             if(!grounded && elapsed>0 && elapsed<=40 && rise>0 && rise<=3.9*elapsed) {
                 double residual=(impulse+3.92)*Math.pow(.98,elapsed)-3.92;
-                if(residual>0)velocity=Math.max(velocity,Math.min(residual,rise/elapsed));
+                if(residual>0)velocity=Math.max(velocity,Math.min(residual,Math.min(boost.maxSpeed(),rise/elapsed)));
             }
             lastTick=tick;
             lastY=y;
-            impulse=Math.min(3.9,velocity+.75);
+            impulse=Math.min(boost.maxSpeed(),velocity+boost.acceleration());
             return impulse;
         }
     }

@@ -7,7 +7,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import net.kaleidoscope.lib.api.runtime.ModulePlugin;
 import net.kaleidoscope.lib.api.runtime.ModuleTasks;
-import net.kyori.adventure.text.Component;
 import org.bukkit.DyeColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -87,7 +86,6 @@ final class YellowCroaker implements Listener {
         fish.setPattern(TropicalFish.Pattern.BLOCKFISH);
         fish.setBodyColor(DyeColor.YELLOW);
         fish.setPatternColor(DyeColor.ORANGE);
-        if (fish.isFromBucket() && fish.customName() == null) fish.customName(Component.text("黄花鱼"));
         fish.setCustomNameVisible(false);
     }
 
@@ -132,7 +130,12 @@ final class YellowCroaker implements Listener {
     public void bucket(PlayerBucketFishEvent event) {
         if (!(event.getEntity() instanceof TropicalFish fish) || !marked(fish)) return;
         var bucket = Items.create(FISH + "_bucket", 1);
-        if (bucket == null || !event.getEntityBucket().setItemMeta(bucket.getItemMeta())) event.setCancelled(true);
+        if (bucket == null) {
+            event.setCancelled(true);
+            return;
+        }
+        if (fish.customName() != null) bucket.editMeta(meta -> meta.displayName(fish.customName()));
+        if (!event.getEntityBucket().setItemMeta(bucket.getItemMeta())) event.setCancelled(true);
     }
 
     @EventHandler(priority=EventPriority.HIGH, ignoreCancelled=true)

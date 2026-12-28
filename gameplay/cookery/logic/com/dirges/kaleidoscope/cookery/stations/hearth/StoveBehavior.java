@@ -55,7 +55,7 @@ public class StoveBehavior extends BukkitBlockBehavior implements EntityBlock {
     public int particleCount = 3;
 
     private Property<Boolean> litProperty;
-    private boolean litOnPlacement = true;
+    private boolean litOnPlacement = false;
     private Property<Direction> facingProperty;
     private int controllerId;
 
@@ -261,7 +261,7 @@ public class StoveBehavior extends BukkitBlockBehavior implements EntityBlock {
             behavior.kitchenShovelItem = Key.of(BehaviorConfig.getString(section, behavior.kitchenShovelItem.asString(), "extinguish_kitchen_shovel_item", "extinguish-kitchen-shovel-item"));
             behavior.kitchenShovelOilModel = Key.of(BehaviorConfig.getString(section, behavior.kitchenShovelOilModel.asString(), "shovel_oil_model", "shovel-oil-model"));
             behavior.particleInterval = BehaviorConfig.getInt(section, behavior.particleInterval, "particle_interval", "particle-interval");
-            behavior.litOnPlacement = BehaviorConfig.getBoolean(section, true, "lit_on_placement", "lit-on-placement");
+            behavior.litOnPlacement = BehaviorConfig.getBoolean(section, false, "lit_on_placement", "lit-on-placement");
             behavior.particleCount = BehaviorConfig.getInt(section, behavior.particleCount, "particle_count", "particle-count");
             return behavior;
         }

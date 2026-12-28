@@ -118,7 +118,8 @@ public final class KaleidoscopeEndPlugin extends AddonPlugin {
                 (world, chunk) -> this.archaeology != null ? ArchaeologyTreasure.scan(world, chunk) : List.of());
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(this, new ArchaeologyAcquisition(this));
 
-        DragonBreathBucketBehavior breathBucket = manage(new DragonBreathBucketBehavior(this.platform));
+        DragonBreathBucketBehavior breathBucket = manage(new DragonBreathBucketBehavior(
+                () -> getConfig().getBoolean("disable-bucket-placement.dragon_breath_bucket", false)));
         ItemBehaviors.register(Key.of(DragonBreathBucketBehavior.ID), (pack, path, id, config) -> breathBucket);
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(this, breathBucket);
         manage(this.platform.installDragonBreathBucketHook(breathBucket::collect));

@@ -110,68 +110,112 @@ items:
     data:
       item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
   show:kaleidoscope_tavern/wall/cr019_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_cr019
   show:kaleidoscope_tavern/wall/david_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_david
   show:kaleidoscope_tavern/wall/father_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_father
   show:kaleidoscope_tavern/wall/girl_with_pearl_earring_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_girl_with_pearl_earring
   show:kaleidoscope_tavern/wall/great_wave_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_great_wave
   show:kaleidoscope_tavern/wall/master_marisa_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_master_marisa
   show:kaleidoscope_tavern/wall/mona_lisa_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_mona_lisa
   show:kaleidoscope_tavern/wall/mondrian_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_mondrian
   show:kaleidoscope_tavern/wall/son_of_man_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_son_of_man
   show:kaleidoscope_tavern/wall/starry_night_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_starry_night
   show:kaleidoscope_tavern/wall/tartaric_acid_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_tartaric_acid
   show:kaleidoscope_tavern/wall/unknown_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_unknown
   show:kaleidoscope_tavern/wall/van_gogh_self_portrait_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_van_gogh_self_portrait
   show:kaleidoscope_tavern/wall/ysbb_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_ysbb
   show:kaleidoscope_tavern/wall/bfxm_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_bfxm
   show:kaleidoscope_tavern/wall/bmt_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_bmt
   show:kaleidoscope_tavern/wall/ch_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_ch
   show:kaleidoscope_tavern/wall/cha_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_cha
   show:kaleidoscope_tavern/wall/chen_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_chen
   show:kaleidoscope_tavern/wall/dream_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_dream
   show:kaleidoscope_tavern/wall/qxxy_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_qxxy
   show:kaleidoscope_tavern/wall/rabbit_painting:
+    data:
+      item_name: "<!i><white><lang:block.kaleidoscope_tavern.painting>"
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/wall_rabbit

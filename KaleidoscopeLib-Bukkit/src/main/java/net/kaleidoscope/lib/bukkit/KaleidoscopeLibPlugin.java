@@ -160,6 +160,7 @@ public final class KaleidoscopeLibPlugin extends JavaPlugin implements ModuleHos
         } else if ((args.length == 1 || args.length == 2) && args[0].equalsIgnoreCase("reload")) {
             String target = args.length == 1 ? "all" : args[1];
             global(() -> {
+                if (target.equalsIgnoreCase("all")) reloadConfig();
                 var report = modules.reloadConfig(target);
                 if (!report.updated().isEmpty()) reply(sender, "已重载模块配置 " + String.join(", ", report.updated()));
                 for (String failure : report.failed()) reply(sender, "配置重载失败 " + failure + "，请检查控制台");

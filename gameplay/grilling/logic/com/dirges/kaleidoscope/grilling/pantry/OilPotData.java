@@ -29,8 +29,7 @@ public final class OilPotData {
         return new OilPotState(type, points);
     }
     public static ItemStack write(ItemStack original, OilPotState state, KaleidoscopeGrillingPlugin plugin) {
-        boolean kitchen = Items.create(FILLED, 1) != null && Items.create(EMPTY, 1) != null;
-        String id = state.points() == 0 ? kitchen ? EMPTY : FALLBACK_EMPTY : kitchen ? FILLED : FALLBACK;
+        String id = state.points() == 0 ? EMPTY : FILLED;
         ItemStack defaults = Items.create(id, 1);
         if (defaults == null) return null;
         var item = ItemStackUtils.wrap(original.asOne()).customId(Key.of(id));

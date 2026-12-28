@@ -34,7 +34,7 @@ def compact():
             item = f'show:kaleidoscope_tavern/pendant_lamp/{name}/{half}'
             models[item] = {'material': 'minecraft:paper', 'model': f'kaleidoscope_tavern:block/deco/{name}/{half}'}
             appearance.clear()
-            appearance.update(auto_state=copy.deepcopy(WIRE), transparent=True,
+            appearance.update(state='minecraft:weeping_vines[age=24]', model='kaleidoscope_tavern:block/deco/pendant_anchor', transparent=True,
                                entity_renderer=renderer(item, {'north':0, 'east':90, 'south':180, 'west':270}[values['facing']]))
     save(path, data)
     save(ROOT/'catalog/tavern/features/cellar/display.directional_models.yml', {'items':models})

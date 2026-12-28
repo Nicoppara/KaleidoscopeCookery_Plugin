@@ -5,613 +5,216 @@ items:
       item_name: <!i><white>旧梦
     model: kaleidoscope_world_liquor:item/doll_0
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:doll_0
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:doll_0
+          hit_times: 2
+        variants:
+          ground:
+            elements:
+              - item: kaleidoscope_world_liquor:doll_0
+                display_transform: NONE
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.75
+                height: 0.75
+                interactive: true
+                blocks_building: true
+        behaviors:
+          - type: kaleidoscope_world_liquor:doll
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:doll_0
   kaleidoscope_world_liquor:doll_1:
     material: minecraft:paper
     data:
       item_name: <!i><white>白馒头
     model: kaleidoscope_world_liquor:item/doll_1
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:doll_1
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:doll_1
+          hit_times: 2
+        variants:
+          ground:
+            elements:
+              - item: kaleidoscope_world_liquor:doll_1
+                display_transform: NONE
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.75
+                height: 0.75
+                interactive: true
+                blocks_building: true
+        behaviors:
+          - type: kaleidoscope_world_liquor:doll
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:doll_1
   kaleidoscope_world_liquor:doll_2:
     material: minecraft:paper
     data:
       item_name: <!i><white>茶枣子
     model: kaleidoscope_world_liquor:item/doll_2
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:doll_2
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:doll_2
+          hit_times: 2
+        variants:
+          ground:
+            elements:
+              - item: kaleidoscope_world_liquor:doll_2
+                display_transform: NONE
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.75
+                height: 0.75
+                interactive: true
+                blocks_building: true
+        behaviors:
+          - type: kaleidoscope_world_liquor:doll
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:doll_2
   kaleidoscope_world_liquor:doll_3:
     material: minecraft:paper
     data:
       item_name: <!i><white>1335
     model: kaleidoscope_world_liquor:item/doll_3
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:doll_3
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:doll_3
+          hit_times: 2
+        variants:
+          ground:
+            elements:
+              - item: kaleidoscope_world_liquor:doll_3
+                display_transform: NONE
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.75
+                height: 0.75
+                interactive: true
+                blocks_building: true
+        behaviors:
+          - type: kaleidoscope_world_liquor:doll
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:doll_3
   kaleidoscope_world_liquor:doll_4:
     material: minecraft:paper
     data:
       item_name: <!i><white>辰
     model: kaleidoscope_world_liquor:item/doll_4
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:doll_4
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_world_liquor:doll_4
+          hit_times: 2
+        variants:
+          ground:
+            elements:
+              - item: kaleidoscope_world_liquor:doll_4
+                display_transform: NONE
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.75
+                height: 0.75
+                interactive: true
+                blocks_building: true
+        behaviors:
+          - type: kaleidoscope_world_liquor:doll
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:doll_4
   kaleidoscope_world_liquor:doll_5:
     material: minecraft:paper
     data:
       item_name: <!i><white>小兔子要听话哦
     model: kaleidoscope_world_liquor:item/doll_5
     behavior:
-      type: block_item
-      block: kaleidoscope_world_liquor:doll_5
-blocks:
-  kaleidoscope_world_liquor:doll_0:
-    settings:
-      item: kaleidoscope_world_liquor:doll_0
-      hardness: 1
-      resistance: 1
-      push_reaction: block
-      can_occlude: false
-      is_suffocating: false
-      is_redstone_conductor: false
-      is_view_blocking: false
-      light_block: 0
-      tags: [minecraft:mineable/axe]
-    behavior:
-      type: kaleidoscope_world_liquor:doll
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: south
-        waterlogged:
-          type: boolean
-          default: false
-      appearances:
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-        facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-        facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-            y: 90
-        facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-            y: 90
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-            y: 180
-        facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-            y: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-            y: 270
-        facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_0
-            y: 270
-      variants:
-        facing=north,waterlogged=false:
-          appearance: facing=north,waterlogged=false
-        facing=north,waterlogged=true:
-          appearance: facing=north,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=east,waterlogged=false:
-          appearance: facing=east,waterlogged=false
-        facing=east,waterlogged=true:
-          appearance: facing=east,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=south,waterlogged=false:
-          appearance: facing=south,waterlogged=false
-        facing=south,waterlogged=true:
-          appearance: facing=south,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=west,waterlogged=false:
-          appearance: facing=west,waterlogged=false
-        facing=west,waterlogged=true:
-          appearance: facing=west,waterlogged=true
-          settings:
-            fluid_state: water
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
-          item: kaleidoscope_world_liquor:doll_0
-  kaleidoscope_world_liquor:doll_1:
-    settings:
-      item: kaleidoscope_world_liquor:doll_1
-      hardness: 1
-      resistance: 1
-      push_reaction: block
-      can_occlude: false
-      is_suffocating: false
-      is_redstone_conductor: false
-      is_view_blocking: false
-      light_block: 0
-      tags: [minecraft:mineable/axe]
-    behavior:
-      type: kaleidoscope_world_liquor:doll
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: south
-        waterlogged:
-          type: boolean
-          default: false
-      appearances:
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-        facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-        facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-            y: 90
-        facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-            y: 90
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-            y: 180
-        facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-            y: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-            y: 270
-        facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_1
-            y: 270
-      variants:
-        facing=north,waterlogged=false:
-          appearance: facing=north,waterlogged=false
-        facing=north,waterlogged=true:
-          appearance: facing=north,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=east,waterlogged=false:
-          appearance: facing=east,waterlogged=false
-        facing=east,waterlogged=true:
-          appearance: facing=east,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=south,waterlogged=false:
-          appearance: facing=south,waterlogged=false
-        facing=south,waterlogged=true:
-          appearance: facing=south,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=west,waterlogged=false:
-          appearance: facing=west,waterlogged=false
-        facing=west,waterlogged=true:
-          appearance: facing=west,waterlogged=true
-          settings:
-            fluid_state: water
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
-          item: kaleidoscope_world_liquor:doll_1
-  kaleidoscope_world_liquor:doll_2:
-    settings:
-      item: kaleidoscope_world_liquor:doll_2
-      hardness: 1
-      resistance: 1
-      push_reaction: block
-      can_occlude: false
-      is_suffocating: false
-      is_redstone_conductor: false
-      is_view_blocking: false
-      light_block: 0
-      tags: [minecraft:mineable/axe]
-    behavior:
-      type: kaleidoscope_world_liquor:doll
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: south
-        waterlogged:
-          type: boolean
-          default: false
-      appearances:
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-        facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-        facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-            y: 90
-        facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-            y: 90
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-            y: 180
-        facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-            y: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-            y: 270
-        facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_2
-            y: 270
-      variants:
-        facing=north,waterlogged=false:
-          appearance: facing=north,waterlogged=false
-        facing=north,waterlogged=true:
-          appearance: facing=north,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=east,waterlogged=false:
-          appearance: facing=east,waterlogged=false
-        facing=east,waterlogged=true:
-          appearance: facing=east,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=south,waterlogged=false:
-          appearance: facing=south,waterlogged=false
-        facing=south,waterlogged=true:
-          appearance: facing=south,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=west,waterlogged=false:
-          appearance: facing=west,waterlogged=false
-        facing=west,waterlogged=true:
-          appearance: facing=west,waterlogged=true
-          settings:
-            fluid_state: water
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
-          item: kaleidoscope_world_liquor:doll_2
-  kaleidoscope_world_liquor:doll_3:
-    settings:
-      item: kaleidoscope_world_liquor:doll_3
-      hardness: 1
-      resistance: 1
-      push_reaction: block
-      can_occlude: false
-      is_suffocating: false
-      is_redstone_conductor: false
-      is_view_blocking: false
-      light_block: 0
-      tags: [minecraft:mineable/axe]
-    behavior:
-      type: kaleidoscope_world_liquor:doll
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: south
-        waterlogged:
-          type: boolean
-          default: false
-      appearances:
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-        facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-        facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-            y: 90
-        facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-            y: 90
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-            y: 180
-        facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-            y: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-            y: 270
-        facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_3
-            y: 270
-      variants:
-        facing=north,waterlogged=false:
-          appearance: facing=north,waterlogged=false
-        facing=north,waterlogged=true:
-          appearance: facing=north,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=east,waterlogged=false:
-          appearance: facing=east,waterlogged=false
-        facing=east,waterlogged=true:
-          appearance: facing=east,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=south,waterlogged=false:
-          appearance: facing=south,waterlogged=false
-        facing=south,waterlogged=true:
-          appearance: facing=south,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=west,waterlogged=false:
-          appearance: facing=west,waterlogged=false
-        facing=west,waterlogged=true:
-          appearance: facing=west,waterlogged=true
-          settings:
-            fluid_state: water
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
-          item: kaleidoscope_world_liquor:doll_3
-  kaleidoscope_world_liquor:doll_4:
-    settings:
-      item: kaleidoscope_world_liquor:doll_4
-      hardness: 1
-      resistance: 1
-      push_reaction: block
-      can_occlude: false
-      is_suffocating: false
-      is_redstone_conductor: false
-      is_view_blocking: false
-      light_block: 0
-      tags: [minecraft:mineable/axe]
-    behavior:
-      type: kaleidoscope_world_liquor:doll
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: south
-        waterlogged:
-          type: boolean
-          default: false
-      appearances:
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-        facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-        facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-            y: 90
-        facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-            y: 90
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-            y: 180
-        facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-            y: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-            y: 270
-        facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_4
-            y: 270
-      variants:
-        facing=north,waterlogged=false:
-          appearance: facing=north,waterlogged=false
-        facing=north,waterlogged=true:
-          appearance: facing=north,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=east,waterlogged=false:
-          appearance: facing=east,waterlogged=false
-        facing=east,waterlogged=true:
-          appearance: facing=east,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=south,waterlogged=false:
-          appearance: facing=south,waterlogged=false
-        facing=south,waterlogged=true:
-          appearance: facing=south,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=west,waterlogged=false:
-          appearance: facing=west,waterlogged=false
-        facing=west,waterlogged=true:
-          appearance: facing=west,waterlogged=true
-          settings:
-            fluid_state: water
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
-          item: kaleidoscope_world_liquor:doll_4
-  kaleidoscope_world_liquor:doll_5:
-    settings:
-      item: kaleidoscope_world_liquor:doll_5
-      hardness: 1
-      resistance: 1
-      push_reaction: block
-      can_occlude: false
-      is_suffocating: false
-      is_redstone_conductor: false
-      is_view_blocking: false
-      light_block: 0
-      tags: [minecraft:mineable/axe]
-    behavior:
-      type: kaleidoscope_world_liquor:doll
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: south
-        waterlogged:
-          type: boolean
-          default: false
-      appearances:
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-        facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-        facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-            y: 90
-        facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-            y: 90
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-            y: 180
-        facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-            y: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-            y: 270
-        facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_world_liquor:block/doll_5
-            y: 270
-      variants:
-        facing=north,waterlogged=false:
-          appearance: facing=north,waterlogged=false
-        facing=north,waterlogged=true:
-          appearance: facing=north,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=east,waterlogged=false:
-          appearance: facing=east,waterlogged=false
-        facing=east,waterlogged=true:
-          appearance: facing=east,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=south,waterlogged=false:
-          appearance: facing=south,waterlogged=false
-        facing=south,waterlogged=true:
-          appearance: facing=south,waterlogged=true
-          settings:
-            fluid_state: water
-        facing=west,waterlogged=false:
-          appearance: facing=west,waterlogged=false
-        facing=west,waterlogged=true:
-          appearance: facing=west,waterlogged=true
-          settings:
-            fluid_state: water
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
           item: kaleidoscope_world_liquor:doll_5
+          hit_times: 2
+        variants:
+          ground:
+            elements:
+              - item: kaleidoscope_world_liquor:doll_5
+                display_transform: NONE
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.75
+                height: 0.75
+                interactive: true
+                blocks_building: true
+        behaviors:
+          - type: kaleidoscope_world_liquor:doll
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_world_liquor:doll_5
 recipes:
   kaleidoscope_world_liquor:doll/doll_0:
     type: stonecutting

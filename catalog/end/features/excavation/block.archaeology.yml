@@ -217,5 +217,12 @@ blocks:
           conditions:
             - type: survives_explosion
           entries:
-            - type: item
-              item: minecraft:dragon_egg
+            # Falling entities drop the original block item. Ordinary breaks use the vanilla egg loot.
+            - type: alternatives
+              children:
+                - type: item
+                  item: kaleidoscope_end:suspicious_dragon_egg
+                  conditions:
+                    - type: falling_block
+                - type: item
+                  item: minecraft:dragon_egg

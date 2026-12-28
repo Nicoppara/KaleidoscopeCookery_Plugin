@@ -57,18 +57,30 @@ items:
           animation: eat
           sound: minecraft:entity.generic.eat
   kaleidoscopecookery:pan_seared_monster_meat_display_0:
+    merges:
+      data:
+        item_name: "<!i><white>香煎怪物肉"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/pan_seared_monster_meat_0
   kaleidoscopecookery:pan_seared_monster_meat_display_1:
+    merges:
+      data:
+        item_name: "<!i><white>香煎怪物肉"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/pan_seared_monster_meat_1
   kaleidoscopecookery:pan_seared_monster_meat_display_2:
+    merges:
+      data:
+        item_name: "<!i><white>香煎怪物肉"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/pan_seared_monster_meat_2
   kaleidoscopecookery:pan_seared_monster_meat_display_3:
+    merges:
+      data:
+        item_name: "<!i><white>香煎怪物肉"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/pan_seared_monster_meat_3

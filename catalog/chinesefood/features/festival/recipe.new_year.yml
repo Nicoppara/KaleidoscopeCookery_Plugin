@@ -822,30 +822,48 @@ items:
             - type: kaleidoscope_chinesefood:festival_drop
               item: kaleidoscope_chinesefood:couplet
   show:kaleidoscope_chinesefood/festival/firecracker:
+    data:
+      item_name: "<!i><white>鞭炮"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/firecracker
   show:kaleidoscope_chinesefood/festival/fu_character:
+    data:
+      item_name: "<!i><white>福字"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/fu_character
   show:kaleidoscope_chinesefood/festival/horizontal_banner_single:
+    data:
+      item_name: "<!i><white>横批"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_single
   show:kaleidoscope_chinesefood/festival/horizontal_banner_left:
+    data:
+      item_name: "<!i><white>横批"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_left
   show:kaleidoscope_chinesefood/festival/horizontal_banner_right:
+    data:
+      item_name: "<!i><white>横批"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_right
   show:kaleidoscope_chinesefood/festival/horizontal_banner_middle:
+    data:
+      item_name: "<!i><white>横批"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_middle
   show:kaleidoscope_chinesefood/festival/couplet_block_lower:
+    data:
+      item_name: "<!i><white>春联"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/couplet_block_lower
   show:kaleidoscope_chinesefood/festival/couplet_block_upper:
+    data:
+      item_name: "<!i><white>春联"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/couplet_block_upper
   show:kaleidoscope_chinesefood/festival/couplet_block_middle:
+    data:
+      item_name: "<!i><white>春联"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/couplet_block_middle
 recipes:

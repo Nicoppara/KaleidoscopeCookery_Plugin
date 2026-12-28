@@ -1,61 +1,106 @@
 items:
   show:bamboo_tray:
+    merges:
+      data:
+        item_name: "<!i><white>竹匾"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/bamboo_tray
   show:kitchen_shelf:
+    merges:
+      data:
+        item_name: "<!i><white>厨架"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/kitchen_shelf
   show:kitchen_shelf_left:
+    merges:
+      data:
+        item_name: "<!i><white>厨房置物架"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/kitchen_shelf_left
   show:kitchen_shelf_middle:
+    merges:
+      data:
+        item_name: "<!i><white>厨房置物架"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/kitchen_shelf_middle
   show:kitchen_shelf_right:
+    merges:
+      data:
+        item_name: "<!i><white>厨房置物架"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/kitchen_shelf_right
   show:kaleidoscopecookery/lantern_knot:
+    merges:
+      data:
+        item_name: "<!i><white>灯笼结"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/lantern_knot
   show:kaleidoscopecookery/lantern_string:
+    merges:
+      data:
+        item_name: "<!i><white>灯笼串"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/lantern_string
   show:lantern_rope:
+    merges:
+      data:
+        item_name: "<!i><white>灯笼绳"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/lantern_rope
   show:red_lantern:
+    merges:
+      data:
+        item_name: "<!i><white>红灯笼"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/red_lantern
   show:tea_tree_0:
+    merges:
+      data:
+        item_name: "<!i><white>茶树"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/crop/tea_tree/stage0
   show:tea_tree_1:
+    merges:
+      data:
+        item_name: "<!i><white>茶树"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/crop/tea_tree/stage1
   show:tea_tree_2:
+    merges:
+      data:
+        item_name: "<!i><white>茶树"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/crop/tea_tree/stage2
   show:tea_tree_3:
+    merges:
+      data:
+        item_name: "<!i><white>茶树"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/crop/tea_tree/stage3
   show:tea_tree_4:
+    merges:
+      data:
+        item_name: "<!i><white>茶树"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/crop/tea_tree/stage4
   show:tea_tree_5:
+    merges:
+      data:
+        item_name: "<!i><white>茶树"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/crop/tea_tree/stage5
@@ -212,42 +257,72 @@ items:
         count: 1
     texture: kaleidoscopecookery:item/butter_tea
   show:butter_tea:
+    merges:
+      data:
+        item_name: "<!i><white>酥油茶"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/butter_tea
   kaleidoscopecookery:hercules_ham_bat_display_0:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_0
   kaleidoscopecookery:hercules_ham_bat_display_1:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_1
   kaleidoscopecookery:hercules_ham_bat_display_2:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_2
   kaleidoscopecookery:hercules_ham_bat_display_3:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_3
   kaleidoscopecookery:hercules_ham_bat_display_4:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_4
   kaleidoscopecookery:hercules_ham_bat_display_5:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_5
   kaleidoscopecookery:hercules_ham_bat_display_6:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_6
   kaleidoscopecookery:hercules_ham_bat_display_7:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_7
   kaleidoscopecookery:hercules_ham_bat_display_8:
+    merges:
+      data:
+        item_name: "<!i><white>大力火腿棒"
     template: kaleidoscopecookery:dish/display
     arguments:
       path: kaleidoscopecookery:block/food/hercules_ham_bat/hercules_ham_bat_8

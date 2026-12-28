@@ -80,7 +80,7 @@ public final class StringLightsController extends FurnitureController {
         if(!compact){model.display.deactivate();return;}
         var source=sourceItem();if(source==null)return;model.display.activate();
         var facing=state.get(state.<Direction>getProperty("facing"),Direction.NORTH);
-        model.update(source.id().asString(),switch(facing){case EAST->90;case SOUTH->180;case WEST->270;default->0;});
+        model.update(source.id().asString(),switch(facing){case EAST->270;case SOUTH->0;case WEST->90;default->180;});
     }
     private void rememberDrop(){
         if(!compact||dropClaimed||!plugin.isEnabled())return;

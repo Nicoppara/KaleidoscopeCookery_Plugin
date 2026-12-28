@@ -43,6 +43,8 @@ config_factory#end_tea_trays:
   blueprint:
     items:
       show:kaleidoscope_end/tea_tray/${tea}/${layout}:
+        data:
+          item_name: <!i><white>茶盘
         material: minecraft:paper
         model: kaleidoscope_end:block/teacup/${tea}/count${layout}
 
@@ -62,6 +64,8 @@ config_factory#end_six_cup_trays:
   blueprint:
     items:
       show:kaleidoscope_end/tea_tray/${tea}/${layout}:
+        data:
+          item_name: <!i><white>茶盘
         material: minecraft:paper
         model: kaleidoscope_end:block/teacup/ported_six/${tea}/count${layout}
 
@@ -74,5 +78,7 @@ config_factory#end_teacups:
   blueprint:
     items:
       show:kaleidoscope_end/teacup/${tea}:
+        data:
+          item_name: <!i><white>茶杯
         material: minecraft:paper
         model: kaleidoscope_end:block/teacup/ported_single/${tea}
