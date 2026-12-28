@@ -32,10 +32,10 @@ jobs:
             25
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - name: Prepare build inputs
         run: |
-          python -m pip install PyYAML Pillow requests nbtlib
+          python -m pip install Pillow requests -r tools/migration-requirements.txt
           python -m unittest discover -s tools
           ./gradlew -p tools/ci-libs assemble
           python tools/prepare_addon_dependencies.py --include-26-2 --ce-libraries tools/ci-libs/build/libs
