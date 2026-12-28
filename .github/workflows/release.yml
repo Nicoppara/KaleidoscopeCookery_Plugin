@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Check release version
@@ -24,18 +24,19 @@ jobs:
           fi
           echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle" >> "$GITHUB_ENV"
           echo "KALEIDOSCOPE_NMS_26_2=$GITHUB_WORKSPACE/.tmp/addon-deps/paper-server-26.2.jar" >> "$GITHUB_ENV"
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: |
             21
             25
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Prepare build inputs
         run: |
-          python -m pip install PyYAML Pillow requests
+          python -m pip install PyYAML Pillow requests nbtlib
+          python -m unittest discover -s tools
           ./gradlew -p tools/ci-libs assemble
           python tools/prepare_addon_dependencies.py --include-26-2 --ce-libraries tools/ci-libs/build/libs
           python tools/check_ce_api.py --directory .tmp/ce-api --download --versions 26.5.3 26.6.4 26.7.4 26.8.2 26.9.1 26.10 26.11 26.12.1
@@ -48,7 +49,6 @@ jobs:
           python tools/prepare_cookery_dependencies.py --ultimate-api-jar .tmp/UltimateAdvancementAPI.jar
       - name: Build and verify server modules and clients
         run: |
-          python -m unittest discover -s tools
           ./gradlew moduleDistribution compactCatalog :client:effect-hud:clientMatrix -PnmsServerJar="$KALEIDOSCOPE_NMS_26_2" -PceApiDirectory=.tmp/ce-api -PcookeryDependencies=.tmp/cookery-deps -PultimateAdvancementApiJar=.tmp/UltimateAdvancementAPI.jar
           python tools/verify_distribution.py
           python tools/package_release.py --output release
@@ -68,7 +68,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
