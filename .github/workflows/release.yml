@@ -40,11 +40,16 @@ jobs:
           python tools/prepare_addon_dependencies.py --include-26-2 --ce-libraries tools/ci-libs/build/libs
           python tools/check_ce_api.py --directory .tmp/ce-api --download --versions 26.5.3 26.6.4 26.7.4 26.8.2 26.9.1 26.10 26.11 26.12.1
           python tools/prepare_nms_dependencies.py
-          python tools/prepare_cookery_dependencies.py
+          mkdir -p .tmp/cookery-deps
+          curl -fsSL --retry 3 https://cdn.modrinth.com/data/lKEzGugV/versions/vkuwyUC6/PlaceholderAPI-2.11.6.jar -o .tmp/cookery-deps/placeholderapi-2.11.6.jar
+          echo "4402d7ec8045d6634fe19e162bc490ae5a010f6e700efb9c709427451130334066f84948f2cf8086e0accfe6961288231412575142bc8ca15a14e91430a907fe  .tmp/cookery-deps/placeholderapi-2.11.6.jar" | sha512sum -c -
+          curl -fsSL --retry 3 https://cdn.modrinth.com/data/Tqg6E9V7/versions/uSaZfvN8/UltimateAdvancementAPI-Plugin-2.8.1.jar -o .tmp/UltimateAdvancementAPI.jar
+          echo "949fae68b88835c099298cd39421204fccd40c58292b5662a8ca5616f233a2f8b1b5f3da48204f927fffe9c7be936042cd438921042e52575148d5d23728c894  .tmp/UltimateAdvancementAPI.jar" | sha512sum -c -
+          python tools/prepare_cookery_dependencies.py --ultimate-api-jar .tmp/UltimateAdvancementAPI.jar
       - name: Build and verify server modules and clients
         run: |
           python -m unittest discover -s tools
-          ./gradlew moduleDistribution compactCatalog :client:effect-hud:clientMatrix -PnmsServerJar="$KALEIDOSCOPE_NMS_26_2" -PceApiDirectory=.tmp/ce-api -PcookeryDependencies=.tmp/cookery-deps
+          ./gradlew moduleDistribution compactCatalog :client:effect-hud:clientMatrix -PnmsServerJar="$KALEIDOSCOPE_NMS_26_2" -PceApiDirectory=.tmp/ce-api -PcookeryDependencies=.tmp/cookery-deps -PultimateAdvancementApiJar=.tmp/UltimateAdvancementAPI.jar
           python tools/verify_distribution.py
           python tools/package_release.py --output release
           cd release
