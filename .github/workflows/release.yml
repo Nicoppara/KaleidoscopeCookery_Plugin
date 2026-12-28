@@ -49,7 +49,7 @@ jobs:
           python tools/prepare_cookery_dependencies.py --ultimate-api-jar .tmp/UltimateAdvancementAPI.jar
       - name: Build and verify server modules and clients
         run: |
-          ./gradlew moduleDistribution compactCatalog :client:effect-hud:clientMatrix -PnmsServerJar="$KALEIDOSCOPE_NMS_26_2" -PceApiDirectory=.tmp/ce-api -PcookeryDependencies=.tmp/cookery-deps -PultimateAdvancementApiJar=.tmp/UltimateAdvancementAPI.jar
+          ./gradlew moduleDistribution compactCatalog :client:effect-hud:clientMatrix -PnmsServerJar="$KALEIDOSCOPE_NMS_26_2" -Pnms263ServerJar=.tmp/addon-deps/paper-server-26.3.jar -PceApiDirectory=.tmp/ce-api -PcookeryDependencies=.tmp/cookery-deps -PultimateAdvancementApiJar=.tmp/UltimateAdvancementAPI.jar
           python tools/verify_distribution.py
           python tools/package_release.py --output release
           cd release
