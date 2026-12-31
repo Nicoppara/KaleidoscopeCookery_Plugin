@@ -22,6 +22,15 @@ import org.bukkit.inventory.meta.Repairable;
 /** CE knives share their vanilla base item with swords. Scope the extra offers to actual knives. */
 public final class QuickKnife implements Listener {
     private static final NamespacedKey ID = new NamespacedKey("kaleidoscopecookery", "quick_knife");
+    public static final NamespacedKey SWEEP = new NamespacedKey("kaleidoscopecookery", "sweep");
+
+    private static NamespacedKey toolKey(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return null;
+        var id = ItemStackUtils.wrap(stack).id().asString();
+        if (id.equals("kaleidoscopecookery:sickle")) return SWEEP;
+        return knife(stack) ? ID : null;
+    }
+
     private static final ItemMatcher KNIVES = ItemMatcher.of(List.of("#kaleidoscopecookery:kitchen_knife"));
 
     static int advance(int stage, int maximum, int level) {
@@ -41,23 +50,24 @@ public final class QuickKnife implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void prepare(PrepareItemEnchantEvent event) {
-        if (!knife(event.getItem())) return;
-        Enchantment enchantment = Registry.ENCHANTMENT.get(ID);
+        var key = toolKey(event.getItem());
+        if (key == null) return;
+        Enchantment enchantment = Registry.ENCHANTMENT.get(key);
         if (enchantment == null) return;
         // A stable roll for this player's seed keeps taking a knife out and replacing it from rerolling offers.
         var random = new Random(event.getEnchanter().getEnchantmentSeed());
         for (var offer : event.getOffers()) {
             if (offer == null || random.nextInt(4) != 0) continue;
             offer.setEnchantment(enchantment);
-            offer.setEnchantmentLevel(offer.getCost() >= 11 ? 2 : 1);
+            offer.setEnchantmentLevel(key == SWEEP ? Math.min(3, 1 + offer.getCost() / 11) : offer.getCost() >= 11 ? 2 : 1);
         }
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void enchant(EnchantItemEvent event) {
         var hint = event.getEnchantmentHint();
-        if (hint != null && ID.equals(hint.getKey()) && knife(event.getItem())) {
-            event.getEnchantsToAdd().put(hint, Math.clamp(event.getLevelHint(), 1, 2));
+        if (hint != null && hint.getKey().equals(toolKey(event.getItem()))) {
+            event.getEnchantsToAdd().put(hint, Math.clamp(event.getLevelHint(), 1, hint.getMaxLevel()));
         }
     }
 
@@ -66,16 +76,17 @@ public final class QuickKnife implements Listener {
         var view = event.getView();
         var left = event.getInventory().getFirstItem();
         var right = event.getInventory().getSecondItem();
-        if (right == null || !knife(left) || left.getAmount() != 1) return;
-        Enchantment enchantment = Registry.ENCHANTMENT.get(ID);
+        var key = toolKey(left);
+        if (right == null || key == null || left.getAmount() != 1) return;
+        Enchantment enchantment = Registry.ENCHANTMENT.get(key);
         if (enchantment == null) return;
         var rightMeta = right.getItemMeta();
         boolean book = rightMeta instanceof EnchantmentStorageMeta;
-        if (!book && (!knife(right) || !ItemStackUtils.wrap(left).id().equals(ItemStackUtils.wrap(right).id()))) return;
-        int incoming = book ? ((EnchantmentStorageMeta) rightMeta).getStoredEnchantLevel(enchantment) : level(right);
+        if (!book && (!key.equals(toolKey(right)) || !ItemStackUtils.wrap(left).id().equals(ItemStackUtils.wrap(right).id()))) return;
+        int incoming = book ? ((EnchantmentStorageMeta) rightMeta).getStoredEnchantLevel(enchantment) : right.getEnchantmentLevel(enchantment);
         if (incoming <= 0) return;
-        int current = level(left);
-        int combined = Math.min(2, current == incoming ? current + 1 : incoming);
+        int current = left.getEnchantmentLevel(enchantment);
+        int combined = Math.min(enchantment.getMaxLevel(), current == incoming ? current + 1 : incoming);
         if (combined <= current) return;
 
         ItemStack nativeResult = event.getResult();

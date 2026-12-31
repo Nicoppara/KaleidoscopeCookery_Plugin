@@ -1,6 +1,7 @@
 categories:
   kaleidoscope_tavern:items:
-    name: <!i><gold>森罗物语：酒馆
+    hidden: true
+    name: "<!i><gold>酒馆"
     icon: kaleidoscope_tavern:barrel
     priority: 20
     source:

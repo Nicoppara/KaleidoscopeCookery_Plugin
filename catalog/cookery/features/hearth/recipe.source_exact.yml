@@ -1,5 +1,147 @@
 # 森罗厨房定量配方。糖浆在取餐时按手持串决定成品，使用次数与糖的数量相同。
 pot_exact_foods:
+  kaleidoscopecookery:pot/braised_fish_salmon:
+    result: kaleidoscopecookery:braised_fish
+    count: 1
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/braised_fish_cod_salmon:
+    result: kaleidoscopecookery:braised_fish
+    count: 1
+    ingredients:
+    - minecraft:cod
+    - minecraft:salmon
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/braised_fish_cod:
+    result: kaleidoscopecookery:braised_fish
+    count: 1
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_yakitori:
+    result: kaleidoscopecookery:yakitori
+    count: 1
+    ingredients:
+    - minecraft:bamboo
+    - minecraft:bamboo
+    - minecraft:bamboo
+    - minecraft:chicken
+    - minecraft:chicken
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_stargazy_pie:
+    result: kaleidoscopecookery:stargazy_pie
+    count: 1
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:pumpkin_pie
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_spicy_chicken:
+    result: kaleidoscopecookery:spicy_chicken
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    - minecraft:chicken
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_nether_style_sashimi:
+    result: kaleidoscopecookery:nether_style_sashimi
+    count: 1
+    ingredients:
+    - minecraft:crimson_fungus
+    - minecraft:crimson_fungus
+    - minecraft:warped_fungus
+    - minecraft:warped_fungus
+    - minecraft:tropical_fish
+    - minecraft:tropical_fish
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_dongpo_pork:
+    result: kaleidoscopecookery:dongpo_pork
+    count: 1
+    ingredients:
+    - minecraft:bamboo
+    - minecraft:bamboo
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_sweet_and_sour_pork:
+    result: kaleidoscopecookery:sweet_and_sour_pork
+    count: 1
+    ingredients:
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:sugar
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_scramble_egg_with_tomatoes:
+    result: kaleidoscopecookery:scramble_egg_with_tomatoes
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:fried_egg
+    - kaleidoscopecookery:fried_egg
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_fish_flavored_shredded_pork:
+    result: kaleidoscopecookery:fish_flavored_shredded_pork
+    count: 1
+    ingredients:
+    - minecraft:brown_mushroom
+    - minecraft:brown_mushroom
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - minecraft:porkchop
+    - kaleidoscopecookery:green_chili
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscopecookery:pot/chef_braised_beef:
+    result: kaleidoscopecookery:braised_beef
+    count: 1
+    ingredients:
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:raw_cow_offal
+    - kaleidoscopecookery:green_chili
+    - kaleidoscopecookery:green_chili
+    carrier: minecraft:bowl
+    cooking_time: 200
+    stir_fry_count: 3
   kaleidoscopecookery:pot/beef_to_cooked_beef_1:
     result: minecraft:cooked_beef
     count: 1
@@ -2181,6 +2323,84 @@ pot_exact_foods:
     cooking_time: 200
     stir_fry_count: 3
 stock_exact_foods:
+  kaleidoscopecookery:stockpot/seafood_miso_soup_salmon:
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 3
+    ingredients:
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:salmon
+    - minecraft:kelp
+    - minecraft:bone_meal
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/seafood_miso_soup_cod:
+    result: kaleidoscopecookery:seafood_miso_soup
+    count: 3
+    ingredients:
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:cod
+    - minecraft:kelp
+    - minecraft:bone_meal
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/chef_tomato_beef_brisket_soup:
+    result: kaleidoscopecookery:tomato_beef_brisket_soup
+    count: 1
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:beef
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/chef_pufferfish_soup:
+    result: kaleidoscopecookery:pufferfish_soup
+    count: 1
+    ingredients:
+    - minecraft:pufferfish
+    - minecraft:pufferfish
+    - minecraft:pufferfish
+    - minecraft:seagrass
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/chef_braised_beef_with_potatoes:
+    result: kaleidoscopecookery:braised_beef_with_potatoes
+    count: 1
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - minecraft:potato
+    - minecraft:potato
+    - minecraft:potato
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/chef_borscht:
+    result: kaleidoscopecookery:borscht
+    count: 1
+    ingredients:
+    - minecraft:beef
+    - minecraft:beef
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:tomato
+    - kaleidoscopecookery:lettuce
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+    - minecraft:water_bucket
   kaleidoscopecookery:stockpot/beef_meatball_soup:
     result: kaleidoscopecookery:beef_meatball_soup
     count: 1

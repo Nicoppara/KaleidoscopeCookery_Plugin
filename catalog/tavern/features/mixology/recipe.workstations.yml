@@ -34,7 +34,7 @@ kaleidoscope_tavern:recipes:
     ingredients: [
       "#kaleidoscope_tavern:cocktail_ingredient_blue",
       "#kaleidoscope_tavern:cocktail_ingredient_light_purple",
-      "#kaleidoscope_tavern:cocktail_ingredient_white"
+      "#kaleidoscope_tavern:cocktail_ingredient_white|minecraft:potion"
     ]
     result: kaleidoscope_tavern:depth_charge
     count: 1
@@ -64,7 +64,7 @@ kaleidoscope_tavern:recipes:
     ingredients: [
       "#kaleidoscope_tavern:cocktail_ingredient_green",
       "#kaleidoscope_tavern:cocktail_ingredient_green",
-      "#kaleidoscope_tavern:cocktail_ingredient_white"
+      "#kaleidoscope_tavern:cocktail_ingredient_white|minecraft:potion"
     ]
     result: kaleidoscope_tavern:grasshopper
     count: 1
@@ -72,8 +72,8 @@ kaleidoscope_tavern:recipes:
   kaleidoscope_tavern:shake_mojito:
     station: shaker
     ingredients: [
-      "#kaleidoscope_tavern:cocktail_ingredient_white",
-      "#kaleidoscope_tavern:cocktail_ingredient_white",
+      "#kaleidoscope_tavern:cocktail_ingredient_white|minecraft:potion",
+      "#kaleidoscope_tavern:cocktail_ingredient_white|minecraft:potion",
       "#kaleidoscope_tavern:cocktail_ingredient_green"
     ]
     result: kaleidoscope_tavern:mojito
@@ -112,7 +112,7 @@ kaleidoscope_tavern:recipes:
   kaleidoscope_tavern:shake_white_lady:
     station: shaker
     ingredients: [
-      "#kaleidoscope_tavern:cocktail_ingredient_white",
+      "#kaleidoscope_tavern:cocktail_ingredient_white|minecraft:potion",
       "#kaleidoscope_tavern:cocktail_ingredient_green",
       "#kaleidoscope_tavern:cocktail_ingredient_yellow"
     ]

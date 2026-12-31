@@ -224,6 +224,8 @@ config_factory#tea_displays:
     name: biluochun
   - id: empty_cup
     name: empty_cup
+  - id: mystery_tea
+    name: mystery_tea
   - id: flower_tea
     name: flower_tea
   - id: oolong_1

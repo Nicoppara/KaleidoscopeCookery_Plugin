@@ -912,7 +912,7 @@ recipes:
     ingredients:
       X: minecraft:spruce_slab
     result:
-      id: kaleidoscope_world_liquor:dark_oak_cellar_cabinet
+      id: kaleidoscope_world_liquor:spruce_cellar_cabinet
       count: 1
   kaleidoscope_world_liquor:bar_cabinet/dark_oak_cellar_cabinet:
     type: shaped
@@ -923,7 +923,7 @@ recipes:
     ingredients:
       X: minecraft:dark_oak_slab
     result:
-      id: kaleidoscope_world_liquor:spruce_cellar_cabinet
+      id: kaleidoscope_world_liquor:dark_oak_cellar_cabinet
       count: 1
   kaleidoscope_world_liquor:bar_cabinet/cherry_cellar_cabinet:
     type: shaped

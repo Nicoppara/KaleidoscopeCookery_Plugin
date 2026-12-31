@@ -22,4 +22,4 @@ kaleidoscope_tavern:cocktail_ingredients:
   kaleidoscope_tavern:vodka: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
   kaleidoscope_tavern:whiskey: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
   kaleidoscope_tavern:wine: {container: kaleidoscope_tavern:empty_bottle, minimum_quality: 4, metadata_only: true}
-  minecraft:potion: {container: minecraft:glass_bottle, metadata_only: true}
+  minecraft:potion: {container: minecraft:glass_bottle, color: 16777215}

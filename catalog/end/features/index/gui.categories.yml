@@ -1,7 +1,8 @@
 categories:
   kaleidoscope_end:catalog:
+    hidden: true
     priority: 100
-    name: <!i><gold><lang:itemGroup.kaleidoscope_end_foods>
+    name: "<!i><gold>末地"
     icon: kaleidoscope_end:ender_mint
     list: ["#kaleidoscope_end:foods", "#kaleidoscope_end:others"]
   kaleidoscope_end:foods:

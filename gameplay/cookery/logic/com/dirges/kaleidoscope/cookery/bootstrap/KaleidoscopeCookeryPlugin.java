@@ -87,6 +87,7 @@ public final class KaleidoscopeCookeryPlugin extends com.dirges.kaleidoscope.run
         DishCarriers.registerParser();
         BlockTags.registerParser();
         context.registerListener(new com.dirges.kaleidoscope.cookery.stations.QuickKnife());
+        context.registerListener(new com.dirges.kaleidoscope.cookery.dining.ServingController());
         context.registerListener(new com.dirges.kaleidoscope.cookery.stations.ContentsRepairGuard());
         context.registerListener(new DishCarrierListener());
         context.registerListener(new com.dirges.kaleidoscope.cookery.ingredients.HamSlicesCraft());

@@ -73,6 +73,10 @@ public final class InteractGuard {
     }
 
     // 对实体动手也算交互 拴绳骑乘之类按实体所在位置判
+    public static boolean canRemoveServing(org.bukkit.entity.Player player, Location location) {
+        return test(player, Action.BREAK, location);
+    }
+
     public static boolean canInteract(org.bukkit.entity.Player player, Location location) {
         return test(player, Action.INTERACT, location);
     }

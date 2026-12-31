@@ -78,6 +78,7 @@ public final class TextBoards implements AutoCloseable {
             if (source != null && source.platformItem() instanceof ItemStack stack && stack.hasItemMeta()) {
                 var meta = stack.getItemMeta();
                 if (meta.hasDisplayName()) return meta.displayName();
+                if (meta.hasItemName()) return meta.itemName();
             }
             return Component.text(sandwich ? "展板" : "黑板");
         }

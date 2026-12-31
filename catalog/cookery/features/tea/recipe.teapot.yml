@@ -4,7 +4,7 @@ templates:
     fluid: "${fluid:-'minecraft:water'}"
     require: "${require} ${count:-12}"
     result: "kaleidoscopecookery:${result}"
-    time: ${time:-240}
+    time: ${time:-2400}
 
 teapot_liquid:
   minecraft:water:
@@ -38,6 +38,9 @@ tea_cup:
       - show:oolong_1
       - show:oolong_2
   #花茶
+  kaleidoscopecookery:mystery_tea:
+    item: kaleidoscopecookery:mystery_tea
+    display_model: [show:mystery_tea]
   kaleidoscopecookery:flower_tea:
     item: kaleidoscopecookery:flower_tea
     display_model:
@@ -69,6 +72,7 @@ config_factory#flower_tea_recipes:
     - flower: lily_of_the_valley
     - flower: wither_rose
     - flower: torchflower
+
   blueprint:
     teapot_result:
       flower_tea_from_${flower}:
@@ -76,3 +80,20 @@ config_factory#flower_tea_recipes:
         arguments:
           require: "minecraft:${flower}"
           result: flower_tea
+
+teapot_result:
+  kaleidoscopecookery:flower_tea_from_lilac:
+    template: kaleidoscopecookery:recipe/teapot
+    arguments: {require: "minecraft:lilac", count: 1, result: flower_tea}
+  kaleidoscopecookery:flower_tea_from_rose_bush:
+    template: kaleidoscopecookery:recipe/teapot
+    arguments: {require: "minecraft:rose_bush", count: 1, result: flower_tea}
+  kaleidoscopecookery:flower_tea_from_peony:
+    template: kaleidoscopecookery:recipe/teapot
+    arguments: {require: "minecraft:peony", count: 1, result: flower_tea}
+  kaleidoscopecookery:flower_tea_from_pitcher_plant:
+    template: kaleidoscopecookery:recipe/teapot
+    arguments: {require: "minecraft:pitcher_plant", count: 1, result: flower_tea}
+  kaleidoscopecookery:flower_tea_from_sunflower:
+    template: kaleidoscopecookery:recipe/teapot
+    arguments: {require: "minecraft:sunflower", count: 1, result: flower_tea}

@@ -57,7 +57,7 @@ import java.util.WeakHashMap;
 
 /**
  * Multi-version (1.21.1-26.3) enchanting table and anvil support for kaleidoscope_end:dragon_tooth_sickle
- * so it accepts kaleidoscope_cookery:sweep alongside standard sword enchantments.
+ * so it accepts kaleidoscopecookery:sweep alongside standard sword enchantments.
  */
 final class DragonSickleEnchanting implements Listener, AutoCloseable {
     static final String SICKLE_ID = "kaleidoscope_end:dragon_tooth_sickle";
@@ -84,7 +84,7 @@ final class DragonSickleEnchanting implements Listener, AutoCloseable {
     @SuppressWarnings("unchecked")
     private static ResourceKey<Enchantment> createSweepKey() {
         try {
-            Object id = MinecraftIdentifiers.of("kaleidoscope_cookery", "sweep");
+            Object id = MinecraftIdentifiers.of("kaleidoscopecookery", "sweep");
             Method create = ResourceKey.class.getMethod("create", ResourceKey.class, MinecraftIdentifiers.nativeClass());
             return (ResourceKey<Enchantment>) create.invoke(null, Registries.ENCHANTMENT, id);
         } catch (ReflectiveOperationException error) {

@@ -1,6 +1,7 @@
 categories:
   kaleidoscope_world_liquor:world_liquor:
-    name: <!i><white>森罗物语：世界名酒
+    hidden: true
+    name: "<!i><gold>世界名酒"
     icon: kaleidoscope_world_liquor:maotai
     lore:
       - <!i><gray>世界名酒扩展（依赖森罗酒馆）

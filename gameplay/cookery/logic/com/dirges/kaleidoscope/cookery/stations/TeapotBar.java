@@ -8,7 +8,7 @@ public final class TeapotBar {
     private TeapotBar() {}
 
     public static final String ITEM_DATA_KEY = "kaleidoscopecookery:teapot_data";
-    public static final int CELLS = 8;
+    public static final int CELLS = 12;
 
     public static String build(Key fluid) {
         return build(fluid, CELLS);

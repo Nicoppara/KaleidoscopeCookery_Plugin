@@ -84,8 +84,11 @@ public final class SickleRangeHarvestBehavior extends ItemBehavior {
                 player, bukkitPlayer, heldStack, new LongOpenHashSet());
         BlockPos origin = context.getClickedPos();
         int harvested = 0;
-        for (int x = -this.horizontalRadius; x <= this.horizontalRadius; x++) {
-            for (int z = -this.horizontalRadius; z <= this.horizontalRadius; z++) {
+        var enchant = org.bukkit.Registry.ENCHANTMENT.get(com.dirges.kaleidoscope.cookery.stations.QuickKnife.SWEEP);
+        int radius = horizontalRadius + (heldStack == null || enchant == null ? 0
+                : Math.clamp(heldStack.getEnchantmentLevel(enchant), 0, 3));
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
                 harvested += harvestColumn(sweep, origin.x() + x, origin.y(), origin.z() + z);
             }
         }
@@ -115,6 +118,8 @@ public final class SickleRangeHarvestBehavior extends ItemBehavior {
 
     // 收割一根竖列 返回这列收到的数量
     private int harvestColumn(Sweep sweep, int x, int baseY, int z) {
+        if (!sweep.world.isChunkLoaded(x >> 4, z >> 4)
+                || !org.bukkit.Bukkit.isOwnedByCurrentRegion(sweep.world, x >> 4, z >> 4)) return 0;
         int harvested = 0;
         for (int y = baseY; y < baseY + this.height; y++) {
             Block block = sweep.world.getBlockAt(x, y, z);

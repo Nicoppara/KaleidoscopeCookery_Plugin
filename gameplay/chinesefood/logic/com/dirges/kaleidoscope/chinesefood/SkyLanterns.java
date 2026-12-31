@@ -161,10 +161,13 @@ final class SkyLanterns implements Listener, AutoCloseable {
     }
 
     private static boolean advance(World world, Object handle, LanternMotion motion) {
+        int oldX = (int) Math.floor(motion.x) >> 4, oldZ = (int) Math.floor(motion.z) >> 4;
         int top = world.getMaxHeight() - 1;
         if (!motion.advance(top)) return false;
         int x = (int) Math.floor(motion.x), y = (int) Math.floor(motion.y), z = (int) Math.floor(motion.z);
         if (!RegionBlockAccess.ownedChunk(world, x >> 4, z >> 4)) return false;
+        if ((motion.age == 1 || motion.age % 10 == 0 || oldX != (x >> 4) || oldZ != (z >> 4))
+                && world.getPlayersSeeingChunk(x >> 4, z >> 4).isEmpty()) return false;
         if (motion.age > 1 && y <= top && (world.getBlockAt(x, y, z).getType() == Material.WATER
                 || y < top && world.getBlockAt(x, y + 1, z).getType().isSolid())) return false;
         // Same-region display movement only. Never schedule a teleport or load a chunk on each step.

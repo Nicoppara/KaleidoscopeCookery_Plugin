@@ -74,3 +74,5 @@ effects:
     enabled: true
     chance: 1.0
     level: 0
+
+  # 末影之魂，模组触发概率 1%，每 10 tick 靠近末影水晶恢复 1 点。

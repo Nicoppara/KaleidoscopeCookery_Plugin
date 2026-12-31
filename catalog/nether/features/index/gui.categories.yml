@@ -1,7 +1,8 @@
 categories:
   kaleidoscope_nether:catalog:
+    hidden: true
     priority: 100
-    name: <!i><gold><lang:itemGroup.kaleidoscope_nether>
+    name: "<!i><gold>下界"
     icon: kaleidoscope_nether:blowgun
     list:
       - '#kaleidoscope_nether:foods'

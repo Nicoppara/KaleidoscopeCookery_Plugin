@@ -1,7 +1,8 @@
 categories:
   kaleidoscope_chinesefood:catalog:
+    hidden: true
     priority: 89
-    name: 森罗物语 · 国味
+    name: "<!i><gold>国味"
     icon: kaleidoscope_chinesefood:sichuan_wonton
     conditions:
     - type: permission

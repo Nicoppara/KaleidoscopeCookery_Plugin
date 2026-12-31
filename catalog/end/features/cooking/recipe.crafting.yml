@@ -99,11 +99,7 @@ recipes:
     template_type: kaleidoscope_end:ender_dragon_smithing_template
     base: kaleidoscopecookery:netherite_kitchen_knife
     addition: kaleidoscope_end:dragon_dust
-    transform_processors:
-      - type: apply_data
-        data:
-          components:
-            minecraft:item_model: kaleidoscope_end:dragon_tooth_knife
+    merge_components: true
     result:
       id: kaleidoscope_end:dragon_tooth_knife
       count: 1

@@ -230,7 +230,7 @@ items:
   kaleidoscopecookery:clay_pot_milk_tea:
     material: minecraft:nether_brick
     data:
-      item_name: <!i><white>罐罐奶茶
+      item_name: <!i><white>瓦罐奶茶
       components:
         minecraft:max_stack_size: 16
         minecraft:consumable:

@@ -8,6 +8,7 @@ config_factory#teas:
     - id: oolong
     #花茶
     - id: flower_tea
+    - id: mystery_tea
     #铁观音
     - id: tieguanyin
   blueprint:

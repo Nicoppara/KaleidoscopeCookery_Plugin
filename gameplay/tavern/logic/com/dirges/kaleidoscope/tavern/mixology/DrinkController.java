@@ -294,7 +294,6 @@ public final class DrinkController extends WorkstationController implements Drin
             }
         }
         float yaw = displayYaw(facing);
-        if (itemId.equals("kaleidoscope_world_liquor:maotai")) yaw += 180;
         if (furniture != null && furniture.refresh(helper, yaw, count)) {
             display.publish(List.of());
         } else if (dirty) {

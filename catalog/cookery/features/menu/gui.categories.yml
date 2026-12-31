@@ -1,12 +1,28 @@
 categories:
-  #总目录
+  kaleidoscopecookery:senluo:
+    name: "<!i><gold>森罗物语"
+    priority: 100
+    icon: kaleidoscopecookery:pot
+    conditions:
+      - type: permission
+        permission: jiujiu.ce.senluo
+    list:
+      - "#kaleidoscopecookery:catalog"
+      - "#kaleidoscope_tavern:items"
+      - "#kaleidoscope_grilling:catalog"
+      - "#kaleidoscope_chinesefood:catalog"
+      - "#kaleidoscope_nether:catalog"
+      - "#kaleidoscope_end:catalog"
+      - "#kaleidoscope_world_liquor:world_liquor"
+  # 厨房
   kaleidoscopecookery:catalog:
+    hidden: true
     # 拥有此权限才显示森罗总目录；下级分类从该目录进入。
     conditions:
       - type: permission
         permission: jiujiu.ce.senluo
     priority: 100
-    name: "<!i><gold><l10n:category.kaleidoscopecookery.catalog>"
+    name: "<!i><gold>厨房"
     icon: kaleidoscopecookery:pot
     list:
       - "#kaleidoscopecookery:appliances"
@@ -358,6 +374,7 @@ categories:
       - kaleidoscopecookery:barley_tea
       - kaleidoscopecookery:biluochun
       - kaleidoscopecookery:flower_tea
+      - kaleidoscopecookery:mystery_tea
       - kaleidoscopecookery:oolong
       - kaleidoscopecookery:tieguanyin
 

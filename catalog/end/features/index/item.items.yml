@@ -1135,6 +1135,7 @@ items:
     data:
       item_name: <!i><lang:item.kaleidoscope_end.dragon_tooth_knife>
       components:
+        minecraft:item_model: kaleidoscope_end:dragon_tooth_knife
         minecraft:max_stack_size: 1
         minecraft:max_damage: 3542
         $$>=1.21.2:
@@ -1201,6 +1202,8 @@ items:
         operation: add_value
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_end.dragon_tooth_sickle>
+    behavior:
+      type: kaleidoscopecookery:sickle_range_harvest
     model: kaleidoscope_end:item/dragon_tooth_sickle
     settings:
       trigger_advancement: true

@@ -7,4 +7,3 @@ block_state_mappings:
   minecraft:prismarine_slab[type=double,waterlogged=true]: minecraft:prismarine_slab[type=double,waterlogged=false]
   minecraft:prismarine_brick_slab[type=double,waterlogged=true]: minecraft:prismarine_brick_slab[type=double,waterlogged=false]
   minecraft:dark_prismarine_slab[type=double,waterlogged=true]: minecraft:dark_prismarine_slab[type=double,waterlogged=false]
-  minecraft:weeping_vines[age=24]: minecraft:weeping_vines[age=23]

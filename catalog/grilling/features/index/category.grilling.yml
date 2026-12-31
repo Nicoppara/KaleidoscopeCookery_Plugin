@@ -1,8 +1,9 @@
 # 与厨房使用同一查看权限；只收录玩家物品，不展示内部模型。
 categories:
   kaleidoscope_grilling:catalog:
+    hidden: true
     priority: 90
-    name: "<!i><gold>森罗物语：烟火"
+    name: "<!i><gold>烟火"
     icon: kaleidoscope_grilling:grill
     conditions:
       - type: permission

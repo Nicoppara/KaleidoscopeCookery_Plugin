@@ -869,3 +869,11 @@ kaleidoscopecookery:effects:
       - effect: minecraft:regeneration
         duration: 400
         amplifier: 0
+
+  kaleidoscopecookery:mystery_tea:
+    duration-unit: ticks
+    levels:
+      '1':
+      - effect: minecraft:blindness
+        duration: 300
+        amplifier: 0

@@ -196,15 +196,28 @@ public final class TeapotController extends BlockEntityController implements Kit
 
     @Override public boolean acceptsHopper(Item held) {
         if(status != PUT_INGREDIENT || fluid == null || !input.isEmpty()) return false;
-        var plan = FoodRecipeRegistry.instance().planTeapot(fluid, held.id());
+        var plan = planTea(held);
         return plan.valid() && plan.matched();
+    }
+
+    private static final Key MYSTERY_TEA = Key.of("kaleidoscopecookery:mystery_tea");
+
+    private CookingPlan planTea(Item held) {
+        var recipes = FoodRecipeRegistry.instance();
+        var normal = recipes.planTeapot(fluid, held.id());
+        if (!normal.valid() || normal.matched() || !fluid.equals(Key.of("minecraft:water"))) return normal;
+        if (!(held.platformItem() instanceof org.bukkit.inventory.ItemStack stack)) return normal;
+        boolean food = stack.getType().isEdible() || (stack.hasItemMeta() && stack.getItemMeta().hasFood());
+        if (!food) return normal;
+        return new CookingPlan(true, true, MYSTERY_TEA, 2400, 1, null,
+                java.util.List.of(new CookingPlan.Output(MYSTERY_TEA, 1, java.util.List.of(), null)), java.util.List.of());
     }
 
     public boolean addIngredient(Player player, Item held) {
         if (status != PUT_INGREDIENT || fluid == null || !input.isEmpty()) {
             return false;
         }
-        CookingPlan plan = FoodRecipeRegistry.instance().planTeapot(fluid, held.id());
+        CookingPlan plan = planTea(held);
         if (!plan.valid() || !plan.matched()) {
             return false;
         }
@@ -268,7 +281,7 @@ public final class TeapotController extends BlockEntityController implements Kit
     private void tick() {
         if ((status == PUT_INGREDIENT || status == PROCESSING) && !input.isEmpty()
                 && cookingPlan == null && (status == PUT_INGREDIENT || result.isEmpty())) {
-            cookingPlan = FoodRecipeRegistry.instance().planTeapot(fluid, input.id());
+            cookingPlan = planTea(input);
             if (status == PROCESSING) cookingPlan = cookingPlan.withWorkRequired(Math.max(1, currentTick));
             markChanged();
         }
@@ -323,7 +336,7 @@ public final class TeapotController extends BlockEntityController implements Kit
             progressDirty = true;
             if (currentTick > 0) return;
         }
-        servings = servingsFor(input.count(), cookingPlan.ingredientCount());
+        servings = MYSTERY_TEA.equals(cookingPlan.recipeId()) ? 4 : servingsFor(input.count(), cookingPlan.ingredientCount());
         currentTick = cookingPlan.workRequired();
         status = PROCESSING;
         progressDirty = false;
