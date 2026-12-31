@@ -2,7 +2,7 @@ items:
   kaleidoscope_world_liquor:doll_0:
     material: minecraft:paper
     data:
-      item_name: <!i><white>旧梦
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.doll_0>
     model: kaleidoscope_world_liquor:item/doll_0
     behavior:
       type: furniture_item
@@ -38,7 +38,7 @@ items:
   kaleidoscope_world_liquor:doll_1:
     material: minecraft:paper
     data:
-      item_name: <!i><white>白馒头
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.doll_1>
     model: kaleidoscope_world_liquor:item/doll_1
     behavior:
       type: furniture_item
@@ -74,7 +74,7 @@ items:
   kaleidoscope_world_liquor:doll_2:
     material: minecraft:paper
     data:
-      item_name: <!i><white>茶枣子
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.doll_2>
     model: kaleidoscope_world_liquor:item/doll_2
     behavior:
       type: furniture_item
@@ -146,7 +146,7 @@ items:
   kaleidoscope_world_liquor:doll_4:
     material: minecraft:paper
     data:
-      item_name: <!i><white>辰
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.doll_4>
     model: kaleidoscope_world_liquor:item/doll_4
     behavior:
       type: furniture_item
@@ -182,7 +182,7 @@ items:
   kaleidoscope_world_liquor:doll_5:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小兔子要听话哦
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.doll_5>
     model: kaleidoscope_world_liquor:item/doll_5
     behavior:
       type: furniture_item

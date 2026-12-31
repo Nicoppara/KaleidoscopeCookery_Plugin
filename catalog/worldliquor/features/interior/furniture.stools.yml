@@ -3,7 +3,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_white
     data:
-      item_name: <!i><white>白色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_white>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -51,7 +51,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_orange
     data:
-      item_name: <!i><white>橙色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_orange>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -99,7 +99,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_magenta
     data:
-      item_name: <!i><white>品红色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_magenta>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -147,7 +147,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_light_blue
     data:
-      item_name: <!i><white>浅蓝色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_light_blue>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -195,7 +195,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_yellow
     data:
-      item_name: <!i><white>黄色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_yellow>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -243,7 +243,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_lime
     data:
-      item_name: <!i><white>黄绿色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_lime>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -291,7 +291,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_pink
     data:
-      item_name: <!i><white>粉色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_pink>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -339,7 +339,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_gray
     data:
-      item_name: <!i><white>灰色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_gray>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -387,7 +387,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_light_gray
     data:
-      item_name: <!i><white>浅灰色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_light_gray>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -435,7 +435,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_cyan
     data:
-      item_name: <!i><white>青色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_cyan>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -483,7 +483,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_purple
     data:
-      item_name: <!i><white>紫色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_purple>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -531,7 +531,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_blue
     data:
-      item_name: <!i><white>蓝色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_blue>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -579,7 +579,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_brown
     data:
-      item_name: <!i><white>棕色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_brown>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -627,7 +627,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_green
     data:
-      item_name: <!i><white>绿色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_green>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -675,7 +675,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_red
     data:
-      item_name: <!i><white>红色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_red>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
@@ -723,7 +723,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bar_stool_black
     data:
-      item_name: <!i><white>黑色高脚方凳
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bar_stool_black>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:

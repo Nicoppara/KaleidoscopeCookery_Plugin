@@ -92,20 +92,9 @@ public final class IncenseFurniture implements Listener, AutoCloseable {
         @Override public void onVariantChange(FurnitureVariant previous){open=furniture.currentVariant().name().equals("open");revision++;if(present)publish();}
         // CraftEngine 26.12 release invokes onVariantLoad for persisted furniture variants.
         public void onVariantLoad(){open=furniture.currentVariant().name().equals("open");revision++;if(present)publish();}
-        private Particle ambient() {
-            if (style.particle != null) return style.particle;
-            return switch (furniture.id().value()) {
-                case "snow_incense" -> Particle.SNOWFLAKE;
-                case "firefly_incense" -> Particle.GLOW;
-                case "catnip_incense" -> Particle.HAPPY_VILLAGER;
-                case "butterfly_incense" -> Particle.END_ROD;
-                case "pine_incense" -> Particle.SPORE_BLOSSOM_AIR;
-                default -> Particle.WAX_ON;
-            };
-        }
         private void publish(){
             if(!present||cell==null)return;
-            plugin.incenseParticles().update(cell.world,new BlockPos(cell.x,cell.y,cell.z),this,open,ambient(),style.offset,style.range);
+            plugin.incenseParticles().update(cell.world,new BlockPos(cell.x,cell.y,cell.z),this,open,furniture.id().value(),style.particle,style.offset,style.range);
         }
         private boolean mode(IncenseBurnCycle.Mode next){
             if(!owned())return false;

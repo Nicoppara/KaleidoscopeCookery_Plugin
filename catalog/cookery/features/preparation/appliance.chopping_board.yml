@@ -14,6 +14,8 @@ items:
   kaleidoscopecookery:chopping_board:
     material: nether_brick
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.chopping_board>"
       item_name: <!i><lang:item.kaleidoscopecookery.chopping_board>
     model: minecraft:block/custom/cook/block/chopping_board
     behavior:

@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.worldliquor.consumption;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.worldliquor.platform.WorldLiquorEffectBridge;
 import io.netty.buffer.Unpooled;
 import com.dirges.kaleidoscope.runtime.compat.MinecraftIdentifiers;
@@ -63,7 +64,7 @@ final class ReverseGravity implements Listener, PluginMessageListener, AutoClose
     private static void sendPayload(BukkitServerPlayer user, Object channel, byte[] bytes) {
         Object data = DiscardedPayloadProxy.PAPER_PATCH ? bytes : Unpooled.wrappedBuffer(bytes);
         Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(channel, data);
-        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
+        CraftEnginePackets.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
     }
     private void offer(Player player) {
         var user=adapt(player);

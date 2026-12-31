@@ -27,6 +27,7 @@ public final class StorageBlockShapes implements Listener,AutoCloseable {
         private Object shape(Object state) {
             if(directional==null)return box;
             var custom=state instanceof DelegatingBlockState value?value.blockState():null;
+            if (custom != null && custom.getProperty("tilt") != null && !custom.get(custom.<Boolean>getProperty("tilt"))) return box;
             return custom==null?box:directional.getOrDefault(custom.<Direction>get(custom.getProperty("facing")),box);
         }
         @Override public Object getShape(Object block,Object state,Object level,Object pos,Object context){return shape(state);}
@@ -49,9 +50,17 @@ public final class StorageBlockShapes implements Listener,AutoCloseable {
         var racks=new EnumMap<BottleStorageLayout,Shape>(BottleStorageLayout.class);
         var lights=(Shape)lightShape();int lightCount=0;
         var drinkAnchor = new Shape(ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(0, 0, 0, 0, 0, 0)), null);
-        // The waterlogged tub renders as a non-occluding light carrier. Keep its
-        // original full server support independently of that client carrier.
-        var pressingTub=new Shape(ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(0,0,0,1,1,1)),null);
+        // The lower half is always solid. The raised half rotates with the tipped tub.
+        var low = ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(0, 0, 0, 1, .5, 1));
+        var tilted = new EnumMap<Direction, Object>(Direction.class);
+        for (var facing : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
+            var v = facing.vector();
+            var upper = ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(
+                    v.x() > 0 ? .5 : 0, .5, v.z() > 0 ? .5 : 0,
+                    v.x() < 0 ? .5 : 1, 1, v.z() < 0 ? .5 : 1));
+            tilted.put(facing, ShapesProxy.INSTANCE.or(low, upper));
+        }
+        var pressingTub = new Shape(low, Map.copyOf(tilted));
         // Match the actual player-head carrier exactly on both sides.
         var tapDirections=new EnumMap<Direction,Object>(Direction.class);
         for(var facing:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)){
@@ -60,7 +69,7 @@ public final class StorageBlockShapes implements Listener,AutoCloseable {
                     net.momirealms.craftengine.proxy.minecraft.world.phys.shapes.CollisionContextProxy.INSTANCE.empty()));
         }
         var tap=new Shape(tapDirections.get(Direction.NORTH),Map.copyOf(tapDirections));
-        for(var kind:List.of(BottleStorageLayout.HOLDER,BottleStorageLayout.TILTED,BottleStorageLayout.CIRCULAR)) {
+        for(var kind:List.of(BottleStorageLayout.HOLDER,BottleStorageLayout.CIRCULAR)) {
             var directions=new EnumMap<Direction,Object>(Direction.class);
             for(var facing:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)) {
                 var box=kind.shape(facing);directions.put(facing,ShapesProxy.INSTANCE.create(AABBProxy.INSTANCE.newInstance(box.x()/16,box.y()/16,box.z()/16,box.maxX()/16,box.maxY()/16,box.maxZ()/16)));

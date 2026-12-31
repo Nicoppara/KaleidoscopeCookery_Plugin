@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.messages.MessageKeys;
 import com.dirges.kaleidoscope.cookery.furnishing.TrashCanBehavior;
 import com.dirges.kaleidoscope.cookery.world.BlockEntityNbt;
@@ -311,7 +312,7 @@ public class TrashCanController extends FurnitureController {
             float posY = frames[i][2];
             Runnable send = () -> {
                 Object meta = element.openFrameMeta(rot, posY, duration);
-                recipients.forEach(p -> p.sendPacket(meta, false));
+                recipients.forEach(p -> CraftEnginePackets.send(p, meta));
             };
             if (delay <= 0) {
                 send.run();
@@ -439,10 +440,10 @@ public class TrashCanController extends FurnitureController {
     private static void sendFakeHelmet(org.bukkit.entity.Player player, ItemStack helmet) {
         Object nmsHelmet = ItemStackUtils.unwrap(helmet);
         Player cePlayer = BukkitAdaptor.adapt(player);
-        cePlayer.sendPacket(ClientboundContainerSetSlotPacketProxy.INSTANCE.newInstance(
-                PLAYER_INVENTORY_CONTAINER_ID, 0, HELMET_SLOT, nmsHelmet), false);
-        cePlayer.sendPacket(ClientboundSetEquipmentPacketProxy.INSTANCE.newInstance(
-                player.getEntityId(), List.of(new Pair<>(EquipmentSlotProxy.HEAD, nmsHelmet))), false);
+        CraftEnginePackets.send(cePlayer, ClientboundContainerSetSlotPacketProxy.INSTANCE.newInstance(
+                PLAYER_INVENTORY_CONTAINER_ID, 0, HELMET_SLOT, nmsHelmet));
+        CraftEnginePackets.send(cePlayer, ClientboundSetEquipmentPacketProxy.INSTANCE.newInstance(
+                player.getEntityId(), List.of(new Pair<>(EquipmentSlotProxy.HEAD, nmsHelmet))));
     }
 
     // 还原成玩家真实装备栏里的头盔 假包发的东西没有真实状态 重发真实值即可
@@ -584,7 +585,7 @@ public class TrashCanController extends FurnitureController {
             float y = frames[i][2];
             Runnable send = () -> {
                 Object meta = element.eyeMeta(x, EYE_PEEK_Y + y, duration);
-                recipients.forEach(p -> p.sendPacket(meta, false));
+                recipients.forEach(p -> CraftEnginePackets.send(p, meta));
             };
             scheduleFrame(send, delay, loc);
         }
@@ -598,7 +599,7 @@ public class TrashCanController extends FurnitureController {
     // 一次性静态姿态走这里 必须发给全部追踪玩家 走 rangePlayers 会让视距外的桶永久卡在开盖姿态
     // 只有多帧动画的插值帧才用 rangePlayers 过滤
     private void sendToTracked(Object meta) {
-        TrackedPlayers.forEach(furniture().getTrackedBy(), p -> p.sendPacket(meta, false));
+        TrackedPlayers.forEach(furniture().getTrackedBy(), p -> CraftEnginePackets.send(p, meta));
     }
 
     // 退出垃圾桶 解除相机 还原模式与头盔 传送回桶顶 恢复交互与掉落物显示
@@ -789,7 +790,7 @@ public class TrashCanController extends FurnitureController {
             float rotY = BODY_ENTER[i][1];
             Runnable send = () -> {
                 Object meta = element.bodyEnterFrameMeta(rotY, duration);
-                recipients.forEach(p -> p.sendPacket(meta, false));
+                recipients.forEach(p -> CraftEnginePackets.send(p, meta));
             };
             scheduleFrame(send, delay, loc);
         }
@@ -800,7 +801,7 @@ public class TrashCanController extends FurnitureController {
             float posY = LID_ENTER[i][2];
             Runnable send = () -> {
                 Object meta = element.lidEnterFrameMeta(rotZ, posY, duration);
-                recipients.forEach(p -> p.sendPacket(meta, false));
+                recipients.forEach(p -> CraftEnginePackets.send(p, meta));
             };
             scheduleFrame(send, delay, loc);
         }

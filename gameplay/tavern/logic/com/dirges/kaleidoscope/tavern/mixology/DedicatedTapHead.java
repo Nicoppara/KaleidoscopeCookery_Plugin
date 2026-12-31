@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.tavern.mixology;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.runtime.util.NativeGameplay;
 import com.dirges.kaleidoscope.tavern.bootstrap.KaleidoscopeTavernPlugin;
 import net.kaleidoscope.lib.api.runtime.ModuleTasks;
@@ -32,8 +33,8 @@ public final class DedicatedTapHead implements BlockEntityElement {
         restore=NativeGameplay.bridge().packetOperation("update",net.momirealms.craftengine.bukkit.util.LocationUtils.toBlockPos(pos),vanilla);
     }
     @Override public boolean initialForceVisible(Player player){return true;}
-    @Override public void show(Player player){if(active&&plugin.isEnabled()){viewers.put(player.uuid(),player);player.sendPackets(packets,false);}}
-    @Override public void update(Player player){if(active&&viewers.get(player.uuid())==player)player.sendPackets(packets,false);}
+    @Override public void show(Player player){if(active&&plugin.isEnabled()){viewers.put(player.uuid(),player);CraftEnginePackets.sendAll(player, packets);}}
+    @Override public void update(Player player){if(active&&viewers.get(player.uuid())==player)CraftEnginePackets.sendAll(player, packets);}
     @Override public void hide(Player player){viewers.remove(player.uuid(),player);}
     @Override public void activate(){active=true;LIVE.add(this);}
     @Override public void deactivate(){
@@ -48,7 +49,7 @@ public final class DedicatedTapHead implements BlockEntityElement {
         },1);
     }
     public static void forget(org.bukkit.entity.Player player){for(var value:LIVE)value.viewers.computeIfPresent(player.getUniqueId(),(id,session)->session.platformPlayer()==player?null:session);}
-    public static void closeAll(){for(var value:List.copyOf(LIVE)){value.viewers.values().forEach(player->player.sendPacket(value.restore,false));value.deactivate();}}
+    public static void closeAll(){for(var value:List.copyOf(LIVE)){value.viewers.values().forEach(player->CraftEnginePackets.send(player, value.restore));value.deactivate();}}
     public static void install(KaleidoscopeTavernPlugin plugin){
         TapCarrierArguments.install();
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(plugin,new org.bukkit.event.Listener(){

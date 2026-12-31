@@ -1,4 +1,5 @@
 package com.dirges.kaleidoscope.cookery.stations;
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.stations.display.ItemDisplayPackets;
 import com.dirges.kaleidoscope.cookery.stations.display.ItemDisplaySet;
 import com.dirges.kaleidoscope.cookery.stations.display.PacketBundles;
@@ -106,7 +107,7 @@ public final class MillstoneElement implements FurnitureElement {
                 model.stoneMeta(stoneId, yaw, targetAngle, durationTicks)));
 
         for (Player p : TrackedPlayers.snapshotInRange(controller.furniture().getTrackedBy(), srcChunkX, srcChunkZ, controller.behavior().animChunkRadius)) {
-            p.sendPacket(bundlePacket, false);
+            CraftEnginePackets.send(p, bundlePacket);
         }
         invalidateMeta();
     }
@@ -118,7 +119,7 @@ public final class MillstoneElement implements FurnitureElement {
                 model.stick2Meta(stick2Id, yaw, angle, 0),
                 model.stoneMeta(stoneId, yaw, angle, 0)));
         TrackedPlayers.forEach(controller.furniture().getTrackedBy(),
-                player -> player.sendPacket(bundlePacket, false));
+                player -> CraftEnginePackets.send(player, bundlePacket));
         invalidateMeta();
     }
 
@@ -138,7 +139,7 @@ public final class MillstoneElement implements FurnitureElement {
         if (grindRot[slot] != null) {
             pk.add(grindRot[slot]);
         }
-        p.sendPacket(PacketBundles.of(pk), false);
+        CraftEnginePackets.send(p, PacketBundles.of(pk));
     }
 
     private void sendAllGrind(Player p) {
@@ -153,7 +154,7 @@ public final class MillstoneElement implements FurnitureElement {
             }
         }
         if (!all.isEmpty()) {
-            p.sendPacket(PacketBundles.of(all), false);
+            CraftEnginePackets.send(p, PacketBundles.of(all));
         }
     }
 
@@ -185,7 +186,7 @@ public final class MillstoneElement implements FurnitureElement {
             buildGrindSlotPackets(i, controller.grindItem(i));
             for (Player p : controller.furniture().getTrackedBy()) {
                 if (spawned) {
-                    p.sendPacket(grindDisplay.meta(i), false);
+                    CraftEnginePackets.send(p, grindDisplay.meta(i));
                 } else {
                     sendGrindSlot(p, i);
                 }
@@ -227,7 +228,7 @@ public final class MillstoneElement implements FurnitureElement {
             a.add(stick2Id);
             a.add(stoneId);
         });
-        player.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids), false);
+        CraftEnginePackets.send(player, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids));
         grindDisplay.removeAll(player);
     }
 

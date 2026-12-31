@@ -4,4 +4,4 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:gui/recipe_quality_hint
     data:
-      item_name: <!i><gold>注意：料理品质
+      item_name: <!i><gold><lang:item.kaleidoscopecookery.catalog.recipe_quality_hint>

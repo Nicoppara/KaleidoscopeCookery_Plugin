@@ -1,6 +1,6 @@
 categories:
   kaleidoscopecookery:senluo:
-    name: "<!i><gold>森罗物语"
+    name: "<!i><gold><l10n:category.kaleidoscopecookery.senluo>"
     priority: 100
     icon: kaleidoscopecookery:pot
     conditions:
@@ -22,7 +22,7 @@ categories:
       - type: permission
         permission: jiujiu.ce.senluo
     priority: 100
-    name: "<!i><gold>厨房"
+    name: "<!i><gold><l10n:category.kaleidoscopecookery.kitchen>"
     icon: kaleidoscopecookery:pot
     list:
       - "#kaleidoscopecookery:appliances"
@@ -266,6 +266,7 @@ categories:
       - kaleidoscopecookery:four_joy_meatball_soup
       - kaleidoscopecookery:spicy_blood_stew
       - kaleidoscopecookery:brown_mushroom_pot_soup
+      - kaleidoscopecookery:shelf_mushroom_pot_soup
       - kaleidoscopecookery:red_mushroom_pot_soup
       - kaleidoscopecookery:warped_fungus_pot_soup
       - kaleidoscopecookery:crimson_fungus_pot_soup
@@ -344,6 +345,7 @@ categories:
       - kaleidoscopecookery:zongzi_plate
       - kaleidoscopecookery:berry_platter
       - kaleidoscopecookery:apple_platter
+      - kaleidoscopecookery:fruit_platter
       - kaleidoscopecookery:tomato_platter
       - kaleidoscopecookery:watermelon_platter
       - kaleidoscopecookery:chorus_fruit_platter
@@ -468,6 +470,8 @@ categories:
 
 translations#catalog_categories:
   zh_cn:
+    category.kaleidoscopecookery.senluo: "森罗物语"
+    category.kaleidoscopecookery.kitchen: "厨房"
     category.kaleidoscopecookery.catalog: "森罗物语"
     category.kaleidoscopecookery.appliances: "厨具与炊具"
     category.kaleidoscopecookery.functional_blocks: "功能设施"
@@ -487,6 +491,8 @@ translations#catalog_categories:
     category.kaleidoscopecookery.seating: "椅子与凳子"
     category.kaleidoscopecookery.decorations: "厨房陈设"
   zh_tw:
+    category.kaleidoscopecookery.senluo: "森羅物語"
+    category.kaleidoscopecookery.kitchen: "廚房"
     category.kaleidoscopecookery.catalog: "森羅物語"
     category.kaleidoscopecookery.appliances: "廚具與炊具"
     category.kaleidoscopecookery.functional_blocks: "功能設施"
@@ -525,6 +531,8 @@ translations#catalog_categories:
     category.kaleidoscopecookery.seating: "椅子與凳子"
     category.kaleidoscopecookery.decorations: "廚房陳設"
   en_us:
+    category.kaleidoscopecookery.senluo: "Kaleidoscope"
+    category.kaleidoscopecookery.kitchen: "Kitchen"
     category.kaleidoscopecookery.catalog: "Kaleidoscope Cookery"
     category.kaleidoscopecookery.appliances: "Cookware & Appliances"
     category.kaleidoscopecookery.functional_blocks: "Functional Fixtures"

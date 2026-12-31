@@ -2471,6 +2471,13 @@ stock_exact_foods:
     cooking_time: 300
     liquid:
     - minecraft:water_bucket
+  kaleidoscopecookery:stockpot/shelf_mushroom_pot_soup:
+    result: kaleidoscopecookery:shelf_mushroom_pot_soup
+    count: 1
+    ingredients: [minecraft:shelf_mushroom, minecraft:shelf_mushroom]
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid: [minecraft:water_bucket]
   kaleidoscopecookery:stockpot/brown_mushroom_pot_soup:
     result: kaleidoscopecookery:brown_mushroom_pot_soup
     count: 1

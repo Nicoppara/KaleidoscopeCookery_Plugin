@@ -94,5 +94,6 @@
   "advancements.kaleidoscope_cookery.steamer.title": "蒸し制御の第一歩",
   "advancements.kaleidoscope_cookery.steamer.description": "蒸し器を熱源の上に置いて食べ物を蒸します。",
   "advancements.kaleidoscope_cookery.baozi.title": "肉包子で犬を打つ、行ったきり戻らない！",
-  "advancements.kaleidoscope_cookery.baozi.description": "潜行して蒸し包子を投げ、オオカミに当てて体力を回復させます。"
+  "advancements.kaleidoscope_cookery.baozi.description": "潜行して蒸し包子を投げ、オオカミに当てて体力を回復させます。",
+  "effect.kaleidoscopecookery.end_soul": "End Soul"
 }

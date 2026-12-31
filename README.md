@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-1.21.2%E2%80%9326.4.1-5865F2" alt="Paper 1.21.2–26.4.1">
   <img src="https://img.shields.io/badge/Folia-supported-8B5CF6" alt="Folia">
-  <img src="https://img.shields.io/badge/CraftEngine-26.9%E2%80%9326.12.1-3279B5" alt="CraftEngine 26.9–26.12.1">
+  <img src="https://img.shields.io/badge/CraftEngine-26.9%E2%80%9326.12.3-3279B5" alt="CraftEngine 26.9–26.12.3">
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-E78336" alt="Java 21 / 25">
 </p>
 
@@ -43,7 +43,7 @@ CraftEngine supplies custom items, blocks, furniture and resource packs. Lib loa
 | --- | --- |
 | Paper or Folia | Minecraft 1.21.2–26.4.1 |
 | Java | 21 for 1.21.x, 25 for 26.x |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | 26.9–26.12.1 with matching content packs |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | 26.9–26.12.3 with matching content packs |
 | Optional integrations | WorldGuard, PlaceholderAPI and UltimateAdvancementAPI |
 
 Choose a CraftEngine release that supports your Minecraft version. The ranges above are compatibility targets. Test your exact server build and plugin combination before upgrading a live world.

@@ -2,7 +2,7 @@ items:
   kaleidoscope_tavern:grapevine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>葡萄藤
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.grapevine>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.grapevine.1>
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.grapevine.2>

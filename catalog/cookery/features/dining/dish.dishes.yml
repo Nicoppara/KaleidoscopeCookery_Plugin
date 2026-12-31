@@ -2,73 +2,86 @@ items:
 
   #苹果拼盘
   kaleidoscopecookery:apple_platter:
-    template: kaleidoscopecookery:dish/stages_5
-    arguments:
-      texture: minecraft:item/custom/cook/food/apple_platter
-      color: "#FFFFFF"
-      hit_times: 4
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 1.125
-      h1: 0.8125
-      h2: 0.8125
-      h3: 0.8125
-      h4: 0.375
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.apple_platter>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.apple_platter>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/apple_platter
+    behavior:
+      template: kaleidoscopecookery:serving/plate4
+      arguments:
+        dish: kaleidoscopecookery:apple_platter
+        food: minecraft:apple
+        width: 0.875
+        hits: 4
+        m0: kaleidoscopecookery:apple_platter_display_0
+        h0: 1.125
+        m1: kaleidoscopecookery:apple_platter_display_1
+        h1: 0.8125
+        m2: kaleidoscopecookery:apple_platter_display_2
+        h2: 0.8125
+        m3: kaleidoscopecookery:apple_platter_display_3
+        h3: 0.8125
+        m4: kaleidoscopecookery:apple_platter_display_4
+        h4: 0.375
 
   #一盘包子
   kaleidoscopecookery:baozi_plate:
-    template: kaleidoscopecookery:dish/stages_6
-    arguments:
-      texture: minecraft:item/custom/cook/food/baozi_plate
-      color: "#FFFFFF"
-      hit_times: 5
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 0.625
-      h1: 0.625
-      h2: 0.375
-      h3: 0.375
-      h4: 0.375
-      h5: 0.125
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.baozi_plate>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.baozi_plate>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/baozi_plate
+    behavior:
+      template: kaleidoscopecookery:serving/plate5
+      arguments:
+        dish: kaleidoscopecookery:baozi_plate
+        food: kaleidoscopecookery:baozi
+        width: 0.875
+        hits: 5
+        m0: kaleidoscopecookery:baozi_plate_display_0
+        h0: 0.625
+        m1: kaleidoscopecookery:baozi_plate_display_1
+        h1: 0.625
+        m2: kaleidoscopecookery:baozi_plate_display_2
+        h2: 0.375
+        m3: kaleidoscopecookery:baozi_plate_display_3
+        h3: 0.375
+        m4: kaleidoscopecookery:baozi_plate_display_4
+        h4: 0.375
+        m5: kaleidoscopecookery:baozi_plate_display_5
+        h5: 0.125
 
   #浆果拼盘
   kaleidoscopecookery:berry_platter:
-    template: kaleidoscopecookery:dish/stages_5
-    arguments:
-      texture: minecraft:item/custom/cook/food/berry_platter
-      color: "#FFFFFF"
-      hit_times: 4
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 1.0
-      h0: 0.9375
-      h1: 0.75
-      h2: 0.5625
-      h3: 0.5625
-      h4: 0.4375
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.berry_platter.serving>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.berry_platter>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/berry_platter
+    behavior:
+      template: kaleidoscopecookery:serving/mixed4
+      arguments:
+        dish: kaleidoscopecookery:berry_platter
+        food: minecraft:sweet_berries
+        width: 1.0
+        hits: 4
+        m0: kaleidoscopecookery:berry_platter_display_0
+        h0: 0.9375
+        m1: kaleidoscopecookery:berry_platter_display_1
+        h1: 0.75
+        m2: kaleidoscopecookery:berry_platter_display_2
+        h2: 0.5625
+        m3: kaleidoscopecookery:berry_platter_display_3
+        h3: 0.5625
+        m4: kaleidoscopecookery:berry_platter_display_4
+        h4: 0.4375
 
   #烈焰羊排
   kaleidoscopecookery:blaze_lamb_chop:
@@ -77,8 +90,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/blaze_lamb_chop
       color: "#FF6B35"
       hit_times: 3
-      food: 4
-      saturation: 2
+      food: 2
+      saturation: 1.6
       leftover: minecraft:bowl
       width: 1.0625
       h0: 0.6875
@@ -94,6 +107,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:blaze_rod
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.blaze_lamb_chop.maxim>"
+
 
   #红烧鱼
   kaleidoscopecookery:braised_fish:
@@ -102,8 +120,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/braised_fish
       color: "#FFA500"
       hit_times: 3
-      food: 3
-      saturation: 1.5
+      food: 2
+      saturation: 3.2
       leftover: minecraft:bowl
       width: 1.0
       h0: 0.3125
@@ -112,8 +130,21 @@ items:
       h3: 0.3125
       h4: 0.3125
       extra_effects: []
-      eaten_pools: []
-      broken_pools: []
+      eaten_pools:
+        - template: kaleidoscopecookery:dish/byproduct
+          arguments: {byproduct: minecraft:bone}
+        - template: kaleidoscopecookery:dish/byproduct
+          arguments: {byproduct: minecraft:bone_meal}
+      broken_pools:
+        - template: kaleidoscopecookery:dish/byproduct_when_bitten
+          arguments: {byproduct: minecraft:bone}
+        - template: kaleidoscopecookery:dish/byproduct_when_bitten
+          arguments: {byproduct: minecraft:bone_meal}
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.braised_fish.maxim>"
+
 
   #红烧排骨
   kaleidoscopecookery:braised_pork_ribs:
@@ -141,6 +172,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:bone
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.braised_pork_ribs.maxim>"
+
 
   #棕蘑菇瓦罐汤
   kaleidoscopecookery:brown_mushroom_pot_soup:
@@ -159,6 +195,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.brown_mushroom_pot_soup.maxim>"
+
 
   #佛跳墙
   kaleidoscopecookery:buddha_jumps_over_the_wall:
@@ -177,6 +218,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.buddha_jumps_over_the_wall.maxim>"
+
 
   #拔丝土豆
   kaleidoscopecookery:candied_potato:
@@ -196,6 +242,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.candied_potato.maxim>"
+
 
   # 冷切火腿片
   kaleidoscopecookery:cold_cut_ham_slices:
@@ -223,6 +274,11 @@ items:
           arguments:
             byproduct: minecraft:bowl
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.cold_cut_ham_slices>"
+
 
   #荷包紫颂烧
   kaleidoscopecookery:chorus_fried_egg:
@@ -242,30 +298,40 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.chorus_fried_egg.maxim>"
+
 
   #紫颂果拼盘
   kaleidoscopecookery:chorus_fruit_platter:
-    template: kaleidoscopecookery:dish/stages_6
-    arguments:
-      texture: minecraft:item/custom/cook/food/chorus_fruit_platter
-      color: "#FFFFFF"
-      hit_times: 5
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 1.0625
-      h1: 0.75
-      h2: 0.75
-      h3: 0.75
-      h4: 0.75
-      h5: 0.375
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.chorus_fruit_platter>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.chorus_fruit_platter>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/chorus_fruit_platter
+    behavior:
+      template: kaleidoscopecookery:serving/plate5
+      arguments:
+        dish: kaleidoscopecookery:chorus_fruit_platter
+        food: minecraft:chorus_fruit
+        width: 0.875
+        hits: 5
+        m0: kaleidoscopecookery:chorus_fruit_platter_display_0
+        h0: 1.0625
+        m1: kaleidoscopecookery:chorus_fruit_platter_display_1
+        h1: 0.75
+        m2: kaleidoscopecookery:chorus_fruit_platter_display_2
+        h2: 0.75
+        m3: kaleidoscopecookery:chorus_fruit_platter_display_3
+        h3: 0.75
+        m4: kaleidoscopecookery:chorus_fruit_platter_display_4
+        h4: 0.75
+        m5: kaleidoscopecookery:chorus_fruit_platter_display_5
+        h5: 0.375
 
   #冷肉炙
   kaleidoscopecookery:cold_roasted_meat:
@@ -289,6 +355,11 @@ items:
           arguments:
             byproduct: minecraft:bowl
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.cold_roasted_meat.maxim>"
+
 
   #寒带风味刺身
   kaleidoscopecookery:cold_style_sashimi:
@@ -297,27 +368,31 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/cold_style_sashimi
       color: "#00CED1"
       hit_times: 3
-      food: 2
-      saturation: 1.0
+      food: 3
+      saturation: 1.8
       leftover: minecraft:bowl
       width: 0.875
-      h0: 0.875
-      h1: 0.875
-      h2: 0.875
-      h3: 0.875
-      h4: 0.875
+      h0: 0.84375
+      h1: 0.84375
+      h2: 0.84375
+      h3: 0.84375
+      h4: 0.84375
       extra_effects: []
       eaten_pools:
         - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:snowball
+          arguments: {byproduct: minecraft:snowball}
         - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
+          arguments: {byproduct: minecraft:snowball}
       broken_pools:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
-          arguments:
-            byproduct: minecraft:snowball
+          arguments: {byproduct: minecraft:snowball}
+        - template: kaleidoscopecookery:dish/byproduct_when_bitten
+          arguments: {byproduct: minecraft:snowball}
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.cold_style_sashimi.maxim>"
+
 
   #绯红菌瓦罐汤
   kaleidoscopecookery:crimson_fungus_pot_soup:
@@ -336,6 +411,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.crimson_fungus_pot_soup.maxim>"
+
 
   #水晶羊排
   kaleidoscopecookery:crystal_lamb_chop:
@@ -344,8 +424,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/crystal_lamb_chop
       color: "#87CEEB"
       hit_times: 3
-      food: 4
-      saturation: 2.5
+      food: 2
+      saturation: 1.6
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.625
@@ -361,6 +441,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:amethyst_shard
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.crystal_lamb_chop.maxim>"
+
 
   #黑暗料理
   kaleidoscopecookery:dark_cuisine:
@@ -385,6 +470,11 @@ items:
           particles: true
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.dark_cuisine.maxim>"
+
 
   #沙漠风味刺身
   kaleidoscopecookery:desert_style_sashimi:
@@ -397,11 +487,11 @@ items:
       saturation: 1.5
       leftover: minecraft:bowl
       width: 0.875
-      h0: 0.8125
-      h1: 0.8125
-      h2: 0.8125
-      h3: 0.8125
-      h4: 0.8125
+      h0: 0.9375
+      h1: 0.9375
+      h2: 0.9375
+      h3: 0.9375
+      h4: 0.9375
       extra_effects: []
       eaten_pools:
         - template: kaleidoscopecookery:dish/byproduct
@@ -414,6 +504,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:cactus
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.desert_style_sashimi.maxim>"
+
 
   #东坡肉
   kaleidoscopecookery:dongpo_pork:
@@ -426,10 +521,10 @@ items:
       saturation: 3.0
       leftover: minecraft:bowl
       width: 1.125
-      h0: 0.875
-      h1: 0.875
-      h2: 0.875
-      h3: 0.875
+      h0: 0.5
+      h1: 0.5
+      h2: 0.5
+      h3: 0.15625
       extra_effects: []
       eaten_pools:
         - template: kaleidoscopecookery:dish/byproduct
@@ -439,6 +534,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:bamboo
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.dongpo_pork.maxim>"
+
 
   #疙瘩汤
   kaleidoscopecookery:dough_drop_soup:
@@ -458,6 +558,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.dough_drop_soup.maxim>"
+
 
   #末地风味刺身
   kaleidoscopecookery:end_style_sashimi:
@@ -470,11 +575,11 @@ items:
       saturation: 1.5
       leftover: minecraft:bowl
       width: 1.0
-      h0: 0.875
-      h1: 0.875
-      h2: 0.875
-      h3: 0.875
-      h4: 0.875
+      h0: 0.828125
+      h1: 0.828125
+      h2: 0.828125
+      h3: 0.828125
+      h4: 0.828125
       extra_effects: []
       eaten_pools:
         - template: kaleidoscopecookery:dish/byproduct
@@ -487,6 +592,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:chorus_fruit
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.end_style_sashimi.maxim>"
+
 
   #翻糖派
   kaleidoscopecookery:fondant_pie:
@@ -495,7 +605,7 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/fondant_pie
       color: "#FFB6C1"
       hit_times: 3
-      food: 4
+      food: 2
       saturation: 2.0
       leftover: minecraft:bowl
       width: 0.875
@@ -507,6 +617,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.fondant_pie.maxim>"
+
 
   #翻糖蛛眼
   kaleidoscopecookery:fondant_spider_eye:
@@ -515,7 +630,7 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/fondant_spider_eye
       color: "#8B008B"
       hit_times: 3
-      food: 2
+      food: 1
       saturation: 1.0
       leftover: minecraft:bowl
       width: 0.875
@@ -527,6 +642,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.fondant_spider_eye.maxim>"
+
 
   #四喜丸子汤
   kaleidoscopecookery:four_joy_meatball_soup:
@@ -547,6 +667,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.four_joy_meatball_soup.maxim>"
+
 
   #油炸猪儿虫
   kaleidoscopecookery:fried_caterpillar:
@@ -566,6 +691,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.fried_caterpillar.maxim>"
+
 
   #炸春卷
   kaleidoscopecookery:fried_spring_roll:
@@ -585,6 +715,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.fried_spring_roll.maxim>"
+
 
   #凛冬羊排
   kaleidoscopecookery:frost_lamb_chop:
@@ -593,8 +728,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/frost_lamb_chop
       color: "#B0E0E6"
       hit_times: 3
-      food: 4
-      saturation: 2.5
+      food: 2
+      saturation: 1.6
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.625
@@ -610,6 +745,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:blue_ice
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.frost_lamb_chop.maxim>"
+
 
   #黄金沙拉
   kaleidoscopecookery:golden_salad:
@@ -635,6 +775,11 @@ items:
           arguments:
             byproduct: minecraft:bowl
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.golden_salad.maxim>"
+
 
   #下界风味刺身
   kaleidoscopecookery:nether_style_sashimi:
@@ -647,11 +792,11 @@ items:
       saturation: 1.5
       leftover: minecraft:bowl
       width: 1.0
-      h0: 0.5625
-      h1: 0.5625
-      h2: 0.5625
-      h3: 0.5625
-      h4: 0.5625
+      h0: 0.6875
+      h1: 0.6875
+      h2: 0.6875
+      h3: 0.6875
+      h4: 0.6875
       extra_effects: []
       eaten_pools:
         - template: kaleidoscopecookery:dish/byproduct
@@ -670,6 +815,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:warped_fungus
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.nether_style_sashimi.maxim>"
+
 
   #椒麻鸡
   kaleidoscopecookery:numbing_spicy_chicken:
@@ -689,6 +839,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.numbing_spicy_chicken.maxim>"
+
 
   #油泼鱼
   kaleidoscopecookery:oil_splashed_fish:
@@ -717,6 +872,11 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:bone_meal
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.oil_splashed_fish.maxim>"
+
 
   #香煎骑士牛排
   kaleidoscopecookery:pan_seared_knight_steak:
@@ -725,8 +885,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/pan_seared_knight_steak
       color: "#CD853F"
       hit_times: 3
-      food: 5
-      saturation: 3.0
+      food: 2
+      saturation: 1.6
       leftover: minecraft:bowl
       width: 1.0
       h0: 0.6875
@@ -749,29 +909,38 @@ items:
         - template: kaleidoscopecookery:dish/byproduct_when_bitten
           arguments:
             byproduct: minecraft:bone_meal
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.pan_seared_knight_steak.maxim>"
+
 
   #一盘青团
   kaleidoscopecookery:qingtuan_plate:
-    template: kaleidoscopecookery:dish/stages_5
-    arguments:
-      texture: minecraft:item/custom/cook/food/qingtuan_plate
-      color: "#FFFFFF"
-      hit_times: 4
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 0.625
-      h1: 0.375
-      h2: 0.375
-      h3: 0.375
-      h4: 0.125
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.qingtuan_plate>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.qingtuan_plate>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/qingtuan_plate
+    behavior:
+      template: kaleidoscopecookery:serving/plate4
+      arguments:
+        dish: kaleidoscopecookery:qingtuan_plate
+        food: kaleidoscopecookery:qingtuan
+        width: 0.875
+        hits: 4
+        m0: kaleidoscopecookery:qingtuan_plate_display_0
+        h0: 0.625
+        m1: kaleidoscopecookery:qingtuan_plate_display_1
+        h1: 0.375
+        m2: kaleidoscopecookery:qingtuan_plate_display_2
+        h2: 0.375
+        m3: kaleidoscopecookery:qingtuan_plate_display_3
+        h3: 0.375
+        m4: kaleidoscopecookery:qingtuan_plate_display_4
+        h4: 0.125
 
   #红蘑菇瓦罐汤
   kaleidoscopecookery:red_mushroom_pot_soup:
@@ -790,6 +959,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.red_mushroom_pot_soup.maxim>"
+
 
   #水煎包
   kaleidoscopecookery:shengjian_mantou:
@@ -810,30 +984,40 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.shengjian_mantou.maxim>"
+
 
   #一盘水煎包
   kaleidoscopecookery:shengjian_mantou_plate:
-    template: kaleidoscopecookery:dish/stages_6
-    arguments:
-      texture: minecraft:item/custom/cook/food/shengjian_mantou_plate
-      color: "#FFFFFF"
-      hit_times: 5
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 0.625
-      h1: 0.625
-      h2: 0.375
-      h3: 0.375
-      h4: 0.375
-      h5: 0.125
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.shengjian_mantou_plate>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.shengjian_mantou_plate>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/shengjian_mantou_plate
+    behavior:
+      template: kaleidoscopecookery:serving/plate5
+      arguments:
+        dish: kaleidoscopecookery:shengjian_mantou_plate
+        food: kaleidoscopecookery:shengjian_mantou
+        width: 0.875
+        hits: 5
+        m0: kaleidoscopecookery:shengjian_mantou_plate_display_0
+        h0: 0.625
+        m1: kaleidoscopecookery:shengjian_mantou_plate_display_1
+        h1: 0.625
+        m2: kaleidoscopecookery:shengjian_mantou_plate_display_2
+        h2: 0.375
+        m3: kaleidoscopecookery:shengjian_mantou_plate_display_3
+        h3: 0.375
+        m4: kaleidoscopecookery:shengjian_mantou_plate_display_4
+        h4: 0.375
+        m5: kaleidoscopecookery:shengjian_mantou_plate_display_5
+        h5: 0.125
 
   #黏液饭
   kaleidoscopecookery:slime_ball_meal:
@@ -842,8 +1026,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/slime_ball_meal
       color: "#7CFC00"
       hit_times: 3
-      food: 3
-      saturation: 1.5
+      food: 1
+      saturation: 0.0
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.5
@@ -853,6 +1037,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.slime_ball_meal.maxim>"
+
 
   #毛血旺
   kaleidoscopecookery:spicy_blood_stew:
@@ -872,6 +1061,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.spicy_blood_stew.maxim>"
+
 
   #辣子鸡
   kaleidoscopecookery:spicy_chicken:
@@ -880,8 +1074,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/spicy_chicken
       color: "#FF4500"
       hit_times: 3
-      food: 4
-      saturation: 2.5
+      food: 2
+      saturation: 3.2
       leftover: minecraft:bowl
       width: 1.125
       h0: 0.75
@@ -892,6 +1086,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.spicy_chicken.maxim>"
+
 
   #麻辣兔头
   kaleidoscopecookery:spicy_rabbit_head:
@@ -911,6 +1110,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.spicy_rabbit_head.maxim>"
+
 
   #仰望星空派
   kaleidoscopecookery:stargazy_pie:
@@ -919,8 +1123,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/stargazy_pie
       color: "#4169E1"
       hit_times: 3
-      food: 4
-      saturation: 2.0
+      food: 1
+      saturation: 1.4
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.5625
@@ -931,53 +1135,67 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.stargazy_pie.maxim>"
+
 
   #一盘牛皮糖
   kaleidoscopecookery:sticky_candy_plate:
-    template: kaleidoscopecookery:dish/stages_5
-    arguments:
-      texture: minecraft:item/custom/cook/food/sticky_candy_plate
-      color: "#FFFFFF"
-      hit_times: 4
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 0.4375
-      h1: 0.3125
-      h2: 0.3125
-      h3: 0.3125
-      h4: 0.125
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.sticky_candy_plate>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.sticky_candy_plate>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/sticky_candy_plate
+    behavior:
+      template: kaleidoscopecookery:serving/plate4
+      arguments:
+        dish: kaleidoscopecookery:sticky_candy_plate
+        food: kaleidoscopecookery:sticky_candy
+        width: 0.875
+        hits: 4
+        m0: kaleidoscopecookery:sticky_candy_plate_display_0
+        h0: 0.4375
+        m1: kaleidoscopecookery:sticky_candy_plate_display_1
+        h1: 0.3125
+        m2: kaleidoscopecookery:sticky_candy_plate_display_2
+        h2: 0.3125
+        m3: kaleidoscopecookery:sticky_candy_plate_display_3
+        h3: 0.3125
+        m4: kaleidoscopecookery:sticky_candy_plate_display_4
+        h4: 0.125
 
   #一盘糍粑
   kaleidoscopecookery:sticky_rice_cake_plate:
-    template: kaleidoscopecookery:dish/stages_6
-    arguments:
-      texture: minecraft:item/custom/cook/food/sticky_rice_cake_plate
-      color: "#FFFFFF"
-      hit_times: 5
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 0.5625
-      h1: 0.5625
-      h2: 0.375
-      h3: 0.375
-      h4: 0.375
-      h5: 0.125
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.sticky_rice_cake_plate>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.sticky_rice_cake_plate>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/sticky_rice_cake_plate
+    behavior:
+      template: kaleidoscopecookery:serving/plate5
+      arguments:
+        dish: kaleidoscopecookery:sticky_rice_cake_plate
+        food: kaleidoscopecookery:sticky_rice_cake
+        width: 0.875
+        hits: 5
+        m0: kaleidoscopecookery:sticky_rice_cake_plate_display_0
+        h0: 0.5625
+        m1: kaleidoscopecookery:sticky_rice_cake_plate_display_1
+        h1: 0.5625
+        m2: kaleidoscopecookery:sticky_rice_cake_plate_display_2
+        h2: 0.375
+        m3: kaleidoscopecookery:sticky_rice_cake_plate_display_3
+        h3: 0.375
+        m4: kaleidoscopecookery:sticky_rice_cake_plate_display_4
+        h4: 0.375
+        m5: kaleidoscopecookery:sticky_rice_cake_plate_display_5
+        h5: 0.125
 
   #虎皮青椒酿肉
   kaleidoscopecookery:stuffed_tiger_skin_pepper:
@@ -999,6 +1217,11 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.stuffed_tiger_skin_pepper.maxim>"
+
 
   #谜之炒菜
   kaleidoscopecookery:suspicious_stir_fry:
@@ -1007,8 +1230,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/suspicious_stir_fry
       color: "#556B2F"
       hit_times: 3
-      food: 1
-      saturation: 0.5
+      food: 4
+      saturation: 3.2
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.5625
@@ -1024,6 +1247,11 @@ items:
           amplifier: 0
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.suspicious_stir_fry.maxim>"
+
 
   #珍珠咕噜肉
   kaleidoscopecookery:sweet_and_sour_ender_pearls:
@@ -1032,8 +1260,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/sweet_and_sour_ender_pearls
       color: "#9370DB"
       hit_times: 3
-      food: 3
-      saturation: 2.0
+      food: 1
+      saturation: 1.0
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.5
@@ -1043,30 +1271,40 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.sweet_and_sour_ender_pearls.maxim>"
+
 
   #番茄拼盘
   kaleidoscopecookery:tomato_platter:
-    template: kaleidoscopecookery:dish/stages_6
-    arguments:
-      texture: minecraft:item/custom/cook/food/tomato_platter
-      color: "#FFFFFF"
-      hit_times: 5
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.875
-      h0: 0.875
-      h1: 0.625
-      h2: 0.625
-      h3: 0.625
-      h4: 0.625
-      h5: 0.375
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.tomato_platter>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.tomato_platter>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/tomato_platter
+    behavior:
+      template: kaleidoscopecookery:serving/plate5
+      arguments:
+        dish: kaleidoscopecookery:tomato_platter
+        food: kaleidoscopecookery:tomato
+        width: 0.875
+        hits: 5
+        m0: kaleidoscopecookery:tomato_platter_display_0
+        h0: 0.875
+        m1: kaleidoscopecookery:tomato_platter_display_1
+        h1: 0.625
+        m2: kaleidoscopecookery:tomato_platter_display_2
+        h2: 0.625
+        m3: kaleidoscopecookery:tomato_platter_display_3
+        h3: 0.625
+        m4: kaleidoscopecookery:tomato_platter_display_4
+        h4: 0.625
+        m5: kaleidoscopecookery:tomato_platter_display_5
+        h5: 0.375
 
   #苔原风味刺身
   kaleidoscopecookery:tundra_style_sashimi:
@@ -1079,17 +1317,22 @@ items:
       saturation: 1.5
       leftover: minecraft:bowl
       width: 0.875
-      h0: 0.625
-      h1: 0.625
-      h2: 0.5
-      h3: 0.5
-      h4: 0.125
+      h0: 0.75
+      h1: 0.75
+      h2: 0.75
+      h3: 0.75
+      h4: 0.75
       extra_effects: []
       eaten_pools:
         - template: kaleidoscopecookery:dish/byproduct
           arguments:
             byproduct: minecraft:bowl
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.tundra_style_sashimi.maxim>"
+
 
   #诡异菌瓦罐汤
   kaleidoscopecookery:warped_fungus_pot_soup:
@@ -1108,28 +1351,36 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.warped_fungus_pot_soup.maxim>"
+
 
   #西瓜拼盘
   kaleidoscopecookery:watermelon_platter:
-    template: kaleidoscopecookery:dish/stages_4
-    arguments:
-      texture: minecraft:item/custom/cook/food/watermelon_platter
-      color: "#FFFFFF"
-      hit_times: 3
-      food: 3
-      saturation: 1.5
-      leftover: minecraft:bowl
-      width: 0.9375
-      h0: 0.8125
-      h1: 0.8125
-      h2: 0.8125
-      h3: 0.375
-      extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
-      broken_pools: []
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.watermelon_platter>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.watermelon_platter>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/watermelon_platter
+    behavior:
+      template: kaleidoscopecookery:serving/plate3
+      arguments:
+        dish: kaleidoscopecookery:watermelon_platter
+        food: minecraft:melon_slice
+        width: 0.9375
+        hits: 3
+        m0: kaleidoscopecookery:watermelon_platter_display_0
+        h0: 0.8125
+        m1: kaleidoscopecookery:watermelon_platter_display_1
+        h1: 0.8125
+        m2: kaleidoscopecookery:watermelon_platter_display_2
+        h2: 0.8125
+        m3: kaleidoscopecookery:watermelon_platter_display_3
+        h3: 0.375
 
   #烧鸟串
   kaleidoscopecookery:yakitori:
@@ -1138,8 +1389,8 @@ items:
       texture: minecraft:block/custom/cook/block/food/item/yakitori
       color: "#D2691E"
       hit_times: 3
-      food: 4
-      saturation: 2.5
+      food: 2
+      saturation: 2.4
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.75
@@ -1150,26 +1401,83 @@ items:
       extra_effects: []
       eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.yakitori.maxim>"
+
 
   #一盘粽子
   kaleidoscopecookery:zongzi_plate:
+    material: minecraft:nether_brick
+    data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.zongzi_plate>"
+      item_name: "<!i><white><lang:item.kaleidoscopecookery.zongzi_plate>"
+      components: {minecraft:max_stack_size: 1}
+    texture: minecraft:item/custom/cook/food/zongzi_plate
+    behavior:
+      template: kaleidoscopecookery:serving/plate4
+      arguments:
+        dish: kaleidoscopecookery:zongzi_plate
+        food: kaleidoscopecookery:zongzi
+        width: 0.875
+        hits: 4
+        m0: kaleidoscopecookery:zongzi_plate_display_0
+        h0: 0.6875
+        m1: kaleidoscopecookery:zongzi_plate_display_1
+        h1: 0.5
+        m2: kaleidoscopecookery:zongzi_plate_display_2
+        h2: 0.5
+        m3: kaleidoscopecookery:zongzi_plate_display_3
+        h3: 0.5
+        m4: kaleidoscopecookery:zongzi_plate_display_4
+        h4: 0.125
+
+
+  kaleidoscopecookery:fruit_platter:
     template: kaleidoscopecookery:dish/stages_5
     arguments:
-      texture: minecraft:item/custom/cook/food/zongzi_plate
+      texture: kaleidoscopecookery:item/fruit_platter
       color: "#FFFFFF"
-      hit_times: 4
+      hit_times: 2
       food: 3
-      saturation: 1.5
+      saturation: 4.002
       leftover: minecraft:bowl
       width: 0.875
       h0: 0.6875
-      h1: 0.5
-      h2: 0.5
-      h3: 0.5
+      h1: 0.6875
+      h2: 0.3125
+      h3: 0.3125
       h4: 0.125
       extra_effects: []
-      eaten_pools:
-        - template: kaleidoscopecookery:dish/byproduct
-          arguments:
-            byproduct: minecraft:bowl
+      eaten_pools: []
       broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.fruit_platter.serving>"
+
+
+  kaleidoscopecookery:shelf_mushroom_pot_soup:
+    template: kaleidoscopecookery:dish/stages_3
+    arguments:
+      texture: kaleidoscopecookery:item/shelf_mushroom_pot_soup
+      color: "#FFFFFF"
+      hit_times: 2
+      food: 4
+      saturation: 5.336
+      leftover: minecraft:flower_pot
+      width: 0.875
+      h0: 0.5
+      h1: 0.4375
+      h2: 0.4375
+      extra_effects: []
+      eaten_pools: []
+      broken_pools: []
+    merges:
+      data:
+        lore:
+          - "<!i><gray><lang:tooltip.kaleidoscopecookery.shelf_mushroom_pot_soup.serving>"
+
+

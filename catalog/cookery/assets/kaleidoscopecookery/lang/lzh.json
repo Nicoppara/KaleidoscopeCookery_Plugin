@@ -72,5 +72,6 @@
   "advancements.kaleidoscope_cookery.scarecrow.title": "麥田守望者",
   "advancements.kaleidoscope_cookery.scarecrow.description": "護疇以稻艸人。",
   "advancements.kaleidoscope_cookery.scarecrow_head.title": "移首接驅",
-  "advancements.kaleidoscope_cookery.scarecrow_head.description": "以首替稻艸人之首。"
+  "advancements.kaleidoscope_cookery.scarecrow_head.description": "以首替稻艸人之首。",
+  "effect.kaleidoscopecookery.end_soul": "End Soul"
 }

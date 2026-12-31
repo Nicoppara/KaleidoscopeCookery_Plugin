@@ -94,7 +94,17 @@ class DeviceRenderingTest(unittest.TestCase):
         for name in ('barrel','barrel_part','pressing_tub'):
             block=data['blocks']['kaleidoscope_tavern:'+name]
             self.assertFalse(block['settings']['can_occlude']);self.assertEqual(0,block['settings']['light_block'])
-            for appearance in block['states']['appearances'].values():
-                self.assertIn(appearance['state'],('minecraft:barrier','minecraft:light[level=0,waterlogged=true]'))
+            for variant, appearance in block['states']['appearances'].items():
+                state = appearance['state']
+                if name != 'pressing_tub':
+                    self.assertIn(state, ('minecraft:barrier', 'minecraft:light[level=0,waterlogged=true]'))
+                    continue
+                self.assertTrue(appearance['transparent'])
+                props = dict(pair.split('=') for pair in variant.split(','))
+                self.assertIn('waterlogged=' + props['waterlogged'], state)
+                if props['tilt'] == 'true':
+                    self.assertIn('_stairs[facing=' + props['facing'] + ',half=bottom,shape=straight', state)
+                else:
+                    self.assertIn('_slab[type=bottom', state)
 
 if __name__=='__main__':unittest.main()

@@ -3,7 +3,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/custom_record
     data:
-      item_name: <!i><white>酒吧唱片
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.custom_record>
       jukebox_playable: kaleidoscope_world_liquor:random_disc
       components:
         minecraft:max_stack_size: 1

@@ -45,7 +45,7 @@ public final class IncenseController extends BlockEntityController {
     private World world(){return (World)blockEntity.world.world().platformWorld();}
     private boolean owned(){return loaded&&particles.active()&&blockEntity.world!=null&&blockEntity.isValid()&&!CraftEngine.instance().isReloading()&&Bukkit.isOwnedByCurrentRegion(world(),blockEntity.pos.x()>>4,blockEntity.pos.z()>>4)&&blockEntity.world.getBlockEntityAtIfLoaded(blockEntity.pos,false)==blockEntity;}
     private boolean live(long version,long generation,long activation){return loaded&&open&&revision==version&&particles.active()&&plugin.contentGeneration()==generation&&plugin.activation()==activation&&!CraftEngine.instance().isReloading();}
-    private void publish(ImmutableBlockState state){open=state.get(state.<Boolean>getProperty("open"));revision++;if(loaded&&blockEntity.world!=null){render(state);particles.update(blockEntity.world.world().uuid(),blockEntity.pos,this,open,large,offset,range);}}
+    private void publish(ImmutableBlockState state){open=state.get(state.<Boolean>getProperty("open"));revision++;if(loaded&&blockEntity.world!=null){render(state);particles.update(blockEntity.world.world().uuid(),blockEntity.pos,this,open,state.owner().value().id().value(),large,offset,range);}}
     @Override public void onLoad(){loaded=true;if(hasElement())model.display.activate();else model.display.deactivate();publish(blockEntity.blockState);}
     @Override public void preBlockStateChange(ImmutableBlockState state){publish(state);}
     @Override public void onUnload(){loaded=false;revision++;model.display.deactivate();if(blockEntity.world!=null)particles.remove(blockEntity.world.world().uuid(),blockEntity.pos,this);}

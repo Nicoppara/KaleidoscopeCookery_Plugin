@@ -117,6 +117,8 @@ items:
   kaleidoscope_end:chorus_petal:
     material: minecraft:paper
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.chorus_petal.description>"
       item_name: <!i><lang:item.kaleidoscope_end.chorus_petal>
     model: kaleidoscope_end:item/chorus_petal
     settings:
@@ -124,6 +126,8 @@ items:
   kaleidoscope_end:chorus_seed:
     material: minecraft:paper
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.chorus_seed.description>"
       item_name: <!i><lang:item.kaleidoscope_end.chorus_seed>
     model: kaleidoscope_end:item/chorus_seed
     settings:
@@ -476,6 +480,8 @@ items:
   kaleidoscope_end:dragon_breath_bucket:
     material: minecraft:paper
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.dragon_breath_bucket.description>"
       item_name: <!i><lang:item.kaleidoscope_end.dragon_breath_bucket>
       components:
         minecraft:max_stack_size: 1
@@ -597,7 +603,7 @@ items:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
                 width: 0.875
-                height: 0.6875
+                height: 1.0625
                 interactive: true
           stage_1:
             elements:
@@ -608,7 +614,7 @@ items:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
                 width: 0.875
-                height: 0.6875
+                height: 1.0625
                 interactive: true
           stage_2:
             elements:
@@ -619,9 +625,9 @@ items:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
                 width: 0.875
-                height: 0.6875
+                height: 1.0625
                 interactive: true
-          stage_3:
+          stage_last_bite:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_egg_custard/3
               scale: 1
@@ -630,7 +636,18 @@ items:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
                 width: 0.875
-                height: 0.6875
+                height: 0.9375
+                interactive: true
+          stage_3:
+            elements:
+            - item: show:kaleidoscope_end/dish/dragon_egg_custard/4
+              scale: 1
+              position: 0,0.5,0
+            hitboxes:
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                width: 0.875
+                height: 0.8125
                 interactive: true
         loot:
           pools:
@@ -678,6 +695,10 @@ items:
               - type: set_furniture_variant
                 variant: stage_2
             - when: stage_2
+              functions:
+              - type: set_furniture_variant
+                variant: stage_last_bite
+            - when: stage_last_bite
               functions:
               - type: set_furniture_variant
                 variant: stage_3
@@ -791,10 +812,10 @@ items:
             functions:
             - type: set_food
               add: true
-              food: 5
+              food: 16
             - type: set_saturation
               add: true
-              saturation: 18.0
+              saturation: 57.6
             - type: play_sound
               sound: minecraft:entity.generic.eat
             - type: swing_hand
@@ -829,6 +850,8 @@ items:
   kaleidoscope_end:dragon_egg_liquid:
     material: minecraft:apple
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.dragon_egg_liquid.description>"
       item_name: <!i><lang:item.kaleidoscope_end.dragon_egg_liquid>
       components:
         minecraft:food:
@@ -901,128 +924,168 @@ items:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/0_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/0_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
-                height: 0.125
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 1.0
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
+                height: 0.671875
                 interactive: true
           stage_1:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/1_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/1_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
-                height: 0.125
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 1.0
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
+                height: 0.3125
                 interactive: true
           stage_2:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/2_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/2_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
-                height: 0.125
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 0.828125
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
+                height: 0.3125
                 interactive: true
           stage_3:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/3_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/3_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
-                height: 0.125
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 0.484375
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
+                height: 0.3125
                 interactive: true
           stage_4:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/4_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/4_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 0.484375
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
                 height: 0.125
                 interactive: true
           stage_5:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/5_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/5_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 0.484375
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
                 height: 0.125
                 interactive: true
           stage_6:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/6_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/6_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 0.125
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
                 height: 0.125
                 interactive: true
           stage_7:
             elements:
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/7_0
               scale: 1
-              position: 0,0.5,0
-              translation: -0.5,0,0
+              position: -0.5,0.5,0
             - item: show:kaleidoscope_end/dish/dragon_head_with_sauce/7_1
               scale: 1
-              position: 0,0.5,0
-              translation: 0.5,0,0
+              position: 0.5,0.5,0
             hitboxes:
             - template: kaleidoscopecookery:hitbox/interaction
               arguments:
-                width: 1.8
+                position: "-0.5,0,0"
+                width: 1.0
+                height: 0.125
+                interactive: true
+            - template: kaleidoscopecookery:hitbox/interaction
+              arguments:
+                position: "0.5,0,0"
+                width: 1.0
                 height: 0.125
                 interactive: true
         loot:
@@ -1124,6 +1187,8 @@ items:
   kaleidoscope_end:dragon_tooth:
     material: minecraft:paper
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.dragon_tooth.description>"
       item_name: <!i><lang:item.kaleidoscope_end.dragon_tooth>
       components:
         minecraft:rarity: epic
@@ -1785,6 +1850,8 @@ items:
   kaleidoscope_end:optic_nerve:
     material: minecraft:apple
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.optic_nerve.description>"
       item_name: <!i><lang:item.kaleidoscope_end.optic_nerve>
       components:
         minecraft:food:
@@ -1937,6 +2004,8 @@ items:
   kaleidoscope_end:raw_ender_dragon_meat:
     material: minecraft:apple
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.raw_ender_dragon_meat.description>"
       item_name: <!i><lang:item.kaleidoscope_end.raw_ender_dragon_meat>
       components:
         minecraft:food:
@@ -1955,6 +2024,8 @@ items:
   kaleidoscope_end:raw_endermite_meat:
     material: minecraft:apple
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.raw_endermite_meat.description>"
       item_name: <!i><lang:item.kaleidoscope_end.raw_endermite_meat>
       components:
         minecraft:food:
@@ -2021,6 +2092,8 @@ items:
   kaleidoscope_end:shulker_shell_meat:
     material: minecraft:apple
     data:
+      lore:
+        - "<!i><gray><lang:item.kaleidoscope_end.shulker_shell_meat.description>"
       item_name: <!i><lang:item.kaleidoscope_end.shulker_shell_meat>
       components:
         minecraft:food:

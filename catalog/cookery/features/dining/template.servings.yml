@@ -1,0 +1,392 @@
+templates:
+  kaleidoscopecookery:serving/plate4:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "${dish}"
+        hit_times: ${hits:-1}
+      behaviors:
+      - type: kaleidoscopecookery:serving
+        food: "${food}"
+        capacity: 4
+      variants:
+        ground:
+          elements:
+          - item: "${m0}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h0}", interactive: true}
+        stage_1:
+          elements:
+          - item: "${m1}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h1}", interactive: true}
+        stage_2:
+          elements:
+          - item: "${m2}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h2}", interactive: true}
+        stage_3:
+          elements:
+          - item: "${m3}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h3}", interactive: true}
+        stage_4:
+          elements:
+          - item: "${m4}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h4}", interactive: true}
+      loot:
+        pools:
+        - rolls: 1
+          entries: [{type: item, item: minecraft:bowl}]
+        - rolls: 4
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: stage_3}]
+          entries: [{type: item, item: "${food}"}]
+  kaleidoscopecookery:serving/plate5:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "${dish}"
+        hit_times: ${hits:-1}
+      behaviors:
+      - type: kaleidoscopecookery:serving
+        food: "${food}"
+        capacity: 5
+      variants:
+        ground:
+          elements:
+          - item: "${m0}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h0}", interactive: true}
+        stage_1:
+          elements:
+          - item: "${m1}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h1}", interactive: true}
+        stage_2:
+          elements:
+          - item: "${m2}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h2}", interactive: true}
+        stage_3:
+          elements:
+          - item: "${m3}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h3}", interactive: true}
+        stage_4:
+          elements:
+          - item: "${m4}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h4}", interactive: true}
+        stage_5:
+          elements:
+          - item: "${m5}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h5}", interactive: true}
+      loot:
+        pools:
+        - rolls: 1
+          entries: [{type: item, item: minecraft:bowl}]
+        - rolls: 5
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 4
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_3}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: stage_4}]
+          entries: [{type: item, item: "${food}"}]
+  kaleidoscopecookery:serving/mixed4:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "${dish}"
+        hit_times: ${hits:-1}
+      behaviors:
+      - type: kaleidoscopecookery:serving
+        food: "${food}"
+        capacity: 4
+        second: minecraft:glow_berries
+      variants:
+        ground:
+          elements:
+          - item: "${m0}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h0}", interactive: true}
+        stage_1:
+          elements:
+          - item: "${m1}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h1}", interactive: true}
+        stage_2:
+          elements:
+          - item: "${m2}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h2}", interactive: true}
+        stage_3:
+          elements:
+          - item: "${m3}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h3}", interactive: true}
+        stage_4:
+          elements:
+          - item: "${m4}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h4}", interactive: true}
+      loot:
+        pools:
+        - rolls: 1
+          entries: [{type: item, item: minecraft:bowl}]
+        - rolls: 4
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 4
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "minecraft:glow_berries"}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "minecraft:glow_berries"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "minecraft:glow_berries"}]
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: stage_3}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: stage_3}]
+          entries: [{type: item, item: "minecraft:glow_berries"}]
+  kaleidoscopecookery:serving/plate3:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "${dish}"
+        hit_times: ${hits:-1}
+      behaviors:
+      - type: kaleidoscopecookery:serving
+        food: "${food}"
+        capacity: 3
+      variants:
+        ground:
+          elements:
+          - item: "${m0}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h0}", interactive: true}
+        stage_1:
+          elements:
+          - item: "${m1}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h1}", interactive: true}
+        stage_2:
+          elements:
+          - item: "${m2}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h2}", interactive: true}
+        stage_3:
+          elements:
+          - item: "${m3}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h3}", interactive: true}
+      loot:
+        pools:
+        - rolls: 1
+          entries: [{type: item, item: minecraft:bowl}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "${food}"}]
+  kaleidoscopecookery:serving/stack4:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "${dish}"
+        hit_times: ${hits:-1}
+      behaviors:
+      - type: kaleidoscopecookery:serving
+        food: "${food}"
+        capacity: 4
+        stack: true
+      variants:
+        ground:
+          elements:
+          - item: "${m0}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h0}", interactive: true}
+        stage_1:
+          elements:
+          - item: "${m1}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h1}", interactive: true}
+        stage_2:
+          elements:
+          - item: "${m2}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h2}", interactive: true}
+        stage_3:
+          elements:
+          - item: "${m3}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h3}", interactive: true}
+      loot:
+        pools:
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 4
+          conditions: [{type: match_furniture_variant, variants: stage_3}]
+          entries: [{type: item, item: "${food}"}]
+  kaleidoscopecookery:serving/stack5:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "${dish}"
+        hit_times: ${hits:-1}
+      behaviors:
+      - type: kaleidoscopecookery:serving
+        food: "${food}"
+        capacity: 5
+        stack: true
+      variants:
+        ground:
+          elements:
+          - item: "${m0}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h0}", interactive: true}
+        stage_1:
+          elements:
+          - item: "${m1}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h1}", interactive: true}
+        stage_2:
+          elements:
+          - item: "${m2}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h2}", interactive: true}
+        stage_3:
+          elements:
+          - item: "${m3}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h3}", interactive: true}
+        stage_4:
+          elements:
+          - item: "${m4}"
+            position: 0,0.5,0
+          hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: "${width}", height: "${h4}", interactive: true}
+      loot:
+        pools:
+        - rolls: 1
+          conditions: [{type: match_furniture_variant, variants: ground}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 2
+          conditions: [{type: match_furniture_variant, variants: stage_1}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 3
+          conditions: [{type: match_furniture_variant, variants: stage_2}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 4
+          conditions: [{type: match_furniture_variant, variants: stage_3}]
+          entries: [{type: item, item: "${food}"}]
+        - rolls: 5
+          conditions: [{type: match_furniture_variant, variants: stage_4}]
+          entries: [{type: item, item: "${food}"}]

@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations.display;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import net.kaleidoscope.lib.api.client.ClientProtocol;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
@@ -119,12 +120,12 @@ public final class ItemDisplaySet {
     public void showSlot(Player player, int index) {
         Slot slot = this.frame[index];
         if (slot.spawn() != null) {
-            player.sendPackets(List.of(slot.spawn(), slot.meta()), false);
+            CraftEnginePackets.sendAll(player, List.of(slot.spawn(), slot.meta()));
         }
     }
 
     public void removeSlot(Player player, int index) {
-        player.sendPacket(removePackets[index], false);
+        CraftEnginePackets.send(player, removePackets[index]);
     }
 
     public void removeAll(Player player) {
@@ -133,7 +134,7 @@ public final class ItemDisplaySet {
             sets.remove(this);
             return sets.isEmpty() ? null : sets;
         });
-        player.sendPacket(removeAllPacket, false);
+        CraftEnginePackets.send(player, removeAllPacket);
     }
 
 

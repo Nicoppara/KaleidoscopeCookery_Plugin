@@ -1,6 +1,7 @@
 package com.dirges.kaleidoscope.cookery.dining;
 
 import com.dirges.kaleidoscope.cookery.cooking.DishCarriers;
+import com.dirges.kaleidoscope.runtime.compat.ItemComponentAccess;
 import com.dirges.kaleidoscope.cookery.bootstrap.KaleidoscopeCookeryPlugin;
 import com.dirges.kaleidoscope.cookery.interaction.InventoryUtils;
 import net.momirealms.craftengine.bukkit.item.BukkitItemManager;
@@ -30,7 +31,8 @@ public final class DishCarrierListener implements Listener {
             return;
         }
         Key carrier = DishCarriers.of(consumed.id());
-        if (carrier == null) {
+        // Some add-on foods already return their container through vanilla.
+        if (carrier == null || ItemComponentAccess.hasUseRemainder(event.getItem())) {
             return;
         }
         Item container = InventoryUtils.createOrEmpty(carrier);

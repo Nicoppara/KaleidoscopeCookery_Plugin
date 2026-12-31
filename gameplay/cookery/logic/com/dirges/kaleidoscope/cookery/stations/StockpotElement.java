@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.momirealms.craftengine.bukkit.entity.data.BaseEntityData;
@@ -262,21 +263,21 @@ public final class StockpotElement implements BlockEntityElement {
             if (display.spawn(i) != null && i < ingredients.size()) {
                 int itemHash = ingredients.get(i).minecraftItem().hashCode();
                 Object metaPacket = ingredientPackets(ingredients.get(i), false, ingredientAnimY(itemHash, time)).meta(display.id(i));
-                player.sendPackets(List.of(display.spawn(i), metaPacket), false);
+                CraftEnginePackets.sendAll(player, List.of(display.spawn(i), metaPacket));
             }
         }
 
         if (liquidSpawnPacket != null) {
             Object liquidMeta = createLiquidMetaPacket(player);
             if (liquidMeta != null) {
-                player.sendPackets(List.of(liquidSpawnPacket, liquidMeta), false);
+                CraftEnginePackets.sendAll(player, List.of(liquidSpawnPacket, liquidMeta));
             }
         }
 
         if (fishSpawnPacket != null) {
             List<Object> packets = new ArrayList<>();
             sendFishPackets(player, packets);
-            if (!packets.isEmpty()) player.sendPackets(packets, false);
+            if (!packets.isEmpty()) CraftEnginePackets.sendAll(player, packets);
         }
     }
 
@@ -287,7 +288,7 @@ public final class StockpotElement implements BlockEntityElement {
             a.add(liquidEntityId);
             a.add(fishEntityId);
         });
-        player.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids), false);
+        CraftEnginePackets.send(player, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids));
     }
 
     @Override
@@ -360,14 +361,14 @@ public final class StockpotElement implements BlockEntityElement {
         int itemHash = ingredients.get(index).minecraftItem().hashCode();
         long time = System.currentTimeMillis();
         Object metaPacket = ingredientPackets(ingredients.get(index), false, ingredientAnimY(itemHash, time)).meta(display.id(index));
-        player.sendPackets(List.of(display.spawn(index), metaPacket), false);
+        CraftEnginePackets.sendAll(player, List.of(display.spawn(index), metaPacket));
     }
 
     public void hideIndex(Player player, int index) {
         if (index >= 0 && index < StockpotController.MAX_INGREDIENTS) {
             IntList ids = MiscUtils.init(new IntArrayList(),
                     a -> a.add(display.id(index)));
-            player.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids), false);
+            CraftEnginePackets.send(player, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids));
         }
     }
 
@@ -380,13 +381,13 @@ public final class StockpotElement implements BlockEntityElement {
             for (int i = 0; i < display.size(); i++) a.add(display.id(i));
             a.add(fishEntityId);
         });
-        player.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids), false);
+        CraftEnginePackets.send(player, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids));
         Object meta = createLiquidMetaPacket(player);
-        if (meta != null) player.sendPacket(meta, false);
+        if (meta != null) CraftEnginePackets.send(player, meta);
     }
 
     public void refreshLiquidLevel(Player player) {
         Object meta = createLiquidMetaPacket(player);
-        if (meta != null) player.sendPacket(meta, false);
+        if (meta != null) CraftEnginePackets.send(player, meta);
     }
 }

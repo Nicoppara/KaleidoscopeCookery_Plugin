@@ -2,7 +2,7 @@ items:
   kaleidoscope_grilling:advanced_rack:
     material: minecraft:paper
     data:
-      item_name: <!i><white>高级厨具架
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.advanced_rack>
     model: kaleidoscope_grilling:item/advanced_rack
     behavior:
       type: kaleidoscope_grilling:advanced_rack
@@ -102,4 +102,4 @@ furniture:
     behavior:
       type: simple_storage_furniture
       rows: 2
-      title: 高级厨具架
+      title: <lang:block.kaleidoscope_grilling.advanced_rack>

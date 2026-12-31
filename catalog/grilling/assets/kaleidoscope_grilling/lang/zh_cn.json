@@ -518,5 +518,6 @@
   "message.kaleidoscope_grilling.wedding_candy.received": "今日的喜糖已送达：共 %s 颗，愿你也沾沾喜气！",
   "advancement.kaleidoscope_grilling.wedding_candy.title": "请你吃喜糖！",
   "advancement.kaleidoscope_grilling.wedding_candy.description": "2026年9月12日，森罗物语：烟火的作者微风 Breezeth 将与此生挚爱步入婚姻。收下这颗喜糖，一同分享他们的幸福吧！",
-  "tooltip.kaleidoscope_grilling.refrigerator.shift_sort": "按住 Shift：整理全部同类烤串"
+  "tooltip.kaleidoscope_grilling.refrigerator.shift_sort": "按住 Shift：整理全部同类烤串",
+  "item.kaleidoscope_grilling.catalog.vinegar_ingredient": "醋（未装瓶）"
 }

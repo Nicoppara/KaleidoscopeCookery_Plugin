@@ -1,0 +1,175 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/sakura.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/pine.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/ginkgo.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/spore.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/catnip.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/snow_incense.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/butterfly.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/firefly.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/pine_large/1.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/pine_large/2.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/pine_large/3.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/ginkgo_large.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/catnip_large.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/snow_incense_large/1.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/snow_incense_large/2.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/butterfly_large/1.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/butterfly_large/2.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/butterfly_large/3.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_tavern:incense/firefly_large.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue112"
+      ]
+    }
+  ]
+}

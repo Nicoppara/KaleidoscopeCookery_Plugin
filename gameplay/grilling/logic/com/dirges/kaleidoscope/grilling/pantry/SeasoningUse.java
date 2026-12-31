@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.grilling.pantry;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.grilling.grill.GrillAudio;
 import com.dirges.kaleidoscope.grilling.bootstrap.KaleidoscopeGrillingPlugin;
 import com.dirges.kaleidoscope.grilling.grill.SeasoningAnimation;
@@ -36,15 +37,15 @@ public final class SeasoningUse implements AutoCloseable {
         synchronized void start(){
             if(ended)return;var point=actor.getLocation();x=point.getX();y=point.getY()+1;z=point.getZ();var targets=new HashSet<Player>(actor.getTrackedBy());targets.add(actor);Object nativeActor=BukkitAdaptor.adapt(actor).minecraftPlayer();
             try{for(var target:targets){if(ended)break;var client=BukkitAdaptor.adapt(target);if(client==null)continue;viewers.put(target.getUniqueId(),client);Object spawn=ClientboundAddEntityPacketProxy.INSTANCE.newInstance(entity,UUID.randomUUID(),x,y,z,0,0,EntityTypesProxy.ITEM_DISPLAY,0,Vec3Proxy.ZERO,0);
-                client.sendPackets(List.of(spawn,packets.create(sound,SoundSourceProxy.PLAYERS,nativeActor,entity,ThreadLocalRandom.current().nextLong(),.8f,1)),false);}}
+                CraftEnginePackets.sendAll(client, List.of(spawn,packets.create(sound,SoundSourceProxy.PLAYERS,nativeActor,entity,ThreadLocalRandom.current().nextLong(),.8f,1)));}}
             catch(RuntimeException failure){end();throw failure;}
         }
         synchronized void tick(){
-            if(ended)return;var tracked=new HashSet<UUID>();for(var player:actor.getTrackedBy())tracked.add(player.getUniqueId());for(var entry:List.copyOf(viewers.entrySet()))if(!entry.getKey().equals(actor.getUniqueId())&&!tracked.contains(entry.getKey())){entry.getValue().sendPacket(remove,false);viewers.remove(entry.getKey());}
+            if(ended)return;var tracked=new HashSet<UUID>();for(var player:actor.getTrackedBy())tracked.add(player.getUniqueId());for(var entry:List.copyOf(viewers.entrySet()))if(!entry.getKey().equals(actor.getUniqueId())&&!tracked.contains(entry.getKey())){CraftEnginePackets.send(entry.getValue(), remove);viewers.remove(entry.getKey());}
             var point=actor.getLocation();double nx=point.getX(),ny=point.getY()+1,nz=point.getZ();if(x==nx&&y==ny&&z==nz)return;x=nx;y=ny;z=nz;
-            Object move=com.dirges.kaleidoscope.runtime.util.NativeGameplay.bridge().packetOperation("entity_position",entity,x,y,z);for(var client:viewers.values())client.sendPacket(move,false);
+            Object move=com.dirges.kaleidoscope.runtime.util.NativeGameplay.bridge().packetOperation("entity_position",entity,x,y,z);for(var client:viewers.values())CraftEnginePackets.send(client, move);
         }
-        synchronized void end(){if(ended)return;ended=true;for(var client:viewers.values())try{client.sendPacket(remove,false);}catch(RuntimeException failure){report(failure);}viewers.clear();}
+        synchronized void end(){if(ended)return;ended=true;for(var client:viewers.values())try{CraftEnginePackets.send(client, remove);}catch(RuntimeException failure){report(failure);}viewers.clear();}
     }
     public SeasoningUse(KaleidoscopeGrillingPlugin plugin){this.plugin=plugin;}
     public void started(LivingEntity actor){

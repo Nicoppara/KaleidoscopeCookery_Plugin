@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.runtime.effect;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
@@ -148,7 +149,7 @@ public final class TrackedLivingEffect implements Listener, AutoCloseable {
         net.momirealms.craftengine.bukkit.entity.data.BaseEntityData.SharedFlags.addEntityData(
                 projectedFlags(current, active),values);
         var packet=net.momirealms.craftengine.proxy.minecraft.network.protocol.game.ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(actor.getEntityId(),values);
-        net.momirealms.craftengine.bukkit.api.BukkitAdaptor.adapt(viewer).sendPacket(packet,false);
+        CraftEnginePackets.send(net.momirealms.craftengine.bukkit.api.BukkitAdaptor.adapt(viewer), packet);
     }
 
 

@@ -1,14 +1,14 @@
 items:
   show:chinese_jar_open:
     data:
-      item_name: "<!i><white>罐子"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.pickle_jar>"
     material: minecraft:nether_brick
     model:
       type: minecraft:model
       path: kaleidoscope_chinesefood:block/jar_open
   show:chinese_jar_close:
     data:
-      item_name: "<!i><white>罐子"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.pickle_jar>"
     material: minecraft:nether_brick
     model:
       type: minecraft:model

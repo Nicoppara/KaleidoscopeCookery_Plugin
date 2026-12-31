@@ -13,6 +13,8 @@ items:
   kaleidoscopecookery:enamel_basin:
     material: nether_brick
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.enamel_basin>"
       item_name: <!i><lang:item.kaleidoscopecookery.enamel_basin>
     texture: minecraft:item/custom/cook/enamel_basin
     behavior:

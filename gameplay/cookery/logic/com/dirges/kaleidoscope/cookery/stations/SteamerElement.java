@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
@@ -70,12 +71,12 @@ public final class SteamerElement implements BlockEntityElement {
                     a.add(display.id(i));
                 }
             });
-            player.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(idsToRemove), false);
+            CraftEnginePackets.send(player, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(idsToRemove));
         }
 
         for (int i = 0; i < currentVisibleCount; i++) {
             if (display.meta(i) != null) {
-                player.sendPacket(display.meta(i), false);
+                CraftEnginePackets.send(player, display.meta(i));
             }
         }
     }

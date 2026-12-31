@@ -2,18 +2,20 @@ items:
   kaleidoscopecookery:stripped_bamboo_bench:
     material: minecraft:paper
     data:
-      item_name: <!i><white>竹躺椅
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.stripped_bamboo_bench>
     model: kaleidoscopecookery:item/stripped_bamboo_bench
     behavior:
-      type: block_item
-      block: kaleidoscopecookery:stripped_bamboo_bench
+      type: furniture_item
+      rules:
+        ground: {rotation: four, alignment: center}
+      furniture: kaleidoscopecookery:stripped_bamboo_bench
     settings:
       $$<26.3:
         fuel_time: 300
   kaleidoscopecookery:stripped_bamboo_eight_immortals_table:
     material: minecraft:paper
     data:
-      item_name: <!i><white>竹八仙桌
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.stripped_bamboo_eight_immortals_table>
     model: kaleidoscopecookery:item/stripped_bamboo_eight_immortals_table
     behavior:
       type: block_item
@@ -24,6 +26,12 @@ items:
 blocks:
   kaleidoscopecookery:stripped_bamboo_bench:
     settings:
+      sounds:
+        place: minecraft:block.bamboo_wood.place
+        break: minecraft:block.bamboo_wood.break
+        hit: minecraft:block.bamboo_wood.hit
+        step: minecraft:block.bamboo_wood.step
+        fall: minecraft:block.bamboo_wood.fall
       item: kaleidoscopecookery:stripped_bamboo_bench
       hardness: 2
       resistance: 3
@@ -51,224 +59,224 @@ blocks:
           default: false
       appearances:
         facing=north,position=0,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 180
             display_context: none
         facing=north,position=0,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 180
             display_context: none
         facing=north,position=1,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 180
             display_context: none
         facing=north,position=1,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 180
             display_context: none
         facing=north,position=2,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 180
             display_context: none
         facing=north,position=2,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 180
             display_context: none
         facing=north,position=3,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 180
             display_context: none
         facing=north,position=3,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 180
             display_context: none
         facing=east,position=0,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 270
             display_context: none
         facing=east,position=0,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 270
             display_context: none
         facing=east,position=1,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 270
             display_context: none
         facing=east,position=1,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 270
             display_context: none
         facing=east,position=2,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 270
             display_context: none
         facing=east,position=2,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 270
             display_context: none
         facing=east,position=3,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 270
             display_context: none
         facing=east,position=3,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 270
             display_context: none
         facing=south,position=0,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 0
             display_context: none
         facing=south,position=0,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 0
             display_context: none
         facing=south,position=1,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 0
             display_context: none
         facing=south,position=1,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 0
             display_context: none
         facing=south,position=2,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 0
             display_context: none
         facing=south,position=2,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 0
             display_context: none
         facing=south,position=3,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 0
             display_context: none
         facing=south,position=3,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 0
             display_context: none
         facing=west,position=0,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 90
             display_context: none
         facing=west,position=0,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
             yaw: 90
             display_context: none
         facing=west,position=1,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 90
             display_context: none
         facing=west,position=1,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
             yaw: 90
             display_context: none
         facing=west,position=2,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 90
             display_context: none
         facing=west,position=2,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
             yaw: 90
             display_context: none
         facing=west,position=3,locked=false:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
             yaw: 90
             display_context: none
         facing=west,position=3,locked=true:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
@@ -349,6 +357,12 @@ blocks:
           item: kaleidoscopecookery:stripped_bamboo_bench
   kaleidoscopecookery:stripped_bamboo_eight_immortals_table:
     settings:
+      sounds:
+        place: minecraft:block.bamboo_wood.place
+        break: minecraft:block.bamboo_wood.break
+        hit: minecraft:block.bamboo_wood.hit
+        step: minecraft:block.bamboo_wood.step
+        fall: minecraft:block.bamboo_wood.fall
       item: kaleidoscopecookery:stripped_bamboo_eight_immortals_table
       hardness: 2
       resistance: 3
@@ -525,3 +539,84 @@ blocks:
         entries:
         - type: item
           item: kaleidoscopecookery:stripped_bamboo_eight_immortals_table
+
+furniture:
+  kaleidoscopecookery:stripped_bamboo_bench:
+    settings:
+      item: kaleidoscopecookery:stripped_bamboo_bench
+      hit_times: 2
+      sounds:
+        place: minecraft:block.bamboo_wood.place
+        break: minecraft:block.bamboo_wood.break
+        hit: minecraft:block.bamboo_wood.hit
+    behaviors:
+      - type: kaleidoscopecookery:bamboo_bench
+    loot:
+      pools:
+        - rolls: 1
+          entries: [{type: item, item: kaleidoscopecookery:stripped_bamboo_bench}]
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_0
+            position: 0,0.5,0
+            display_transform: NONE
+        hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: 0.94, height: 1.125, interactive: true, can_use_item_on: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+      left:
+        elements:
+          - item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_1
+            position: 0,0.5,0
+            display_transform: NONE
+        hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: 0.94, height: 1.125, interactive: true, can_use_item_on: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+      middle:
+        elements:
+          - item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_2
+            position: 0,0.5,0
+            display_transform: NONE
+        hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: 0.94, height: 1.125, interactive: true, can_use_item_on: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+      right:
+        elements:
+          - item: show:kaleidoscopecookery/placed/stripped_bamboo_bench_3
+            position: 0,0.5,0
+            display_transform: NONE
+        hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: 0.94, height: 1.125, interactive: true, can_use_item_on: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,-0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.2,0.1,0.17", scale: 0.4, blocks_building: true, can_use_item_on: false, interaction_entity: false}

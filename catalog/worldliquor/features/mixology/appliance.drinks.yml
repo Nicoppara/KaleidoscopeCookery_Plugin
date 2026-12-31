@@ -30,7 +30,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/absolut_vodka
     data:
-      item_name: <!i><white>绝对伏特加
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.absolut_vodka>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -94,7 +94,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bacardi_carta_blanca
     data:
-      item_name: <!i><white>百加得白朗姆
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bacardi_carta_blanca>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -158,7 +158,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bamboo_leaf_green_liquor
     data:
-      item_name: <!i><white>竹叶青
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bamboo_leaf_green_liquor>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -222,7 +222,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bombay_sapphire_gin
     data:
-      item_name: <!i><white>孟买蓝宝石金酒
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bombay_sapphire_gin>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -286,7 +286,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cool_tea
     data:
-      item_name: <!i><white>劲凉冰红茶
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.cool_tea>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -350,7 +350,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/dassai
     data:
-      item_name: <!i><white>獺祭
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.dassai>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -414,7 +414,7 @@ items:
     material: minecraft:paper
     model: smc:item/ice_tea
     data:
-      item_name: <!i><white>冰红茶
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.ice_tea>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -478,7 +478,7 @@ items:
     material: minecraft:paper
     model: smc:item/friends_drink
     data:
-      item_name: <!i><white>朋友的酒
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.catalog.friends_drink>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -542,7 +542,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/jack_daniel
     data:
-      item_name: <!i><white>杰克丹尼
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.jack_daniel>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -606,7 +606,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/johnnie_walker
     data:
-      item_name: <!i><white>尊尼获加
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.johnnie_walker>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -670,7 +670,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/kwas_chlebowy
     data:
-      item_name: <!i><white>格瓦斯
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.kwas_chlebowy>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -733,7 +733,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/lafite_1982
     data:
-      item_name: <!i><white>拉菲1982
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.lafite_1982>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -797,7 +797,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/maotai
     data:
-      item_name: <!i><white>飞天茅台
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.maotai>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -861,7 +861,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/pina_colada
     data:
-      item_name: <!i><white>马利宝椰子朗姆酒
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pina_colada>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -925,7 +925,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/skyy_vodka
     data:
-      item_name: <!i><white>深蓝伏特加
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.skyy_vodka>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -989,7 +989,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/smirnoff_red_vodka
     data:
-      item_name: <!i><white>斯米诺红牌伏特加
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.smirnoff_red_vodka>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -1053,7 +1053,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/sour_plum
     data:
-      item_name: <!i><white>酸梅汤
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.sour_plum>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -1117,7 +1117,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/spiryt_vodka
     data:
-      item_name: <!i><white>生命之水96
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.spiryt_vodka>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -1181,7 +1181,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/strongbow
     data:
-      item_name: <!i><white>诗庄堡
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.strongbow>
       lore:
       - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
@@ -1245,7 +1245,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cola
     data:
-      item_name: <!i><white>可乐
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.cola>
       components:
         $$>=1.21.2:
           minecraft:food:
@@ -1305,7 +1305,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/tonic_water
     data:
-      item_name: <!i><white>汤力水
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.tonic_water>
       components:
         $$>=1.21.2:
           minecraft:food:

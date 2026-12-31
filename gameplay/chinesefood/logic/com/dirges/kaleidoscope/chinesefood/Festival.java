@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.chinesefood;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.runtime.util.BoardEditors;
 import com.dirges.kaleidoscope.runtime.util.Items;
 import com.dirges.kaleidoscope.runtime.util.ProtectionAccess;
@@ -434,7 +435,7 @@ final class Festival implements Listener,AutoCloseable {
         @Override public void update(net.momirealms.craftengine.core.entity.player.Player player){
             var f=frame;if(f==null)return;
             var pos=f.position;
-            player.sendPacket(net.momirealms.craftengine.bukkit.util.EntityUtils.createUpdatePosPacket(f.entityId,pos.x,pos.y,pos.z,pos.yRot,pos.xRot,false),false);
+            CraftEnginePackets.send(player, net.momirealms.craftengine.bukkit.util.EntityUtils.createUpdatePosPacket(f.entityId,pos.x,pos.y,pos.z,pos.yRot,pos.xRot,false));
             f.update(player);
         }
     }

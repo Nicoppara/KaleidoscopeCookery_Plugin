@@ -2,7 +2,7 @@ categories:
   kaleidoscope_chinesefood:catalog:
     hidden: true
     priority: 89
-    name: "<!i><gold>国味"
+    name: "<!i><gold><l10n:category.kaleidoscope_chinesefood.catalog>"
     icon: kaleidoscope_chinesefood:sichuan_wonton
     conditions:
     - type: permission
@@ -83,3 +83,11 @@ categories:
     - kaleidoscope_chinesefood:kongming_lantern
     - kaleidoscopecookery:stripped_bamboo_bench
     - kaleidoscopecookery:stripped_bamboo_eight_immortals_table
+
+translations#catalog_categories:
+  zh_cn:
+    category.kaleidoscope_chinesefood.catalog: "国味"
+  en_us:
+    category.kaleidoscope_chinesefood.catalog: "Chinese Cuisine"
+  zh_tw:
+    category.kaleidoscope_chinesefood.catalog: "國味"

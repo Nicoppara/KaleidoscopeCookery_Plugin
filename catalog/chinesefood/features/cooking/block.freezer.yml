@@ -2,7 +2,7 @@ items:
   kaleidoscope_chinesefood:freezer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>冰箱
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.freezer>
     model: kaleidoscope_chinesefood:item/freezer
     behavior:
       type: block_item
@@ -10,7 +10,7 @@ items:
   kaleidoscope_chinesefood:freezer_green:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绿色冰箱
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.freezer_green>
     model: kaleidoscope_chinesefood:item/freezer_green
     behavior:
       type: block_item
@@ -18,7 +18,7 @@ items:
   kaleidoscope_chinesefood:freezer_orange:
     material: minecraft:paper
     data:
-      item_name: <!i><white>橙色冰箱
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.freezer_orange>
     model: kaleidoscope_chinesefood:item/freezer_orange
     behavior:
       type: block_item
@@ -26,7 +26,7 @@ items:
   kaleidoscope_chinesefood:freezer_pink:
     material: minecraft:paper
     data:
-      item_name: <!i><white>粉色冰箱
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.freezer_pink>
     model: kaleidoscope_chinesefood:item/freezer_pink
     behavior:
       type: block_item
@@ -34,7 +34,7 @@ items:
   kaleidoscope_chinesefood:freezer_light_blue:
     material: minecraft:paper
     data:
-      item_name: <!i><white>淡蓝色冰箱
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.freezer_light_blue>
     model: kaleidoscope_chinesefood:item/freezer_light_blue
     behavior:
       type: block_item
@@ -42,7 +42,7 @@ items:
   kaleidoscope_chinesefood:freezer_yellow:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄色冰箱
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.freezer_yellow>
     model: kaleidoscope_chinesefood:item/freezer_yellow
     behavior:
       type: block_item
@@ -51,7 +51,7 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_twilight:item/frozen_bun
     data:
-      item_name: <!i><white>冰冻馒头
+      item_name: <!i><white><lang:item.kaleidoscope_chinesefood.catalog.frozen_bun>
       components:
         minecraft:consumable:
           consume_seconds: 1.6

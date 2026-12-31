@@ -1560,7 +1560,7 @@ items:
   kaleidoscope_grilling:beef_chunks:
     material: minecraft:paper
     data:
-      item_name: <!i><white>牛肉块
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.beef_chunks>
     model: kaleidoscope_grilling:item/beef_chunks
     settings:
       tags:
@@ -1568,7 +1568,7 @@ items:
   kaleidoscope_grilling:big_vat:
     material: minecraft:paper
     data:
-      item_name: <!i><white>大缸
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.big_vat>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_grilling.big_vat.usage>
         - <!i><dark_gray><lang:tooltip.kaleidoscope_grilling.big_vat.requirement>
@@ -1579,7 +1579,7 @@ items:
   kaleidoscope_grilling:braised_chicken_wings:
     material: minecraft:apple
     data:
-      item_name: <!i><white>红烧鸡翅
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.braised_chicken_wings>
       components:
         minecraft:food:
           nutrition: 10
@@ -1604,7 +1604,7 @@ items:
   kaleidoscope_grilling:canola_oil_brush:
     material: minecraft:paper
     data:
-      item_name: <!i><white>菜籽油刷子
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.canola_oil_brush>
       components:
         minecraft:max_stack_size: 1
       lore:
@@ -1613,7 +1613,7 @@ items:
   kaleidoscope_grilling:canola_oil_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>菜籽油桶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.canola_oil_bucket>
       components:
         minecraft:max_stack_size: 1
     model: kaleidoscope_grilling:item/canola_oil_bucket
@@ -1623,12 +1623,12 @@ items:
   kaleidoscope_grilling:canola_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>菜籽粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.canola_powder>
     model: kaleidoscope_grilling:item/canola_powder
   kaleidoscope_grilling:carrot_dice:
     material: minecraft:paper
     data:
-      item_name: <!i><white>胡萝卜粒
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.carrot_dice>
     model: kaleidoscope_grilling:item/carrot_dice
     settings:
       tags:
@@ -1636,7 +1636,7 @@ items:
   kaleidoscope_grilling:chicken_skin:
     material: minecraft:paper
     data:
-      item_name: <!i><white>鸡皮
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.chicken_skin>
       lore:
         - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.chicken_skin>
     model: kaleidoscope_grilling:item/chicken_skin
@@ -1646,7 +1646,7 @@ items:
   kaleidoscope_grilling:chicken_wing:
     material: minecraft:apple
     data:
-      item_name: <!i><white>鸡翅
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.chicken_wing>
       components:
         minecraft:food:
           nutrition: 2
@@ -1670,7 +1670,7 @@ items:
   kaleidoscope_grilling:cold_houttuynia:
     material: minecraft:apple
     data:
-      item_name: <!i><white>凉拌折耳根
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.cold_houttuynia>
       components:
         minecraft:food:
           nutrition: 6
@@ -1691,7 +1691,7 @@ items:
   kaleidoscope_grilling:dark_grilling:
     material: minecraft:apple
     data:
-      item_name: <!i><white>黑暗烧烤
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.dark_grilling>
       components:
         minecraft:food:
           nutrition: 1
@@ -3444,12 +3444,12 @@ items:
   kaleidoscope_grilling:dragon_egg_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>龙蛋粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.dragon_egg_powder>
     model: kaleidoscope_grilling:item/dragon_egg_powder
   kaleidoscope_grilling:empty_seasoning_bottle:
     material: minecraft:paper
     data:
-      item_name: <!i><white>空调料瓶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.empty_seasoning_bottle>
       components:
         minecraft:max_stack_size: 1
         minecraft:custom_model_data:
@@ -3494,12 +3494,12 @@ items:
   kaleidoscope_grilling:green_chili_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绿辣椒粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.green_chili_powder>
     model: kaleidoscope_grilling:item/green_chili_powder
   kaleidoscope_grilling:green_pepper_squid_tentacles:
     material: minecraft:apple
     data:
-      item_name: <!i><white>青椒炒鱿鱼须
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.green_pepper_squid_tentacles>
       components:
         minecraft:food:
           nutrition: 8
@@ -3524,7 +3524,7 @@ items:
   kaleidoscope_grilling:grill:
     material: minecraft:paper
     data:
-      item_name: <!i><white>烧烤架
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.grill>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_grilling.grill.usage>
     model: kaleidoscope_grilling:item/grill
@@ -3534,7 +3534,7 @@ items:
   kaleidoscope_grilling:grilled_beef_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤牛肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_beef_skewer>
       components:
         minecraft:food:
           nutrition: 5
@@ -3604,7 +3604,7 @@ items:
   kaleidoscope_grilling:grilled_bun_slice_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤馒头片串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_bun_slice_skewer>
       components:
         minecraft:food:
           nutrition: 5
@@ -3662,7 +3662,7 @@ items:
   kaleidoscope_grilling:grilled_caterpillar_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤猪儿虫串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_caterpillar_skewer>
       components:
         minecraft:food:
           nutrition: 12
@@ -3720,7 +3720,7 @@ items:
   kaleidoscope_grilling:grilled_chicken_skin_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤鸡皮串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_chicken_skin_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -3790,7 +3790,7 @@ items:
   kaleidoscope_grilling:grilled_ender_pearl_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤末影珍珠串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_ender_pearl_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -3850,7 +3850,7 @@ items:
   kaleidoscope_grilling:grilled_fish_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤鱼串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_fish_skewer>
       components:
         minecraft:food:
           nutrition: 6
@@ -3908,7 +3908,7 @@ items:
   kaleidoscope_grilling:grilled_fried_egg_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤煎蛋串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_fried_egg_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -3966,7 +3966,7 @@ items:
   kaleidoscope_grilling:grilled_gluten_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤面筋串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_gluten_skewer>
       components:
         minecraft:food:
           nutrition: 6
@@ -4050,7 +4050,7 @@ items:
   kaleidoscope_grilling:grilled_golden_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>黄金烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_golden_skewer>
       components:
         minecraft:food:
           nutrition: 12
@@ -4124,7 +4124,7 @@ items:
   kaleidoscope_grilling:grilled_lamb_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤羊肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_lamb_skewer>
       components:
         minecraft:food:
           nutrition: 8
@@ -4200,7 +4200,7 @@ items:
   kaleidoscope_grilling:grilled_meat_and_bone_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤骨肉相连串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_meat_and_bone_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -4276,7 +4276,7 @@ items:
   kaleidoscope_grilling:grilled_meatball_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤丸子串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_meatball_skewer>
       components:
         minecraft:food:
           nutrition: 12
@@ -4360,7 +4360,7 @@ items:
   kaleidoscope_grilling:grilled_mid_wing_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤中翅串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_mid_wing_skewer>
       components:
         minecraft:food:
           nutrition: 7
@@ -4436,7 +4436,7 @@ items:
   kaleidoscope_grilling:grilled_mushroom_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤蘑菇串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_mushroom_skewer>
       components:
         minecraft:food:
           nutrition: 5
@@ -4520,7 +4520,7 @@ items:
   kaleidoscope_grilling:grilled_pork_belly_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤五花肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_pork_belly_skewer>
       components:
         minecraft:food:
           nutrition: 5
@@ -4582,7 +4582,7 @@ items:
   kaleidoscope_grilling:grilled_potato_slice_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤土豆片串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_potato_slice_skewer>
       components:
         minecraft:food:
           nutrition: 6
@@ -4658,7 +4658,7 @@ items:
   kaleidoscope_grilling:grilled_slime_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤黏液串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_slime_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -4716,7 +4716,7 @@ items:
   kaleidoscope_grilling:grilled_squid_tentacle_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤鱿鱼须串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_squid_tentacle_skewer>
       components:
         minecraft:food:
           nutrition: 5
@@ -4800,7 +4800,7 @@ items:
   kaleidoscope_grilling:grilled_sweet_potato_sheet_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤苕皮串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.grilled_sweet_potato_sheet_skewer>
       components:
         minecraft:food:
           nutrition: 6
@@ -4858,12 +4858,12 @@ items:
   kaleidoscope_grilling:houttuynia_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>折耳根粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.houttuynia_powder>
     model: kaleidoscope_grilling:item/houttuynia_powder
   kaleidoscope_grilling:houttuynia_stir_fried_pork:
     material: minecraft:apple
     data:
-      item_name: <!i><white>折耳根炒肉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.houttuynia_stir_fried_pork>
       components:
         minecraft:food:
           nutrition: 9
@@ -4888,7 +4888,7 @@ items:
   kaleidoscope_grilling:minced_houttuynia:
     material: minecraft:paper
     data:
-      item_name: <!i><white>折耳根沫
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.minced_houttuynia>
     model: kaleidoscope_grilling:item/minced_houttuynia
     settings:
       tags:
@@ -4901,7 +4901,7 @@ items:
   kaleidoscope_grilling:mysterious_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>迷之烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.mysterious_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -6654,27 +6654,27 @@ items:
   kaleidoscope_grilling:oil_cake:
     material: minecraft:paper
     data:
-      item_name: <!i><white>油饼
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.oil_cake>
     model: kaleidoscope_grilling:item/oil_cake
   kaleidoscope_grilling:oil_pot_canola:
     material: minecraft:paper
     data:
-      item_name: <!i><white>菜籽油壶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.oil_pot.canola>
     model: kaleidoscope_grilling:item/oil_pot_canola
   kaleidoscope_grilling:oil_pot_premium_chili:
     material: minecraft:paper
     data:
-      item_name: <!i><white>熔岩辣椒油壶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.oil_pot.premium_chili>
     model: kaleidoscope_grilling:item/oil_pot_premium_chili
   kaleidoscope_grilling:oil_pot_secret_chili:
     material: minecraft:paper
     data:
-      item_name: <!i><white>辣椒油壶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.oil_pot.secret_chili>
     model: kaleidoscope_grilling:item/oil_pot_secret_chili
   kaleidoscope_grilling:oil_press:
     material: minecraft:paper
     data:
-      item_name: <!i><white>榨油器
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.oil_press>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_grilling.oil_press.usage>
         - <!i><dark_gray><lang:tooltip.kaleidoscope_grilling.oil_press.requirement>
@@ -6685,19 +6685,19 @@ items:
   kaleidoscope_grilling:oil_residue:
     material: minecraft:paper
     data:
-      item_name: <!i><white>油渣
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.oil_residue>
     model: kaleidoscope_grilling:item/oil_residue
     behavior:
       type: kaleidoscope_grilling:oil_residue
   kaleidoscope_grilling:onion_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>洋葱粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.onion_powder>
     model: kaleidoscope_grilling:item/onion_powder
   kaleidoscope_grilling:ordinary_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>“普通”烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.ordinary_skewer>
       components:
         minecraft:food:
           nutrition: 5
@@ -6773,7 +6773,7 @@ items:
   kaleidoscope_grilling:pending_seasoning:
     material: minecraft:paper
     data:
-      item_name: <!i><white>待摇晃的调料
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.pending_seasoning>
       components:
         minecraft:max_stack_size: 1
         minecraft:custom_model_data:
@@ -6829,7 +6829,7 @@ items:
   kaleidoscope_grilling:pepper_honey:
     material: minecraft:apple
     data:
-      item_name: <!i><white>花椒蜂蜜
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.pepper_honey>
       components:
         minecraft:food:
           nutrition: 4
@@ -6853,7 +6853,7 @@ items:
   kaleidoscope_grilling:potato_beef_stew:
     material: minecraft:apple
     data:
-      item_name: <!i><white>土豆炖牛肉（烟火版）
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.potato_beef_stew>
       components:
         minecraft:food:
           nutrition: 12
@@ -6878,7 +6878,7 @@ items:
   kaleidoscope_grilling:potato_slice:
     material: minecraft:paper
     data:
-      item_name: <!i><white>土豆片
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.potato_slice>
     model: kaleidoscope_grilling:item/potato_slice
     settings:
       tags:
@@ -6886,7 +6886,7 @@ items:
   kaleidoscope_grilling:premium_chili_oil_brush:
     material: minecraft:paper
     data:
-      item_name: <!i><white>熔岩辣椒油刷子
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.premium_chili_oil_brush>
       components:
         minecraft:max_stack_size: 1
       lore:
@@ -6895,7 +6895,7 @@ items:
   kaleidoscope_grilling:premium_chili_oil_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>熔岩辣椒油桶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.premium_chili_oil_bucket>
       components:
         minecraft:max_stack_size: 1
     model: kaleidoscope_grilling:item/premium_chili_oil_bucket
@@ -6907,7 +6907,7 @@ items:
   kaleidoscope_grilling:raw_beef_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生牛肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_beef_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -6969,7 +6969,7 @@ items:
   kaleidoscope_grilling:raw_bun_slice_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生馒头片串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_bun_slice_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7027,7 +7027,7 @@ items:
   kaleidoscope_grilling:raw_caterpillar_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生猪儿虫串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_caterpillar_skewer>
       components:
         minecraft:food:
           nutrition: 6
@@ -7085,7 +7085,7 @@ items:
   kaleidoscope_grilling:raw_chicken_skin_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生鸡皮串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_chicken_skin_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7147,7 +7147,7 @@ items:
   kaleidoscope_grilling:raw_ender_pearl_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生末影珍珠串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_ender_pearl_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7207,7 +7207,7 @@ items:
   kaleidoscope_grilling:raw_fish_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生鱼串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_fish_skewer>
       components:
         minecraft:food:
           nutrition: 3
@@ -7265,7 +7265,7 @@ items:
   kaleidoscope_grilling:raw_fried_egg_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生煎蛋串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_fried_egg_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7323,7 +7323,7 @@ items:
   kaleidoscope_grilling:raw_gluten_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生面筋串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_gluten_skewer>
       components:
         minecraft:food:
           nutrition: 3
@@ -7399,7 +7399,7 @@ items:
   kaleidoscope_grilling:raw_golden_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生黄金烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_golden_skewer>
       components:
         minecraft:food:
           nutrition: 6
@@ -7475,7 +7475,7 @@ items:
   kaleidoscope_grilling:raw_lamb_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生羊肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_lamb_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -7551,7 +7551,7 @@ items:
   kaleidoscope_grilling:raw_mantou_slice:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生馒头片
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_mantou_slice>
     model: kaleidoscope_grilling:item/raw_mantou_slice
     settings:
       tags:
@@ -7559,7 +7559,7 @@ items:
   kaleidoscope_grilling:raw_meat_and_bone_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生骨肉相连串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_meat_and_bone_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7635,7 +7635,7 @@ items:
   kaleidoscope_grilling:raw_meatball_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生丸子串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_meatball_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -7711,7 +7711,7 @@ items:
   kaleidoscope_grilling:raw_mid_wing_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生中翅串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_mid_wing_skewer>
       components:
         minecraft:food:
           nutrition: 3
@@ -7787,7 +7787,7 @@ items:
   kaleidoscope_grilling:raw_mushroom_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生蘑菇串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_mushroom_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7863,7 +7863,7 @@ items:
   kaleidoscope_grilling:raw_pork_belly_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生五花肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_pork_belly_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -7925,7 +7925,7 @@ items:
   kaleidoscope_grilling:raw_potato_slice_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生土豆片串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_potato_slice_skewer>
       components:
         minecraft:food:
           nutrition: 3
@@ -8156,7 +8156,7 @@ items:
   kaleidoscope_grilling:raw_slime_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生黏液串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_slime_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -8214,7 +8214,7 @@ items:
   kaleidoscope_grilling:raw_squid_tentacle_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生鱿鱼须串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_squid_tentacle_skewer>
       components:
         minecraft:food:
           nutrition: 2
@@ -8290,7 +8290,7 @@ items:
   kaleidoscope_grilling:raw_sweet_potato_sheet:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生苕皮
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_sweet_potato_sheet>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_grilling.raw_sweet_potato_sheet>
     model: kaleidoscope_grilling:item/raw_sweet_potato_sheet
@@ -8300,7 +8300,7 @@ items:
   kaleidoscope_grilling:raw_sweet_potato_sheet_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>生苕皮串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_sweet_potato_sheet_skewer>
       components:
         minecraft:food:
           nutrition: 3
@@ -8358,12 +8358,12 @@ items:
   kaleidoscope_grilling:red_chili_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>红辣椒粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.red_chili_powder>
     model: kaleidoscope_grilling:item/red_chili_powder
   kaleidoscope_grilling:red_sweet_potato_porridge:
     material: minecraft:apple
     data:
-      item_name: <!i><white>红苕稀饭
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.red_sweet_potato_porridge>
       components:
         minecraft:food:
           nutrition: 14
@@ -8388,7 +8388,7 @@ items:
   kaleidoscope_grilling:roasted_chicken_wing:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤鸡翅
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.roasted_chicken_wing>
       components:
         minecraft:food:
           nutrition: 5
@@ -8409,7 +8409,7 @@ items:
   kaleidoscope_grilling:roasted_sweet_potato:
     material: minecraft:apple
     data:
-      item_name: <!i><white>烤红薯
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.roasted_sweet_potato>
       components:
         minecraft:food:
           nutrition: 6
@@ -8430,7 +8430,7 @@ items:
   kaleidoscope_grilling:secret_chili_oil_brush:
     material: minecraft:paper
     data:
-      item_name: <!i><white>辣椒油刷子
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.secret_chili_oil_brush>
       components:
         minecraft:max_stack_size: 1
       lore:
@@ -8439,7 +8439,7 @@ items:
   kaleidoscope_grilling:secret_chili_oil_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>辣椒油桶
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.secret_chili_oil_bucket>
       components:
         minecraft:max_stack_size: 1
     model: kaleidoscope_grilling:item/secret_chili_oil_bucket
@@ -8449,7 +8449,7 @@ items:
   kaleidoscope_grilling:secret_skewer:
     material: minecraft:apple
     data:
-      item_name: <!i><white>秘制烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.secret_skewer>
       components:
         minecraft:food:
           nutrition: 1
@@ -8605,7 +8605,7 @@ items:
   kaleidoscope_grilling:sichuan_pepper:
     material: minecraft:apple
     data:
-      item_name: <!i><white>花椒
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.sichuan_pepper>
       components:
         minecraft:food:
           nutrition: 1
@@ -8631,7 +8631,7 @@ items:
   kaleidoscope_grilling:sour_spicy_noodles:
     material: minecraft:apple
     data:
-      item_name: <!i><white>酸辣粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.sour_spicy_noodles>
       components:
         minecraft:food:
           nutrition: 10
@@ -8656,7 +8656,7 @@ items:
   kaleidoscope_grilling:special_seasoning:
     material: minecraft:paper
     data:
-      item_name: <!i><white>特制调料
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.special_seasoning>
       components:
         minecraft:max_stack_size: 1
         minecraft:custom_model_data:
@@ -8905,7 +8905,7 @@ items:
   kaleidoscope_grilling:squid_tentacle:
     material: minecraft:paper
     data:
-      item_name: <!i><white>鱿鱼须
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.squid_tentacle>
       lore:
         - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.squid_tentacle>
     model: kaleidoscope_grilling:item/squid_tentacle
@@ -8915,7 +8915,7 @@ items:
   kaleidoscope_grilling:sugared_tomato:
     material: minecraft:apple
     data:
-      item_name: <!i><white>糖拌番茄
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.sugared_tomato>
       components:
         minecraft:food:
           nutrition: 6
@@ -8939,7 +8939,7 @@ items:
   kaleidoscope_grilling:sweet_potato_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>红薯粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.sweet_potato_powder>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_grilling.sweet_potato_powder.knead>
       components:
@@ -8958,12 +8958,12 @@ items:
   kaleidoscope_grilling:totem_powder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>不死图腾粉
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.totem_powder>
     model: kaleidoscope_grilling:item/totem_powder
   kaleidoscope_grilling:unfinished_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>未完成烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.unfinished_skewer>
       components:
         minecraft:max_stack_size: 1
     model:
@@ -8997,7 +8997,7 @@ items:
   kaleidoscope_grilling:wedding_candy:
     material: minecraft:apple
     data:
-      item_name: <!i><white>喜糖
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.wedding_candy>
       components:
         minecraft:food:
           nutrition: 20
@@ -9018,7 +9018,7 @@ items:
               - type: '!kaleidoscope_grilling:enabled'
   show:kaleidoscope_grilling/oil_press/0/0:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9029,7 +9029,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_0
   show:kaleidoscope_grilling/oil_press/0/1:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9040,7 +9040,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/0/2:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9051,7 +9051,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/0/3:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9062,7 +9062,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/0/4:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9073,7 +9073,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/1/0:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9086,7 +9086,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil1_1
   show:kaleidoscope_grilling/oil_press/1/1:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9097,7 +9097,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/1/2:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9108,7 +9108,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/1/3:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9119,7 +9119,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/1/4:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9130,7 +9130,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/2/0:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9143,7 +9143,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil1_2
   show:kaleidoscope_grilling/oil_press/2/1:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9154,7 +9154,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/2/2:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9165,7 +9165,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/2/3:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9176,7 +9176,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/2/4:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9187,7 +9187,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/3/0:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9200,7 +9200,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil1_3
   show:kaleidoscope_grilling/oil_press/3/1:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9211,7 +9211,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_1
   show:kaleidoscope_grilling/oil_press/3/2:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9222,7 +9222,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_2
   show:kaleidoscope_grilling/oil_press/3/3:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9233,7 +9233,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_3
   show:kaleidoscope_grilling/oil_press/3/4:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9244,7 +9244,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_hit_4
   show:kaleidoscope_grilling/oil_press/4/0:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9257,7 +9257,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil1_4
   show:kaleidoscope_grilling/oil_press/4/1:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9270,7 +9270,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil2
   show:kaleidoscope_grilling/oil_press/4/2:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9283,7 +9283,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil3
   show:kaleidoscope_grilling/oil_press/4/3:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9296,7 +9296,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil4
   show:kaleidoscope_grilling/oil_press/4/4:
     data:
-      item_name: "<!i><white>榨油器"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.oil_press>"
     material: minecraft:paper
     model:
       type: composite
@@ -9309,7 +9309,7 @@ items:
           model: kaleidoscope_grilling:block/oil_press_oil5
   show:kaleidoscope_grilling/vat/water:
     data:
-      item_name: "<!i><white>大缸"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.big_vat>"
     material: minecraft:paper
     model:
       type: model
@@ -9319,7 +9319,7 @@ items:
           value: 4159204
   show:kaleidoscope_grilling/vat/lava:
     data:
-      item_name: "<!i><white>大缸"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.big_vat>"
     material: minecraft:paper
     model:
       type: model
@@ -9329,7 +9329,7 @@ items:
           value: 16777215
   show:kaleidoscope_grilling/vat/canola_oil:
     data:
-      item_name: "<!i><white>大缸"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.big_vat>"
     material: minecraft:paper
     model:
       type: model
@@ -9339,7 +9339,7 @@ items:
           value: 12618276
   show:kaleidoscope_grilling/vat/secret_chili_oil:
     data:
-      item_name: "<!i><white>大缸"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.big_vat>"
     material: minecraft:paper
     model:
       type: model
@@ -9349,7 +9349,7 @@ items:
           value: 14699306
   show:kaleidoscope_grilling/vat/premium_chili_oil:
     data:
-      item_name: "<!i><white>大缸"
+      item_name: "<!i><white><lang:block.kaleidoscope_grilling.big_vat>"
     material: minecraft:paper
     model:
       type: model
@@ -9360,102 +9360,102 @@ items:
   show:kaleidoscope_grilling/recipe_icon/ordinary_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>“普通”烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.ordinary_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/ordinary_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_beef_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生牛肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_beef_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_beef_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_bun_slice_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生馒头片串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_bun_slice_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_bun_slice_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_caterpillar_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生猪儿虫串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_caterpillar_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_caterpillar_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_chicken_skin_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生鸡皮串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_chicken_skin_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_chicken_skin_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_ender_pearl_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生末影珍珠串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_ender_pearl_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_ender_pearl_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_fish_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生鱼串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_fish_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_fish_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_fried_egg_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生煎蛋串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_fried_egg_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_fried_egg_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_gluten_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生面筋串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_gluten_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_gluten_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_golden_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生黄金烤串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_golden_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_golden_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_lamb_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生羊肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_lamb_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_lamb_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_meat_and_bone_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生骨肉相连串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_meat_and_bone_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_meat_and_bone_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_meatball_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生丸子串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_meatball_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_meatball_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_mid_wing_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生中翅串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_mid_wing_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_mid_wing_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_mushroom_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生蘑菇串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_mushroom_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_mushroom_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_pork_belly_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生五花肉串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_pork_belly_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_pork_belly_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_potato_slice_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生土豆片串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_potato_slice_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_potato_slice_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_slime_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生黏液串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_slime_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_slime_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_squid_tentacle_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生鱿鱼须串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_squid_tentacle_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_squid_tentacle_skewer
   show:kaleidoscope_grilling/recipe_icon/raw_sweet_potato_sheet_skewer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>生苕皮串
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.raw_sweet_potato_sheet_skewer>
     model: kaleidoscope_grilling:item/ported/recipe_icons/raw_sweet_potato_sheet_skewer
   show:kaleidoscope_grilling/oil_pot/empty:
     data:

@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.stations.display.ItemDisplayPackets;
 import com.dirges.kaleidoscope.cookery.stations.display.ItemDisplaySet;
 import com.dirges.kaleidoscope.cookery.interaction.InventoryUtils;
@@ -88,7 +89,7 @@ public final class TeacupCoasterElement implements BlockEntityElement {
     public void broadcastChange(@NotNull Player player, int oldCount, int newCount) {
         for (int i = 0; i < newCount; i++) {
             if (i < oldCount) {
-                player.sendPacket(display.meta(i), false);
+                CraftEnginePackets.send(player, display.meta(i));
             } else {
                 display.showSlot(player, i);
             }

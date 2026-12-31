@@ -218,7 +218,6 @@ public final class BottleStorageController extends BlockEntityController impleme
         String title = switch (kind) {
             case CELLAR -> "地窖酒柜";
             case HOLDER -> "酒瓶托";
-            case TILTED -> "斜酒架";
             case CIRCULAR -> "圆形酒架";
         };
         return title + "  " + count + " / " + size;

@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.world.BlockEntityNbt;
 import com.dirges.kaleidoscope.cookery.world.BlockStates;
 import com.dirges.kaleidoscope.cookery.stations.tea.TeacupCoasterBehavior;
@@ -142,7 +143,7 @@ public final class TeacupCoasterController extends BlockEntityController {
             markChanged();
             element.rebuildPackets();
             int idx = i;
-            TrackedPlayers.forEach(blockEntity, p -> p.sendPacket(element.cupMeta(idx), false));
+            TrackedPlayers.forEach(blockEntity, p -> CraftEnginePackets.send(p, element.cupMeta(idx)));
             pourEffects();
             return true;
         }

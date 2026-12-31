@@ -3,7 +3,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscope_chinesefood:item/firecracker
     data:
-      item_name: <!i><white>鞭炮
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.firecracker>
       lore:
       - <dark_gray><i>可直接扔出，或潜行放置后点燃
     behavior:
@@ -41,7 +41,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscope_chinesefood:item/fu_character
     data:
-      item_name: <!i><white>福字
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.fu_character>
       lore:
       - <dark_gray><i>可贴于墙面、门及活版门
     behavior:
@@ -250,7 +250,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscope_chinesefood:item/horizontal_scroll
     data:
-      item_name: <!i><white>横批
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.horizontal_scroll>
       lore:
       - <dark_gray><i>可横向拼接至多三格，点击编辑文字
     behavior:
@@ -671,7 +671,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscope_chinesefood:item/couplet
     data:
-      item_name: <!i><white>对联
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.couplet>
       lore:
       - <dark_gray><i>可竖向拼接至多三格，点击编辑文字
     behavior:
@@ -823,32 +823,32 @@ items:
               item: kaleidoscope_chinesefood:couplet
   show:kaleidoscope_chinesefood/festival/firecracker:
     data:
-      item_name: "<!i><white>鞭炮"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.firecracker>"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/firecracker
   show:kaleidoscope_chinesefood/festival/fu_character:
     data:
-      item_name: "<!i><white>福字"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.fu_character>"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/fu_character
   show:kaleidoscope_chinesefood/festival/horizontal_banner_single:
     data:
-      item_name: "<!i><white>横批"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.horizontal_scroll>"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_single
   show:kaleidoscope_chinesefood/festival/horizontal_banner_left:
     data:
-      item_name: "<!i><white>横批"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.horizontal_scroll>"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_left
   show:kaleidoscope_chinesefood/festival/horizontal_banner_right:
     data:
-      item_name: "<!i><white>横批"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.horizontal_scroll>"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_right
   show:kaleidoscope_chinesefood/festival/horizontal_banner_middle:
     data:
-      item_name: "<!i><white>横批"
+      item_name: "<!i><white><lang:block.kaleidoscope_chinesefood.horizontal_scroll>"
     material: minecraft:paper
     model: kaleidoscope_chinesefood:block/festival/horizontal_banner_middle
   show:kaleidoscope_chinesefood/festival/couplet_block_lower:

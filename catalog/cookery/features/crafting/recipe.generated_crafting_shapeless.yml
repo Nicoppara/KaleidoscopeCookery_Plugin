@@ -317,6 +317,9 @@ config_factory#shapeless_recipes:
         - kaleidoscopecookery:tomato
         - minecraft:bowl
       result: kaleidoscopecookery:tomato_platter
+    - id: fruit_platter
+      ingredients: [minecraft:apple, minecraft:apple, minecraft:glow_berries, minecraft:glow_berries, minecraft:sweet_berries, minecraft:sweet_berries, minecraft:bowl]
+      result: kaleidoscopecookery:fruit_platter
     - id: apple_platter_from_4_apple_bowl
       ingredients:
         - minecraft:apple

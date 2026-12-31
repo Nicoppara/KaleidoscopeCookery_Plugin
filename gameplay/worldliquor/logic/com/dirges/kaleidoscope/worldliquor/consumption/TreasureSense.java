@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.worldliquor.consumption;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.runtime.scheduler.SafeScheduler;
 import com.dirges.kaleidoscope.runtime.plugin.AddonPlugin;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
@@ -78,7 +79,7 @@ final class TreasureSense implements Listener,AutoCloseable {
                     packets.add(ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(id,data));
                 }
             }
-            if(packets!=null && !closed && !TreasureSense.this.closed && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPackets(packets,false);
+            if(packets!=null && !closed && !TreasureSense.this.closed && user.isOnline() && user.encoderState()==ConnectionState.PLAY) CraftEnginePackets.sendAll(user, packets);
         }
         void reset() {
             IntArrayList ids=null;
@@ -87,7 +88,7 @@ final class TreasureSense implements Listener,AutoCloseable {
                 if(!markers.isEmpty()) {ids=new IntArrayList(markers.values());markers.clear();}
                 begun=false;
             }
-            if(ids!=null && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids),false);
+            if(ids!=null && user.isOnline() && user.encoderState()==ConnectionState.PLAY) CraftEnginePackets.send(user, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids));
         }
         void align(UUID current) {
             boolean mismatch;

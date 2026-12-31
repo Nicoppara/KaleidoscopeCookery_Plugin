@@ -3714,7 +3714,7 @@ items:
   kaleidoscope_grilling:skewer_plate:
     material: minecraft:paper
     data:
-      item_name: <!i><white>有烤串的盘子
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.skewer_plate>
       components:
         minecraft:max_stack_size: 1
         minecraft:food:

@@ -1,7 +1,7 @@
 categories:
   kaleidoscope_tavern:items:
     hidden: true
-    name: "<!i><gold>酒馆"
+    name: "<!i><gold><l10n:category.kaleidoscope_tavern.items>"
     icon: kaleidoscope_tavern:barrel
     priority: 20
     source:
@@ -172,3 +172,11 @@ categories:
         - kaleidoscope_tavern:yellow_pendant_lamp
         - kaleidoscope_tavern:yellow_sofa
         - kaleidoscope_tavern:ysbb_painting
+
+translations#catalog_categories:
+  zh_cn:
+    category.kaleidoscope_tavern.items: "酒馆"
+  en_us:
+    category.kaleidoscope_tavern.items: "Tavern"
+  zh_tw:
+    category.kaleidoscope_tavern.items: "酒館"

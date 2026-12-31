@@ -1,7 +1,7 @@
 categories:
   kaleidoscope_world_liquor:world_liquor:
     hidden: true
-    name: "<!i><gold>世界名酒"
+    name: "<!i><gold><l10n:category.kaleidoscope_world_liquor.world_liquor>"
     icon: kaleidoscope_world_liquor:maotai
     lore:
       - <!i><gray>世界名酒扩展（依赖森罗酒馆）
@@ -12,7 +12,7 @@ categories:
       - '#kaleidoscope_world_liquor:paintings'
   kaleidoscope_world_liquor:drinks:
     hidden: true
-    name: <!i><white>世界名酒与饮品
+    name: <!i><white><l10n:category.kaleidoscope_world_liquor.drinks>
     icon: kaleidoscope_world_liquor:maotai
     list:
       - kaleidoscope_world_liquor:maotai
@@ -50,7 +50,7 @@ categories:
       - kaleidoscope_world_liquor:custom_record
   kaleidoscope_world_liquor:furniture:
     hidden: true
-    name: <!i><white>酒馆家具扩展
+    name: <!i><white><l10n:category.kaleidoscope_world_liquor.furniture>
     icon: kaleidoscope_world_liquor:freezer
     list:
       - kaleidoscope_world_liquor:freezer
@@ -100,7 +100,7 @@ categories:
       - kaleidoscope_world_liquor:warped_glass_bar_cabinet
   kaleidoscope_world_liquor:bar_stools:
     hidden: true
-    name: <!i><white>高脚方凳
+    name: <!i><white><l10n:category.kaleidoscope_world_liquor.bar_stools>
     icon: kaleidoscope_world_liquor:bar_stool_white
     list:
       - kaleidoscope_world_liquor:bar_stool_white
@@ -121,7 +121,7 @@ categories:
       - kaleidoscope_world_liquor:bar_stool_pink
   kaleidoscope_world_liquor:paintings:
     hidden: true
-    name: <!i><white>扩展挂画
+    name: <!i><white><l10n:category.kaleidoscope_world_liquor.paintings>
     icon: kaleidoscope_tavern:dream_painting
     list:
       - kaleidoscope_tavern:dream_painting
@@ -132,3 +132,23 @@ categories:
       - kaleidoscope_tavern:cha_painting
       - kaleidoscope_tavern:chen_painting
       - kaleidoscope_tavern:qxxy_painting
+
+translations#catalog_categories:
+  zh_cn:
+    category.kaleidoscope_world_liquor.world_liquor: "世界名酒"
+    category.kaleidoscope_world_liquor.drinks: "世界名酒与饮品"
+    category.kaleidoscope_world_liquor.furniture: "酒馆家具扩展"
+    category.kaleidoscope_world_liquor.bar_stools: "高脚方凳"
+    category.kaleidoscope_world_liquor.paintings: "扩展挂画"
+  en_us:
+    category.kaleidoscope_world_liquor.world_liquor: "World Liquor"
+    category.kaleidoscope_world_liquor.drinks: "Liquors & Drinks"
+    category.kaleidoscope_world_liquor.furniture: "Tavern Furniture"
+    category.kaleidoscope_world_liquor.bar_stools: "Tall Stools"
+    category.kaleidoscope_world_liquor.paintings: "Additional Paintings"
+  zh_tw:
+    category.kaleidoscope_world_liquor.world_liquor: "世界名酒"
+    category.kaleidoscope_world_liquor.drinks: "世界名酒與飲品"
+    category.kaleidoscope_world_liquor.furniture: "酒館傢俱擴展"
+    category.kaleidoscope_world_liquor.bar_stools: "高腳方凳"
+    category.kaleidoscope_world_liquor.paintings: "擴展掛畫"

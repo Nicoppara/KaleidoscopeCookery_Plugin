@@ -90,5 +90,6 @@
   "advancements.kaleidoscope_cookery.steamer.title": "Первые шаги приготовления на пару",
   "advancements.kaleidoscope_cookery.steamer.description": "Поместите пароварку на источник тепла, чтобы готовить на пару.",
   "advancements.kaleidoscope_cookery.baozi.title": "«Мясные булочки, брошенные в собаку, не возвращаются»",
-  "advancements.kaleidoscope_cookery.baozi.description": "Присядьте и бросьте баоцзы в волка, чтобы вылечить его."
+  "advancements.kaleidoscope_cookery.baozi.description": "Присядьте и бросьте баоцзы в волка, чтобы вылечить его.",
+  "effect.kaleidoscopecookery.end_soul": "End Soul"
 }

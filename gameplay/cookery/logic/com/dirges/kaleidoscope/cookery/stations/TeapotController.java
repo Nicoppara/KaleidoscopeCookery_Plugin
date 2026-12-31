@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.messages.MessageKeys;
 import com.dirges.kaleidoscope.cookery.world.BlockEntityNbt;
 import com.dirges.kaleidoscope.cookery.world.BlockStates;
@@ -413,12 +414,12 @@ public final class TeapotController extends BlockEntityController implements Kit
 
     private void broadcast(Object packet) {
         for (Player p : TrackedPlayers.snapshotInRange(blockEntity, behavior.animChunkRadius)) {
-            p.sendPacket(packet, false);
+            CraftEnginePackets.send(p, packet);
         }
     }
 
     private void broadcastAll(Object packet) {
-        TrackedPlayers.forEach(blockEntity, p -> p.sendPacket(packet, false));
+        TrackedPlayers.forEach(blockEntity, p -> CraftEnginePackets.send(p, packet));
     }
 
     // 模糊配方产量 加入量/要求量 * 满格 整数除法向下取整 有加就最少 1 格

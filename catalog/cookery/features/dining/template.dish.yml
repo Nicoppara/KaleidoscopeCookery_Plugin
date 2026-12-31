@@ -499,8 +499,6 @@ templates:
       data:
         components:
           minecraft:max_stack_size: 64
-      lore:
-        - "<!i><dark_gray><lang:tooltip.kaleidoscopecookery.cold_cut_ham_slices>"
       behavior:
         furniture:
           variants:

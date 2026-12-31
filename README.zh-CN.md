@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-1.21.2%E2%80%9326.4.1-5865F2" alt="Paper 1.21.2–26.4.1">
   <img src="https://img.shields.io/badge/Folia-supported-8B5CF6" alt="Folia">
-  <img src="https://img.shields.io/badge/CraftEngine-26.9%E2%80%9326.12.1-3279B5" alt="CraftEngine 26.9–26.12.1">
+  <img src="https://img.shields.io/badge/CraftEngine-26.9%E2%80%9326.12.3-3279B5" alt="CraftEngine 26.9–26.12.3">
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-E78336" alt="Java 21 / 25">
 </p>
 
@@ -43,7 +43,7 @@ CraftEngine 提供自定义物品、方块、家具和资源包。Lib 负责加�
 | --- | --- |
 | Paper 或 Folia | Minecraft 1.21.2–26.4.1 |
 | Java | 1.21.x 使用 Java 21，26.x 使用 Java 25 |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | 26.9–26.12.1，搭配对应版本的内容包 |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | 26.9–26.12.3，搭配对应版本的内容包 |
 | 可选联动 | WorldGuard、PlaceholderAPI、UltimateAdvancementAPI |
 
 请选用支持当前 Minecraft 版本的 CraftEngine。表中列出适配目标，具体核心和插件组合请在测试服验证后再上线。

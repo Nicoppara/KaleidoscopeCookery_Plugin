@@ -12,6 +12,8 @@ items:
   #汤锅
   kaleidoscopecookery:stockpot:
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.stockpot>"
       item_name: <!i><lang:item.kaleidoscopecookery.stockpot>
     model: minecraft:block/custom/cook/block/stockpot
     behavior:

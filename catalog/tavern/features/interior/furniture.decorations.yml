@@ -655,7 +655,7 @@ items:
   kaleidoscope_tavern:bar_cabinet:
     material: minecraft:paper
     data:
-      item_name: <!i><white>酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.bar_cabinet>
     model: kaleidoscope_tavern:item/bar_cabinet
     behavior:
       type: block_item
@@ -663,7 +663,7 @@ items:
   kaleidoscope_tavern:bar_counter:
     material: minecraft:paper
     data:
-      item_name: <!i><white>吧台
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.bar_counter>
     model: kaleidoscope_tavern:item/bar_counter
     behavior:
       type: block_item
@@ -702,7 +702,7 @@ items:
   kaleidoscope_tavern:bell_pendant_lamp:
     material: minecraft:paper
     data:
-      item_name: <!i><white>铃铛垂灯
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.bell_pendant_lamp>
     model: kaleidoscope_tavern:item/bell_pendant_lamp
     behavior:
       type: block_item
@@ -710,7 +710,7 @@ items:
   kaleidoscope_tavern:black_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黑色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.black_bar_stool>
     model: kaleidoscope_tavern:item/black_bar_stool
     behavior:
       type: furniture_item
@@ -745,7 +745,7 @@ items:
   kaleidoscope_tavern:black_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黑色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.black_sofa>
     model: kaleidoscope_tavern:item/black_sofa
     behavior:
       type: furniture_item
@@ -816,7 +816,7 @@ items:
   kaleidoscope_tavern:blue_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>蓝色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.blue_bar_stool>
     model: kaleidoscope_tavern:item/blue_bar_stool
     behavior:
       type: furniture_item
@@ -851,7 +851,7 @@ items:
   kaleidoscope_tavern:blue_pendant_lamp:
     material: minecraft:paper
     data:
-      item_name: <!i><white>蓝色垂灯
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.blue_pendant_lamp>
     model: kaleidoscope_tavern:item/blue_pendant_lamp
     behavior:
       type: block_item
@@ -859,7 +859,7 @@ items:
   kaleidoscope_tavern:blue_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>蓝色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.blue_sofa>
     model: kaleidoscope_tavern:item/blue_sofa
     behavior:
       type: furniture_item
@@ -930,7 +930,7 @@ items:
   kaleidoscope_tavern:brown_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>棕色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.brown_bar_stool>
     model: kaleidoscope_tavern:item/brown_bar_stool
     behavior:
       type: furniture_item
@@ -965,7 +965,7 @@ items:
   kaleidoscope_tavern:brown_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>棕色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.brown_sofa>
     model: kaleidoscope_tavern:item/brown_sofa
     behavior:
       type: furniture_item
@@ -1036,7 +1036,7 @@ items:
   kaleidoscope_tavern:butterfly_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>蝴蝶香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.butterfly_incense>
     model: kaleidoscope_tavern:item/butterfly_incense
     behavior:
       type: furniture_item
@@ -1074,7 +1074,7 @@ items:
   kaleidoscope_tavern:catnip_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>荆芥香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.catnip_incense>
     model: kaleidoscope_tavern:item/catnip_incense
     behavior:
       type: furniture_item
@@ -1112,7 +1112,7 @@ items:
   kaleidoscope_tavern:cellar_cabinet:
     material: minecraft:paper
     data:
-      item_name: <!i><white>窖藏酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.cellar_cabinet>
     model: kaleidoscope_tavern:item/cellar_cabinet
     behavior:
       type: block_item
@@ -1120,7 +1120,7 @@ items:
   kaleidoscope_tavern:chalkboard:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黑板
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.chalkboard>
     model: kaleidoscope_tavern:item/chalkboard
     behavior:
       type: furniture_item
@@ -1191,7 +1191,7 @@ items:
   kaleidoscope_tavern:circular_rack:
     material: minecraft:paper
     data:
-      item_name: <!i><white>圆周酒架
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.circular_rack>
     model: kaleidoscope_tavern:item/circular_rack
     behavior:
       type: block_item
@@ -1295,7 +1295,7 @@ items:
   kaleidoscope_tavern:cyan_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>青色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.cyan_bar_stool>
     model: kaleidoscope_tavern:item/cyan_bar_stool
     behavior:
       type: furniture_item
@@ -1330,7 +1330,7 @@ items:
   kaleidoscope_tavern:cyan_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>青色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.cyan_sofa>
     model: kaleidoscope_tavern:item/cyan_sofa
     behavior:
       type: furniture_item
@@ -1531,7 +1531,7 @@ items:
   kaleidoscope_tavern:firefly_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>萤火虫香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.firefly_incense>
     model: kaleidoscope_tavern:item/firefly_incense
     behavior:
       type: furniture_item
@@ -1569,7 +1569,7 @@ items:
   kaleidoscope_tavern:ginkgo_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>银杏香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.ginkgo_incense>
     model: kaleidoscope_tavern:item/ginkgo_incense
     behavior:
       type: furniture_item
@@ -1672,7 +1672,7 @@ items:
   kaleidoscope_tavern:glass_bar_cabinet:
     material: minecraft:paper
     data:
-      item_name: <!i><white>酒柜（玻璃窗）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.glass_bar_cabinet>
     model: kaleidoscope_tavern:item/glass_bar_cabinet
     behavior:
       type: block_item
@@ -1680,7 +1680,7 @@ items:
   kaleidoscope_tavern:glassware_holder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>酒杯架
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.glassware_holder>
     model: kaleidoscope_tavern:item/glassware_holder
     behavior:
       type: block_item
@@ -1719,7 +1719,7 @@ items:
   kaleidoscope_tavern:gray_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>灰色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.gray_bar_stool>
     model: kaleidoscope_tavern:item/gray_bar_stool
     behavior:
       type: furniture_item
@@ -1754,7 +1754,7 @@ items:
   kaleidoscope_tavern:gray_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>灰色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.gray_sofa>
     model: kaleidoscope_tavern:item/gray_sofa
     behavior:
       type: furniture_item
@@ -1890,7 +1890,7 @@ items:
   kaleidoscope_tavern:green_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绿色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.green_bar_stool>
     model: kaleidoscope_tavern:item/green_bar_stool
     behavior:
       type: furniture_item
@@ -1925,7 +1925,7 @@ items:
   kaleidoscope_tavern:green_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绿色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.green_sofa>
     model: kaleidoscope_tavern:item/green_sofa
     behavior:
       type: furniture_item
@@ -1996,7 +1996,7 @@ items:
   kaleidoscope_tavern:holder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>单体酒架
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.holder>
     model: kaleidoscope_tavern:item/holder
     behavior:
       type: block_item
@@ -2004,7 +2004,7 @@ items:
   kaleidoscope_tavern:light_blue_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>淡蓝色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.light_blue_bar_stool>
     model: kaleidoscope_tavern:item/light_blue_bar_stool
     behavior:
       type: furniture_item
@@ -2039,7 +2039,7 @@ items:
   kaleidoscope_tavern:light_blue_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>淡蓝色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.light_blue_sofa>
     model: kaleidoscope_tavern:item/light_blue_sofa
     behavior:
       type: furniture_item
@@ -2110,7 +2110,7 @@ items:
   kaleidoscope_tavern:light_gray_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>淡灰色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.light_gray_bar_stool>
     model: kaleidoscope_tavern:item/light_gray_bar_stool
     behavior:
       type: furniture_item
@@ -2145,7 +2145,7 @@ items:
   kaleidoscope_tavern:light_gray_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>淡灰色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.light_gray_sofa>
     model: kaleidoscope_tavern:item/light_gray_sofa
     behavior:
       type: furniture_item
@@ -2216,7 +2216,7 @@ items:
   kaleidoscope_tavern:lime_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄绿色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.lime_bar_stool>
     model: kaleidoscope_tavern:item/lime_bar_stool
     behavior:
       type: furniture_item
@@ -2251,7 +2251,7 @@ items:
   kaleidoscope_tavern:lime_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄绿色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.lime_sofa>
     model: kaleidoscope_tavern:item/lime_sofa
     behavior:
       type: furniture_item
@@ -2322,7 +2322,7 @@ items:
   kaleidoscope_tavern:magenta_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>品红色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.magenta_bar_stool>
     model: kaleidoscope_tavern:item/magenta_bar_stool
     behavior:
       type: furniture_item
@@ -2357,7 +2357,7 @@ items:
   kaleidoscope_tavern:magenta_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>品红色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.magenta_sofa>
     model: kaleidoscope_tavern:item/magenta_sofa
     behavior:
       type: furniture_item
@@ -2623,7 +2623,7 @@ items:
   kaleidoscope_tavern:orange_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>橙色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.orange_bar_stool>
     model: kaleidoscope_tavern:item/orange_bar_stool
     behavior:
       type: furniture_item
@@ -2658,7 +2658,7 @@ items:
   kaleidoscope_tavern:orange_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>橙色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.orange_sofa>
     model: kaleidoscope_tavern:item/orange_sofa
     behavior:
       type: furniture_item
@@ -2791,7 +2791,7 @@ items:
   kaleidoscope_tavern:pine_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>松木香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.pine_incense>
     model: kaleidoscope_tavern:item/pine_incense
     behavior:
       type: furniture_item
@@ -2829,7 +2829,7 @@ items:
   kaleidoscope_tavern:pink_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>粉红色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.pink_bar_stool>
     model: kaleidoscope_tavern:item/pink_bar_stool
     behavior:
       type: furniture_item
@@ -2895,7 +2895,7 @@ items:
   kaleidoscope_tavern:pink_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>粉红色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.pink_sofa>
     model: kaleidoscope_tavern:item/pink_sofa
     behavior:
       type: furniture_item
@@ -3028,7 +3028,7 @@ items:
   kaleidoscope_tavern:purple_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>紫色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.purple_bar_stool>
     model: kaleidoscope_tavern:item/purple_bar_stool
     behavior:
       type: furniture_item
@@ -3063,7 +3063,7 @@ items:
   kaleidoscope_tavern:purple_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>紫色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.purple_sofa>
     model: kaleidoscope_tavern:item/purple_sofa
     behavior:
       type: furniture_item
@@ -3134,7 +3134,7 @@ items:
   kaleidoscope_tavern:red_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>红色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.red_bar_stool>
     model: kaleidoscope_tavern:item/red_bar_stool
     behavior:
       type: furniture_item
@@ -3169,7 +3169,7 @@ items:
   kaleidoscope_tavern:red_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>红色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.red_sofa>
     model: kaleidoscope_tavern:item/red_sofa
     behavior:
       type: furniture_item
@@ -3240,7 +3240,7 @@ items:
   kaleidoscope_tavern:sakura_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>樱花香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sakura_incense>
     model: kaleidoscope_tavern:item/sakura_incense
     behavior:
       type: furniture_item
@@ -3279,7 +3279,7 @@ items:
   kaleidoscope_tavern:snow_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>雪香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.snow_incense>
     model: kaleidoscope_tavern:item/snow_incense
     behavior:
       type: furniture_item
@@ -3382,7 +3382,7 @@ items:
   kaleidoscope_tavern:spore_incense:
     material: minecraft:paper
     data:
-      item_name: <!i><white>孢子香薰
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.spore_incense>
     model: kaleidoscope_tavern:item/spore_incense
     behavior:
       type: furniture_item
@@ -3486,11 +3486,13 @@ items:
   kaleidoscope_tavern:stepladder:
     material: minecraft:paper
     data:
-      item_name: <!i><white>人字梯
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.stepladder>
     model: kaleidoscope_tavern:item/stepladder
     behavior:
-      type: block_item
-      block: kaleidoscope_tavern:stepladder
+      type: furniture_item
+      rules:
+        ground: {rotation: four, alignment: center}
+      furniture: kaleidoscope_tavern:stepladder
   kaleidoscope_tavern:sunflower_sandwich_board:
     material: minecraft:paper
     data:
@@ -3525,7 +3527,7 @@ items:
   kaleidoscope_tavern:table:
     material: minecraft:paper
     data:
-      item_name: <!i><white>桌子
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.table>
     model: kaleidoscope_tavern:item/table
     behavior:
       type: block_item
@@ -3598,11 +3600,15 @@ items:
   kaleidoscope_tavern:tilted_rack:
     material: minecraft:paper
     data:
-      item_name: <!i><white>倾斜酒架
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.tilted_rack>
     model: kaleidoscope_tavern:item/tilted_rack
     behavior:
-      type: block_item
-      block: kaleidoscope_tavern:tilted_rack
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+      furniture: kaleidoscope_tavern:tilted_rack
   kaleidoscope_tavern:torchflower_sandwich_board:
     material: minecraft:paper
     data:
@@ -3798,7 +3804,7 @@ items:
   kaleidoscope_tavern:white_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>白色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.white_bar_stool>
     model: kaleidoscope_tavern:item/white_bar_stool
     behavior:
       type: furniture_item
@@ -3833,7 +3839,7 @@ items:
   kaleidoscope_tavern:white_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>白色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.white_sofa>
     model: kaleidoscope_tavern:item/white_sofa
     behavior:
       type: furniture_item
@@ -3935,7 +3941,7 @@ items:
   kaleidoscope_tavern:yellow_bar_stool:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄色高脚凳
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.yellow_bar_stool>
     model: kaleidoscope_tavern:item/yellow_bar_stool
     behavior:
       type: furniture_item
@@ -3970,7 +3976,7 @@ items:
   kaleidoscope_tavern:yellow_pendant_lamp:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄色垂灯
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.yellow_pendant_lamp>
     model: kaleidoscope_tavern:item/yellow_pendant_lamp
     behavior:
       type: block_item
@@ -3978,7 +3984,7 @@ items:
   kaleidoscope_tavern:yellow_sofa:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄色沙发
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.yellow_sofa>
     model: kaleidoscope_tavern:item/yellow_sofa
     behavior:
       type: furniture_item
@@ -5518,110 +5524,6 @@ blocks:
         entries:
         - type: item
           item: kaleidoscope_tavern:holder
-  kaleidoscope_tavern:tilted_rack:
-    settings:
-      item: kaleidoscope_tavern:tilted_rack
-      hardness: 2.5
-      resistance: 2.5
-      map_color: wood
-      luminance: 0
-      burnable: true
-      burn_chance: 0
-      fire_spread_chance: 0
-      can_occlude: false
-      is_suffocating: false
-      is_view_blocking: false
-      is_redstone_conductor: false
-      light_block: 0
-      tags:
-      - minecraft:mineable/pickaxe
-      sounds: {template: kaleidoscope_tavern:shared/furniture/sounds_01}
-    behavior:
-      type: kaleidoscope_tavern:bottle_rack
-      layout: tilted
-      item_profile: kaleidoscope_tavern:tilted_rack
-    states:
-      properties:
-        facing:
-          type: 4-direction
-          default: north
-        powered:
-          type: boolean
-          default: false
-      appearances:
-        facing=east,powered=false:
-          state: minecraft:iron_trapdoor[facing=east,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 270
-        facing=east,powered=true:
-          state: minecraft:iron_trapdoor[facing=east,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 270
-        facing=north,powered=false:
-          state: minecraft:iron_trapdoor[facing=north,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 180
-        facing=north,powered=true:
-          state: minecraft:iron_trapdoor[facing=north,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 180
-        facing=south,powered=false:
-          state: minecraft:iron_trapdoor[facing=south,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 0
-        facing=south,powered=true:
-          state: minecraft:iron_trapdoor[facing=south,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 0
-        facing=west,powered=false:
-          state: minecraft:iron_trapdoor[facing=west,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 90
-        facing=west,powered=true:
-          state: minecraft:iron_trapdoor[facing=west,open=true,half=top,powered=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/interior/tilted_rack
-            yaw: 90
-      variants:
-        facing=east,powered=false:
-          appearance: facing=east,powered=false
-        facing=east,powered=true:
-          appearance: facing=east,powered=true
-        facing=north,powered=false:
-          appearance: facing=north,powered=false
-        facing=north,powered=true:
-          appearance: facing=north,powered=true
-        facing=south,powered=false:
-          appearance: facing=south,powered=false
-        facing=south,powered=true:
-          appearance: facing=south,powered=true
-        facing=west,powered=false:
-          appearance: facing=west,powered=false
-        facing=west,powered=true:
-          appearance: facing=west,powered=true
-    loot:
-      pools:
-      - rolls: 1
-        conditions:
-        - type: survives_explosion
-        entries:
-        - type: item
-          item: kaleidoscope_tavern:tilted_rack
   kaleidoscope_tavern:circular_rack:
     settings:
       item: kaleidoscope_tavern:circular_rack
@@ -6821,7 +6723,7 @@ furniture:
     behavior:
       type: simple_storage_furniture
       rows: 2
-      title: 酒柜
+      title: <lang:block.kaleidoscope_tavern.bar_cabinet>
   kaleidoscope_tavern:glass_bar_cabinet:
     settings:
       sounds: {template: kaleidoscope_tavern:shared/furniture/sounds_01}
@@ -6843,7 +6745,7 @@ furniture:
     behavior:
       type: simple_storage_furniture
       rows: 2
-      title: 酒柜（玻璃窗）
+      title: <lang:block.kaleidoscope_tavern.glass_bar_cabinet>
   kaleidoscope_tavern:cellar_cabinet:
     settings:
       sounds: {template: kaleidoscope_tavern:shared/furniture/sounds_01}
@@ -6865,7 +6767,7 @@ furniture:
     behavior:
       type: simple_storage_furniture
       rows: 2
-      title: 窖藏酒柜
+      title: <lang:block.kaleidoscope_tavern.cellar_cabinet>
   kaleidoscope_tavern:glassware_holder:
     settings:
       sounds: {template: kaleidoscope_tavern:shared/furniture/sounds_04}
@@ -6887,7 +6789,7 @@ furniture:
     behavior:
       type: simple_storage_furniture
       rows: 2
-      title: 酒杯架
+      title: <lang:block.kaleidoscope_tavern.glassware_holder>
   kaleidoscope_tavern:holder:
     settings:
       sounds: {template: kaleidoscope_tavern:shared/furniture/sounds_01}
@@ -6914,20 +6816,28 @@ furniture:
     variants:
       ground:
         elements:
-        - item: kaleidoscope_tavern:tilted_rack
+        - item: show:kaleidoscope_tavern/interior/tilted_rack
           display_transform: NONE
-          translation: 0,0.5,0
-        hitboxes: {template: kaleidoscope_tavern:shared/furniture/hitboxes_12}
+          position: 0,0.5,0
+        hitboxes:
+        - type: shulker
+          position: 0,0,0
+          scale: 0.875
+          peek: 0
+          direction: up
+          interactive: true
+          interaction_entity: true
+          can_use_item_on: false
+          blocks_building: true
+          invisible: true
     loot:
       pools:
       - rolls: 1
         entries:
         - type: item
           item: kaleidoscope_tavern:tilted_rack
-    behavior:
-      type: simple_storage_furniture
-      rows: 2
-      title: 倾斜酒架
+    behaviors:
+    - type: kaleidoscope_tavern:tilted_rack
   kaleidoscope_tavern:circular_rack:
     settings:
       sounds: {template: kaleidoscope_tavern:shared/furniture/sounds_01}
@@ -6972,10 +6882,52 @@ furniture:
     variants:
       ground:
         elements:
-        - item: kaleidoscope_tavern:stepladder
-          display_transform: NONE
-          translation: 0,0.5,0
-        hitboxes: {template: kaleidoscope_tavern:shared/furniture/hitboxes_12}
+          - item: show:kaleidoscope_tavern/placed/deco/stepladder/bottom
+            position: 0,0.5,0
+            display_transform: NONE
+          - item: show:kaleidoscope_tavern/placed/deco/stepladder/top
+            position: 0,1.5,0
+            display_transform: NONE
+        # CE hitbox Z runs opposite to model Z. Rise toward the back rail.
+        hitboxes:
+          - template: kaleidoscopecookery:hitbox/interaction
+            arguments: {width: 1, height: 2, interactive: true, can_use_item_on: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.333333,0,0.333333", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0,0,0.333333", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.333333,0,0.333333", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.333333,0.333333,0.199999", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0,0.333333,0.199999", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.333333,0.333333,0.199999", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.333333,0.666667,0.0666665", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0,0.666667,0.0666665", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.333333,0.666667,0.0666665", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.333333,1,-0.0666665", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0,1,-0.0666665", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.333333,1,-0.0666665", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.333333,1.333333,-0.199999", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0,1.333333,-0.199999", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.333333,1.333333,-0.199999", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "-0.333333,1.666667,-0.333333", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0,1.666667,-0.333333", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
+          - template: kaleidoscopecookery:hitbox/shulker
+            arguments: {position: "0.333333,1.666667,-0.333333", scale: 0.333333, blocks_building: true, can_use_item_on: false, interaction_entity: false}
     loot:
       pools:
       - rolls: 1

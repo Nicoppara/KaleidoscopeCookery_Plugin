@@ -9,7 +9,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/glow_berry_skewer
     data:
-      item_name: <!i><white>发光浆果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.glow_berry_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -23,7 +23,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/candied_glow_berry_skewer
     data:
-      item_name: <!i><white>裹糖发光浆果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.candied_glow_berry_skewer>
       components:
         minecraft:food:
           nutrition: 10
@@ -77,7 +77,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/sweet_berry_skewer
     data:
-      item_name: <!i><white>甜浆果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.sweet_berry_skewer>
       components:
         minecraft:food:
           nutrition: 4
@@ -91,7 +91,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/candied_sweet_berry_skewer
     data:
-      item_name: <!i><white>裹糖甜浆果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.candied_sweet_berry_skewer>
       components:
         minecraft:food:
           nutrition: 10
@@ -140,7 +140,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/chorus_fruit_skewer
     data:
-      item_name: <!i><white>紫颂果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.chorus_fruit_skewer>
       components:
         minecraft:food:
           nutrition: 8
@@ -154,7 +154,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/candied_chorus_fruit_skewer
     data:
-      item_name: <!i><white>裹糖紫颂果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.candied_chorus_fruit_skewer>
       components:
         minecraft:food:
           nutrition: 16
@@ -203,7 +203,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/apple_skewer
     data:
-      item_name: <!i><white>苹果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.apple_skewer>
       components:
         minecraft:food:
           nutrition: 8
@@ -217,7 +217,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/candied_apple_skewer
     data:
-      item_name: <!i><white>裹糖苹果串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.candied_apple_skewer>
       components:
         minecraft:food:
           nutrition: 16
@@ -266,7 +266,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/caterpillar_skewer
     data:
-      item_name: <!i><white>猪儿虫串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.caterpillar_skewer>
       components:
         minecraft:food:
           nutrition: 18
@@ -285,7 +285,7 @@ items:
     material: minecraft:paper
     texture: kaleidoscopecookery:item/skewers/candied_caterpillar_skewer
     data:
-      item_name: <!i><white>裹糖猪儿虫串
+      item_name: <!i><white><lang:item.kaleidoscopecookery.candied_caterpillar_skewer>
       components:
         minecraft:food:
           nutrition: 36

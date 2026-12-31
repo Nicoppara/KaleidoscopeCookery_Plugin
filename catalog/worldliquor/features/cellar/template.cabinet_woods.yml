@@ -2,26 +2,19 @@
 config_factory#world_liquor_woods:
   instances:
     - wood: acacia
-      label: 金合欢木
     - wood: bamboo
-      label: 竹
     - wood: crimson
-      label: 绯红木
     - wood: jungle
-      label: 丛林木
     - wood: mangrove
-      label: 红树木
     - wood: pale_oak
-      label: 苍白橡木
     - wood: warped
-      label: 诡异木
   blueprint:
     items:
       kaleidoscope_world_liquor:${wood}_bar_cabinet:
         material: minecraft:paper
         model: kaleidoscope_world_liquor:block/brew/${wood}_bar_cabinet/single
         data:
-          item_name: <!i><white>${label}酒柜
+          item_name: <!i><white><lang:item.kaleidoscope_world_liquor.${wood}_bar_cabinet>
           lore:
             - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
           components:
@@ -39,7 +32,7 @@ config_factory#world_liquor_woods:
         material: minecraft:paper
         model: kaleidoscope_world_liquor:block/brew/${wood}_cellar_cabinet/single
         data:
-          item_name: <!i><white>${label}窖藏酒柜
+          item_name: <!i><white><lang:item.kaleidoscope_world_liquor.${wood}_cellar_cabinet>
           lore:
             - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
           components:
@@ -57,7 +50,7 @@ config_factory#world_liquor_woods:
         material: minecraft:paper
         model: kaleidoscope_world_liquor:block/brew/${wood}_glass_bar_cabinet/single
         data:
-          item_name: <!i><white>${label}玻璃酒柜
+          item_name: <!i><white><lang:item.kaleidoscope_world_liquor.${wood}_glass_bar_cabinet>
           lore:
           - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
           components:

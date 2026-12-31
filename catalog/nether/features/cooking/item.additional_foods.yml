@@ -2,7 +2,7 @@ items:
   kaleidoscope_nether:giant_beast_croissant:
     material: minecraft:apple
     data:
-      item_name: <!i><white>巨兽牛角包
+      item_name: <!i><white><lang:item.kaleidoscope_nether.giant_beast_croissant>
       components:
         $$>=1.21.2:
           minecraft:damage_resistant:
@@ -25,7 +25,7 @@ items:
   kaleidoscope_nether:magma_sweet_and_sour_pork:
     material: minecraft:apple
     data:
-      item_name: <!i><white>魔眼咕噜肉
+      item_name: <!i><white><lang:item.kaleidoscope_nether.magma_sweet_and_sour_pork>
       components:
         $$>=1.21.2:
           minecraft:damage_resistant:
@@ -48,7 +48,7 @@ items:
   kaleidoscope_nether:glowing_soup:
     material: minecraft:apple
     data:
-      item_name: <!i><white>菌光浓汤
+      item_name: <!i><white><lang:item.kaleidoscope_nether.glowing_soup>
       use_remainder:
         id: minecraft:bowl
       components:
@@ -68,7 +68,7 @@ items:
   kaleidoscope_nether:glowing_salad:
     material: minecraft:apple
     data:
-      item_name: <!i><white>菌光沙拉
+      item_name: <!i><white><lang:item.kaleidoscope_nether.glowing_salad>
       use_remainder:
         id: minecraft:bowl
       components:
@@ -88,7 +88,7 @@ items:
   kaleidoscope_nether:glowing_pudding:
     material: minecraft:apple
     data:
-      item_name: <!i><white>菌光布丁
+      item_name: <!i><white><lang:item.kaleidoscope_nether.glowing_pudding>
       use_remainder:
         id: minecraft:bowl
       components:
@@ -108,7 +108,7 @@ items:
   kaleidoscope_nether:glowing_kabob:
     material: minecraft:apple
     data:
-      item_name: <!i><white>菌光烤串
+      item_name: <!i><white><lang:item.kaleidoscope_nether.glowing_kabob>
       use_remainder:
         id: minecraft:stick
       components:
@@ -128,14 +128,14 @@ items:
   kaleidoscope_nether:crimson_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绯红果汁桶
+      item_name: <!i><white><lang:item.kaleidoscope_nether.catalog.crimson_bucket>
       components:
         minecraft:max_stack_size: 1
     model: kaleidoscope_nether:item/crimson_bucket
   kaleidoscope_nether:warped_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>诡异果汁桶
+      item_name: <!i><white><lang:item.kaleidoscope_nether.catalog.warped_bucket>
       components:
         minecraft:max_stack_size: 1
     model: kaleidoscope_nether:item/warped_bucket

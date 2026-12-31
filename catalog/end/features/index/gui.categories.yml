@@ -2,7 +2,7 @@ categories:
   kaleidoscope_end:catalog:
     hidden: true
     priority: 100
-    name: "<!i><gold>末地"
+    name: "<!i><gold><l10n:category.kaleidoscope_end.catalog>"
     icon: kaleidoscope_end:ender_mint
     list: ["#kaleidoscope_end:foods", "#kaleidoscope_end:others"]
   kaleidoscope_end:foods:
@@ -78,3 +78,11 @@ categories:
       - kaleidoscope_end:void_conch
       - kaleidoscope_end:void_lunch_bag
       - kaleidoscope_end:void_tea_bag
+
+translations#catalog_categories:
+  zh_cn:
+    category.kaleidoscope_end.catalog: "末地"
+  en_us:
+    category.kaleidoscope_end.catalog: "The End"
+  zh_tw:
+    category.kaleidoscope_end.catalog: "末地"

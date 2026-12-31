@@ -518,5 +518,6 @@
   "message.kaleidoscope_grilling.wedding_candy.received": "Today's wedding candy has arrived: %s pieces. May some of the happiness find you too!",
   "advancement.kaleidoscope_grilling.wedding_candy.title": "Wedding Candy for You!",
   "advancement.kaleidoscope_grilling.wedding_candy.description": "On September 12, 2026, Breezeth, the creator of Kaleidoscope Grilling, will marry the love of his life. Take this candy and share in their happiness!",
-  "tooltip.kaleidoscope_grilling.refrigerator.shift_sort": "Hold Shift: sort all matching skewers"
+  "tooltip.kaleidoscope_grilling.refrigerator.shift_sort": "Hold Shift: sort all matching skewers",
+  "item.kaleidoscope_grilling.catalog.vinegar_ingredient": "Unbottled Vinegar"
 }

@@ -2,7 +2,7 @@ items:
   kaleidoscope_tavern:string_lights_black:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（黑色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_black>
       components:
         minecraft:equippable:
           slot: chest
@@ -113,7 +113,7 @@ items:
   kaleidoscope_tavern:string_lights_blue:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（蓝色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_blue>
       components:
         minecraft:equippable:
           slot: chest
@@ -224,7 +224,7 @@ items:
   kaleidoscope_tavern:string_lights_brown:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（棕色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_brown>
       components:
         minecraft:equippable:
           slot: chest
@@ -335,7 +335,7 @@ items:
   kaleidoscope_tavern:string_lights_colorless:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（无色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_colorless>
       components:
         minecraft:equippable:
           slot: chest
@@ -446,7 +446,7 @@ items:
   kaleidoscope_tavern:string_lights_cyan:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（青色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_cyan>
       components:
         minecraft:equippable:
           slot: chest
@@ -557,7 +557,7 @@ items:
   kaleidoscope_tavern:string_lights_gray:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（灰色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_gray>
       components:
         minecraft:equippable:
           slot: chest
@@ -668,7 +668,7 @@ items:
   kaleidoscope_tavern:string_lights_green:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（绿色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_green>
       components:
         minecraft:equippable:
           slot: chest
@@ -779,7 +779,7 @@ items:
   kaleidoscope_tavern:string_lights_light_blue:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（淡蓝色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_light_blue>
       components:
         minecraft:equippable:
           slot: chest
@@ -890,7 +890,7 @@ items:
   kaleidoscope_tavern:string_lights_light_gray:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（淡灰色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_light_gray>
       components:
         minecraft:equippable:
           slot: chest
@@ -1001,7 +1001,7 @@ items:
   kaleidoscope_tavern:string_lights_lime:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（黄绿色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_lime>
       components:
         minecraft:equippable:
           slot: chest
@@ -1112,7 +1112,7 @@ items:
   kaleidoscope_tavern:string_lights_magenta:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（品红色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_magenta>
       components:
         minecraft:equippable:
           slot: chest
@@ -1223,7 +1223,7 @@ items:
   kaleidoscope_tavern:string_lights_orange:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（橙色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_orange>
       components:
         minecraft:equippable:
           slot: chest
@@ -1334,7 +1334,7 @@ items:
   kaleidoscope_tavern:string_lights_pink:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（粉色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_pink>
       components:
         minecraft:equippable:
           slot: chest
@@ -1445,7 +1445,7 @@ items:
   kaleidoscope_tavern:string_lights_purple:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（紫色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_purple>
       components:
         minecraft:equippable:
           slot: chest
@@ -1556,7 +1556,7 @@ items:
   kaleidoscope_tavern:string_lights_red:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（红色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_red>
       components:
         minecraft:equippable:
           slot: chest
@@ -1667,7 +1667,7 @@ items:
   kaleidoscope_tavern:string_lights_white:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（白色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_white>
       components:
         minecraft:equippable:
           slot: chest
@@ -1778,7 +1778,7 @@ items:
   kaleidoscope_tavern:string_lights_yellow:
     material: minecraft:paper
     data:
-      item_name: <!i><white>小灯串（黄色）
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.string_lights_yellow>
       components:
         minecraft:equippable:
           slot: chest

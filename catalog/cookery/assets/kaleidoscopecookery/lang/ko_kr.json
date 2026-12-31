@@ -90,5 +90,6 @@
   "advancements.kaleidoscope_cookery.steamer.title": "찜 요리의 첫걸음",
   "advancements.kaleidoscope_cookery.steamer.description": "찜기를 열원 위에 올려 음식을 찌세요.",
   "advancements.kaleidoscope_cookery.baozi.title": "고기만두로 개를 때려도 돌아오지 않아!",
-  "advancements.kaleidoscope_cookery.baozi.description": "웅크려서 몰래 찐만두를 던져 늑대를 맞추고 체력을 회복시키세요."
+  "advancements.kaleidoscope_cookery.baozi.description": "웅크려서 몰래 찐만두를 던져 늑대를 맞추고 체력을 회복시키세요.",
+  "effect.kaleidoscopecookery.end_soul": "End Soul"
 }

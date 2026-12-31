@@ -2,7 +2,7 @@ items:
   kaleidoscope_chinesefood:kongming_lantern:
     material: minecraft:paper
     data:
-      item_name: <!i><white>孔明灯
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.kongming_lantern>
     model: kaleidoscope_chinesefood:item/kongming_lantern
     behavior:
       type: block_item

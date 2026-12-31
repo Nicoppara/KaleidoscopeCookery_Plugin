@@ -1,5 +1,7 @@
 package com.dirges.kaleidoscope.chinesefood;
 
+import net.momirealms.craftengine.core.util.Direction;
+
 import com.dirges.kaleidoscope.runtime.block.RegionBlockAccess;
 import net.kaleidoscope.lib.api.protection.ProtectionService.Action;
 import net.kaleidoscope.lib.api.runtime.ModulePlugin;
@@ -13,7 +15,6 @@ import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
-import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelProxy;
@@ -29,9 +30,8 @@ final class BowlStandBehavior extends WaterloggedBlockBehavior implements Entity
         this.plugin = plugin;
     }
     static double[][] shape(ImmutableBlockState state) {
-        var face = state.get(state.<Direction>getProperty("facing"));
-        return face == Direction.EAST || face == Direction.WEST
-                ? new double[][]{{1,0,2,15,5,14}} : new double[][]{{2,0,1,14,5,15}};
+        // Match the client-side bottom trapdoor for every bowl count and orientation.
+        return new double[][]{{0, 0, 0, 16, 3, 16}};
     }
 
     @Override public void initControllerId(int id) {}

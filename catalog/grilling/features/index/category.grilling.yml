@@ -3,7 +3,7 @@ categories:
   kaleidoscope_grilling:catalog:
     hidden: true
     priority: 90
-    name: "<!i><gold>烟火"
+    name: "<!i><gold><l10n:category.kaleidoscope_grilling.catalog>"
     icon: kaleidoscope_grilling:grill
     conditions:
       - type: permission
@@ -19,7 +19,7 @@ categories:
 
   kaleidoscope_grilling:grilled_skewers:
     hidden: true
-    name: "<!i><white>熟烤串"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.grilled_skewers>"
     icon: kaleidoscope_grilling:grilled_beef_skewer
     conditions:
       - type: permission
@@ -51,7 +51,7 @@ categories:
 
   kaleidoscope_grilling:raw_skewers:
     hidden: true
-    name: "<!i><white>生串与半成品"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.raw_skewers>"
     icon: kaleidoscope_grilling:raw_beef_skewer
     conditions:
       - type: permission
@@ -81,7 +81,7 @@ categories:
 
   kaleidoscope_grilling:dishes:
     hidden: true
-    name: "<!i><white>菜肴与小吃"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.dishes>"
     icon: kaleidoscope_grilling:braised_chicken_wings
     conditions:
       - type: permission
@@ -101,7 +101,7 @@ categories:
 
   kaleidoscope_grilling:ingredients:
     hidden: true
-    name: "<!i><white>预处理食材"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.ingredients>"
     icon: kaleidoscope_grilling:beef_chunks
     conditions:
       - type: permission
@@ -122,7 +122,7 @@ categories:
 
   kaleidoscope_grilling:seasonings:
     hidden: true
-    name: "<!i><white>调料与油品"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.seasonings>"
     icon: kaleidoscope_grilling:special_seasoning
     conditions:
       - type: permission
@@ -155,7 +155,7 @@ categories:
 
   kaleidoscope_grilling:appliances:
     hidden: true
-    name: "<!i><white>设备与工具"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.appliances>"
     icon: kaleidoscope_grilling:grill
     conditions:
       - type: permission
@@ -170,7 +170,7 @@ categories:
 
   kaleidoscope_grilling:crops:
     hidden: true
-    name: "<!i><white>作物与木材"
+    name: "<!i><white><l10n:category.kaleidoscope_grilling.crops>"
     icon: kaleidoscope_grilling:canola_seeds
     conditions:
       - type: permission
@@ -183,3 +183,32 @@ categories:
       - kaleidoscope_grilling:pepper_sapling
       - kaleidoscope_grilling:pepper_log
       - kaleidoscope_grilling:pepper_leaves
+
+translations#catalog_categories:
+  zh_cn:
+    category.kaleidoscope_grilling.catalog: "烟火"
+    category.kaleidoscope_grilling.grilled_skewers: "熟烤串"
+    category.kaleidoscope_grilling.raw_skewers: "生串与半成品"
+    category.kaleidoscope_grilling.dishes: "菜肴与小吃"
+    category.kaleidoscope_grilling.ingredients: "预处理食材"
+    category.kaleidoscope_grilling.seasonings: "调料与油品"
+    category.kaleidoscope_grilling.appliances: "设备与工具"
+    category.kaleidoscope_grilling.crops: "作物与木材"
+  en_us:
+    category.kaleidoscope_grilling.catalog: "Grilling"
+    category.kaleidoscope_grilling.grilled_skewers: "Grilled Skewers"
+    category.kaleidoscope_grilling.raw_skewers: "Raw Skewers & Uncooked Foods"
+    category.kaleidoscope_grilling.dishes: "Dishes & Snacks"
+    category.kaleidoscope_grilling.ingredients: "Prepared Ingredients"
+    category.kaleidoscope_grilling.seasonings: "Seasonings & Oils"
+    category.kaleidoscope_grilling.appliances: "Appliances & Tools"
+    category.kaleidoscope_grilling.crops: "Crops & Wood"
+  zh_tw:
+    category.kaleidoscope_grilling.catalog: "煙火"
+    category.kaleidoscope_grilling.grilled_skewers: "熟烤串"
+    category.kaleidoscope_grilling.raw_skewers: "生串與半成品"
+    category.kaleidoscope_grilling.dishes: "菜餚與小吃"
+    category.kaleidoscope_grilling.ingredients: "預處理食材"
+    category.kaleidoscope_grilling.seasonings: "調料與油品"
+    category.kaleidoscope_grilling.appliances: "設備與工具"
+    category.kaleidoscope_grilling.crops: "作物與木材"

@@ -3,7 +3,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/oak_cellar_cabinet
     data:
-      item_name: <!i><white>橡木窖藏酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.oak_cellar_cabinet>
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
@@ -21,7 +21,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/birch_cellar_cabinet
     data:
-      item_name: <!i><white>白桦木窖藏酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.birch_cellar_cabinet>
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
@@ -39,7 +39,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/spruce_cellar_cabinet
     data:
-      item_name: <!i><white>云杉木窖藏酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.spruce_cellar_cabinet>
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
@@ -57,7 +57,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/dark_oak_cellar_cabinet
     data:
-      item_name: <!i><white>深色橡木窖藏酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.dark_oak_cellar_cabinet>
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
@@ -75,7 +75,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cherry_cellar_cabinet
     data:
-      item_name: <!i><white>樱花木窖藏酒柜
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.cherry_cellar_cabinet>
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:

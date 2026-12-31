@@ -1,0 +1,205 @@
+templates:
+  kaleidoscope_chinesefood:dining/stage:
+    elements:
+      - item: "show:kaleidoscope_chinesefood/dish/${dish}/${stage}"
+        position: 0,0.5,0
+    hitboxes:
+      - template: kaleidoscopecookery:hitbox/interaction
+        arguments: {width: 0.875, height: "${height}", interactive: true}
+  kaleidoscope_chinesefood:dining/base:
+    type: furniture_item
+    rules:
+      template: kaleidoscopecookery:furniture/rule_ground_any
+    furniture:
+      settings:
+        item: "kaleidoscope_chinesefood:${dish}"
+        hit_times: 2
+      loot:
+        pools:
+          - rolls: 1
+            entries:
+              - type: alternatives
+                children:
+                  - type: furniture_item
+                    item: "kaleidoscope_chinesefood:${dish}"
+                    conditions: [{type: match_furniture_variant, variants: ground}]
+                  - type: item
+                    item: "${carrier}"
+      events:
+        - on: right_click
+          conditions:
+            - type: kaleidoscopecookery:can_eat_dish
+          functions:
+            - type: run
+              conditions:
+                - type: "!match_furniture_variant"
+                  variants: "${empty}"
+              functions:
+                - {type: set_food, add: true, food: "${food}"}
+                - {type: set_saturation, add: true, saturation: "${saturation}"}
+                - {type: play_sound, sound: minecraft:entity.generic.eat}
+                - type: swing_hand
+                - {type: kaleidoscopecookery:dish_bite_effects, dish: "kaleidoscope_chinesefood:${dish}"}
+            - type: when
+              source: <arg:furniture.variant>
+              cases: ${transitions}
+  kaleidoscope_chinesefood:dining/bites_2:
+    template: kaleidoscope_chinesefood:dining/base
+    arguments:
+      empty: stage_2
+      transitions:
+        - when: ground
+          functions:
+            - {type: set_furniture_variant, variant: stage_1}
+        - when: stage_1
+          functions:
+            - {type: set_furniture_variant, variant: stage_2}
+        - when: stage_2
+          functions:
+            - type: drop_loot
+              loot:
+                pools:
+                  - rolls: 1
+                    entries: [{type: item, item: "${carrier}"}]
+            - {type: remove_furniture, drop_loot: false}
+    merges:
+      furniture:
+        variants:
+          ground:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 0, height: "${h0}"}
+          stage_1:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 1, height: "${h1}"}
+          stage_2:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 2, height: "${h2}"}
+  kaleidoscope_chinesefood:dining/bites_3:
+    template: kaleidoscope_chinesefood:dining/base
+    arguments:
+      empty: stage_3
+      transitions:
+        - when: ground
+          functions:
+            - {type: set_furniture_variant, variant: stage_1}
+        - when: stage_1
+          functions:
+            - {type: set_furniture_variant, variant: stage_2}
+        - when: stage_2
+          functions:
+            - {type: set_furniture_variant, variant: stage_3}
+        - when: stage_3
+          functions:
+            - type: drop_loot
+              loot:
+                pools:
+                  - rolls: 1
+                    entries: [{type: item, item: "${carrier}"}]
+            - {type: remove_furniture, drop_loot: false}
+    merges:
+      furniture:
+        variants:
+          ground:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 0, height: "${h0}"}
+          stage_1:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 1, height: "${h1}"}
+          stage_2:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 2, height: "${h2}"}
+          stage_3:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 3, height: "${h3}"}
+  kaleidoscope_chinesefood:dining/bites_4:
+    template: kaleidoscope_chinesefood:dining/base
+    arguments:
+      empty: stage_4
+      transitions:
+        - when: ground
+          functions:
+            - {type: set_furniture_variant, variant: stage_1}
+        - when: stage_1
+          functions:
+            - {type: set_furniture_variant, variant: stage_2}
+        - when: stage_2
+          functions:
+            - {type: set_furniture_variant, variant: stage_3}
+        - when: stage_3
+          functions:
+            - {type: set_furniture_variant, variant: stage_4}
+        - when: stage_4
+          functions:
+            - type: drop_loot
+              loot:
+                pools:
+                  - rolls: 1
+                    entries: [{type: item, item: "${carrier}"}]
+            - {type: remove_furniture, drop_loot: false}
+    merges:
+      furniture:
+        variants:
+          ground:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 0, height: "${h0}"}
+          stage_1:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 1, height: "${h1}"}
+          stage_2:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 2, height: "${h2}"}
+          stage_3:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 3, height: "${h3}"}
+          stage_4:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 4, height: "${h4}"}
+  kaleidoscope_chinesefood:dining/bites_5:
+    template: kaleidoscope_chinesefood:dining/base
+    arguments:
+      empty: stage_5
+      transitions:
+        - when: ground
+          functions:
+            - {type: set_furniture_variant, variant: stage_1}
+        - when: stage_1
+          functions:
+            - {type: set_furniture_variant, variant: stage_2}
+        - when: stage_2
+          functions:
+            - {type: set_furniture_variant, variant: stage_3}
+        - when: stage_3
+          functions:
+            - {type: set_furniture_variant, variant: stage_4}
+        - when: stage_4
+          functions:
+            - {type: set_furniture_variant, variant: stage_5}
+        - when: stage_5
+          functions:
+            - type: drop_loot
+              loot:
+                pools:
+                  - rolls: 1
+                    entries: [{type: item, item: "${carrier}"}]
+            - {type: remove_furniture, drop_loot: false}
+    merges:
+      furniture:
+        variants:
+          ground:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 0, height: "${h0}"}
+          stage_1:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 1, height: "${h1}"}
+          stage_2:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 2, height: "${h2}"}
+          stage_3:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 3, height: "${h3}"}
+          stage_4:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 4, height: "${h4}"}
+          stage_5:
+            template: kaleidoscope_chinesefood:dining/stage
+            arguments: {stage: 5, height: "${h5}"}

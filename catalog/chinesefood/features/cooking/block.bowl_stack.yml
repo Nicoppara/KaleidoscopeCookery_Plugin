@@ -5,7 +5,9 @@ items:
       $$<26.3:
         fuel_time: 300
     data:
-      item_name: <!i><white>盘架
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.bowl_stack.serving>"
+      item_name: <!i><white><lang:block.kaleidoscope_chinesefood.bowl_stack>
     model: kaleidoscope_chinesefood:item/bowl_stack
     behavior:
       type: block_item
@@ -13,6 +15,12 @@ items:
 blocks:
   kaleidoscope_chinesefood:bowl_stack:
     settings:
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
       item: kaleidoscope_chinesefood:bowl_stack
       hardness: 1
       resistance: 1

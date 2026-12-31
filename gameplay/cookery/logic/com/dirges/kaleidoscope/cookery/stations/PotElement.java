@@ -1,4 +1,5 @@
 package com.dirges.kaleidoscope.cookery.stations;
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.interaction.FoliaUtil;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
@@ -82,7 +83,7 @@ public final class PotElement implements BlockEntityElement {
         }
         if (!packets.isEmpty()) {
             var bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packets);
-            TrackedPlayers.forEach(chunk.getTrackedBy(), player -> player.sendPacket(bundle, false));
+            TrackedPlayers.forEach(chunk.getTrackedBy(), player -> CraftEnginePackets.send(player, bundle));
         }
     }
 
@@ -157,7 +158,7 @@ public final class PotElement implements BlockEntityElement {
                     packetList.add(metaPacket);
                 }
                 Object bundle = ClientboundBundlePacketProxy.INSTANCE.newInstance(packetList);
-                recipients.forEach(p -> p.sendPacket(bundle, false));
+                recipients.forEach(p -> CraftEnginePackets.send(p, bundle));
             };
             if (delay == 0) phaseRunnable.run();
             else animationTasks.add(FoliaUtil.runLater(phaseRunnable, delay, world, chunkX, chunkZ));

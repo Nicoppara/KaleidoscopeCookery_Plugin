@@ -1,4 +1,5 @@
 ﻿import json
+import re
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,27 @@ def feature(module, path):
 
 
 class CatalogRegressionTest(unittest.TestCase):
+    def test_catalog_locales(self):
+        locales = ("zh_cn", "zh_tw", "en_us")
+        for module in CATALOG.iterdir():
+            if not (module / "features").is_dir():
+                continue
+            client = {locale: {} for locale in locales}
+            for directory in module.glob("assets/*/lang"):
+                for locale in locales:
+                    path = directory / (locale + ".json")
+                    client[locale].update(json.loads(path.read_text(encoding="utf8")))
+            for locale in locales:
+                self.assertEqual(client[locale].keys(), client["zh_cn"].keys(), module.name)
+            categories, = module.glob("features/*/*categ*.yml")
+            doc = load(categories.read_text(encoding="utf8"))
+            for entry in doc["categories"].values():
+                tag = re.search(r"<(l10n|lang):([^>]+)>", entry["name"])
+                self.assertIsNotNone(tag, entry["name"])
+                source = client if tag[1] == "lang" else doc["translations#catalog_categories"]
+                for locale in locales:
+                    self.assertTrue(source[locale].get(tag[2]), (locale, tag[2]))
+
     def test_oil_pots_share_kitchen_items(self):
         kitchen = feature("cookery", "crafting/item.tool.yml")
         grill = feature("grilling", "index/item.items.yml")["items"]
@@ -29,7 +51,7 @@ class CatalogRegressionTest(unittest.TestCase):
     def test_table_and_rack_displays(self):
         blocks = feature("tavern", "interior/furniture.decorations.yml")["blocks"]
         helpers = feature("tavern", "interior/display.interior.yml")["items"]
-        for name in ("table", "holder", "tilted_rack", "circular_rack"):
+        for name in ("table", "holder", "circular_rack"):
             states = blocks["kaleidoscope_tavern:" + name]["states"]
             if name == "table":
                 self.assertEqual(states["properties"]["axis"]["values"], ["x", "z", "y"])
@@ -43,6 +65,56 @@ class CatalogRegressionTest(unittest.TestCase):
                 self.assertTrue((CATALOG / "tavern/assets/kaleidoscope_tavern/models" / (model + ".json")).exists())
                 if name == "table":
                     self.assertIn(key.split(",")[-1], visual["state"])
+
+    def test_tilted_rack_is_storage_furniture(self):
+        data = feature("tavern", "interior/furniture.decorations.yml")
+        key = "kaleidoscope_tavern:tilted_rack"
+        self.assertNotIn(key, data["blocks"])
+        behavior = data["items"][key]["behavior"]
+        self.assertEqual(behavior["type"], "furniture_item")
+        self.assertEqual(behavior["furniture"], key)
+        rack = data["furniture"][key]
+        self.assertEqual(rack["behaviors"], [{"type": key}])
+        ground = rack["variants"]["ground"]
+        box, = ground["hitboxes"]
+        self.assertEqual(box["type"], "shulker")
+        self.assertTrue(box["interactive"] and box["blocks_building"])
+        self.assertTrue(data["kaleidoscope_tavern:cabinet_items"][key]["bottles_only"])
+        helpers = feature("tavern", "interior/display.interior.yml")["items"]
+        model = helpers[ground["elements"][0]["item"]]["model"]
+        self.assertTrue((CATALOG / "tavern/assets/kaleidoscope_tavern/models" / (model.split(":")[1] + ".json")).is_file())
+
+    def test_serving_loot_matches_remaining_portions(self):
+        templates = feature("cookery", "dining/template.servings.yml")["templates"]
+        dishes = set()
+        for module, path in [("cookery", "dining/dish.dishes.yml"),
+                             ("cookery", "index/item.generated_full_items.yml"),
+                             ("chinesefood", "dining/item.foods.yml")]:
+            for key, item in feature(module, path)["items"].items():
+                behavior = item.get("merges", item).get("behavior", {})
+                if not isinstance(behavior, dict) or not behavior.get("template", "").startswith("kaleidoscopecookery:serving/"):
+                    continue
+                dishes.add(key)
+                self.assertEqual(behavior["arguments"]["dish"], key)
+                furniture = templates[behavior["template"]]["furniture"]
+                self.assertNotIn("events", furniture)
+                controller, = furniture["behaviors"]
+                self.assertEqual(controller["type"], "kaleidoscopecookery:serving")
+                stack = controller.get("stack", False)
+                capacity = controller["capacity"]
+                expected = [] if stack else [(None, "minecraft:bowl", 1)]
+                for i in range(capacity + (not stack)):
+                    stage = "stage_" + str(i) if i else "ground"
+                    self.assertIn(stage, furniture["variants"])
+                    count = i + 1 if stack else capacity - i
+                    if count:
+                        expected.append((stage, controller["food"], count))
+                        if "second" in controller:
+                            expected.append((stage, controller["second"], count))
+                actual = [(pool.get("conditions", [{}])[0].get("variants"), pool["entries"][0]["item"], pool["rolls"])
+                          for pool in furniture["loot"]["pools"]]
+                self.assertCountEqual(expected, actual, key)
+        self.assertEqual(len(dishes), 16)
 
     def test_table_legs(self):
         def legs(model):

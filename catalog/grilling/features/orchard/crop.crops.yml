@@ -4,7 +4,7 @@ items:
     settings:
       compost_probability: 0.3
     data:
-      item_name: <!i><white>油菜籽
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.canola_seeds>
       lore:
         - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.canola_seeds>
     model: kaleidoscope_grilling:item/canola_seeds
@@ -18,7 +18,7 @@ items:
       tags:
         - kaleidoscope_grilling:ingredients/houttuynia
     data:
-      item_name: <!i><white>折耳根
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.houttuynia>
       components:
         minecraft:food:
           nutrition: 2
@@ -44,7 +44,7 @@ items:
     settings:
       compost_probability: 0.65
     data:
-      item_name: <!i><white>洋葱
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.onion>
       lore:
         - <dark_gray><!i><lang:tooltip.kaleidoscope_grilling.acquisition.onion>
     model: kaleidoscope_grilling:item/onion
@@ -56,7 +56,7 @@ items:
     settings:
       compost_probability: 0.65
     data:
-      item_name: <!i><white>红薯
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.sweet_potato>
       components:
         minecraft:food:
           nutrition: 3

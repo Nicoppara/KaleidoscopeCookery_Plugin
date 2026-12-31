@@ -1,8 +1,55 @@
 items:
+  show:kaleidoscope_chinesefood/serving/mooncake_5:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>月饼"
+    model: kaleidoscope_chinesefood:block/servings/mooncake_5
+  show:kaleidoscope_chinesefood/serving/mooncake_4:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>月饼"
+    model: kaleidoscope_chinesefood:block/servings/mooncake_4
+  show:kaleidoscope_chinesefood/serving/mooncake_3:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>月饼"
+    model: kaleidoscope_chinesefood:block/servings/mooncake_3
+  show:kaleidoscope_chinesefood/serving/mooncake_2:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>月饼"
+    model: kaleidoscope_chinesefood:block/servings/mooncake_2
+  show:kaleidoscope_chinesefood/serving/mooncake_1:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>月饼"
+    model: kaleidoscope_chinesefood:block/servings/mooncake_1
+  show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_4:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>竹筒蒸蛋"
+    model: kaleidoscope_chinesefood:block/servings/bamboo_steamed_egg_4
+  show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_3:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>竹筒蒸蛋"
+    model: kaleidoscope_chinesefood:block/servings/bamboo_steamed_egg_3
+  show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_2:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>竹筒蒸蛋"
+    model: kaleidoscope_chinesefood:block/servings/bamboo_steamed_egg_2
+  show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_1:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>竹筒蒸蛋"
+    model: kaleidoscope_chinesefood:block/servings/bamboo_steamed_egg_1
   kaleidoscope_chinesefood:sichuan_wonton:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/sichuan_wonton
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.sichuan_wonton.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.sichuan_wonton>
       components:
         minecraft:consumable:
@@ -21,6 +68,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/wonton_noodles
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.wonton_noodles.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.wonton_noodles>
       components:
         minecraft:consumable:
@@ -39,6 +88,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/yangrou_paomo
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.yangrou_paomo.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.yangrou_paomo>
       components:
         minecraft:consumable:
@@ -57,6 +108,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/maocai
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.maocai.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.maocai>
       components:
         minecraft:consumable:
@@ -75,6 +128,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/seaweed_egg_drop_soup
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.seaweed_egg_drop_soup.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.seaweed_egg_drop_soup>
       components:
         minecraft:consumable:
@@ -93,6 +148,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/tomato_egg_drop_soup
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.tomato_egg_drop_soup.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.tomato_egg_drop_soup>
       components:
         minecraft:consumable:
@@ -111,6 +168,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/douzhi
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.douzhi.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.douzhi>
       components:
         minecraft:consumable:
@@ -129,6 +188,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/century_egg_congee
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.century_egg_congee.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.century_egg_congee>
       components:
         minecraft:consumable:
@@ -147,6 +208,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/pumpkin_porridge
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.pumpkin_porridge.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.pumpkin_porridge>
       components:
         minecraft:consumable:
@@ -165,6 +228,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/sichuan_boiled_pork_slices
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.sichuan_boiled_pork_slices.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.sichuan_boiled_pork_slices>
       components:
         minecraft:consumable:
@@ -179,10 +244,24 @@ items:
       use_remainder:
         id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_4
+      arguments:
+        dish: sichuan_boiled_pork_slices
+        food: 3
+        saturation: 4.002
+        carrier: minecraft:bowl
+        h0: 0.375
+        h1: 0.375
+        h2: 0.375
+        h3: 0.375
+        h4: 0.375
   kaleidoscope_chinesefood:sichuan_boiled_fish:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/sichuan_boiled_fish
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.sichuan_boiled_fish.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.sichuan_boiled_fish>
       components:
         minecraft:consumable:
@@ -197,10 +276,24 @@ items:
       use_remainder:
         id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_4
+      arguments:
+        dish: sichuan_boiled_fish
+        food: 3
+        saturation: 4.002
+        carrier: minecraft:bowl
+        h0: 0.375
+        h1: 0.375
+        h2: 0.375
+        h3: 0.375
+        h4: 0.375
   kaleidoscope_chinesefood:twice_cooked_pork:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/twice_cooked_pork
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.twice_cooked_pork.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.twice_cooked_pork>
       components:
         minecraft:consumable:
@@ -219,6 +312,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/twice_cooked_pork_rice
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.twice_cooked_pork_rice.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.twice_cooked_pork_rice>
       components:
         minecraft:consumable:
@@ -237,6 +332,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/stir_fried_yellow_beef
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.stir_fried_yellow_beef.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.stir_fried_yellow_beef>
       components:
         minecraft:consumable:
@@ -255,6 +352,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/stir_fried_yellow_beef_rice
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.stir_fried_yellow_beef_rice.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.stir_fried_yellow_beef_rice>
       components:
         minecraft:consumable:
@@ -273,6 +372,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/beef_with_scrambled_eggs
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.beef_with_scrambled_eggs.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.beef_with_scrambled_eggs>
       components:
         minecraft:consumable:
@@ -291,6 +392,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/beef_with_scrambled_eggs_rice
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.beef_with_scrambled_eggs_rice.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.beef_with_scrambled_eggs_rice>
       components:
         minecraft:consumable:
@@ -309,6 +412,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/stir_fried_three_fresh_vegetables
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.stir_fried_three_fresh_vegetables.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.stir_fried_three_fresh_vegetables>
       components:
         minecraft:consumable:
@@ -327,6 +432,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/stir_fried_three_fresh_vegetables_rice
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.stir_fried_three_fresh_vegetables_rice.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.stir_fried_three_fresh_vegetables_rice>
       components:
         minecraft:consumable:
@@ -345,6 +452,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/big_plate_chicken
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.big_plate_chicken.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.big_plate_chicken>
       components:
         minecraft:consumable:
@@ -363,6 +472,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/big_plate_chicken_noodles
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.big_plate_chicken_noodles.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.big_plate_chicken_noodles>
       components:
         minecraft:consumable:
@@ -381,6 +492,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/tomato_egg_noodles
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.tomato_egg_noodles.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.tomato_egg_noodles>
       components:
         minecraft:consumable:
@@ -399,6 +512,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/pork_chili_noodles
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.pork_chili_noodles.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.pork_chili_noodles>
       components:
         minecraft:consumable:
@@ -417,6 +532,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/four_joy_meatballs
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.four_joy_meatballs.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.four_joy_meatballs>
       components:
         minecraft:consumable:
@@ -431,10 +548,24 @@ items:
       use_remainder:
         id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_4
+      arguments:
+        dish: four_joy_meatballs
+        food: 3
+        saturation: 4.002
+        carrier: minecraft:bowl
+        h0: 0.4375
+        h1: 0.4375
+        h2: 0.4375
+        h3: 0.4375
+        h4: 0.265625
   kaleidoscope_chinesefood:stuffed_eggplant:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/stuffed_eggplant
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.stuffed_eggplant.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.stuffed_eggplant>
       components:
         minecraft:consumable:
@@ -449,10 +580,25 @@ items:
       use_remainder:
         id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_5
+      arguments:
+        dish: stuffed_eggplant
+        food: 3
+        saturation: 4.002
+        carrier: minecraft:bowl
+        h0: 0.4375
+        h1: 0.4375
+        h2: 0.4375
+        h3: 0.4375
+        h4: 0.375
+        h5: 0.125
   kaleidoscope_chinesefood:dry_pot_potatoes:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/dry_pot_potatoes
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.dry_pot_potatoes.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.dry_pot_potatoes>
       components:
         minecraft:consumable:
@@ -471,6 +617,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/dry_pot_chicken
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.dry_pot_chicken.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.dry_pot_chicken>
       components:
         minecraft:consumable:
@@ -489,6 +637,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/dry_pot_spare_ribs
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.dry_pot_spare_ribs.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.dry_pot_spare_ribs>
       components:
         minecraft:consumable:
@@ -507,6 +657,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/yangzhou_fried_rice
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.yangzhou_fried_rice.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.yangzhou_fried_rice>
       components:
         minecraft:consumable:
@@ -525,6 +677,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/lamb_pilaf
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.lamb_pilaf.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.lamb_pilaf>
       components:
         minecraft:consumable:
@@ -543,6 +697,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/steamed_rice_rolls
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.steamed_rice_rolls.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.steamed_rice_rolls>
       components:
         minecraft:consumable:
@@ -557,10 +713,22 @@ items:
       use_remainder:
         id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_2
+      arguments:
+        dish: steamed_rice_rolls
+        food: 6
+        saturation: 8.004
+        carrier: minecraft:bowl
+        h0: 0.375
+        h1: 0.375
+        h2: 0.3125
   kaleidoscope_chinesefood:red_rice_roll:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/red_rice_roll
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.red_rice_roll.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.red_rice_roll>
       components:
         minecraft:consumable:
@@ -575,10 +743,23 @@ items:
       use_remainder:
         id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_3
+      arguments:
+        dish: red_rice_roll
+        food: 4
+        saturation: 5.336
+        carrier: minecraft:bowl
+        h0: 0.375
+        h1: 0.375
+        h2: 0.25
+        h3: 0.25
   kaleidoscope_chinesefood:sauerkraut_beef_noodles:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/sauerkraut_beef_noodles
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.sauerkraut_beef_noodles.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.sauerkraut_beef_noodles>
       components:
         minecraft:consumable:
@@ -597,6 +778,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/yellow_croaker_tofu_soup
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.yellow_croaker_tofu_soup.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.yellow_croaker_tofu_soup>
       components:
         minecraft:consumable:
@@ -609,12 +792,25 @@ items:
           can_always_eat: true
         minecraft:max_stack_size: 16
       use_remainder:
-        id: minecraft:flower_pot
+        id: minecraft:bowl
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_3
+      arguments:
+        dish: yellow_croaker_tofu_soup
+        food: 4
+        saturation: 5.336
+        carrier: minecraft:bowl
+        h0: 0.421875
+        h1: 0.375
+        h2: 0.375
+        h3: 0.375
   kaleidoscope_chinesefood:yellow_croaker_soup:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/yellow_croaker_soup
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.yellow_croaker_soup.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.yellow_croaker_soup>
       components:
         minecraft:consumable:
@@ -629,10 +825,23 @@ items:
       use_remainder:
         id: minecraft:flower_pot
         count: 1
+    behavior:
+      template: kaleidoscope_chinesefood:dining/bites_3
+      arguments:
+        dish: yellow_croaker_soup
+        food: 3
+        saturation: 4.002
+        carrier: minecraft:flower_pot
+        h0: 0.453125
+        h1: 0.4375
+        h2: 0.4375
+        h3: 0.4375
   kaleidoscope_chinesefood:salted_egg:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/salted_egg
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.salted_egg.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.salted_egg>
       components:
         minecraft:consumable:
@@ -647,6 +856,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/century_egg
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.century_egg.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.century_egg>
       components:
         minecraft:consumable:
@@ -661,6 +872,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/chinese_sauerkraut
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.chinese_sauerkraut.maxim>"
       item_name: <!i><white><lang:item.kaleidoscope_chinesefood.chinese_sauerkraut>
       components:
         minecraft:consumable:
@@ -773,6 +986,23 @@ items:
           nutrition: 8
           saturation: 16.0
           can_always_eat: true
+    behavior:
+      template: kaleidoscopecookery:serving/stack5
+      arguments:
+        dish: kaleidoscope_chinesefood:mooncake
+        food: kaleidoscope_chinesefood:mooncake
+        width: 0.875
+        hits: 1
+        m0: show:kaleidoscope_chinesefood/serving/mooncake_1
+        h0: 0.25
+        m1: show:kaleidoscope_chinesefood/serving/mooncake_2
+        h1: 0.25
+        m2: show:kaleidoscope_chinesefood/serving/mooncake_3
+        h2: 0.25
+        m3: show:kaleidoscope_chinesefood/serving/mooncake_4
+        h3: 0.25
+        m4: show:kaleidoscope_chinesefood/serving/mooncake_5
+        h4: 0.375
   kaleidoscope_chinesefood:bamboo_steamed_egg:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/bamboo_steamed_egg
@@ -787,6 +1017,21 @@ items:
           nutrition: 6
           saturation: 7.2
           can_always_eat: true
+    behavior:
+      template: kaleidoscopecookery:serving/stack4
+      arguments:
+        dish: kaleidoscope_chinesefood:bamboo_steamed_egg
+        food: kaleidoscope_chinesefood:bamboo_steamed_egg
+        width: 0.875
+        hits: 1
+        m0: show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_1
+        h0: 0.5
+        m1: show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_2
+        h1: 0.5
+        m2: show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_3
+        h2: 0.5
+        m3: show:kaleidoscope_chinesefood/serving/bamboo_steamed_egg_4
+        h3: 0.5
   kaleidoscope_chinesefood:eggplant:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/eggplant
@@ -850,6 +1095,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/pickle_jar
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.pickle_jar.serving>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.pickle_jar>
     behavior:
       type: block_item
@@ -859,11 +1106,16 @@ items:
           arguments:
             solid: false
             hardness: 0.3
+          overrides:
+            sounds:
+              place: minecraft:block.stone.place
+              break: minecraft:block.stone.break
+              hit: minecraft:block.stone.hit
+              step: minecraft:block.stone.step
+              fall: minecraft:block.stone.fall
         state:
           transparent: true
-          auto_state:
-            type: lower_tripwire
-            id: kaleidoscope:thin_entity_carrier
+          state: minecraft:chorus_plant[down=true,up=false,north=false,south=false,east=false,west=false]
         behaviors:
         - type: kaleidoscopecookery:kitchen_device
           device: pickle
@@ -894,336 +1146,58 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/golden_apple_platter
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.golden_apple_platter>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.golden_apple_platter>
     behavior:
-      type: furniture_item
-      rules:
-        template: kaleidoscopecookery:furniture/rule_ground_any
-      furniture:
-        settings:
-          item: kaleidoscope_chinesefood:golden_apple_platter
-          hit_times: 1
-        variants:
-          ground:
-            elements:
-            - item: show:chinese_platter_4
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 1.125
-          stage_1:
-            elements:
-            - item: show:chinese_platter_3
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.8125
-          stage_2:
-            elements:
-            - item: show:chinese_platter_2
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.8125
-          stage_3:
-            elements:
-            - item: show:chinese_platter_1
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.8125
-          stage_4:
-            elements:
-            - item: show:chinese_platter_0
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.375
-        loot:
-          pools:
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: ground
-            entries:
-            - type: item
-              item: kaleidoscope_chinesefood:golden_apple_platter
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_1
-            entries:
-            - type: item
-              item: minecraft:bowl
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_2
-            entries:
-            - type: item
-              item: minecraft:bowl
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_3
-            entries:
-            - type: item
-              item: minecraft:bowl
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_4
-            entries:
-            - type: item
-              item: minecraft:bowl
-        events:
-        - 'on': right_click
-          conditions:
-          - type: kaleidoscopecookery:can_eat_dish
-          functions:
-          - type: when
-            source: <arg:furniture.variant>
-            cases:
-            - when: ground
-              functions:
-              - type: set_furniture_variant
-                variant: stage_1
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:golden_apple
-            - when: stage_1
-              functions:
-              - type: set_furniture_variant
-                variant: stage_2
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:golden_apple
-            - when: stage_2
-              functions:
-              - type: set_furniture_variant
-                variant: stage_3
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:golden_apple
-            - when: stage_3
-              functions:
-              - type: set_furniture_variant
-                variant: stage_4
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:golden_apple
-            - when: stage_4
-              functions:
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:bowl
-              - type: remove_furniture
-                drop_loot: false
+      template: kaleidoscopecookery:serving/plate4
+      arguments:
+        dish: kaleidoscope_chinesefood:golden_apple_platter
+        food: minecraft:golden_apple
+        width: 0.875
+        hits: 1
+        m0: show:chinese_platter_4
+        h0: 1.125
+        m1: show:chinese_platter_3
+        h1: 0.8125
+        m2: show:chinese_platter_2
+        h2: 0.8125
+        m3: show:chinese_platter_1
+        h3: 0.8125
+        m4: show:chinese_platter_0
+        h4: 0.375
   kaleidoscope_chinesefood:enchanted_golden_apple_platter:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/golden_apple_platter
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.enchanted_golden_apple_platter>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.enchanted_golden_apple_platter>
       components:
         minecraft:enchantment_glint_override: true
     behavior:
-      type: furniture_item
-      rules:
-        template: kaleidoscopecookery:furniture/rule_ground_any
-      furniture:
-        settings:
-          item: kaleidoscope_chinesefood:enchanted_golden_apple_platter
-          hit_times: 1
-        variants:
-          ground:
-            elements:
-            - item: show:chinese_platter_4
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 1.125
-          stage_1:
-            elements:
-            - item: show:chinese_platter_3
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.8125
-          stage_2:
-            elements:
-            - item: show:chinese_platter_2
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.8125
-          stage_3:
-            elements:
-            - item: show:chinese_platter_1
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.8125
-          stage_4:
-            elements:
-            - item: show:chinese_platter_0
-              scale: 1
-              position: 0,0.5,0
-            hitboxes:
-            - type: interaction
-              interactive: true
-              width: 0.875
-              height: 0.375
-        loot:
-          pools:
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: ground
-            entries:
-            - type: item
-              item: kaleidoscope_chinesefood:enchanted_golden_apple_platter
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_1
-            entries:
-            - type: item
-              item: minecraft:bowl
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_2
-            entries:
-            - type: item
-              item: minecraft:bowl
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_3
-            entries:
-            - type: item
-              item: minecraft:bowl
-          - rolls: 1
-            conditions:
-            - type: match_furniture_variant
-              variants: stage_4
-            entries:
-            - type: item
-              item: minecraft:bowl
-        events:
-        - 'on': right_click
-          conditions:
-          - type: kaleidoscopecookery:can_eat_dish
-          functions:
-          - type: when
-            source: <arg:furniture.variant>
-            cases:
-            - when: ground
-              functions:
-              - type: set_furniture_variant
-                variant: stage_1
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:enchanted_golden_apple
-            - when: stage_1
-              functions:
-              - type: set_furniture_variant
-                variant: stage_2
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:enchanted_golden_apple
-            - when: stage_2
-              functions:
-              - type: set_furniture_variant
-                variant: stage_3
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:enchanted_golden_apple
-            - when: stage_3
-              functions:
-              - type: set_furniture_variant
-                variant: stage_4
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:enchanted_golden_apple
-            - when: stage_4
-              functions:
-              - type: drop_loot
-                loot:
-                  pools:
-                  - rolls: 1
-                    entries:
-                    - type: item
-                      item: minecraft:bowl
-              - type: remove_furniture
-                drop_loot: false
+      template: kaleidoscopecookery:serving/plate4
+      arguments:
+        dish: kaleidoscope_chinesefood:enchanted_golden_apple_platter
+        food: minecraft:enchanted_golden_apple
+        width: 0.875
+        hits: 1
+        m0: show:chinese_platter_4
+        h0: 1.125
+        m1: show:chinese_platter_3
+        h1: 0.8125
+        m2: show:chinese_platter_2
+        h2: 0.8125
+        m3: show:chinese_platter_1
+        h3: 0.8125
+        m4: show:chinese_platter_0
+        h4: 0.375
   kaleidoscope_chinesefood:dianhong_tea:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/dianhong_tea
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.dianhong_tea.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.dianhong_tea>
       components:
         minecraft:consumable:
@@ -1242,6 +1216,8 @@ items:
     material: minecraft:nether_brick
     texture: kaleidoscope_chinesefood:item/hk_milk_tea
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscope_chinesefood.hk_milk_tea.maxim>"
       item_name: <!i><white><lang:block.kaleidoscope_chinesefood.hk_milk_tea>
       components:
         minecraft:consumable:

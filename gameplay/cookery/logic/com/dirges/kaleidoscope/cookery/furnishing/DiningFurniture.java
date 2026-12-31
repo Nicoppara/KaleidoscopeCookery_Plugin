@@ -29,6 +29,9 @@ public final class DiningFurniture implements Listener, AutoCloseable {
         var context = plugin.context();
         var furniture = context.own(new DiningFurniture(plugin));
         var shapes = context.own(new ExtensionShapes());
+        var benches = context.own(new BambooBenches(plugin, furniture));
+        net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors.register(
+                Key.of(NS + "bamboo_bench"), (definition, config) -> benches.template(definition));
         context.registerListener(furniture);
         context.registerListener(shapes);
         BlockBehaviors.register(Key.of(NS + "long_bench"), (block, section) -> new BenchBehavior(block, furniture));
@@ -43,6 +46,10 @@ public final class DiningFurniture implements Listener, AutoCloseable {
     private DiningFurniture(ModulePlugin plugin) { this.plugin = plugin; }
 
     ItemDisplay sit(Location at, ImmutableBlockState state, Direction facing, Player player) {
+        return sit(at, facing, player, () -> CraftEngineBlocks.getCustomBlockState(at.getBlock()) == state);
+    }
+
+    ItemDisplay sit(Location at, Direction facing, Player player, java.util.function.BooleanSupplier valid) {
         if (closed || !plugin.isEnabled() || player.isInsideVehicle()
                 || !RegionBlockAccess.owned(at) || !Bukkit.isOwnedByCurrentRegion(player)
                 || !plugin.context().protection().allowed(player, net.kaleidoscope.lib.api.protection.ProtectionService.Action.SIT, at))
@@ -62,7 +69,7 @@ public final class DiningFurniture implements Listener, AutoCloseable {
         });
         if (!seat.isValid()) return null;
         seats.add(seat);
-        if (!closed && plugin.isEnabled() && CraftEngineBlocks.getCustomBlockState(at.getBlock()) == state
+        if (!closed && plugin.isEnabled() && valid.getAsBoolean()
                 && seat.addPassenger(player)) return seat;
         release(seat);
         return null;

@@ -75,6 +75,8 @@ items:
   kaleidoscopecookery:mantou:
     material: minecraft:paper
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.mantou.maxim>"
       item_name: <!i><white><lang:item.kaleidoscopecookery.mantou>
       components:
         minecraft:food:

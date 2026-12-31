@@ -2,7 +2,7 @@ categories:
   kaleidoscope_nether:catalog:
     hidden: true
     priority: 100
-    name: "<!i><gold>下界"
+    name: "<!i><gold><l10n:category.kaleidoscope_nether.catalog>"
     icon: kaleidoscope_nether:blowgun
     list:
       - '#kaleidoscope_nether:foods'
@@ -120,3 +120,11 @@ categories:
       - kaleidoscope_nether:crimson_bucket
       - kaleidoscope_nether:warped_bucket
       - kaleidoscope_nether:wither_rib
+
+translations#catalog_categories:
+  zh_cn:
+    category.kaleidoscope_nether.catalog: "下界"
+  en_us:
+    category.kaleidoscope_nether.catalog: "The Nether"
+  zh_tw:
+    category.kaleidoscope_nether.catalog: "下界"

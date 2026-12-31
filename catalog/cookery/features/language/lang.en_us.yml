@@ -1,6 +1,7 @@
 # en_us translations for Kaleidoscope Cookery.
 lang#items:
   en_us:
+    item.kaleidoscopecookery.mystery_tea: "Mystery Tea"
     item.kaleidoscopecookery.raw_donkey_meat: "Raw Donkey Meat"
     item.kaleidoscopecookery.cooked_donkey_meat: "Cooked Donkey Meat"
     item.kaleidoscopecookery.delicious_egg_fried_rice: "Delicious Egg Fried Rice"

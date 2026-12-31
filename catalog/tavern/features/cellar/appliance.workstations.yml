@@ -148,97 +148,97 @@ blocks:
           default: false
       appearances:
         facing=north,tilt=false,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 0
         facing=north,tilt=false,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 0
         facing=north,tilt=true,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 0
         facing=north,tilt=true,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_stairs[facing=north,half=bottom,shape=straight,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 0
         facing=east,tilt=false,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 90
         facing=east,tilt=false,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 90
         facing=east,tilt=true,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 90
         facing=east,tilt=true,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_stairs[facing=east,half=bottom,shape=straight,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 90
         facing=south,tilt=false,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 180
         facing=south,tilt=false,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 180
         facing=south,tilt=true,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 180
         facing=south,tilt=true,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_stairs[facing=south,half=bottom,shape=straight,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 180
         facing=west,tilt=false,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 270
         facing=west,tilt=false,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/flat
             yaw: 270
         facing=west,tilt=true,waterlogged=false:
-          state: minecraft:barrier
+          state: minecraft:oxidized_cut_copper_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted
             yaw: 270
         facing=west,tilt=true,waterlogged=true:
-          state: minecraft:light[level=0,waterlogged=true]
+          state: minecraft:oxidized_cut_copper_stairs[facing=west,half=bottom,shape=straight,waterlogged=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/pressing_tub/tilted

@@ -2,7 +2,7 @@ items:
   kaleidoscope_tavern:allium_garden:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绒球葱花园
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.allium_garden>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -26,7 +26,7 @@ items:
   kaleidoscope_tavern:barrel:
     material: minecraft:paper
     data:
-      item_name: <!i><white>酒桶
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.barrel>
       lore:
       - <!i><gray>四桶同种液体，最多四槽原料，每槽十六件
       - <!i><gray>关盖后发酵，龙头取酒时才消耗容器
@@ -37,7 +37,7 @@ items:
   kaleidoscope_tavern:bloody_mary:
     material: minecraft:paper
     data:
-      item_name: <!i><white>血腥玛丽
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.bloody_mary>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -61,7 +61,7 @@ items:
   kaleidoscope_tavern:brandy:
     material: minecraft:paper
     data:
-      item_name: <!i><white>白兰地
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.brandy>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -90,7 +90,7 @@ items:
   kaleidoscope_tavern:brass_heart:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄铜心脏
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.brass_heart>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -114,7 +114,7 @@ items:
   kaleidoscope_tavern:carignan:
     material: minecraft:paper
     data:
-      item_name: <!i><white>佳丽私酿
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.carignan>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -143,7 +143,7 @@ items:
   kaleidoscope_tavern:champagne:
     material: minecraft:paper
     data:
-      item_name: <!i><white>香槟
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.champagne>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -172,7 +172,7 @@ items:
   kaleidoscope_tavern:depth_charge:
     material: minecraft:paper
     data:
-      item_name: <!i><white>深水炸弹
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.depth_charge>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -196,7 +196,7 @@ items:
   kaleidoscope_tavern:emerald:
     material: minecraft:paper
     data:
-      item_name: <!i><white>翡翠
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.emerald>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -220,7 +220,7 @@ items:
   kaleidoscope_tavern:empty_bottle:
     material: minecraft:paper
     data:
-      item_name: <!i><white>空瓶子
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.empty_bottle>
       components:
         minecraft:max_stack_size: 16
     model: kaleidoscope_tavern:item/empty_bottle
@@ -231,7 +231,7 @@ items:
   kaleidoscope_tavern:empty_glassware:
     material: minecraft:paper
     data:
-      item_name: <!i><white>空酒杯
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.empty_glassware>
       components:
         minecraft:max_stack_size: 16
     model: kaleidoscope_tavern:item/empty_glassware
@@ -242,7 +242,7 @@ items:
   kaleidoscope_tavern:glow_berries_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>发光浆果桶
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.glow_berries_bucket>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.glow_berries_bucket>
       components:
@@ -267,7 +267,7 @@ items:
   kaleidoscope_tavern:glowflower_brew:
     material: minecraft:paper
     data:
-      item_name: <!i><white>萤花酿
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.glowflower_brew>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -296,7 +296,7 @@ items:
   kaleidoscope_tavern:godfather:
     material: minecraft:paper
     data:
-      item_name: <!i><white>教父
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.godfather>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -320,7 +320,7 @@ items:
   kaleidoscope_tavern:gold_grape:
     material: minecraft:apple
     data:
-      item_name: <!i><white>黄金葡萄
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.gold_grape>
       components:
         minecraft:food:
           nutrition: 2
@@ -343,7 +343,7 @@ items:
   kaleidoscope_tavern:gold_grape_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>黄金葡萄桶
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.gold_grape_bucket>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.gold_grape_bucket>
       components:
@@ -368,7 +368,7 @@ items:
   kaleidoscope_tavern:grape:
     material: minecraft:apple
     data:
-      item_name: <!i><white>葡萄
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.grape>
       components:
         minecraft:food:
           nutrition: 2
@@ -393,7 +393,7 @@ items:
   kaleidoscope_tavern:grape_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>葡萄桶
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.grape_bucket>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.grape_bucket>
       components:
@@ -418,7 +418,7 @@ items:
   kaleidoscope_tavern:grasshopper:
     material: minecraft:paper
     data:
-      item_name: <!i><white>绿色蚱蜢
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.grasshopper>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -442,7 +442,7 @@ items:
   kaleidoscope_tavern:green_grape:
     material: minecraft:apple
     data:
-      item_name: <!i><white>青提葡萄
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.green_grape>
       components:
         minecraft:food:
           nutrition: 2
@@ -465,7 +465,7 @@ items:
   kaleidoscope_tavern:green_grape_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>青提葡萄桶
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.green_grape_bucket>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.green_grape_bucket>
       components:
@@ -490,7 +490,7 @@ items:
   kaleidoscope_tavern:honey_wine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>蜂蜜葡萄酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.honey_wine>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -519,7 +519,7 @@ items:
   kaleidoscope_tavern:ice_grape:
     material: minecraft:apple
     data:
-      item_name: <!i><white>冰葡萄
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.ice_grape>
       components:
         minecraft:food:
           nutrition: 2
@@ -542,7 +542,7 @@ items:
   kaleidoscope_tavern:ice_grape_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>冰葡萄桶
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.ice_grape_bucket>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.ice_grape_bucket>
       components:
@@ -567,7 +567,7 @@ items:
   kaleidoscope_tavern:ice_wine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>冰葡萄酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.ice_wine>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -596,7 +596,7 @@ items:
   kaleidoscope_tavern:luminous_bride:
     material: minecraft:paper
     data:
-      item_name: <!i><white>夜光新娘
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.luminous_bride>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -625,7 +625,7 @@ items:
   kaleidoscope_tavern:madame_shexiang:
     material: minecraft:paper
     data:
-      item_name: <!i><white>奢香夫人
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.madame_shexiang>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -654,7 +654,7 @@ items:
   kaleidoscope_tavern:miners_star:
     material: minecraft:paper
     data:
-      item_name: <!i><white>矿工之星
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.miners_star>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -683,7 +683,7 @@ items:
   kaleidoscope_tavern:mojito:
     material: minecraft:paper
     data:
-      item_name: <!i><white>莫吉托
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.mojito>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -707,7 +707,7 @@ items:
   kaleidoscope_tavern:molotov:
     material: minecraft:paper
     data:
-      item_name: <!i><white>莫洛托夫鸡尾酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.molotov>
       components:
         minecraft:max_stack_size: 16
         minecraft:consumable:
@@ -740,7 +740,7 @@ items:
   kaleidoscope_tavern:mother_snow:
     material: minecraft:paper
     data:
-      item_name: <!i><white>雪婆婆
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.mother_snow>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -769,7 +769,7 @@ items:
   kaleidoscope_tavern:mystery_cocktail:
     material: minecraft:paper
     data:
-      item_name: <!i><white>谜之鸡尾酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.mystery_cocktail>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -793,7 +793,7 @@ items:
   kaleidoscope_tavern:nether_special:
     material: minecraft:paper
     data:
-      item_name: <!i><white>下界特调
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.nether_special>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -817,7 +817,7 @@ items:
   kaleidoscope_tavern:plum_wine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>梅酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.plum_wine>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -846,7 +846,7 @@ items:
   kaleidoscope_tavern:polaris_sweet_white:
     material: minecraft:paper
     data:
-      item_name: <!i><white>北极星甜白
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.polaris_sweet_white>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -875,7 +875,7 @@ items:
   kaleidoscope_tavern:pressing_tub:
     material: minecraft:paper
     data:
-      item_name: <!i><white>果盆
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.pressing_tub>
       lore:
       - <!i><gray>右键放入整组原料，跳踩每次消耗一件压汁
       - <!i><gray>满1000 mB后用空桶取液；空手取一件，潜行取整组
@@ -887,7 +887,7 @@ items:
   kaleidoscope_tavern:red_queen:
     material: minecraft:paper
     data:
-      item_name: <!i><white>红皇后
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.red_queen>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -916,7 +916,7 @@ items:
   kaleidoscope_tavern:riesling_dry_white:
     material: minecraft:paper
     data:
-      item_name: <!i><white>雷司令干白
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.riesling_dry_white>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -945,7 +945,7 @@ items:
   kaleidoscope_tavern:rum:
     material: minecraft:paper
     data:
-      item_name: <!i><white>朗姆酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.rum>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -974,7 +974,7 @@ items:
   kaleidoscope_tavern:sakura_wine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>樱花葡萄酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sakura_wine>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1003,7 +1003,7 @@ items:
   kaleidoscope_tavern:sauvignon_blanc_dry_white:
     material: minecraft:paper
     data:
-      item_name: <!i><white>长相思干白
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sauvignon_blanc_dry_white>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1032,7 +1032,7 @@ items:
   kaleidoscope_tavern:screwdriver:
     material: minecraft:paper
     data:
-      item_name: <!i><white>螺丝起子
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.screwdriver>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1056,7 +1056,7 @@ items:
   kaleidoscope_tavern:sculk_special:
     material: minecraft:paper
     data:
-      item_name: <!i><white>幽匿特调
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sculk_special>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1080,7 +1080,7 @@ items:
   kaleidoscope_tavern:shaker:
     material: minecraft:paper
     data:
-      item_name: <!i><white>雪克杯
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.shaker>
       components:
         minecraft:max_stack_size: 1
       lore:
@@ -1250,7 +1250,7 @@ items:
   kaleidoscope_tavern:sherry:
     material: minecraft:paper
     data:
-      item_name: <!i><white>雪莉
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sherry>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1279,7 +1279,7 @@ items:
   kaleidoscope_tavern:signature_cocktail:
     material: minecraft:paper
     data:
-      item_name: <!i><white>特调鸡尾酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.signature_cocktail>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1311,7 +1311,7 @@ items:
   kaleidoscope_tavern:sunset_glow:
     material: minecraft:paper
     data:
-      item_name: <!i><white>落日余晖
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sunset_glow>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1340,7 +1340,7 @@ items:
   kaleidoscope_tavern:sweet_berries_bucket:
     material: minecraft:paper
     data:
-      item_name: <!i><white>甜浆果桶
+      item_name: <!i><white><lang:item.kaleidoscope_tavern.sweet_berries_bucket>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.sweet_berries_bucket>
       components:
@@ -1365,7 +1365,7 @@ items:
   kaleidoscope_tavern:sweet_berry_wine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>甜浆果酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.sweet_berry_wine>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1394,7 +1394,7 @@ items:
   kaleidoscope_tavern:tap:
     material: minecraft:paper
     data:
-      item_name: <!i><white>龙头
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.tap>
       lore:
       - <!i><gray>装在酒桶第二层正面中央，与酒桶朝向一致
       - <!i><gray>右键开关；打开后持续等待来源和下方容器
@@ -1408,7 +1408,7 @@ items:
   kaleidoscope_tavern:vinegar:
     material: minecraft:paper
     data:
-      item_name: <!i><white>醋
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.vinegar>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1434,7 +1434,7 @@ items:
   kaleidoscope_tavern:vodka:
     material: minecraft:paper
     data:
-      item_name: <!i><white>伏特加
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.vodka>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1463,7 +1463,7 @@ items:
   kaleidoscope_tavern:watermelon_juice:
     material: minecraft:paper
     data:
-      item_name: <!i><white>西瓜汁
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.watermelon_juice>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1489,7 +1489,7 @@ items:
   kaleidoscope_tavern:whiskey:
     material: minecraft:paper
     data:
-      item_name: <!i><white>威士忌
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.whiskey>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1518,7 +1518,7 @@ items:
   kaleidoscope_tavern:white_lady:
     material: minecraft:paper
     data:
-      item_name: <!i><white>白色佳人
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.white_lady>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1542,7 +1542,7 @@ items:
   kaleidoscope_tavern:wine:
     material: minecraft:paper
     data:
-      item_name: <!i><white>葡萄酒
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.wine>
       components:
         minecraft:consumable:
           consume_seconds: 1.6
@@ -1952,7 +1952,7 @@ items:
   kaleidoscope_tavern:trellis:
     material: minecraft:paper
     data:
-      item_name: <!i><white>藤架
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.trellis>
       lore:
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.trellis.1>
       - <!i><gray><lang:tooltip.kaleidoscope_tavern.trellis.2>

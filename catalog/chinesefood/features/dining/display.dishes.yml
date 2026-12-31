@@ -1,0 +1,45 @@
+config_factory#chinese_dishes:
+  instances:
+    - {dish: sichuan_boiled_pork_slices, stage: "0"}
+    - {dish: sichuan_boiled_pork_slices, stage: "1"}
+    - {dish: sichuan_boiled_pork_slices, stage: "2"}
+    - {dish: sichuan_boiled_pork_slices, stage: "3"}
+    - {dish: sichuan_boiled_pork_slices, stage: "4"}
+    - {dish: sichuan_boiled_fish, stage: "0"}
+    - {dish: sichuan_boiled_fish, stage: "1"}
+    - {dish: sichuan_boiled_fish, stage: "2"}
+    - {dish: sichuan_boiled_fish, stage: "3"}
+    - {dish: sichuan_boiled_fish, stage: "4"}
+    - {dish: four_joy_meatballs, stage: "0"}
+    - {dish: four_joy_meatballs, stage: "1"}
+    - {dish: four_joy_meatballs, stage: "2"}
+    - {dish: four_joy_meatballs, stage: "3"}
+    - {dish: four_joy_meatballs, stage: "4"}
+    - {dish: stuffed_eggplant, stage: "0"}
+    - {dish: stuffed_eggplant, stage: "1"}
+    - {dish: stuffed_eggplant, stage: "2"}
+    - {dish: stuffed_eggplant, stage: "3"}
+    - {dish: stuffed_eggplant, stage: "4"}
+    - {dish: stuffed_eggplant, stage: "5"}
+    - {dish: yellow_croaker_soup, stage: "0"}
+    - {dish: yellow_croaker_soup, stage: "1"}
+    - {dish: yellow_croaker_soup, stage: "2"}
+    - {dish: yellow_croaker_soup, stage: "3"}
+    - {dish: yellow_croaker_tofu_soup, stage: "0"}
+    - {dish: yellow_croaker_tofu_soup, stage: "1"}
+    - {dish: yellow_croaker_tofu_soup, stage: "2"}
+    - {dish: yellow_croaker_tofu_soup, stage: "3"}
+    - {dish: steamed_rice_rolls, stage: "0"}
+    - {dish: steamed_rice_rolls, stage: "1"}
+    - {dish: steamed_rice_rolls, stage: "2"}
+    - {dish: red_rice_roll, stage: "0"}
+    - {dish: red_rice_roll, stage: "1"}
+    - {dish: red_rice_roll, stage: "2"}
+    - {dish: red_rice_roll, stage: "3"}
+  blueprint:
+    items:
+      show:kaleidoscope_chinesefood/dish/${dish}/${stage}:
+        material: minecraft:paper
+        data:
+          item_name: <!i><white><lang:block.kaleidoscope_chinesefood.${dish}>
+        model: kaleidoscope_chinesefood:block/food/${dish}/${stage}

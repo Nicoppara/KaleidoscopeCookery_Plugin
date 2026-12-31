@@ -10,7 +10,7 @@ public final class SofaRules {
     public record Box(double x,double y,double z,double maxX,double maxY,double maxZ) { }
     private SofaRules(){ }
     // ItemDisplay rotates the model by 180 degrees around Y before applying entity yaw.
-    static Direction furnitureFacing(float yaw) {
+    public static Direction furnitureFacing(float yaw) {
         return switch (Math.floorMod(Math.round(yaw / 90f), 4)) {
             case 0 -> Direction.SOUTH;
             case 1 -> Direction.WEST;

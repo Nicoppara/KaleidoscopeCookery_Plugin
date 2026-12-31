@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.tavern.signage;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import net.momirealms.craftengine.bukkit.entity.furniture.element.*;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
 import net.momirealms.craftengine.core.entity.culling.ViewRangeCullable;
@@ -38,6 +39,6 @@ public final class BoardTextElement implements FurnitureElement,ViewRangeCullabl
     @Override public void gatherInteractableEntityId(java.util.function.IntConsumer collector){ }
     @Override public void show(Player player){var frame=element;if(frame!=null)frame.show(player);}
     @Override public void hide(Player player){var frame=element;if(frame!=null)frame.hide(player);}
-    @Override public void update(Player player){var frame=element;if(frame==null)return;var pos=frame.position;player.sendPacket(EntityUtils.createUpdatePosPacket(frame.entityId,pos.x,pos.y,pos.z,pos.yRot,pos.xRot,false),false);frame.update(player);}
+    @Override public void update(Player player){var frame=element;if(frame==null)return;var pos=frame.position;CraftEnginePackets.send(player, EntityUtils.createUpdatePosPacket(frame.entityId,pos.x,pos.y,pos.z,pos.yRot,pos.xRot,false));frame.update(player);}
     @Override public void setCulled(Player player,boolean culled){var frame=element;if(frame!=null)frame.setCulled(player,culled);}
 }

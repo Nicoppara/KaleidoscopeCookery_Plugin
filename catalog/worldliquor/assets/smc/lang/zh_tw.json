@@ -1,0 +1,10 @@
+{
+  "item.smc.ice_tea": "冰紅茶",
+  "block.smc.ice_tea": "冰紅茶",
+  "item.smc.friends_drink": "朋友的酒",
+  "block.smc.friends_drink": "朋友的酒",
+  "effect.smc.elbow_strike": "肘擊",
+  "effect.smc.elbow_strike.description": "增加擊退強度，附帶特殊音效",
+  "effect.smc.ohh_ye_ye": "哦耶耶～",
+  "effect.smc.ohh_ye_ye.description": "旋轉，並且變得 Q 彈！這個效果會對半徑 16 格內所有生物生效"
+}

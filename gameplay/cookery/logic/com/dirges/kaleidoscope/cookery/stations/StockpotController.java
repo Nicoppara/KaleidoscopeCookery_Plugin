@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.cookery.kitchen.KitchenExtension;
 import com.dirges.kaleidoscope.cookery.kitchen.KaleidoscopeAdvancements;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelWriterProxy;
@@ -183,7 +184,7 @@ public class StockpotController extends BlockEntityController implements Kitchen
         }
         animationRunning = true;
         for (Player player : viewers) {
-            player.sendPacket(bundle, false);
+            CraftEnginePackets.send(player, bundle);
         }
     }
 
@@ -194,7 +195,7 @@ public class StockpotController extends BlockEntityController implements Kitchen
         animationRunning = false;
         Object bundle = element.buildStaticIngredientBundle();
         if (bundle != null) {
-            TrackedPlayers.forEach(super.blockEntity, player -> player.sendPacket(bundle, false));
+            TrackedPlayers.forEach(super.blockEntity, player -> CraftEnginePackets.send(player, bundle));
         }
     }
 

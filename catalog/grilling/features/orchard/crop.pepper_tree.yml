@@ -2,7 +2,7 @@ items:
   kaleidoscope_grilling:pepper_log:
     material: minecraft:paper
     data:
-      item_name: <!i><white>花椒原木
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.pepper_log>
     model: kaleidoscope_grilling:item/pepper_log
     settings:
       fuel_time: 300
@@ -15,7 +15,7 @@ items:
   kaleidoscope_grilling:pepper_leaves:
     material: minecraft:paper
     data:
-      item_name: <!i><white>花椒树叶
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.pepper_leaves>
     model: kaleidoscope_grilling:item/pepper_leaves
     settings:
       compost_probability: 0.3
@@ -25,7 +25,7 @@ items:
   kaleidoscope_grilling:pepper_sapling:
     material: minecraft:paper
     data:
-      item_name: <!i><white>花椒树苗
+      item_name: <!i><white><lang:block.kaleidoscope_grilling.pepper_sapling>
     model: kaleidoscope_grilling:item/pepper_sapling
     settings:
       fuel_time: 100

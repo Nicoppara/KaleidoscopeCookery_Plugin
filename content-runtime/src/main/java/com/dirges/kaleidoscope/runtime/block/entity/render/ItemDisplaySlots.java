@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.runtime.block.entity.render;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.momirealms.craftengine.bukkit.entity.data.DisplayData;
 import net.momirealms.craftengine.bukkit.util.EntityUtils;
@@ -132,7 +133,7 @@ public final class ItemDisplaySlots implements BlockEntityElement, net.momirealm
                 viewer.frames[i] = slot.version; viewer.appearances[i] = slot.appearanceVersion;
             }
         }
-        if (packets!=null&&!packets.isEmpty()) viewer.player.sendPackets(packets, false);
+        if (packets!=null&&!packets.isEmpty()) CraftEnginePackets.sendAll(viewer.player, packets);
     }
     static void appendFrame(List<Object> packets,Slot slot,boolean full) {
         if(full||slot.motion==null)packets.add(slot.full);
@@ -152,7 +153,7 @@ public final class ItemDisplaySlots implements BlockEntityElement, net.momirealm
     }
     private void removeVisible(Viewer viewer) {
         for (long version : viewer.frames) if (version != 0) {
-            viewer.player.sendPacket(capacity.removeAll(),false);
+            CraftEnginePackets.send(viewer.player, capacity.removeAll());
             return;
         }
     }

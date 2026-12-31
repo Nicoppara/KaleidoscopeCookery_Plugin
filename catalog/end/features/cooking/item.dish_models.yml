@@ -30,6 +30,7 @@ config_factory#end_dish_stages:
     - {dish: "dragon_egg_custard", stage: "1"}
     - {dish: "dragon_egg_custard", stage: "2"}
     - {dish: "dragon_egg_custard", stage: "3"}
+    - {dish: "dragon_egg_custard", stage: "4"}
     - {dish: "dragon_egg_ice_cream", stage: "0"}
     - {dish: "dragon_egg_ice_cream", stage: "1"}
     - {dish: "dragon_egg_ice_cream", stage: "2"}
@@ -64,6 +65,6 @@ config_factory#end_dragon_head:
     items:
       show:kaleidoscope_end/dish/dragon_head_with_sauce/${stage}_${side}:
         data:
-          item_name: <!i><white>酱龙头
+          item_name: <!i><white><lang:block.kaleidoscope_end.dragon_head_with_sauce>
         material: minecraft:paper
         model: kaleidoscope_end:block/food/dragon_head_with_sauce/dragon_head_with_sauce_${part}_${stage}

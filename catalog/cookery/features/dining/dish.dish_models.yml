@@ -17,6 +17,7 @@ config_factory#food_fwd_2:
 
 config_factory#food_fwd_3:
   instances:
+    - dish: shelf_mushroom_pot_soup
     #棕蘑菇瓦罐汤
     - dish: brown_mushroom_pot_soup
     #佛跳墙
@@ -102,6 +103,7 @@ config_factory#food_fwd_4:
 
 config_factory#food_fwd_5:
   instances:
+    - dish: fruit_platter
     #红烧鱼
     - dish: braised_fish
     #寒带风味刺身

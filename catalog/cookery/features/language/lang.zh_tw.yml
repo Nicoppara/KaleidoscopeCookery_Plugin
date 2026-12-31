@@ -1,6 +1,7 @@
 # zh_tw translations for Kaleidoscope Cookery.
 lang#items:
   zh_tw:
+    item.kaleidoscopecookery.mystery_tea: "謎之茶"
     item.kaleidoscopecookery.raw_donkey_meat: "生驢肉"
     item.kaleidoscopecookery.cooked_donkey_meat: "熟驢肉"
     item.kaleidoscopecookery.delicious_egg_fried_rice: "美味蛋炒飯"

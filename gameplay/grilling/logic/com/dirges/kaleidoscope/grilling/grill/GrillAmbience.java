@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.grilling.grill;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.grilling.bootstrap.KaleidoscopeGrillingPlugin;
 import com.dirges.kaleidoscope.runtime.block.entity.render.DisplayTickSampling;
 import net.kaleidoscope.lib.api.event.ClientTickEvent;
@@ -43,12 +44,12 @@ public final class GrillAmbience implements Listener,AutoCloseable {
         Session(Player player){this.player=player;client=BukkitAdaptor.adapt(player);}
         void play(Source source,long now){
             var clip=playing.get(source);
-            if(clip==null){client.sendPackets(List.of(source.spawn,sounds.play(client,source.id)),false);playing.put(source,new Playback(frame,now+LOOP_NANOS));}
+            if(clip==null){CraftEnginePackets.sendAll(client, List.of(source.spawn,sounds.play(client,source.id)));playing.put(source,new Playback(frame,now+LOOP_NANOS));}
             // shortcut: vanilla sound packets have no looping flag; clip joins depend on client ticks and network timing.
-            else {clip.seen=frame;if(now-clip.next>=0){client.sendPacket(sounds.play(client,source.id),false);clip.next=now+LOOP_NANOS;}}
+            else {clip.seen=frame;if(now-clip.next>=0){CraftEnginePackets.send(client, sounds.play(client,source.id));clip.next=now+LOOP_NANOS;}}
         }
-        void finish(){if(playing.isEmpty())return;for(var iterator=playing.entrySet().iterator();iterator.hasNext();){var entry=iterator.next();if(entry.getValue().seen!=frame){client.sendPacket(entry.getKey().remove,false);iterator.remove();}}}
-        synchronized void stop(){for(var source:playing.keySet())client.sendPacket(source.remove,false);playing.clear();}
+        void finish(){if(playing.isEmpty())return;for(var iterator=playing.entrySet().iterator();iterator.hasNext();){var entry=iterator.next();if(entry.getValue().seen!=frame){CraftEnginePackets.send(client, entry.getKey().remove);iterator.remove();}}}
+        synchronized void stop(){for(var source:playing.keySet())CraftEnginePackets.send(client, source.remove);playing.clear();}
     }
     public GrillAmbience(KaleidoscopeGrillingPlugin plugin){this.plugin=plugin;}
     public void update(UUID world,BlockPos pos,Object owner,boolean lit,boolean occupied) {

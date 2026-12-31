@@ -3,7 +3,7 @@ items:
     material: minecraft:paper
     hand_animation_on_swap: false
     data:
-      item_name: <!i><white>串谱
+      item_name: <!i><white><lang:item.kaleidoscope_grilling.skewer_recipe_book>
       components:
         minecraft:max_stack_size: 1
       lore:

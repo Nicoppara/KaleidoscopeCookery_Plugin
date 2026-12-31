@@ -2,7 +2,7 @@ items:
   kaleidoscopecookery:long_bench:
     material: minecraft:paper
     data:
-      item_name: <!i><white>长板凳
+      item_name: <!i><white><lang:item.kaleidoscopecookery.catalog.long_bench>
     model: kaleidoscopecookery:item/long_bench
     behavior:
       type: block_item
@@ -13,7 +13,7 @@ items:
   kaleidoscopecookery:eight_immortals_table:
     material: minecraft:paper
     data:
-      item_name: <!i><white>八仙桌
+      item_name: <!i><white><lang:item.kaleidoscopecookery.catalog.eight_immortals_table>
     model: kaleidoscopecookery:item/eight_immortals_table
     behavior:
       type: block_item
@@ -24,6 +24,12 @@ items:
 blocks:
   kaleidoscopecookery:long_bench:
     settings:
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
       item: kaleidoscopecookery:long_bench
       hardness: 2
       resistance: 3
@@ -48,112 +54,112 @@ blocks:
           default: 0
       appearances:
         facing=north,position=0:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_0
             yaw: 180
             display_context: none
         facing=north,position=1:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_1
             yaw: 180
             display_context: none
         facing=north,position=2:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_2
             yaw: 180
             display_context: none
         facing=north,position=3:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_3
             yaw: 180
             display_context: none
         facing=east,position=0:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_0
             yaw: 270
             display_context: none
         facing=east,position=1:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_1
             yaw: 270
             display_context: none
         facing=east,position=2:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_2
             yaw: 270
             display_context: none
         facing=east,position=3:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_3
             yaw: 270
             display_context: none
         facing=south,position=0:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_0
             yaw: 0
             display_context: none
         facing=south,position=1:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_3
             yaw: 0
             display_context: none
         facing=south,position=2:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_2
             yaw: 0
             display_context: none
         facing=south,position=3:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_1
             yaw: 0
             display_context: none
         facing=west,position=0:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_0
             yaw: 90
             display_context: none
         facing=west,position=1:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_3
             yaw: 90
             display_context: none
         facing=west,position=2:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_2
             yaw: 90
             display_context: none
         facing=west,position=3:
-          state: minecraft:petrified_oak_slab[type=bottom,waterlogged=false]
+          state: minecraft:oxidized_cut_copper_slab[type=bottom,waterlogged=false]
           transparent: true
           entity_renderer:
             item: show:kaleidoscopecookery/placed/long_bench_1
@@ -202,6 +208,12 @@ blocks:
           item: kaleidoscopecookery:long_bench
   kaleidoscopecookery:eight_immortals_table:
     settings:
+      sounds:
+        place: minecraft:block.wood.place
+        break: minecraft:block.wood.break
+        hit: minecraft:block.wood.hit
+        step: minecraft:block.wood.step
+        fall: minecraft:block.wood.fall
       item: kaleidoscopecookery:eight_immortals_table
       hardness: 2
       resistance: 3

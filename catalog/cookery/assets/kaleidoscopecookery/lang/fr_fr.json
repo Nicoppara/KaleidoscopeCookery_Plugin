@@ -94,5 +94,6 @@
   "advancements.kaleidoscope_cookery.steamer.title": "Les premières étapes de la cuisson à la vapeur",
   "advancements.kaleidoscope_cookery.steamer.description": "Placez le Panier vapeur sur une source de chaleur pour cuire les aliments à la vapeur.",
   "advancements.kaleidoscope_cookery.baozi.title": "\"Les petits pains à la viande lancés à un chien ne reviennent pas.\"",
-  "advancements.kaleidoscope_cookery.baozi.description": "Faufile-toi et lance un bao sur un loup pour le soigner."
+  "advancements.kaleidoscope_cookery.baozi.description": "Faufile-toi et lance un bao sur un loup pour le soigner.",
+  "effect.kaleidoscopecookery.end_soul": "End Soul"
 }

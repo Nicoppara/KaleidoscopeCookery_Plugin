@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.end.consumption;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import net.kaleidoscope.lib.api.client.ClientProtocol;
 
 import com.destroystokyo.paper.event.entity.EndermanAttackPlayerEvent;
@@ -188,9 +189,9 @@ public final class EndEffects extends LivingEffects implements AutoCloseable {
         var values = new java.util.ArrayList<Object>();
         BaseEntityData.SharedFlags.addEntityData(flags, values);
         var packet = ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(player.getEntityId(), values);
-        adapter.sendPacket(packet, false);
+        CraftEnginePackets.send(adapter, packet);
         for (Player viewer : player.getTrackedBy()) {
-            if (viewer.isOnline()) BukkitAdaptor.adapt(viewer).sendPacket(packet, false);
+            if (viewer.isOnline()) CraftEnginePackets.send(BukkitAdaptor.adapt(viewer), packet);
         }
     }
 

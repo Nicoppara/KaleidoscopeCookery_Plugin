@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.tavern.interior;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.tavern.bootstrap.KaleidoscopeTavernPlugin;
 import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurniture;
 import net.momirealms.craftengine.bukkit.entity.furniture.element.*;
@@ -160,7 +161,7 @@ public final class SeatFurniture implements Listener,AutoCloseable {
             @Override public void gatherInteractableEntityId(java.util.function.IntConsumer collector){ }
             @Override public void show(Player player){var e=element;if(e!=null)e.show(player);}
             @Override public void hide(Player player){var e=element;if(e!=null)e.hide(player);}
-            @Override public void update(Player player){var e=element;if(e!=null){var p=e.position;player.sendPacket(net.momirealms.craftengine.bukkit.util.EntityUtils.createUpdatePosPacket(e.entityId,p.x,p.y,p.z,p.yRot,p.xRot,false),false);e.update(player);}}
+            @Override public void update(Player player){var e=element;if(e!=null){var p=e.position;CraftEnginePackets.send(player, net.momirealms.craftengine.bukkit.util.EntityUtils.createUpdatePosPacket(e.entityId,p.x,p.y,p.z,p.yRot,p.xRot,false));e.update(player);}}
             @Override public void setCulled(Player player,boolean culled){var e=element;if(e!=null)e.setCulled(player,culled);}
         }
     }

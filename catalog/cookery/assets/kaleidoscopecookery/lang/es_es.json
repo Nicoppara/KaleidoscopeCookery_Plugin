@@ -90,5 +90,6 @@
   "advancements.kaleidoscope_cookery.steamer.title": "Primer paso para cocinar al vapor",
   "advancements.kaleidoscope_cookery.steamer.description": "Coloca la vaporera sobre una fuente de calor para cocinar al vapor",
   "advancements.kaleidoscope_cookery.baozi.title": "¡Baozi al perro: no vuelve!",
-  "advancements.kaleidoscope_cookery.baozi.description": "Agáchate y lanza un baozi para golpear a un lobo y curarlo"
+  "advancements.kaleidoscope_cookery.baozi.description": "Agáchate y lanza un baozi para golpear a un lobo y curarlo",
+  "effect.kaleidoscopecookery.end_soul": "End Soul"
 }

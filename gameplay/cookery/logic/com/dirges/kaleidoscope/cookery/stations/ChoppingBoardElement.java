@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.entity.player.Player;
 import net.momirealms.craftengine.core.item.Item;
@@ -93,7 +94,7 @@ public final class ChoppingBoardElement implements BlockEntityElement {
         } else if (currentVisible) {
             Object meta = display.meta(0);
             if (meta != null) {
-                player.sendPacket(meta, false);
+                CraftEnginePackets.send(player, meta);
             }
         }
     }

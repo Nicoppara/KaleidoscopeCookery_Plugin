@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.worldliquor.consumption;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import com.dirges.kaleidoscope.worldliquor.platform.WorldLiquorEffectBridge;
 import com.dirges.kaleidoscope.tavern.drinking.NativeWaterWalking;
 import io.netty.buffer.Unpooled;
@@ -56,7 +57,7 @@ final class CaptainGift implements Listener, PluginMessageListener, AutoCloseabl
         byte[] empty = new byte[0];
         Object data = DiscardedPayloadProxy.PAPER_PATCH ? empty : Unpooled.wrappedBuffer(empty);
         Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(OFFER, data);
-        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
+        CraftEnginePackets.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
     }
     @Override public void onPluginMessageReceived(String channel, Player player, byte[] data) {
         if (closed || !CHANNEL.equals(channel) || data.length != 0 || offered.get(player.getUniqueId()) != player) return;

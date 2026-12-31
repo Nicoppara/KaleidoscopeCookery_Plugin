@@ -21,6 +21,45 @@ templates:
       item: "show:${item}"
 
 items:
+  kaleidoscopecookery:bamboo_tube_rice:
+    template: kaleidoscopecookery:item/food
+    arguments: {texture: food/bamboo_tube_rice, nutrition: 10, saturation: 10}
+    merges:
+      behavior:
+        template: kaleidoscopecookery:serving/stack4
+        arguments:
+          dish: kaleidoscopecookery:bamboo_tube_rice
+          food: kaleidoscopecookery:bamboo_tube_rice
+          width: 0.875
+          hits: 1
+          m0: show:kaleidoscopecookery/serving/bamboo_tube_rice_1
+          h0: 0.625
+          m1: show:kaleidoscopecookery/serving/bamboo_tube_rice_2
+          h1: 0.625
+          m2: show:kaleidoscopecookery/serving/bamboo_tube_rice_3
+          h2: 0.625
+          m3: show:kaleidoscopecookery/serving/bamboo_tube_rice_4
+          h3: 0.625
+  show:kaleidoscopecookery/serving/bamboo_tube_rice_4:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>熟竹筒饭"
+    model: kaleidoscopecookery:block/servings/bamboo_tube_rice_4
+  show:kaleidoscopecookery/serving/bamboo_tube_rice_3:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>熟竹筒饭"
+    model: kaleidoscopecookery:block/servings/bamboo_tube_rice_3
+  show:kaleidoscopecookery/serving/bamboo_tube_rice_2:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>熟竹筒饭"
+    model: kaleidoscopecookery:block/servings/bamboo_tube_rice_2
+  show:kaleidoscopecookery/serving/bamboo_tube_rice_1:
+    material: minecraft:paper
+    data:
+      item_name: "<!i><white>熟竹筒饭"
+    model: kaleidoscopecookery:block/servings/bamboo_tube_rice_1
   #油脂块
   kaleidoscopecookery:oil_block:
     data:
@@ -382,6 +421,8 @@ items:
   kaleidoscopecookery:sakura_fubuki:
     material: minecraft:paper
     data:
+      lore:
+        - "<!i><gray><lang:tooltip.kaleidoscopecookery.sakura_fubuki.maxim>"
       item_name: "<!i><lang:item.kaleidoscopecookery.sakura_fubuki>"
       components:
         minecraft:food:
@@ -396,7 +437,7 @@ items:
 
 config_factory#foods:
   instances:
-    #美味蛋炒饭
+    #极品蛋炒饭
     - id: delicious_egg_fried_rice
       nutrition: 12
       saturation: 15.6
@@ -547,10 +588,6 @@ config_factory#foods:
     #熟粽子
     - id: zongzi
       nutrition: 8
-      saturation: 10
-    #熟竹筒饭
-    - id: bamboo_tube_rice
-      nutrition: 10
       saturation: 10
     #番茄炒蛋盖饭
     - id: scramble_egg_with_tomatoes_rice_bowl

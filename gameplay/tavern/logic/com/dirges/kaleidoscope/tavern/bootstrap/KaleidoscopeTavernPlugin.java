@@ -278,6 +278,9 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(this,seatFurniture);
         net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors.register(Key.of("kaleidoscope_tavern:seat_furniture"),seatFurniture::template);
         incenseParticles=new com.dirges.kaleidoscope.tavern.interior.IncenseParticles(this);net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(this,incenseParticles);
+        net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors.register(
+                Key.of("kaleidoscope_tavern:tilted_rack"), (definition, section) ->
+                        com.dirges.kaleidoscope.tavern.cellar.TiltedRack.template(definition, this));
         incenseFurniture=new com.dirges.kaleidoscope.tavern.interior.IncenseFurniture(this);
         net.kaleidoscope.lib.api.runtime.ModulePlugin.listen(this,incenseFurniture);
         net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors.register(Key.of("kaleidoscope_tavern:incense"),incenseFurniture::template);

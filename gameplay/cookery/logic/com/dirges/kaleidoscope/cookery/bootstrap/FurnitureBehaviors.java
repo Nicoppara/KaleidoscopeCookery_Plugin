@@ -20,6 +20,8 @@ public final class FurnitureBehaviors {
 
     public static void register() {
         if (RECIPE_FURNITURE == null) {
+            RegistryUtils.registerFurnitureBehavior(Key.of("kaleidoscopecookery:serving"),
+                    com.dirges.kaleidoscope.cookery.dining.ServingController::template);
             RegistryUtils.registerFurnitureBehavior(Key.of("kaleidoscopecookery:lantern_anchor"),
                     (def, section) -> com.dirges.kaleidoscope.cookery.stations.LanternLinks.template(def));
             RegistryUtils.registerFurnitureBehavior(Key.of("kaleidoscopecookery:skewer_group"),

@@ -94,6 +94,32 @@ def check(version, java_home, paper_api):
             return owner in ('java/lang/Object', 'java/lang/Enum') and member[1] in ('toString', 'equals', 'hashCode', 'getClass', 'name', 'ordinal')
         return member in entry[2] or any(exists(parent, member, visited) for parent in entry[1])
     failures = set()
+    # Runtime-selected signatures do not appear as ordinary JVM method references.
+    user = PREFIX + 'core/plugin/network/NetWorkUser'
+    for method, variants in {
+        'sendPacket': ('(Ljava/lang/Object;Z)V', '(Ljava/lang/Object;)V'),
+        'sendPackets': ('(Ljava/util/List;Z)V', '([Ljava/lang/Object;)V'),
+    }.items():
+        if not any(exists(user, ('method', method, signature)) for signature in variants):
+            failures.add(f'{user}.{method}: no supported signature')
+    plugin = PREFIX + 'core/plugin/'
+    executor = 'Ljava/util/concurrent/Executor;'
+    future = 'Ljava/util/concurrent/CompletableFuture;'
+    engine = plugin + 'CraftEngine'
+    if not exists(engine, ('method', 'reloadPlugin', f'({executor}{executor}ZZ){future}')):
+        options = plugin + 'ReloadOptions'
+        builder = options + '$Builder'
+        for owner, method, signature in (
+            (engine, 'reloadPlugin', f'(L{options};){future}'),
+            (options, 'builder', f'()L{builder};'),
+            (builder, 'asyncExecutor', f'({executor})L{builder};'),
+            (builder, 'syncExecutor', f'({executor})L{builder};'),
+            (builder, 'reloadRecipe', f'(Z)L{builder};'),
+            (builder, 'callEvent', f'(Z)L{builder};'),
+            (builder, 'build', f'()L{options};'),
+        ):
+            if not exists(owner, ('method', method, signature)):
+                failures.add(f'{owner}.{method}{signature}')
     count = 0
     series = version.split('-')[0].split('.')[:2]
     adapter = ROOT / 'compat/craftengine' / ('v' + '_'.join(series))

@@ -1,5 +1,6 @@
 package com.dirges.kaleidoscope.cookery.stations.display;
 
+import com.dirges.kaleidoscope.runtime.compat.CraftEnginePackets;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.momirealms.craftengine.bukkit.entity.data.item.ItemEntityData;
 import net.momirealms.craftengine.bukkit.util.PacketUtils;
@@ -65,17 +66,17 @@ public final class DroppedItemDisplay {
 
     public void show(Player player) {
         if (present) {
-            player.sendPackets(List.of(spawnVehicle, spawnPassenger, ridePacket, itemDataPacket), false);
+            CraftEnginePackets.sendAll(player, List.of(spawnVehicle, spawnPassenger, ridePacket, itemDataPacket));
         }
     }
 
     public void updateData(Player player) {
         if (present && itemDataPacket != null) {
-            player.sendPacket(itemDataPacket, false);
+            CraftEnginePackets.send(player, itemDataPacket);
         }
     }
 
     public void hide(Player player) {
-        player.sendPacket(despawnPacket, false);
+        CraftEnginePackets.send(player, despawnPacket);
     }
 }

@@ -43,7 +43,8 @@ class CraftEngineBridgesTest {
     }
     @Test void eachSupportedSeriesUsesVerifiedPublicSignatures() {
         CraftEngineItems.catalog = Map.of(Key.of("test:food"), new Object());
-        for (String version : new String[]{"26.5", "26.6.4", "26.7.4", "26.8.2", "26.9", "26.9.1", "26.10", "26.11-SNAPSHOT", "26.12-SNAPSHOT", "26.12.1"}) {
+        String[] versions = {"26.5", "26.6.4", "26.7.4", "26.8.2", "26.9", "26.9.1", "26.10", "26.11-SNAPSHOT", "26.12-SNAPSHOT", "26.12.1", "26.12.3"};
+        for (String version : versions) {
             var bridge = bridge(version); assertTrue(bridge.available());
             assertEquals(5, bridge.capabilities().size()); assertTrue(bridge.createItem("test:missing").isEmpty());
             ItemStack original = mock(ItemStack.class), copy = mock(ItemStack.class);
@@ -51,7 +52,7 @@ class CraftEngineBridgesTest {
             assertSame(copy, bridge.createItem("test:food").orElseThrow());
             assertEquals("test:food", bridge.itemId(original).orElseThrow()); Item.value = null;
         }
-        assertEquals(0, CraftEngineItems.legacyBuilds); assertEquals(10, CraftEngineItems.modernBuilds);
+        assertEquals(0, CraftEngineItems.legacyBuilds); assertEquals(versions.length, CraftEngineItems.modernBuilds);
     }
     @Test void unsupportedVersionAndInvocationFailureAreNotReportedAsMissingItems() {
         assertEquals(-1, CraftEngineBridges.supportedSeries("0.0.67"));

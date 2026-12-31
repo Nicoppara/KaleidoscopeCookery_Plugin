@@ -89,6 +89,8 @@ class TavernContentTest(unittest.TestCase):
             definitions += [(key, value['behavior']['furniture']) for key, value in doc.get('items', {}).items()
                             if isinstance(value.get('behavior'), dict) and 'furniture' in value['behavior']]
             for key, value in definitions:
+                if isinstance(value, str):
+                    value = doc['furniture'][value]
                 sounds = value['settings']['sounds']
                 self.assertEqual({'place','break','hit','step','fall'}, set(sounds), key)
                 self.assertFalse(any('empty' in sound for sound in sounds.values()), key)
@@ -97,7 +99,7 @@ class TavernContentTest(unittest.TestCase):
                 if name == 'features/mixology/appliance.drinks.yml': self.assertEqual('minecraft:block.glass.break', sounds['break'])
                 if ':wild_grapevine' in key: self.assertEqual('minecraft:block.cave_vines.break', sounds['break'])
                 checked += 1
-        self.assertEqual(164, checked)
+        self.assertEqual(165, checked)
 
 
 if __name__ == '__main__': unittest.main()

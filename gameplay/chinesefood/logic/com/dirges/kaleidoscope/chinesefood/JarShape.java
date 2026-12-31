@@ -32,7 +32,7 @@ final class JarShape implements Listener, AutoCloseable, CompatibleBlockShape {
                 collision=BlockBehaviourProxy.INSTANCE.hasCollision(owner);
                 owner.shapeDelegate().bindValue(this);
                 BlockBehaviourProxy.INSTANCE.setHasCollision(owner,true);
-                BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.initCache(state);
+                com.dirges.kaleidoscope.runtime.block.ShapeStateCache.rebuildGeometry(state);
                 return;
             }
         }
@@ -41,7 +41,7 @@ final class JarShape implements Listener, AutoCloseable, CompatibleBlockShape {
         if(owner!=null && owner.shapeDelegate().value()==this){
             owner.shapeDelegate().bindValue(previous);
             BlockBehaviourProxy.INSTANCE.setHasCollision(owner,collision);
-            BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.initCache(state);
+            com.dirges.kaleidoscope.runtime.block.ShapeStateCache.rebuildGeometry(state);
         }
         owner=null;
     }
