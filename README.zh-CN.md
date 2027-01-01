@@ -16,7 +16,7 @@
 <p align="center">
   <a href="../../releases">版本下载</a> · <a href="#installation">安装</a> · <a href="#commands">命令</a> · <a href="#documentation">文档</a> · <a href="../../issues">问题反馈</a><br>
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  QQ 交流群 <strong>2161068984</strong> · <a href="https://discord.gg/f2ssagVab">Discord</a>
+  <a href="https://qm.qq.com/q/KQb4VL0eIi">QQ 交流群 <strong>2161068984</strong></a> · <a href="https://discord.gg/f2ssagVab">Discord</a>
 </p>
 
 ## 🍳 简介
