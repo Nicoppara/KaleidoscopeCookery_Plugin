@@ -11,14 +11,15 @@ public final class FreezerDisplayLayout {
         return switch(facing) { case EAST->new double[]{2,0,0,15,12,16}; case SOUTH->new double[]{0,0,2,16,12,15}; case WEST->new double[]{1,0,0,14,12,16}; default->new double[]{0,0,1,16,12,14}; };
     }
     record Scatter(float x, float z, float yaw) {
-        Input place(boolean block, boolean fluid, Direction facing) {
+        Input place(boolean block, int amount, Direction facing) {
             float angle = switch (facing) {
                 case EAST -> (float)(Math.PI * 1.5);
                 case SOUTH -> (float)Math.PI;
                 case WEST -> (float)(Math.PI / 2);
                 default -> 0;
             };
-            return new Input(x, (fluid ? block ? .55f : .65f : .28f) - .5f,
+            float height = amount > 0 ? Math.max(block ? .55f : .65f, fluidHeight(amount) + .05f) : .28f;
+            return new Input(x, height - .5f,
                     z, angle, yaw, block ? .4f : .25f);
         }
     }
@@ -33,7 +34,7 @@ public final class FreezerDisplayLayout {
     }
 
     public static Input input(BlockPos pos, int slot, boolean block, boolean fluid, Direction facing) {
-        return scatter(pos, slot).place(block, fluid, facing);
+        return scatter(pos, slot).place(block, fluid ? 1000 : 0, facing);
     }
     public static float fluidHeight(int amount) { return .25f+.375f*amount/1000f; }
     public static float outputHeight(int count,int maximum) { return .3125f+.3125f*(maximum>0?(float)count/maximum:1); }

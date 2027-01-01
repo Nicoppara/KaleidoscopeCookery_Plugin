@@ -73,5 +73,15 @@
   "advancements.kaleidoscope_cookery.scarecrow.description": "護疇以稻艸人。",
   "advancements.kaleidoscope_cookery.scarecrow_head.title": "移首接驅",
   "advancements.kaleidoscope_cookery.scarecrow_head.description": "以首替稻艸人之首。",
-  "effect.kaleidoscopecookery.end_soul": "End Soul"
+  "effect.kaleidoscopecookery.end_soul": "End Soul",
+  "advancements.kaleidoscope_cookery.baozi.title": "狗不食回頭包",
+  "advancements.kaleidoscope_cookery.baozi.description": "潛行擲肉包予狼，使其復原",
+  "advancements.kaleidoscope_cookery.dough.title": "拉拉拉拉拉拉麵",
+  "advancements.kaleidoscope_cookery.dough.description": "將麵團拉成麵條",
+  "advancements.kaleidoscope_cookery.millstone.title": "驢力推磨",
+  "advancements.kaleidoscope_cookery.millstone.description": "為石磨套上驢具",
+  "advancements.kaleidoscope_cookery.steamer.title": "初試蒸炊",
+  "advancements.kaleidoscope_cookery.steamer.description": "將蒸籠置於熱源上蒸煮食物",
+  "advancements.kaleidoscope_cookery.transmutation_lunch_bag.title": "變幻飯袋！",
+  "advancements.kaleidoscope_cookery.transmutation_lunch_bag.description": "從變幻飯袋中取食"
 }

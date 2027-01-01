@@ -149,8 +149,22 @@ public final class UltimateProvider implements AdvancementProvider {
         }
         public boolean usesComponentDisplay(){return true;}
         @Override public BaseComponent[] getChatTitle(){
-            if(definition.titleKey()==null||definition.titleKey().isBlank())return TextComponent.fromLegacyText(definition.title());
-            TranslatableComponent text=new TranslatableComponent(definition.titleKey());text.setFallback(definition.title());return new BaseComponent[]{text};
+            if(definition.titleKey()==null||definition.titleKey().isBlank()){
+                BaseComponent[] text=TextComponent.fromLegacyText(definition.title());
+                for(BaseComponent component:text) component.setColor(frameColor(definition.frame()));
+                return text;
+            }
+            TranslatableComponent text=new TranslatableComponent(definition.titleKey());
+            text.setFallback(definition.title());
+            text.setColor(frameColor(definition.frame()));
+            return new BaseComponent[]{text};
+        }
+        private static net.md_5.bungee.api.ChatColor frameColor(AdvancementService.Frame frame) {
+            return switch (frame) {
+                case TASK -> net.md_5.bungee.api.ChatColor.GREEN;
+                case GOAL -> net.md_5.bungee.api.ChatColor.YELLOW;
+                case CHALLENGE -> net.md_5.bungee.api.ChatColor.LIGHT_PURPLE;
+            };
         }
         @Override public BaseComponent[] getChatDescription(){
             if(definition.descriptionKey()==null||definition.descriptionKey().isBlank())return super.getChatDescription();

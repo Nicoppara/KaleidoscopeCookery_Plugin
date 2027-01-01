@@ -28,17 +28,43 @@ public final class FreezerContents {
             ItemStack stack = inputs[slot];
             if (stack.isEmpty()) { frame.add(null); continue; }
             Item item = ItemStackUtils.wrap(stack.asOne());
-            boolean block = stack.getType().isBlock() || item.getBehavior().map(behavior -> behavior.getFirst(BlockItem.class) != null).orElse(false);
+            Key model = drinkModel(item.id());
+            Item bottle = model == null ? null : Item.byId(model);
+            if (bottle != null && VersionHelper.isOrAbove1_21_4) {
+                var colors = com.dirges.kaleidoscope.runtime.util.NativeGameplay.bridge().component(stack, "minecraft:custom_model_data");
+                if (colors != null) com.dirges.kaleidoscope.runtime.item.component.Components.nativeValue(
+                        bottle.minecraftItem(), "minecraft:custom_model_data", colors);
+            }
+            boolean block = bottle != null || stack.getType().isBlock()
+                    || item.getBehavior().map(behavior -> behavior.getFirst(BlockItem.class) != null).orElse(false);
             if (layoutBySlot[slot] == null) layoutBySlot[slot] = FreezerDisplayLayout.scatter(pos, slot);
-            var layout = layoutBySlot[slot].place(block, amount > 0, facing);
-            Vector3f pos = new Vector3f(layout.x(),layout.y(),layout.z()).rotateY(layout.frameYaw());
-            Quaternionf rotation = new Quaternionf().rotateY(layout.frameYaw()).rotateY(layout.itemYaw()).rotateX((float)java.lang.Math.PI/2);
-            frame.add(new ItemDisplaySlots.Draw(new ItemDisplaySlots.Appearance(item,new Vector3f(layout.scale()),rotation,(byte)8,-1),pos));
+            var layout = layoutBySlot[slot].place(block, amount, facing);
+            frame.add(drawInput(layout, item, bottle));
         }
         plane(frame, amount>0 ? surface("fluid/"+fluid,facing) : null, com.dirges.kaleidoscope.worldliquor.freezer.FreezerDisplayLayout.fluidHeight(amount));
         plane(frame, count>0 ? surface(texture,facing) : null, com.dirges.kaleidoscope.worldliquor.freezer.FreezerDisplayLayout.outputHeight(count,maximum));
         display.publish(frame);
     }
+    static Key drinkModel(Key id) {
+        String path = switch (id.namespace()) {
+            case "kaleidoscope_tavern" -> id.value();
+            case "kaleidoscope_world_liquor" -> id.namespace() + "/" + id.value();
+            default -> null;
+        };
+        return path == null ? null : Key.of("show:kaleidoscope_tavern/drink/" + path + "/1");
+    }
+
+    static ItemDisplaySlots.Draw drawInput(FreezerDisplayLayout.Input layout, Item original, Item bottle) {
+        var offset = new Vector3f(layout.x(), layout.y(), layout.z()).rotateY(layout.frameYaw());
+        var rotation = new Quaternionf().rotateY(layout.frameYaw()).rotateY(layout.itemYaw());
+        // Placed bottles stand upright (NONE). Ordinary ingredients lie flat (FIXED).
+        if (bottle == null) rotation.rotateX((float) java.lang.Math.PI / 2);
+        else offset.y = java.lang.Math.max(offset.y, .25f + layout.scale() / 2 - .5f);
+        var appearance = new ItemDisplaySlots.Appearance(bottle == null ? original : bottle,
+                new Vector3f(layout.scale()), rotation, (byte) (bottle == null ? 8 : 0), -1);
+        return new ItemDisplaySlots.Draw(appearance, offset);
+    }
+
     private void plane(List<ItemDisplaySlots.Draw> frame, Item item, float y) {
         frame.add(item == null ? null : new ItemDisplaySlots.Draw(new ItemDisplaySlots.Appearance(item,new Vector3f(1),new Quaternionf(),(byte)0,-1),new Vector3f(0,y-.5f,0)));
     }

@@ -88,4 +88,11 @@ jobs:
             echo "Release already exists, preserving its assets."
             exit 0
           fi
-          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "KaleidoscopeLib $version" "${args[@]}" release/*
+          title="KaleidoscopeLib $version"
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            args+=(--latest)
+            title="$title 正式版 / Stable Release"
+          else
+            args+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$title" "${args[@]}" release/*
