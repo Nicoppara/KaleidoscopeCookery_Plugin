@@ -16,7 +16,7 @@
 <p align="center">
   <a href="../../releases">Releases</a> · <a href="#installation">Installation</a> · <a href="#commands">Commands</a> · <a href="#documentation">Documentation</a> · <a href="../../issues">Issues</a><br>
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br>
-  QQ Group <strong>2161068984</strong>
+  QQ Group <strong>2161068984</strong> · <a href="https://discord.gg/f2ssagVab">Discord</a>
 </p>
 
 ## 🍳 About
