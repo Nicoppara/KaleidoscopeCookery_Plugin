@@ -8,3 +8,11 @@ def packZip = tasks.register('bundlePack', Zip) {
     destinationDirectory = layout.buildDirectory.dir('generated'); archiveFileName = 'pack.zip'
 }
 processResources { from(packZip.flatMap { it.archiveFile }) }
+
+tasks.named('test') {
+    def canvas = providers.environmentVariable('KALEIDOSCOPE_CANVAS_1063')
+    if (canvas.isPresent()) {
+        inputs.file(canvas.get())
+        classpath += fileTree(rootProject.file('.tmp/paper-patch/libraries')) { include '**/concurrentutil-*.jar' }
+    }
+}

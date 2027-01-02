@@ -85,6 +85,13 @@ plugins/
 
 在游戏内输入 `/ksrecipes`，选择已启用的模块。输入 `/ksrecipes edit` 或点击菜单右下角的书进入管理界面。菜单只显示你有权限使用的入口。
 
+**旧版厨房命令迁移**　请同步更新菜单、NPC 和快捷指令。旧命令已移除，厨房权限节点保持不变。
+
+| 旧命令 | 现用命令 | 厨房权限 |
+| --- | --- | --- |
+| `/kcrecipe`、`/kcfood` | `/ksrecipes` 选择厨房，或直接输入 `/ksc recipes` | `kaleidoscopecookery.recipe.browse` |
+| `/kcrecipe edit`、`/kcfood edit` | `/ksrecipes edit` 选择厨房 | `kaleidoscopecookery.recipe.edit` |
+
 | 模块 | 直接查配方 | 浏览权限 | 编辑权限 | 管理权限 |
 | --- | --- | --- | --- | --- |
 | 厨房 | `/ksc recipes` | `kaleidoscopecookery.recipe.browse` | `kaleidoscopecookery.recipe.edit` | `kaleidoscope.admin` |
@@ -103,11 +110,13 @@ plugins/
 
 ### 模块命令
 
-酒馆、烟火、下界、末地、世界名酒共用前四行子命令。将示例中的 `/kst` 换成对应模块的命令前缀即可。
+前四行适用于酒馆 `/kst`、烟火 `/ksg`、下界 `/ksn`、末地 `/kse` 和世界名酒 `/kswl`。玩家执行 `/kst recipes` 或 `/kst recipes all` 打开菜单，指定设备后按页列出配方，例如 `/kst recipes shaker 1`。
+
+厨房和国味分别使用 `/ksc recipes` 和 `/kscf recipes`。管理员可用 `/kaleidoscope reload cookery` 重载厨房配置。修改 CE 内容包后执行 `/ce reload all`，替换 JAR 后需重启服务器。
 
 | 命令 | 用途 | 权限 |
 | --- | --- | --- |
-| `/kst recipes shaker 1` | 按设备与页码查询配方 | 对应模块浏览权限 |
+| `/kst recipes [设备] [页码]` | 按设备与页码查询配方 | 对应模块浏览权限 |
 | `/kst status` | 检查模块物品、配方和效果 | 无额外权限 |
 | `/kst reload` | 重载模块配置与效果 | 对应模块管理权限 |
 | `/kst give <玩家> <物品ID> [数量]` | 向在线玩家发放 1–64 件物品 | 对应模块管理权限 |

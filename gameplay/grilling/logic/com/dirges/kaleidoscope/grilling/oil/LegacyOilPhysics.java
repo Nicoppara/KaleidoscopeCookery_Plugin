@@ -53,6 +53,8 @@ public final class LegacyOilPhysics implements OilPhysics {
         }
     }
     static DynamicType.Builder<?> visitor(DynamicType.Builder<?> builder,String type){
+        if (type.equals(NativeOilEntityPhysics.WALK) && CanvasOilPathHook.supports(builder.toTypeDescription()))
+            builder = CanvasOilPathHook.visitor(builder, true);
         if(type.endsWith(".EntityFluidInteraction"))return builder.visit(new AsmVisitorWrapper.ForDeclaredMethods().method(named("getTrackerFor").and(takesArguments(1)),(owner,method,visitor,context,pool,writer,reader)->new MethodVisitor(Opcodes.ASM9,visitor){
             @Override public void visitInsn(int opcode){if(opcode==Opcodes.ARETURN){super.visitVarInsn(Opcodes.ALOAD,1);super.visitVarInsn(Opcodes.ALOAD,0);super.visitMethodInsn(Opcodes.INVOKESTATIC,NATIVE,"tracker","(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",false);super.visitTypeInsn(Opcodes.CHECKCAST,"net/minecraft/world/entity/EntityFluidInteraction$Tracker");}super.visitInsn(opcode);}
         }).writerFlags(ClassWriter.COMPUTE_FRAMES|ClassWriter.COMPUTE_MAXS).readerFlags(ClassReader.EXPAND_FRAMES));

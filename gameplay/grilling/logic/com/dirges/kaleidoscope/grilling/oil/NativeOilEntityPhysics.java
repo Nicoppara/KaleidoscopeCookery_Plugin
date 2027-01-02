@@ -105,16 +105,105 @@ public final class NativeOilEntityPhysics implements OilPhysics {
         }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot bind native oil entity physics",error);}
         Instrumentation agent;try{agent = net.kaleidoscope.lib.api.runtime.SharedInstrumentation.require(ByteBuddyAgent.class);}
         catch(RuntimeException|Error error){active.set(false);installed.set(false);throw error;}instrumentation=agent;
-        var failure=new AtomicReference<Throwable>();var applied=new AtomicInteger();
-        transformer=new AgentBuilder.Default().disableClassFormatChanges().with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
-            .with(new AgentBuilder.Listener.Adapter(){
-                @Override public void onError(String name,ClassLoader loader,JavaModule module,boolean loaded,Throwable error){if(target(name))failure.compareAndSet(null,error);}
-                @Override public void onTransformation(TypeDescription type,ClassLoader loader,JavaModule module,boolean loaded,DynamicType dynamic){if(target(type.getName()))applied.incrementAndGet();}
-            }).type(named(ENTITY).or(named(INTERACTION)).or(named(ITEM)).or(named(LIVING)).or(named(FLOAT)).or(named(WALK)).or(named(PATH_CONTEXT))).transform((builder,type,loader,module,domain)->visitor(builder,type.getName())).installOn(instrumentation);
-        if(failure.get()!=null||applied.get()!=7){active.set(false);if(transformer.reset(instrumentation,AgentBuilder.RedefinitionStrategy.RETRANSFORMATION))installed.set(false);throw new IllegalStateException("Native oil entity hooks were not installed",failure.get());}
+        transformer = installHooks(agent, bridge.getClassLoader(), installed);
     }
-    private static boolean target(String name){return name.equals(ENTITY)||name.equals(INTERACTION)||name.equals(ITEM)||name.equals(LIVING)||name.equals(FLOAT)||name.equals(WALK)||name.equals(PATH_CONTEXT);}
-    static DynamicType.Builder<?> visitor(DynamicType.Builder<?> builder,String name){if(name.equals(ITEM))return NativeOilItemHook.visitor(builder);if(name.equals(LIVING))return NativeOilMotionHook.visitor(NativeOilLivingHook.visitor(builder));if(name.equals(FLOAT))return builder.visit(Advice.to(NativeOilMotionHook.FloatGoal.class).on(named("canUse").and(takesArguments(0))));if(name.equals(WALK))return NativeOilPathHook.visitor(builder);if(name.equals(PATH_CONTEXT))return builder.visit(Advice.to(PathContextAdvice.class).on(isConstructor().and(takesArguments(2))));return name.equals(INTERACTION)?builder.visit(Advice.to(AccumulatorAdvice.class).on(named("getCurrentAccumulatorFor").and(takesArguments(1)))):NativeOilMotionHook.entityVisitor(builder).visit(Advice.to(UpdateAdvice.class).on(named("updateFluidInteraction").and(takesArguments(0))));}
+
+    static final Set<String> TARGETS = Set.of(ENTITY, INTERACTION, ITEM, LIVING, FLOAT, WALK, PATH_CONTEXT);
+
+    // Other agents may retransform a class more than once. Only the server's copy counts.
+    static final class HookCoverage extends AgentBuilder.Listener.Adapter {
+        private final ClassLoader server;
+        private final Set<String> missing = java.util.concurrent.ConcurrentHashMap.newKeySet();
+        private final AtomicReference<Throwable> failure = new AtomicReference<>();
+
+        HookCoverage(ClassLoader server) {
+            this.server = server;
+            missing.addAll(TARGETS);
+        }
+
+        @Override public void onError(String name, ClassLoader loader, JavaModule module, boolean loaded, Throwable error) {
+            if (loader == server && TARGETS.contains(name))
+                failure.compareAndSet(null, new IllegalStateException("Failed to transform " + name, error));
+        }
+
+        @Override public void onTransformation(TypeDescription type, ClassLoader loader, JavaModule module,
+                                                boolean loaded, DynamicType dynamic) {
+            if (loader == server) missing.remove(type.getName());
+        }
+
+        void verify() {
+            if (failure.get() != null || !missing.isEmpty())
+                throw new IllegalStateException("Native oil entity hooks were not installed; missing=" + missing, failure.get());
+        }
+    }
+
+    private static ResettableClassFileTransformer installHooks(Instrumentation agent, ClassLoader server, AtomicBoolean installed) {
+        ResettableClassFileTransformer hooks = null;
+        try {
+            var targets = new LinkedHashSet<Class<?>>();
+            for (String name : TARGETS) {
+                Class<?> type = Class.forName(name, false, server);
+                if (type.getClassLoader() != server || !agent.isModifiableClass(type))
+                    throw new IllegalStateException("Cannot transform native oil target " + name + " loaded by " + type.getClassLoader());
+                targets.add(type);
+            }
+            var coverage = new HookCoverage(server);
+            hooks = new AgentBuilder.Default().disableClassFormatChanges()
+                    .with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
+                    .with(new AgentBuilder.RedefinitionStrategy.DiscoveryStrategy.Explicit(targets))
+                    .with(new AgentBuilder.RedefinitionStrategy.Listener.Adapter() {
+                        @Override public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch,
+                                                                                  Throwable error, List<Class<?>> types) {
+                            coverage.failure.compareAndSet(null, new IllegalStateException("JVM rejected oil hooks for " + batch, error));
+                            return super.onError(index, batch, error, types);
+                        }
+                    })
+                    .with(coverage)
+                    .type(namedOneOf(TARGETS.toArray(String[]::new)), is(server))
+                    .transform((builder,type,loader,module,domain) -> visitor(builder,type.getName()))
+                    .installOn(agent);
+            if (coverage.failure.get() == null && !coverage.missing.isEmpty()) {
+                // Retry only missed classes, never reapply the complete batch.
+                var missed = targets.stream().filter(type -> coverage.missing.contains(type.getName())).toArray(Class<?>[]::new);
+                if (missed.length > 0) {
+                    try {
+                        agent.retransformClasses(missed);
+                    } catch (java.lang.instrument.UnmodifiableClassException | RuntimeException | LinkageError error) {
+                        coverage.failure.compareAndSet(null, error);
+                    }
+                }
+            }
+            coverage.verify();
+            return hooks;
+        } catch (ClassNotFoundException | RuntimeException | Error error) {
+            try {
+                if (hooks == null || hooks.reset(agent, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION))
+                    installed.set(false);
+                else error.addSuppressed(new IllegalStateException("Could not reset native oil hooks"));
+            } catch (RuntimeException | Error cleanup) {
+                error.addSuppressed(cleanup);
+            }
+            if (error instanceof Error fatal) throw fatal;
+            if (error instanceof RuntimeException runtime) throw runtime;
+            throw new IllegalStateException("Missing native oil target", error);
+        }
+    }
+    static DynamicType.Builder<?> visitor(DynamicType.Builder<?> builder, String name) {
+        if (name.equals(ITEM)) return NativeOilItemHook.visitor(builder);
+        if (name.equals(LIVING)) return NativeOilMotionHook.visitor(NativeOilLivingHook.visitor(builder));
+        if (name.equals(FLOAT))
+            return builder.visit(Advice.to(NativeOilMotionHook.FloatGoal.class).on(named("canUse").and(takesArguments(0))));
+        if (name.equals(WALK)) {
+            if (CanvasOilPathHook.supports(builder.toTypeDescription())) return CanvasOilPathHook.visitor(builder, false);
+            return NativeOilPathHook.visitor(builder);
+        }
+        if (name.equals(PATH_CONTEXT))
+            return builder.visit(Advice.to(PathContextAdvice.class).on(isConstructor().and(takesArguments(2))));
+        if (name.equals(INTERACTION))
+            return builder.visit(Advice.to(AccumulatorAdvice.class).on(named("getCurrentAccumulatorFor").and(takesArguments(1))));
+        return NativeOilMotionHook.entityVisitor(builder)
+                .visit(Advice.to(UpdateAdvice.class).on(named("updateFluidInteraction").and(takesArguments(0))));
+    }
     public static final class PathContextAdvice {
         @Advice.OnMethodExit public static void exit(@Advice.FieldValue("cache") Object cache,@Advice.Argument(1) Object actor){NativeOilPathBridge.context(cache,actor);}
     }

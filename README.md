@@ -85,6 +85,13 @@ plugins/
 
 Run `/ksrecipes` in game and choose a loaded module. Use `/ksrecipes edit` or the book in the bottom right to manage recipes. The menu shows only the options you can access.
 
+**Migrating Cookery commands** — Update menus, NPCs and shortcuts. The old commands have been removed. Cookery permission nodes are unchanged.
+
+| Old command | Current command | Cookery permission |
+| --- | --- | --- |
+| `/kcrecipe`, `/kcfood` | Choose Cookery in `/ksrecipes` or open it directly with `/ksc recipes` | `kaleidoscopecookery.recipe.browse` |
+| `/kcrecipe edit`, `/kcfood edit` | Choose Cookery in `/ksrecipes edit` | `kaleidoscopecookery.recipe.edit` |
+
 | Module | Recipes | Browse permission | Edit permission | Admin permission |
 | --- | --- | --- | --- | --- |
 | Cookery | `/ksc recipes` | `kaleidoscopecookery.recipe.browse` | `kaleidoscopecookery.recipe.edit` | `kaleidoscope.admin` |
@@ -103,11 +110,13 @@ Only operators can browse Cookery and Chinese Food by default. The other modules
 
 ### Module commands
 
-Tavern, Grilling, Nether, End and World Liquor share the first four subcommands. Replace `/kst` with the corresponding prefix above.
+The first four rows apply to Tavern `/kst`, Grilling `/ksg`, Nether `/ksn`, End `/kse` and World Liquor `/kswl`. For players, `/kst recipes` and `/kst recipes all` open the menu. Specify a station for a paginated list, for example `/kst recipes shaker 1`.
+
+Cookery and Chinese Food use `/ksc recipes` and `/kscf recipes` respectively. Admins can reload Cookery settings with `/kaleidoscope reload cookery`. Run `/ce reload all` after editing CE packs. Restart the server after replacing JARs.
 
 | Command | Action | Permission |
 | --- | --- | --- |
-| `/kst recipes shaker 1` | List recipes by station and page | Module browse permission |
+| `/kst recipes [station] [page]` | List recipes by station and page | Module browse permission |
 | `/kst status` | Check items, recipes and effects | No extra permission |
 | `/kst reload` | Reload settings and effects | Module admin permission |
 | `/kst give <player> <item-id> [count]` | Give 1–64 items to an online player | Module admin permission |

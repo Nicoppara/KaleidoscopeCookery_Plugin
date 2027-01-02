@@ -30,6 +30,7 @@ final class NativeOilMotionHook {
             }).writerFlags(ClassWriter.COMPUTE_FRAMES|ClassWriter.COMPUTE_MAXS).readerFlags(ClassReader.EXPAND_FRAMES));
     }
     static DynamicType.Builder<?> visitor(DynamicType.Builder<?> builder){
+        boolean canvas = !builder.toTypeDescription().getDeclaredFields().filter(nameStartsWith("canvas$")).isEmpty();
         return builder.visit(Advice.to(TravelCondition.class).on(named("shouldTravelInFluid").and(takesArguments(1))))
             .visit(new AsmVisitorWrapper.ForDeclaredMethods()
             .method(named("travelInFluid").and(takesArguments(1)),(type,method,visitor,context,pool,writer,reader)->new MethodVisitor(Opcodes.ASM9,visitor){int calls;
@@ -37,16 +38,25 @@ final class NativeOilMotionHook {
                 @Override public void visitEnd(){if(calls!=1)throw new IllegalStateException("Native fluid travel choice changed: "+calls);super.visitEnd();}
             })
             .method(named("aiStep").and(takesArguments(0)),(type,method,visitor,context,pool,writer,reader)->new MethodVisitor(Opcodes.ASM9,visitor){boolean jumping;int starts,heights,water,shallow,jumps;
-                @Override public void visitLdcInsn(Object value){if(value.equals("jump")){jumping=true;starts++;}super.visitLdcInsn(value);}
+                // Canvas strips profiler sections. Its aiStep reads jumping once before the fluid choice.
+                @Override public void visitFieldInsn(int opcode,String owner,String name,String desc) {
+                    if (canvas && opcode == Opcodes.GETFIELD && owner.equals(NativeOilEntityPhysics.LIVING.replace('.', '/'))
+                            && name.equals("jumping") && desc.equals("Z")) {
+                        jumping = true;
+                        starts++;
+                    }
+                    super.visitFieldInsn(opcode,owner,name,desc);
+                }
+                @Override public void visitLdcInsn(Object value){if(!canvas && value.equals("jump")){jumping=true;starts++;}super.visitLdcInsn(value);}
                 @Override public void visitMethodInsn(int opcode,String owner,String name,String desc,boolean itf){
-                    if(jumping&&opcode==Opcodes.INVOKEVIRTUAL&&owner.equals(NativeOilEntityPhysics.LIVING.replace('.','/'))&&name.equals("jumpInLiquid")&&desc.equals("(Lnet/minecraft/tags/TagKey;)V")){jumps++;super.visitMethodInsn(Opcodes.INVOKESTATIC,NativeOilEntityPhysics.MOTION_BRIDGE.replace('.','/'),"jump","(Ljava/lang/Object;Ljava/lang/Object;)V",false);return;}
+                    if(jumping&&opcode==Opcodes.INVOKEVIRTUAL&&owner.equals(NativeOilEntityPhysics.LIVING.replace('.','/'))&&name.equals("jumpInLiquid")&&desc.equals("(Lnet/minecraft/tags/TagKey;)V")){jumps++;if(canvas && jumps==2)jumping=false;super.visitMethodInsn(Opcodes.INVOKESTATIC,NativeOilEntityPhysics.MOTION_BRIDGE.replace('.','/'),"jump","(Ljava/lang/Object;Ljava/lang/Object;)V",false);return;}
                     super.visitMethodInsn(opcode,owner,name,desc,itf);
                     if(jumping&&opcode==Opcodes.INVOKEVIRTUAL&&owner.equals(NativeOilEntityPhysics.LIVING.replace('.','/'))){
                         if(name.equals("getFluidHeight")&&desc.equals("(Lnet/minecraft/tags/TagKey;)D")){heights++;wrap(this.mv,"jumpHeight","D","D");}
                         if(name.equals("isInWater")&&desc.equals("()Z")){water++;wrap(this.mv,"jumpWater","Z","Z");}
                         if(name.equals("isInShallowFluid")&&desc.equals("(Lnet/minecraft/tags/TagKey;)Z")){shallow++;wrap(this.mv,"shallow","Z","Z");}
                     }
-                    if(jumping&&name.equals("pop")&&owner.equals("net/minecraft/util/profiling/ProfilerFiller"))jumping=false;
+                    if(!canvas&&jumping&&name.equals("pop")&&owner.equals("net/minecraft/util/profiling/ProfilerFiller"))jumping=false;
                 }
                 @Override public void visitEnd(){if(starts!=1||heights!=2||water!=1||shallow!=1||jumps!=2)throw new IllegalStateException("Native fluid jump layout changed: "+starts+"/"+heights+"/"+water+"/"+shallow+"/"+jumps);super.visitEnd();}
             }).writerFlags(ClassWriter.COMPUTE_FRAMES|ClassWriter.COMPUTE_MAXS).readerFlags(ClassReader.EXPAND_FRAMES));
