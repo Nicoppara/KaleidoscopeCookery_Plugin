@@ -103,30 +103,6 @@ public final class VoidBagStorage {
                 || ItemComponentAccess.hasComponent(bukkit, DataComponentKeys.POTION_CONTENTS);
     }
 
-    public static boolean canConsume(Item food) {
-        if (ItemUtils.isEmpty(food)) {
-            return false;
-        }
-        ItemStack bukkit = ItemStackUtils.getBukkitStack(food);
-        return ItemComponentAccess.hasFood(bukkit) || POTION_KEY.equals(food.vanillaId());
-    }
-
-    public static UseMode useMode(List<Item> contents) {
-        for (Item stored : contents) {
-            if (ItemUtils.isEmpty(stored)) {
-                continue;
-            }
-            ItemStack bukkit = ItemStackUtils.getBukkitStack(stored);
-            if (ItemComponentAccess.hasFood(bukkit)) {
-                return UseMode.EAT;
-            }
-            if (POTION_KEY.equals(stored.vanillaId())) {
-                return UseMode.DRINK;
-            }
-        }
-        return UseMode.NONE;
-    }
-
     public static boolean isEmpty(Item bag) {
         if (ItemUtils.isEmpty(bag)) {
             return true;

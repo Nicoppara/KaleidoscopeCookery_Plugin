@@ -38,13 +38,11 @@ public final class LunchBagContents {
     }
 
     // 收纳态与进食态互换 内容物随组件一起搬走 进食态本身就是完整状态 崩溃时跟背包一起落盘
-    public static Item toEatingForm(Item bag) {
+    static Item toEatingForm(Item bag, boolean drink) {
         Item eating = switchForm(bag, ItemKeys.TRANSMUTATION_LUNCH_BAG_EATING);
         if (ItemUtils.isEmpty(eating)) return eating;
         var use = new com.google.gson.JsonObject();
         use.addProperty("consume_seconds", 1.6f);
-        boolean drink = read(bag).stream().filter(LunchBagContents::canAdd).findFirst()
-                .map(LunchBagContents::potion).orElse(false);
         use.addProperty("animation", drink ? "drink" : "eat");
         use.addProperty("sound", drink ? "minecraft:entity.generic.drink" : "minecraft:entity.generic.eat");
         use.addProperty("has_consume_particles", !drink);

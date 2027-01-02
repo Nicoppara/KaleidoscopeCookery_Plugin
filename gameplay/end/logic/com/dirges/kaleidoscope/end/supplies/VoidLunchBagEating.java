@@ -1,6 +1,9 @@
 package com.dirges.kaleidoscope.end.supplies;
 
 import com.dirges.kaleidoscope.runtime.util.Items;
+import com.dirges.kaleidoscope.cookery.lunchbag.LunchBagConsumptionEngine;
+import com.dirges.kaleidoscope.cookery.lunchbag.LunchBagConsumptionEngine.Serving;
+import net.momirealms.craftengine.core.item.component.DataComponentKeys;
 import com.dirges.kaleidoscope.end.platform.EndPlatform;
 import com.dirges.kaleidoscope.end.consumption.EndEffects;
 import com.dirges.kaleidoscope.end.bootstrap.KaleidoscopeEndPlugin;
@@ -35,7 +38,6 @@ public final class VoidLunchBagEating {
     private static final float KEEP_FOOD_CHANCE = 0.25f;
     private static final float TICKS_PER_NUTRITION = 0.2f;
     private static final float TICKS_PER_SATURATION = 0.3f;
-    private static final int MAX_EAT_PER_STACK = 64;
     private static final int START_GRACE_TICKS = 20;
 
     private final KaleidoscopeEndPlugin plugin;
@@ -50,7 +52,15 @@ public final class VoidLunchBagEating {
 
     public boolean begin(Player player, InteractionHand hand, Item bag) {
         List<Item> contents = VoidBagStorage.read(bag);
-        VoidBagStorage.UseMode mode = VoidBagStorage.useMode(contents);
+        org.bukkit.entity.Player bukkitPlayer = (org.bukkit.entity.Player) player.platformPlayer();
+        boolean full = bukkitPlayer.getFoodLevel() >= 20;
+        VoidBagStorage.UseMode mode = VoidBagStorage.UseMode.NONE;
+        for (Item stored : contents) {
+            Serving serving = classify(stored, foodStats(stored), full);
+            if (serving == Serving.SKIP) continue;
+            mode = serving == Serving.POTION ? VoidBagStorage.UseMode.DRINK : VoidBagStorage.UseMode.EAT;
+            break;
+        }
         if (mode == VoidBagStorage.UseMode.NONE) {
             return false;
         }
@@ -59,7 +69,6 @@ public final class VoidLunchBagEating {
             return false;
         }
         player.setItemInHand(hand, eating);
-        org.bukkit.entity.Player bukkitPlayer = (org.bukkit.entity.Player) player.platformPlayer();
         SafeScheduler.runEntityDelayed(this.plugin, bukkitPlayer, () -> cancelIfNotEating(bukkitPlayer), START_GRACE_TICKS);
         return true;
     }
@@ -97,47 +106,27 @@ public final class VoidLunchBagEating {
                 return ItemStackUtils.getBukkitStack(VoidBagStorage.toBagForm(bag, contents));
             }
 
-            for (Item stored : contents) {
-                if (ItemUtils.isEmpty(stored)) {
-                    continue;
-                }
-                ItemStack sample = ItemStackUtils.getBukkitStack(stored);
-                EndPlatform.FoodStats foodStats = this.platform.foodStats(sample);
-                if (foodStats != null) {
-                    int eatenTimes = 0;
-                    while (!ItemUtils.isEmpty(stored) && eatenTimes < MAX_EAT_PER_STACK) {
-                        if (!Bukkit.isOwnedByCurrentRegion(player) || !player.isValid() || player.isDead()) {
-                            return ItemStackUtils.getBukkitStack(VoidBagStorage.toBagForm(bag, contents));
-                        }
-                        ConsumeOutcome outcome = consumeOne(player, hand, bag, contents, stored);
-                        if (outcome == ConsumeOutcome.SLOT_CHANGED) {
-                            return player.getInventory().getItem(hand);
-                        }
-                        if (outcome == ConsumeOutcome.CANCELLED) {
-                            break;
-                        }
-                        addVoidErosion(player, foodStats);
-                        eatenTimes++;
-                        if (player.getFoodLevel() >= 20) {
-                            break;
-                        }
-                    }
-                } else if (VoidBagStorage.POTION_KEY.equals(stored.vanillaId())) {
-                    for (int eatenTimes = 0; !ItemUtils.isEmpty(stored) && eatenTimes < MAX_EAT_PER_STACK; eatenTimes++) {
-                        if (!Bukkit.isOwnedByCurrentRegion(player) || !player.isValid() || player.isDead()) {
-                            return ItemStackUtils.getBukkitStack(VoidBagStorage.toBagForm(bag, contents));
-                        }
-                        ConsumeOutcome outcome = consumeOne(player, hand, bag, contents, stored);
-                        if (outcome == ConsumeOutcome.SLOT_CHANGED) {
-                            return player.getInventory().getItem(hand);
-                        }
-                        if (outcome == ConsumeOutcome.CANCELLED) {
-                            break;
-                        }
-                    }
-                }
-            }
+            var engine = new LunchBagConsumptionEngine<Item>() {
+                private EndPlatform.FoodStats stats;
+                private boolean changedHand;
 
+                @Override protected boolean full() { return player.getFoodLevel() >= 20; }
+                @Override protected boolean remaining(Item stack) { return !ItemUtils.isEmpty(stack); }
+                @Override protected Serving select(Item stack, boolean full) {
+                    stats = foodStats(stack);
+                    return classify(stack, stats, full);
+                }
+                @Override protected boolean consumeOne(Item stored) {
+                    if (!Bukkit.isOwnedByCurrentRegion(player) || !player.isValid() || player.isDead()) return false;
+                    ConsumeOutcome outcome = VoidLunchBagEating.this.consumeOne(player, hand, bag, contents, stored, stats != null);
+                    changedHand = outcome == ConsumeOutcome.SLOT_CHANGED;
+                    if (outcome != ConsumeOutcome.CONSUMED) return false;
+                    if (stats != null) addVoidErosion(player, stats);
+                    return Bukkit.isOwnedByCurrentRegion(player) && player.isValid() && !player.isDead();
+                }
+            };
+            engine.consume(contents, LunchBagConsumptionEngine.Bag.VOID);
+            if (engine.changedHand) return player.getInventory().getItem(hand);
             return ItemStackUtils.getBukkitStack(VoidBagStorage.toBagForm(bag, contents));
         } finally {
             executing.remove(player.getUniqueId());
@@ -147,6 +136,17 @@ public final class VoidLunchBagEating {
         }
     }
 
+    private EndPlatform.FoodStats foodStats(Item stack) {
+        return ItemUtils.isEmpty(stack) ? null : platform.foodStats(ItemStackUtils.getBukkitStack(stack));
+    }
+
+    private static Serving classify(Item stack, EndPlatform.FoodStats stats, boolean full) {
+        if (ItemUtils.isEmpty(stack) || !stack.hasComponent(DataComponentKeys.CONSUMABLE)) return Serving.SKIP;
+        if (stats == null) return VoidBagStorage.POTION_KEY.equals(stack.vanillaId()) ? Serving.POTION : Serving.SKIP;
+        if (full && !stats.alwaysEdible()) return Serving.SKIP;
+        return stats.nutrition() == 0 ? Serving.SINGLE : Serving.FOOD;
+    }
+
     private enum ConsumeOutcome {
         CONSUMED,
         CANCELLED,
@@ -154,7 +154,7 @@ public final class VoidLunchBagEating {
     }
 
     private ConsumeOutcome consumeOne(org.bukkit.entity.Player player, EquipmentSlot hand,
-                                      Item bag, List<Item> contents, Item stored) {
+                                      Item bag, List<Item> contents, Item stored, boolean food) {
         Item one = stored.copyWithCount(1);
         var held = player.getInventory().getItem(hand);
         if (held==null || held.getAmount()!=1 || !held.equals(ItemStackUtils.getBukkitStack(bag))) return ConsumeOutcome.SLOT_CHANGED;
@@ -171,12 +171,13 @@ public final class VoidLunchBagEating {
             return ConsumeOutcome.CANCELLED;
         }
 
-        boolean keepFood = ThreadLocalRandom.current().nextFloat() < KEEP_FOOD_CHANCE;
+        boolean keepFood = player.getGameMode() == GameMode.CREATIVE
+                || (food && ThreadLocalRandom.current().nextFloat() < KEEP_FOOD_CHANCE);
         if (!keepFood) {
             stored.shrink(1);
+            VoidBagStorage.write(bag, contents);
+            player.getInventory().setItem(hand, ItemStackUtils.getBukkitStack(bag));
         }
-        VoidBagStorage.write(bag, contents);
-        player.getInventory().setItem(hand, ItemStackUtils.getBukkitStack(bag));
 
         ItemStack eaten = event.getItem().asOne();
         ItemStack result = this.platform.finishUsingItem(player, eaten);

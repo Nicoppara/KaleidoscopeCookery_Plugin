@@ -96,7 +96,7 @@ public final class EndPlatformImpl implements EndPlatform {
         }
         net.minecraft.world.item.ItemStack raw = (net.minecraft.world.item.ItemStack) ItemStackUtils.unwrap(stack);
         net.minecraft.world.food.FoodProperties props = raw.get(net.minecraft.core.component.DataComponents.FOOD);
-        return props == null ? null : new FoodStats(props.nutrition(), props.saturation());
+        return props == null ? null : new FoodStats(props.nutrition(), props.saturation(), props.canAlwaysEat());
     }
 
     @Override

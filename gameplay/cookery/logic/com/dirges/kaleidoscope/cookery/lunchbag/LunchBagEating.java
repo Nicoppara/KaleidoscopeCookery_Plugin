@@ -29,16 +29,17 @@ public final class LunchBagEating {
     // 换成进食态后客户端要隔一两 tick 才会重新发起使用 超过这个宽限还没抬手就说明只是点了一下 换回收纳态
     private static final int START_GRACE_TICKS = 20;
     // 换成进食态 玩家按住右键时客户端会自行重新发起使用 原版据 consumable 组件播放进食动画
-    public static void begin(Player player, InteractionHand hand, Item bag) {
-        Item eating = LunchBagContents.toEatingForm(bag);
+    static boolean begin(Player player, InteractionHand hand, Item bag, boolean drink) {
+        Item eating = LunchBagContents.toEatingForm(bag, drink);
         if (ItemUtils.isEmpty(eating)) {
-            return;
+            return false;
         }
         player.setItemInHand(hand, eating);
 
         org.bukkit.entity.Player bukkitPlayer = (org.bukkit.entity.Player) player.platformPlayer();
         FoliaUtil.runLater(
                 () -> cancelIfNotEating(bukkitPlayer), null, START_GRACE_TICKS, bukkitPlayer);
+        return true;
     }
 
     public static void finish(org.bukkit.entity.Player actor, EquipmentSlot hand, Item eating) {
@@ -49,19 +50,25 @@ public final class LunchBagEating {
         if (ItemUtils.isEmpty(bag)) return;
         var contents = LunchBagContents.read(bag);
         var player = net.momirealms.craftengine.bukkit.api.BukkitAdaptor.adapt(actor);
-        boolean full = actor.getFoodLevel() >= MAX_FOOD_LEVEL;
-        boolean consumed = false;
         inventory.setItem(hand, ItemStackUtils.getBukkitStack(bag));
-        var expected = inventory.getItem(hand).clone();
-        for (Item stack : contents) {
-            if (!LunchBagContents.canAdd(stack) || full && !LunchBagContents.potion(stack)) continue;
-            while (stack.count() > 0) {
-                if (!actor.isOnline() || actor.isDead() || !org.bukkit.Bukkit.isOwnedByCurrentRegion(actor) || !expected.equals(inventory.getItem(hand))
-                        || !full && actor.getFoodLevel() >= MAX_FOOD_LEVEL) return;
+        new LunchBagConsumptionEngine<Item>() {
+            private ItemStack expected = inventory.getItem(hand).clone();
+            private boolean consumed;
+
+            @Override protected boolean full() { return actor.getFoodLevel() >= MAX_FOOD_LEVEL; }
+            @Override protected boolean remaining(Item stack) { return stack.count() > 0; }
+            @Override protected Serving select(Item stack, boolean full) {
+                if (!LunchBagContents.canAdd(stack)) return Serving.SKIP;
+                if (LunchBagContents.potion(stack)) return Serving.POTION;
+                return full ? Serving.SKIP : Serving.FOOD;
+            }
+            @Override protected boolean consumeOne(Item stack) {
+                if (!actor.isOnline() || actor.isDead() || !org.bukkit.Bukkit.isOwnedByCurrentRegion(actor)
+                        || !expected.equals(inventory.getItem(hand))) return false;
                 var foodId = stack.id();
                 Item single = stack.copyWithCount(1);
                 ItemStack meal = ItemStackUtils.getBukkitStack(single);
-                if (!NativeConsumptionBridge.canConsume(actor, meal) || !expected.equals(inventory.getItem(hand))) return;
+                if (!NativeConsumptionBridge.canConsume(actor, meal) || !expected.equals(inventory.getItem(hand))) return false;
                 // Publish the debit before invoking native callbacks, which may change the hand.
                 stack.shrink(1);
                 LunchBagContents.write(bag, contents);
@@ -79,10 +86,9 @@ public final class LunchBagEating {
                 }
                 com.dirges.kaleidoscope.cookery.bootstrap.KaleidoscopeCookeryPlugin.instance()
                         .applyFoodEffects(actor, foodId.asString());
-                if (full || actor.getFoodLevel() >= MAX_FOOD_LEVEL) return;
-                if ("minecraft:potion".equals(foodId.asString())) break;
+                return org.bukkit.Bukkit.isOwnedByCurrentRegion(actor) && actor.isOnline() && !actor.isDead();
             }
-        }
+        }.consume(contents, LunchBagConsumptionEngine.Bag.COOKERY);
     }
 
     // 把玩家身上所有进食态换回收纳态 松手 切槽 重进服都走这里

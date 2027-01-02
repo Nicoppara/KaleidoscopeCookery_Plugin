@@ -37,7 +37,7 @@ public interface EndPlatform {
         void close();
     }
 
-    record FoodStats(int nutrition, float saturation) { }
+    record FoodStats(int nutrition, float saturation, boolean alwaysEdible) { }
 
     static EndPlatform load() {
         return new com.dirges.kaleidoscope.end.platform.EndPlatformImpl();

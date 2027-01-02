@@ -32,12 +32,14 @@ public class TransmutationLunchBagBehavior extends ItemBehavior {
         }
         if (bag.count() != 1) return InteractionResult.FAIL;
         boolean full = ((org.bukkit.entity.Player) player.platformPlayer()).getFoodLevel() >= 20;
-        var contents = LunchBagContents.read(bag);
-        if (contents.stream().noneMatch(full ? LunchBagContents::potion : LunchBagContents::canAdd)) {
-            return InteractionResult.FAIL;
+        for (Item stored : LunchBagContents.read(bag)) {
+            if (!LunchBagContents.canAdd(stored)) continue;
+            boolean drink = LunchBagContents.potion(stored);
+            if (full && !drink) continue;
+            return LunchBagEating.begin(player, hand, bag, drink)
+                    ? InteractionResult.SUCCESS_AND_CANCEL : InteractionResult.FAIL;
         }
-        LunchBagEating.begin(player, hand, bag);
-        return InteractionResult.SUCCESS_AND_CANCEL;
+        return InteractionResult.FAIL;
     }
 
     // 指向方块时 CE 不会调 use 只调 useOnBlock 行为一致
