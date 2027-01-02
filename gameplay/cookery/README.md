@@ -8,13 +8,6 @@ Chop ingredients, grind grain, stir-fry dishes and serve a meal. Cookery supplie
 
 Open `/ksrecipes` and choose Cookery, then a station. For a wok dish, check the ingredients and stir count before heating the pan. Use `/ksc status` with `kaleidoscope.admin` to inspect the module.
 
-**Migrating Cookery commands** — Update menus, NPCs and shortcuts. The old commands have been removed. Cookery permission nodes are unchanged.
-
-| Old command | Current command | Cookery permission |
-| --- | --- | --- |
-| `/kcrecipe`, `/kcfood` | Choose Cookery in `/ksrecipes` or open it directly with `/ksc recipes` | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit`, `/kcfood edit` | Choose Cookery in `/ksrecipes edit` | `kaleidoscopecookery.recipe.edit` |
-
 Open this module’s recipes directly with `/ksc recipes`.
 
 ## Installation

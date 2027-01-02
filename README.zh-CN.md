@@ -85,13 +85,6 @@ plugins/
 
 在游戏内输入 `/ksrecipes`，选择已启用的模块。输入 `/ksrecipes edit` 或点击菜单右下角的书进入管理界面。菜单只显示你有权限使用的入口。
 
-**旧版厨房命令迁移**　请同步更新菜单、NPC 和快捷指令。旧命令已移除，厨房权限节点保持不变。
-
-| 旧命令 | 现用命令 | 厨房权限 |
-| --- | --- | --- |
-| `/kcrecipe`、`/kcfood` | `/ksrecipes` 选择厨房，或直接输入 `/ksc recipes` | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit`、`/kcfood edit` | `/ksrecipes edit` 选择厨房 | `kaleidoscopecookery.recipe.edit` |
-
 | 模块 | 直接查配方 | 浏览权限 | 编辑权限 | 管理权限 |
 | --- | --- | --- | --- | --- |
 | 厨房 | `/ksc recipes` | `kaleidoscopecookery.recipe.browse` | `kaleidoscopecookery.recipe.edit` | `kaleidoscope.admin` |

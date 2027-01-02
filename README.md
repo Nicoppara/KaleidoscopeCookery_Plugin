@@ -85,13 +85,6 @@ plugins/
 
 Run `/ksrecipes` in game and choose a loaded module. Use `/ksrecipes edit` or the book in the bottom right to manage recipes. The menu shows only the options you can access.
 
-**Migrating Cookery commands** — Update menus, NPCs and shortcuts. The old commands have been removed. Cookery permission nodes are unchanged.
-
-| Old command | Current command | Cookery permission |
-| --- | --- | --- |
-| `/kcrecipe`, `/kcfood` | Choose Cookery in `/ksrecipes` or open it directly with `/ksc recipes` | `kaleidoscopecookery.recipe.browse` |
-| `/kcrecipe edit`, `/kcfood edit` | Choose Cookery in `/ksrecipes edit` | `kaleidoscopecookery.recipe.edit` |
-
 | Module | Recipes | Browse permission | Edit permission | Admin permission |
 | --- | --- | --- | --- | --- |
 | Cookery | `/ksc recipes` | `kaleidoscopecookery.recipe.browse` | `kaleidoscopecookery.recipe.edit` | `kaleidoscope.admin` |
